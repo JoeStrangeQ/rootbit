@@ -6,11 +6,12 @@ sys.path.insert(0,str(Path(sys.argv[1])/'vectors'))
 from generate import candidate, row
 from oracle import oracle, U64, U24, MIN_RAISE, HARD_MAX, FEE_MIN, FEE_MAX
 
-adaptive = sys.argv[2:] == ["--v29"]
+global_alloc = sys.argv[2:] == ["--v30"]
+adaptive = global_alloc or sys.argv[2:] == ["--v29"]
 fresh = adaptive or sys.argv[2:] == ["--v28"]
 holdout = sys.argv[2:] == ["--holdout"]
 extended = fresh or not sys.argv[2:] or holdout or sys.argv[2:] == ["--development"]
-if sys.argv[2:] and not extended: raise SystemExit("expected --development, --holdout, --v28 or --v29")
+if sys.argv[2:] and not extended: raise SystemExit("expected --development, --holdout, --v28, --v29 or --v30")
 rng=random.Random(180010)
 pick=rng.randint
 def wide(op):
@@ -41,7 +42,7 @@ for op in ([8] if holdout else range(1,15)):
     seen=set()
     for batch in range(10 if extended else 1):
         if extended:
-            rng.seed((390000 if adaptive else 350000 if fresh else 240000 if holdout else 230000 if sys.argv[2:] else 310000) + 100*op + batch)
+            rng.seed((430000 if global_alloc else 390000 if adaptive else 350000 if fresh else 240000 if holdout else 230000 if sys.argv[2:] else 310000) + 100*op + batch)
         while len(seen)<1000*(batch+1):
             args=wide(op) if len(seen)%2 else candidate(op,rng)
             out=oracle(args)

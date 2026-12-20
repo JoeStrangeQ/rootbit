@@ -140,7 +140,7 @@ def run(argv):
     p.add_argument('registers',type=Path)
     p.add_argument('--line',type=int)
     p=sub.add_parser('template')
-    p.add_argument('name',choices='counter transfer swap stake repay fill'.split())
+    p.add_argument('name',choices='counter transfer swap stake repay fill vault escrow'.split())
     p.add_argument('folder',type=Path)
     sub.add_parser('devnet').add_argument('--simulate',type=Path)
     for name in ('restore','audit-deps'):sub.add_parser(name).add_argument('--registry',default='builtin')

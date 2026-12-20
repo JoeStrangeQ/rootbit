@@ -1,4 +1,12 @@
 # Release history
+## 3.0.0
+
+- Add global register and frame reuse with specialized sBPF immediate instructions and range dispatch via `--compact-errors --global-alloc`.
+- Add incremental verification and an explicit selection of operations for replay.
+- Add local definition navigation and symbols to the language server and VS Code.
+- Ship Solana library forms and [vault and escrow templates](examples/v30/README.md).
+- [Replay the full suite and Crust](compare/GLOBAL.md) and ship the optimizer in the playground.
+
 ## 2.9.0
 
 - Add opt-in cost-directed dispatch, selective output initialization and integer simplifications with `--compact-errors --adaptive`.

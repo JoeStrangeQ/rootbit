@@ -299,6 +299,19 @@ def switch(c,start,head):
         else:groups.append((x,x,j))
     if len(groups)>24:return False
     weights=[(hi-lo+1)*(1+48/(bodies[j]-j)) for lo,hi,j in groups]
+    global_alloc=getattr(c,'global_alloc',False)
+    if global_alloc:
+        # A preceding lower bound dominates the entire tree when no edge
+        # enters the status store or the zero initialization directly.
+        if (start>=2 and code[start-2][:5]==(0xa5,reg,0,ERR,1)
+                and code[start-1][:3]==(0x7b,1,2)
+                and not any(start-2<v<=start for v in c.labels.values())
+                and groups[0][1]==0):
+            del groups[0],weights[0]
+        # Only the far right subtree needs to distinguish out-of-range inputs.
+        groups.append((high+1,high+1,-1))
+        names[-1]=ERR
+        weights.append(0.01)
     @lru_cache(None)
     def plan(lo,hi):
         if hi-lo<=1:return 0,None
@@ -327,7 +340,7 @@ def switch(c,start,head):
             a.mark(right)
             tree(m,hi)
     a.const(2,0)
-    a.branch('>',reg,high,ERR)
+    if not global_alloc:a.branch('>',reg,high,ERR)
     tree(0,len(groups))
     reloc={}
     for j,end in bodies.items():

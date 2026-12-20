@@ -54,6 +54,21 @@ exports.activate = function (ctx) {
       }
     } catch (e) { stop(e); }
   });
+  async function navigate(method,doc,position) {
+    const uri=doc.uri.toString();
+    if (timers.has(uri)) sync(doc);
+    if (stopped || !docs.has(uri)) return [];
+    const version=doc.version;
+    const items=await new Promise(resolve=>{
+      pending.set(++id,resolve);
+      send(method,{textDocument:{uri},position},id);
+    });
+    return doc.version===version ? items : [];
+  }
+  function location(doc,item) {
+    const {start,end}=item.range;
+    return new vscode.Location(doc.uri,new vscode.Range(start.line,start.character,end.line,end.character));
+  }
   function close(doc) {
     const uri = doc.uri.toString();
     clearTimeout(timers.get(uri));
@@ -84,6 +99,17 @@ exports.activate = function (ctx) {
       timers.set(uri,setTimeout(()=>sync(doc),220));
     }),
     vscode.workspace.onDidCloseTextDocument(close),
+    vscode.languages.registerDefinitionProvider('rootbit',{
+      async provideDefinition(doc,position) {
+        return (await navigate('textDocument/definition',doc,position)).map(item=>location(doc,item));
+      }
+    }),
+    vscode.languages.registerDocumentSymbolProvider('rootbit',{
+      async provideDocumentSymbols(doc) {
+        return (await navigate('textDocument/documentSymbol',doc)).map(item=>
+          new vscode.SymbolInformation(item.name,vscode.SymbolKind.Variable,'',location(doc,item.location)));
+      }
+    }),
     vscode.languages.registerCompletionItemProvider('rootbit',{
       async provideCompletionItems(doc, position) {
         const uri = doc.uri.toString();

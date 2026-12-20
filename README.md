@@ -2,7 +2,7 @@
 <h1 align="center">Rootbit</h1>
 <p align="center"><strong>Write it. Prove it. Run it.</strong></p>
 <p align="center">A verification-first programming language for Solana</p>
-<p align="center"><a href="CHANGELOG.md">v2.9.0</a> · <a href="LANGUAGE.md">Language</a> · <a href="V15.md">Developer tools</a> · <a href="verified/README.md">Verification</a> · <a href="https://rootbit.org/">Benchmark dashboard</a></p>
+<p align="center"><a href="CHANGELOG.md">v3.0.0</a> · <a href="LANGUAGE.md">Language</a> · <a href="V15.md">Developer tools</a> · <a href="verified/README.md">Verification</a> · <a href="https://rootbit.org/">Benchmark dashboard</a></p>
 
 Rootbit compiles account declarations, checked arithmetic, program-derived addresses (PDAs) and cross-program invocations (CPIs) directly to Solana sBPF. You can inspect the binary IR, read the emitted assembly and check supported state transitions with Z3.
 
@@ -70,9 +70,9 @@ See [binary architecture](BINARY.md), [editor support](editor/README.md) and the
 
 [Enter the community benchmark challenge](CHALLENGE.md) · [Interactive dashboard](https://rootbit.org/#full)
 
-**Rootbit 2.9** · [Receipt Claim](https://rootbit.org/#claim) averages 123.323 CU versus 134.745 for Crust. Rootbit wins 7,510 of 10,000 Claim cases. Crust leads six shared operations and ties Vault at 50 CU. Across all eight Crust averages 67.714 CU versus 73.587 for Rootbit.
+**Rootbit 3.0** · [Receipt Claim](https://rootbit.org/#claim) averages 124.396 CU versus 134.795 for Crust. Rootbit wins 7,518 of 10,000 Claim cases. Crust leads six shared operations and ties Vault at 50 CU. Across all eight Crust averages 67.727 CU versus 72.390 for Rootbit.
 
-**Same-input control** · [Adaptive dispatch and arithmetic](compare/ADAPTIVE.md) reduce the 14-operation mean from 224.016 to 217.551 CU and save 320 ELF bytes. The linked Claim path has a scoped equivalence check. Micro and signed studies retain the 2.6 baseline.
+**Same-input control** · [Global register reuse](compare/GLOBAL.md) reduces the 14-operation mean from 217.226 to 207.283 CU and saves 920 ELF bytes. Try the new [vault and escrow projects](examples/v30/README.md). Micro and signed studies retain the 2.6 baseline.
 
 The [32-operation study](compare/README.md) replays 10,000 paired inputs per operation across ten implementations. The default compiler preserves diagnostics. The optional `--compact-errors` build merges internal error codes and shares return paths.
 
@@ -82,7 +82,7 @@ The [32-operation study](compare/README.md) replays 10,000 paired inputs per ope
 | Rootbit 2.6 compact | 45.492 | 48 | 49 | 599 B |
 | Handwritten sBPF | 46.739 | 49 | 50 | 603 B |
 
-The [14-operation comparison](compare/adaptive-finance.json) uses 10,000 accepted inputs per operation across eleven implementations. Rootbit led all 14 by mean, P95 and maximum CU and won 140,000 paired cases. Its mean was 217.551 CU. Its 10,944-byte ELF was the smallest in the full suite. These are synthetic workloads. See the [challenge](CHALLENGE.md) to contribute a port.
+The [14-operation comparison](compare/global-finance.json) uses 10,000 accepted inputs per operation across eleven implementations. Rootbit led all 14 by mean, P95 and maximum CU and won 140,000 paired cases. Its mean was 207.283 CU. Its 10,024-byte ELF was the smallest in the full suite. These are synthetic workloads. See the [challenge](CHALLENGE.md) to contribute a port.
 
 [Open the Playground](https://rootbit.org/playground.html) to compile, profile and download an ELF in your browser. Supported examples run in a local LiteSVM worker. Measured CU appear separately from estimated instruction counts. The dashboard reports LiteSVM measurements.
 

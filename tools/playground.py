@@ -4,7 +4,7 @@ from pathlib import Path
 from zipfile import ZipFile,ZipInfo,ZIP_STORED
 
 root=Path(__file__).resolve().parents[1]
-modules='__init__ adaptive client codec compiler dev division fixture features frontend ir language layouts localopt opt paired profile project ratio registry sbpf schedule terminal tlv wide'
+modules='__init__ adaptive client codec compiler dev division fixture features flow frontend ir language layouts localopt opt paired profile project ratio registry sbpf schedule solana terminal tlv wide'
 with ZipFile(root/'docs/compiler.zip','w') as bundle:
     for name in modules.split():
         path=f'rb/{name}.py'

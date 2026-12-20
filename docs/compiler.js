@@ -2,7 +2,7 @@ const base='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
 async function boot(){
   importScripts(base+'pyodide.js');
   const py=await loadPyodide({indexURL:base});
-  const bundle=await fetch('compiler.zip?v=29');
+  const bundle=await fetch('compiler.zip?v=30');
   if(!bundle.ok) throw Error('Compiler bundle unavailable');
   py.unpackArchive(await bundle.arrayBuffer(),'zip');
   py.runPython(`
@@ -23,6 +23,7 @@ def build(source,fixture,compact,fast,live,paired):
     c.live_alloc=live or paired
     c.paired=paired
     c.adaptive=paired
+    c.global_alloc=paired
     binary,listing=c.build()
     abi=interface(c.p,metadata)
     output=dict(assembly=listing,idl=abi,typescript=typed(abi),profile=analyze(c),

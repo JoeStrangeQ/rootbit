@@ -6,9 +6,14 @@ from .compiler import Compiler
 from .ir import encode
 from .language import Program, META, TOKEN_FIELDS
 
-KEYWORDS = 'match case type fn muldiv muldiv_up muldiv_strict pow_scaled program error checked enum struct use as return input account callee pda require prove invariant ensures let var if else end invoke accept signer mut owned token token2022 mint2022 clockvar transfer_checked transfer_fee_checked'.split()
+KEYWORDS = 'solana match case type fn muldiv muldiv_up muldiv_strict pow_scaled program error checked enum struct use as return input account callee pda require prove invariant ensures let var if else end invoke accept signer mut owned token token2022 mint2022 clockvar transfer_checked transfer_fee_checked'.split()
 
 def completions(text, prefix):
+    from .solana import FORMS, expand
+    if re.search(r'\bsolana\.\w*$',prefix):return sorted(FORMS)
+    if 'solana.' in text:
+        try:text=expand(text)
+        except ValueError:pass
     match = re.search(r'(\w+(?:\.\w+)*)\.\w*$', prefix)
     if match:
         parts = match[1].split('.')
@@ -46,6 +51,42 @@ def completions(text, prefix):
     return sorted(set(KEYWORDS + re.findall(r'^\s*(?:account|callee|let|var|fn|error|struct|enum|checked enum|type)\s+(\w+)',text,re.M)
                       +re.findall(r'\b(\w+)\s*:',text)))
 
+
+def symbols(text):
+    """Index top-level declarations and account fields in the current buffer."""
+    for line,row in enumerate(text.split('\n')):
+        code=row.split('#',1)[0]
+        decl=re.match(r'\s*(?:(?:checked )?(?:account|callee|let|var|fn|enum|struct|error|type|program)\s+|solana\.(?:custody_state|token_program)\(\s*)(\w+)',code)
+        base=''
+        if decl:
+            yield decl[1],line,decl.start(1),decl.end(1)
+            if code.lstrip().startswith(('account ','struct ')):base=decl[1]+'.'
+        if base or code.lstrip().startswith('input '):
+            for field in re.finditer(r'\b(\w+)\s*:',code):
+                yield base+field[1],line,field.start(1),field.end(1)
+
+
+def locations(text,uri):
+    for name,line,start,end in symbols(text):
+        yield name,dict(uri=uri,range=dict(start=dict(line=line,character=start),
+                                         end=dict(line=line,character=end)))
+
+
+def definition(text,uri,pos):
+    lines=text.split('\n')
+    if not 0<=pos['line']<len(lines):return []
+    line=lines[pos['line']].split('#',1)[0]
+    col=len(line.encode('utf-16-le')[:pos['character']*2].decode('utf-16-le','ignore'))
+    if col!=pos['character']:return []
+    for m in re.finditer(r'\b\w+(?:\.\w+)*',line):
+        if m.start()<=col<=m.end():
+            key=m[0]
+            if col<=m.start()+len(key.split('.')[0]):key=key.split('.')[0]
+            entries=dict(locations(text,uri))
+            return [entries[k] for k in (key,key.split('.')[0]) if k in entries][:1]
+    return []
+
+
 def diagnostics(text):
     try:
         if len(text)>65536: raise ValueError('editor source limit exceeded')
@@ -80,7 +121,7 @@ def serve(inp=None,out=None):
         uri=doc.get('uri')
         result=None
         if method=='initialize':
-            result={'capabilities':{'textDocumentSync':1,'completionProvider':{'triggerCharacters':['.']}}}
+            result={'capabilities':{'textDocumentSync':1,'definitionProvider':True,'documentSymbolProvider':True,'completionProvider':{'triggerCharacters':['.']}}}
         elif method=='exit':return
         elif method in ('textDocument/didOpen','textDocument/didChange','textDocument/didClose'):
             if method.endswith('didClose'):
@@ -90,6 +131,10 @@ def serve(inp=None,out=None):
                 docs[uri]=doc['text'] if 'text' in doc else p['contentChanges'][-1]['text']
                 issues=diagnostics(docs[uri])
             send(method='textDocument/publishDiagnostics',params=dict(uri=uri,version=doc.get('version'),diagnostics=issues))
+        elif method=='textDocument/definition':
+            result=definition(docs.get(uri,''),uri,p['position'])
+        elif method=='textDocument/documentSymbol':
+            result=[dict(name=k,kind=13,location=v) for k,v in locations(docs.get(uri,''),uri)]
         elif method=='textDocument/completion':
             text=docs.get(uri,'')
             pos=p['position']

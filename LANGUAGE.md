@@ -209,3 +209,16 @@ Specify one numeric type explicitly. Arguments and return values use the same ty
 ## Paired ratios in 2.8
 
 Compile with `python3 rootbit.py --compact-errors --pair-ratios compare/full.root -o finance.so`. This enables live allocation and requires optimized compact code with fast returns. The pass only rewrites eligible terminal pairs of checked floor divisions. It can increase code size. See the [eligibility, measurements and proof scope](compare/PAIRED.md). Use `--live-alloc` alone with compact errors to retain the 2.7 finance lowering.
+
+## Solana library in 3.0
+
+These line-oriented calls lower to ordinary declarations and invocations before type checking. Arguments must be identifiers. No import, dependency download or external build step is needed.
+
+| Form | Expansion |
+|---|---|
+| `solana.custody_state(state)` | Writable owned account with kind and value as u64 and authority, custody and recipient as pubkeys, in the [template layout](rb/solana.py) |
+| `solana.token_program(spl)` | Callee pinned to the classic SPL Token program |
+| `solana.authority_pda(state, vault, authority)` | PDA with the literal ASCII domain vault and authority key. Domain length is limited to 32 bytes. |
+| `solana.token_transfer(spl, source, destination, authority, amount)` | Classic transfer CPI with writable token accounts, signing authority and u64 amount |
+
+Use the pinned callee declaration with this CPI. The program must separately enforce mint, ownership and authorization rules. See the [two projects](examples/v30/README.md).

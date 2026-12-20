@@ -82,7 +82,7 @@ def summary(name,args):
     return acc,valid
 
 
-def reference(program, env, widths, normalize, specialize=False, intervals=False):
+def reference(program, env, widths, normalize, specialize=False, intervals=False, align_add=False):
     """Successful IR paths. Overflow and failed requirements remove a path."""
     active = [(env.copy(), z.BoolVal(True))]
     stack = []
@@ -149,6 +149,11 @@ def reference(program, env, widths, normalize, specialize=False, intervals=False
                         limits[result]=x//b.as_long()
                 if intervals and op=='+' and z.is_bv_value(b) and b.as_long()==1:
                     guard=z.And(guard,canonical_words(z.simplify(result,som=True))!=0)
+                    return result
+                # For unsigned modular addition the sum is below either operand
+                # exactly on carry. Match the register form for product accumulation.
+                if op=='+' and align_add and isinstance(n.right,ast.BinOp) and isinstance(n.right.op,ast.Mult):
+                    guard=z.And(guard,z.UGE(result,a))
                     return result
                 if op=='+':guard=z.And(guard,z.UGE(result,b) if specialize else z.BVAddNoOverflow(a,b,False))
                 if op=='-':guard=z.And(guard,z.UGE(a,b))
@@ -312,7 +317,7 @@ def canonical_words(expr):
     return visit(expr)
 
 
-def validate(p,binary,*,operation=None,targets=None,intervals=False):
+def validate(p,binary,*,operation=None,targets=None,intervals=False,incremental=False,split_zero=None):
     check(binary==elf(binary[120:]) and len(binary)%8==0,'unsupported ELF')
     code=list(struct.iter_unpack('<BBhi',binary[120:]))
     a,=p.accounts.values()
@@ -336,13 +341,22 @@ def validate(p,binary,*,operation=None,targets=None,intervals=False):
             if key=="op" and operation is not None:
                 env[key]=mem[loc]=word(operation)
             if label:fields[loc]=key
-    paths=reference(p,env,widths,any(op & ~8 == ALU["%"] for op,*_ in code),operation is not None,intervals)
+    paths=reference(p,env,widths,any(op & ~8 == ALU["%"] for op,*_ in code),operation is not None,intervals,incremental)
     actual=list(execute(code,mem,fields,targets,intervals))
     accepted=z.Or(*(g for _,g in paths))
     success=z.Or(*(g for _,g in actual))
     replacements=common_widths(paths+actual)
     queries=0
+    shared=z.SolverFor("QF_UFBV") if incremental else None
     def prove(formula):
+        # Split the zero multiplier before abstracting nonlinear terms.
+        if incremental and split_zero in p.inputs:
+            factor=env[split_zero]
+            discharge(z.substitute(formula,(factor,word(0))))
+            discharge(z.And(factor!=0,formula))
+        else:discharge(formula)
+
+    def discharge(formula):
         nonlocal queries
         if replacements:formula=z.substitute(formula,*replacements)
         formula=z.simplify(formula,sort_sums=True,som=True)
@@ -365,14 +379,35 @@ def validate(p,binary,*,operation=None,targets=None,intervals=False):
             if abstract:
                 quick=z.SolverFor("QF_UFBV")
                 quick.set(timeout=8000)
-                quick.add(z.substitute(formula,*abstract))
+                if incremental:
+                    # Preserve congruence when two paths pick equal operands.
+                    # A fresh function per operation and sort overapproximates
+                    # machine arithmetic, so only UNSAT can discharge the goal.
+                    functions={}
+                    cache={}
+                    def relax(t):
+                        if t in cache:return cache[t]
+                        args=[relax(x) for x in t.children()]
+                        kind=t.decl().kind()
+                        if kind in (z.Z3_OP_BUDIV_I,z.Z3_OP_BMUL,z.Z3_OP_BUREM_I):
+                            sig=tuple(x.sort() for x in args)+(t.sort(),)
+                            if (kind,sig) not in functions:
+                                functions[kind,sig]=z.FreshFunction(*sig)
+                            value=functions[kind,sig](*args)
+                        else:value=t.decl()(*args) if args else t
+                        cache[t]=value
+                        return value
+                    quick.add(relax(formula))
+                else:quick.add(z.substitute(formula,*abstract))
                 queries+=1
                 if quick.check()==z.unsat:return
-        solver=z.SolverFor("QF_UFBV" if targets else "QF_BV")
+        solver=shared if incremental else z.SolverFor("QF_UFBV" if targets else "QF_BV")
+        if incremental:solver.push()
         solver.set(timeout=240000 if targets else 30000)
         solver.add(formula)
         queries+=1
         result=solver.check()
+        if incremental:solver.pop()
         check(result==z.unsat,'branch equivalence '+('counterexample' if result==z.sat else 'inconclusive'))
     prove(accepted!=success)
     # Solve path pairs separately. Unrelated arms often have incompatible

@@ -24,7 +24,7 @@ el('cursor').oninput=()=>stepTo(+el('cursor').value);
 el('prev').onclick=()=>stepTo(+el('cursor').value-1);
 el('next').onclick=()=>stepTo(+el('cursor').value+1);
 el('resetStep').onclick=()=>stepTo(0);
-const worker=new Worker('compiler.js?v=29');
+const worker=new Worker('compiler.js?v=30');
 const examples=[{source:el('src').value,fixture:el('fixture').value}];
 let result,version=0,ready=false,vm,timer;
 function measure(){

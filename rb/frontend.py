@@ -80,6 +80,10 @@ def lower_errors(text):
 
 
 def lower(text,metadata=None):
+    if "solana." in text:
+        check(len(text)<=MAX_SOURCE,"source too large")
+        from .solana import expand as library
+        text=library(text)
     check(len(text)<=MAX_SOURCE,'source too large')
     from .features import Guards,functions,PREFIX
     check(PREFIX not in text,'reserved compiler prefix '+PREFIX)

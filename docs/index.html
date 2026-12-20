@@ -26,7 +26,7 @@
 <meta name="twitter:image:alt" content="Rootbit. Write Solana programs. Trace the cost.">
 <title>Rootbit · A programming language for Solana</title>
 <meta name="description" content="Write Solana programs in Rootbit, inspect sBPF instructions in your browser and compare LiteSVM benchmarks.">
-<link rel="stylesheet" href="home.css?v=29">
+<link rel="stylesheet" href="home.css?v=30">
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="./"><img src="mark.svg" alt="">Rootbit</a>
@@ -35,7 +35,7 @@
 <div class="wrap">
 <section class="hero">
 <div>
-<a class="version" href="https://github.com/SrMessiSOL/rootbit/blob/main/CHANGELOG.md">v2.9 &nbsp; / &nbsp; Adaptive dispatch ↗</a>
+<a class="version" href="https://github.com/SrMessiSOL/rootbit/blob/main/CHANGELOG.md">v3.0 &nbsp; / &nbsp; Global register reuse ↗</a>
 <h1>Build closer<br>to <em>Solana.</em></h1>
 <p>Rootbit is an open-source language that compiles directly to sBPF. Define account rules, check arithmetic and see what each instruction costs.</p>
 <div class="cta"><a href="guide.html">Get started →</a><a href="playground.html#orders">Try in browser</a></div>
@@ -45,15 +45,15 @@
 </div>
 <section class="strip"><div class="wrap">
 <div><div class="eyebrow">LiteSVM / 10,000 cases per operation</div><h2>Rootbit vs. Crust</h2><a id="inspect" href="#shared">Compare all 12 implementations ↓</a></div>
-<div><span>Crust</span><strong>67.71 <small>CU</small></strong><span>8 operations · 2 binaries</span></div>
-<div><span>Rootbit 2.9</span><strong>73.59 <small>CU</small></strong><span>Same 8 operations · 1 binary</span></div>
-<p>Crust leads six operations. Rootbit leads Receipt Claim. Vault ties at 50 CU.<br>Across all 14, Rootbit leads the ten full ports at 217.55 CU on average.<br><a href="#claim">See Receipt Claim →</a></p>
+<div><span>Crust</span><strong>67.73 <small>CU</small></strong><span>8 operations · 2 binaries</span></div>
+<div><span>Rootbit 3.0</span><strong>72.39 <small>CU</small></strong><span>Same 8 operations · 1 binary</span></div>
+<p>Crust leads six operations. Rootbit leads Receipt Claim. Vault ties at 50 CU.<br>Across all 14, Rootbit leads the ten full ports at 207.28 CU on average.<br><a href="#claim">See Receipt Claim →</a></p>
 </div></section>
 <div class="wrap">
 <section class="panel" aria-label="Benchmark results">
 <div class="sectionhead"><div><div class="eyebrow">Benchmark explorer / LiteSVM</div><h2>Compare performance</h2></div>
 <a class="challenge" href="https://github.com/SrMessiSOL/rootbit/issues/1">Submit a faster program ↗</a></div>
-<aside class="claimnote"><div><strong>Receipt Claim</strong> · Mean CU fell from 124.32 to 123.32. Crust measured 134.75 on the same inputs.</div><a href="playground.html#claim">Run the example →</a></aside>
+<aside class="claimnote"><div><strong>Receipt Claim</strong> · Mean CU rose from 123.40 to 124.40. Crust measured 134.80 on the same inputs.</div><a href="playground.html#claim">Run the example →</a></aside>
 <div class="tabs" aria-label="Study" role="group">
 <button data-id="shared">Shared 8 · Crust</button><button data-id="full">Full 14</button><button data-id="stress">Signed DeFi</button><button data-id="community">Split builds</button><button data-id="micro">Compact errors</button><button data-id="detailed">Default errors</button><button data-id="signed">Matched accounts</button><button data-id="decisions">Bounded finance</button>
 </div>
@@ -66,14 +66,14 @@
 <div class="stats" aria-live="polite"><div><span>Rootbit</span><b id="rb"></b><small></small></div><div><span id="peer">Rattle</span><b id="rt"></b><small></small></div><div><span id="difference">Reduction</span><b id="delta"></b><small id="versus">vs. Rattle</small></div></div>
 <div class="caption" id="caption"></div>
 <div id="bars"></div>
-<a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/ADAPTIVE.md">v2.9 measurements and replay ↗</a><p id="scope" class="note"></p>
+<a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/GLOBAL.md">v3.0 measurements and replay ↗</a><p id="scope" class="note"></p>
 <p id="receipt" hidden><a href="https://github.com/SrMessiSOL/rootbit/tree/main/compare/community">Archived v2.6 comparison ↗</a> · <a href="https://github.com/Solizardking/Crust/tree/98afa78de1ab010acda1f068feac1ae990b8c611">Crust source ↗</a></p>
 </section>
 <details><summary>How to read these results</summary>
 <p>CU measures a successful program invocation in LiteSVM. DeFi stress uses signed transactions. The other studies skip signature verification. Each case has equal weight. P95 uses nearest rank. ELF size includes dispatch and all operations in the selected module. The overview averages module sizes.</p>
 <p>All eleven financial implementations run arithmetic, branching and state updates. The <a href="settlement.html">historical settlement study</a> covers nine implementations with PDA checks and token transfers. Rattle and Sated have no measured settlement entry.</p></details>
-<p><a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/ADAPTIVE_RESULTS.md">Compute results</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/v2.6.0/compare/README.md">Method</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/v2.6.0/integrated/stress/REPORT.md">DeFi results</a></p>
-<section class="learn"><div><div class="eyebrow">Language / v2.9</div><h2>Read the code.<br>Run it yourself.</h2><p>Choose a side and update an order. The compiler checks that both sides are handled before generating sBPF.</p><a href="playground.html#orders">Run the order example →</a></div><pre><code>program orders
+<p><a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/GLOBAL_RESULTS.md">Compute results</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/v2.6.0/compare/README.md">Method</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/v2.6.0/integrated/stress/REPORT.md">DeFi results</a></p>
+<section class="learn"><div><div class="eyebrow">Language / v3.0</div><h2>Read the code.<br>Run it yourself.</h2><p>Choose a side and update an order. The compiler checks that both sides are handled before generating sBPF.</p><a href="playground.html#orders">Run the order example →</a></div><pre><code>program orders
 checked enum Side Buy Sell
 struct Position amount:u64
 struct Pair&lt;T&gt; bid:T ask:T
@@ -92,10 +92,10 @@ accept
 </code></pre></section>
 <div class="links"><a href="guide.html">Installation guide ↗</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/LANGUAGE.md">Language reference ↗</a><a href="https://github.com/SrMessiSOL/rootbit/tree/main/verified">Verification scope ↗</a></div>
 <p>MIT license · Experimental and unaudited. Use disposable test accounts.</p>
-<footer><a href="https://github.com/SrMessiSOL/rootbit/tree/main/compare">Method &amp; source ↗</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/adaptive-finance.json">Full report ↗</a><a href="https://raw.githubusercontent.com/SrMessiSOL/rootbit/main/compare/adaptive.csv.gz">Raw CSV.gz ↓</a><a href="settlement.html">Settlement benchmarks →</a></footer>
+<footer><a href="https://github.com/SrMessiSOL/rootbit/tree/main/compare">Method &amp; source ↗</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/global-finance.json">Full report ↗</a><a href="https://raw.githubusercontent.com/SrMessiSOL/rootbit/main/compare/global.csv.gz">Raw CSV.gz ↓</a><a href="settlement.html">Settlement benchmarks →</a></footer>
 </div></main>
 <script src="comparison.js"></script>
-<script src="adaptive.js"></script>
+<script src="global.js"></script>
 <script src="stress.js"></script>
 <script src="community.js"></script>
 <script>
@@ -104,12 +104,12 @@ Object.assign(study.names,{crust:"Crust",fast:"Rootbit 2.5",split:"Rootbit · sp
 study.community=community;
 
 const notes={
- shared:"Rootbit 2.9 uses --compact-errors --adaptive. All 12 implementations ran the same eight operations. Crust uses two binaries covering two and six operations. The other programs include 14 operations in one binary. Each result pools 80,000 accepted inputs. Select an operation to see its 10,000 cases. Binary sizes are excluded here.",
+ shared:"Rootbit 3.0 uses --compact-errors --global-alloc. All 12 implementations ran the same eight operations. Crust uses two binaries covering two and six operations. The other programs include 14 operations in one binary. Each result pools 80,000 accepted inputs. Select an operation to see its 10,000 cases. Binary sizes are excluded here.",
  community:"Eight shared operations, 10,000 accepted inputs each. Crust and Rootbit split each use two ELFs (2 + 6 operations). Rootbit 2.6, Rootbit 2.5 and Sated each use one 14-operation ELF. Split uses the v2.6 compiler. ELF size is excluded because coverage differs.",
  stress:'Rootbit 2.6 · 40,000 paired successes per implementation. Signed LiteSVM transactions with two token transfers and PDA checks. Four paired actions across nine implementations. Liquidation is Rootbit only and excluded from the aggregate.',
  micro:'Rootbit uses --compact-errors to share internal failure codes and return sequences. Against handwritten sBPF it won 29 operations by mean CU and tied three. Rattle requires signed state and a wider tag.',
  detailed:'Default Rootbit settings preserve error codes. The nine other implementations use exactly the same binaries and observations as in the compact view.',
- full:'Rootbit 2.9 uses --compact-errors --adaptive. Eleven implementations, 140,000 accepted cases each. Sated uses TheTradoor’s dispatcher. Eight ports use generated formulas, including handwritten sBPF macros. Anchor, Quasar and TypeSOL add layout tags. No CPIs. See the method for differences.',
+ full:'Rootbit 3.0 uses --compact-errors --global-alloc. Eleven implementations, 140,000 accepted cases each. Sated uses TheTradoor’s dispatcher. Eight ports use generated formulas, including handwritten sBPF macros. Anchor, Quasar and TypeSOL add layout tags. No CPIs. See the method for differences.',
  signed:'Both programs require the state account to sign and receive five 64-bit words. The wrappers perform different layout checks.',
  decisions:'Bounded inputs, identical 80-byte instructions and 48-byte results. This Rootbit benchmark retains checked u64 arithmetic and supports a narrower domain. Rattle includes wider arithmetic, exponential schedules and four additional operations in its ELF. No transfers or CPIs.'
 };
@@ -149,7 +149,7 @@ function render(){
 const buttons=document.querySelectorAll('button[data-id]');
 function select(id){
  active=id;
- study.names.rootbit=['shared','full'].includes(id)?'Rootbit 2.9':'Rootbit 2.6';
+ study.names.rootbit=['shared','full'].includes(id)?'Rootbit 3.0':'Rootbit 2.6';
  get('rb').previousElementSibling.textContent=study.names.rootbit;
  const partial=['community','shared'].includes(id);
  get('receipt').hidden=!partial;
