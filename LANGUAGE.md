@@ -114,9 +114,9 @@ Use rootbit packages to list the bundled modules and rootbit install fixed@0.9.0
 
 An account declared with mint2022 exposes supply and decimals. has_extension(account, Name) tests a named extension. extension_u8 and extension_u64 take an additional constant byte offset inside its payload. A missing payload or out-of-bounds read rejects the instruction. [Token-2022 details](token22/README.md) include scope checks and the fee-bearing transfer example.
 
-account time clockvar checks the real Solana Clock sysvar key and its layout, exposing time.slot. Two consecutive terminal classic SPL Transfer calls support atomic payment and PDA-signed delivery. The [reference protocols](protocols/README.md) show this restricted pattern.
+account time clockvar checks the real Solana Clock sysvar key (`SysvarC1ock11111111111111111111111111111111`) and its layout, exposing time.slot. Two consecutive terminal classic SPL Transfer calls support atomic payment and PDA-signed delivery. The [reference protocols](protocols/README.md) show this restricted pattern.
 
-Clock accounts now expose unix_timestamp as raw u64 bits. See protocols/pyth.root for a price validation example. Treat negative signed timestamps as invalid when interpreting external data.
+Clock accounts expose unix_timestamp as raw u64 bits. See protocols/pyth.root for a price validation example. Both `rootbit verify` (Z3) and `--equivalence` constrain a `clockvar` account's key to the canonical Clock sysvar address (matching the compiled entry check) and model `time.slot` and `time.unix_timestamp` as raw unsigned 64-bit bitvectors (`u64`). Because `unix_timestamp` is modeled as raw `u64` bits rather than signed `i64`, treat negative signed timestamps (`>= 2^63`) as invalid when interpreting external data or comparing deadlines.
 
 ## Compile-time budget check
 
