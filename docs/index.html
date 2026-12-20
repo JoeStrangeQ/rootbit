@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rootbit 2.4 · Solana compute benchmarks</title>
-<meta name="description" content="Compare ten Solana implementations across 32 microbenchmarks and 14 financial and validator calculations.">
+<title>Rootbit · A programming language for Solana</title>
+<meta name="description" content="Write Solana programs in Rootbit, inspect sBPF instructions in your browser and compare LiteSVM benchmarks.">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--accent:#8fffc0;--muted:#aac5bc;--rule:#26423c;--mono:ui-monospace,Consolas,monospace}
@@ -55,12 +55,46 @@ footer{margin-top:20px;justify-content:flex-start;gap:22px}
 button{font-size:13px;padding:9px 8px}.tabs{gap:5px}.filters{gap:10px}.intro{padding:24px 0 20px}
 .caption{font-size:11px}.stats{margin:16px 0;padding:15px 0}.brand{font-size:19px}header{height:62px}
 }
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:5%;align-items:center;padding:clamp(36px,6vw,82px) 0;border-bottom:1px solid var(--rule)}
+.hero h1{font-size:clamp(33px,4.7vw,56px)}
+.hero em,.hero b,.hero strong{color:var(--accent);font-style:normal}
+.hero nav{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin:26px 0 15px;font-size:14px;font-weight:600}
+.hero nav a:first-child{background:var(--accent);color:#071512;padding:11px 17px;border-radius:8px;text-decoration:none}
+.hero small{color:var(--muted)}
+figure{min-width:0;margin:0;background:linear-gradient(130deg,#12372d,#081b16);border:1px solid #336654;border-radius:16px;overflow:hidden}
+figcaption{display:flex;justify-content:space-between;padding:15px 20px;font:13px var(--mono);color:var(--muted)}
+pre{margin:0;border-block:1px solid var(--rule);padding:24px 18px;font:clamp(12px,1.4vw,16px)/1.8 var(--mono);overflow:auto}
+.intro h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.045em;margin:6px 0 10px}
+.intro p+p{margin-top:9px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:26px}.hero nav{gap:13px;font-size:13px}}
+@media(max-width:420px){header{gap:5px}header a{font-size:12px}.brand{gap:5px}.hero h1{font-size:8.6vw}}
 </style>
+<link rel="icon" href="data:,">
 </head>
 <body><main>
 <header><div class="brand"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M2 2h20v6H8v22H2zm22 6h6v10h-6zm-13 9h13v6H11zm10 6h6v7h-6z"/></svg>Rootbit <small>v2.4</small></div><a href="playground.html">Playground ↗</a><a href="https://github.com/SrMessiSOL/rootbit">GitHub ↗</a></header>
-<div class="intro"><span class="tag">SOLANA / LITESVM · 10,000 CASES PER OPERATION</span>
-<h1>Compute benchmarks</h1>
+<section class="hero">
+<div>
+<span class="tag">OPEN SOURCE / SOLANA</span>
+<h1>Write Solana programs.<br><em>See every instruction.</em></h1>
+<p>Rootbit compiles typed accounts, checked arithmetic and cross-program calls directly to sBPF. Step through a program in your browser and measure its compute cost in LiteSVM.</p>
+<nav><a href="playground.html">Try Rootbit ↗</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/LANGUAGE.md">Language guide</a><a href="#full">Benchmarks ↓</a></nav>
+<small>Experimental and unaudited · MIT license</small>
+</div>
+<figure>
+<figcaption>portfolio.root <a href="https://github.com/SrMessiSOL/rootbit/blob/main/examples/v24/portfolio.root">Full source ↗</a></figcaption>
+<pre><b>fn</b> double(x)
+    <b>require</b> x &lt;= 500 <b>else</b> TooLarge
+    <b>let</b> result = x * 2
+    <b>return</b> result
+<b>end</b>
+
+<b>let</b> credit:u64 = double(amount)</pre>
+<figcaption>Sample run · LiteSVM <strong>65 CU</strong></figcaption>
+</figure>
+</section>
+<div class="intro" id="full"><span class="tag">SOLANA / LITESVM · 10,000 CASES PER OPERATION</span>
+<h2>Compute benchmarks</h2>
 <p>Rootbit averaged 238.05 CU and led all 140,000 financial cases in the original ten-way comparison. With Sated included, Rootbit leads 13/14 operations and 130,000/140,000 cases.</p>
 <p><a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/SATED.md">Community replay ↗</a> TheTradoor’s Sated wins Vault Coverage on all 10,000 inputs, 54 CU vs 68.</p>
 <a class="challenge" href="https://github.com/SrMessiSOL/rootbit/blob/main/CHALLENGE.md">Can you beat Rootbit? &nbsp; Enter the benchmark challenge ↗</a></div>
@@ -141,4 +175,5 @@ function select(id){
 for(const button of buttons)button.onclick=()=>{history.replaceState(null,'','#'+button.dataset.id);select(button.dataset.id)};
 get('baseline').onchange=get('operation').onchange=get('metric').onchange=render;
 select([...buttons].find(b=>b.dataset.id===location.hash.slice(1))?.dataset.id||'full');
+window.addEventListener("hashchange",()=>{if(location.hash==="#full")select("full")});
 </script></body></html>
