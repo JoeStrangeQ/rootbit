@@ -42,19 +42,11 @@
 </div>
 </div></section>
 <div class="wrap">
-<section class="duel" id="crust" aria-labelledby="duelTitle">
-<div class="eyebrow">Head to head / Mean compute units</div>
-<h2 id="duelTitle">Rootbit vs. Crust</h2>
-<p>Crust now runs all 14 operations in one ELF. It averages 154.33 CU. Rootbit leads eleven operations and ties Vault Coverage. It wins seven of the original eight against this build, and two against the older split build. Each row shows the winner and CU saved. The line shows the percentage saved. Select a row to compare all twelve.</p>
-<div id="matches"></div>
-<div class="key"><span>● Rootbit leads</span><span>● Crust leads</span><span>● Equal</span><a href="https://github.com/SrMessiSOL/rootbit/pull/5">Crust submission ↗</a></div>
-</section>
 <section class="panel" aria-label="Benchmark results">
 <div class="sectionhead"><div><div class="eyebrow">Benchmark explorer / LiteSVM</div><h2>Compare performance</h2></div>
 <a class="challenge" href="https://github.com/SrMessiSOL/rootbit/issues/1">Submit a faster program ↗</a></div>
-<aside class="claimnote"><div><strong>Receipt Claim</strong> · Rootbit used fewer CU on all 10,000 inputs against the full Crust program.</div><a href="#claim">Inspect Receipt Claim →</a></aside>
 <div class="tabs" aria-label="Study" role="group">
-<button data-id="full">Full 14 · Crust included</button><button data-id="shared">Legacy Crust · 8 ops</button><button data-id="stress">Signed DeFi</button><button data-id="community">Split builds</button><button data-id="micro">Compact errors</button><button data-id="detailed">Default errors</button><button data-id="signed">Matched accounts</button><button data-id="decisions">Bounded finance</button>
+<button data-id="full">Full suite · 14 operations</button><button data-id="shared">Legacy Crust · 8 ops</button><button data-id="stress">Signed DeFi</button><button data-id="community">Split builds</button><button data-id="micro">Compact errors</button><button data-id="detailed">Default errors</button><button data-id="signed">Matched accounts</button><button data-id="decisions">Bounded finance</button>
 </div>
 <div class="charthead"><b id="workload"></b><span id="coverage"></span></div>
 <div class="filters">
@@ -89,7 +81,7 @@ const notes={
  stress:'Rootbit 3.4 · 40,000 paired successes per implementation. Signed LiteSVM transactions with two token transfers and PDA checks. Four paired actions across nine implementations. Crust and Sated lack the required settlement programs. Liquidation is Rootbit only and excluded from the aggregate.',
  micro:'Rootbit uses --compact-errors to share internal failure codes and return sequences. Against handwritten sBPF it won 29 operations by mean CU and tied three. Rattle requires signed state and a wider tag.',
  detailed:'Default Rootbit settings preserve error codes. The nine other implementations use exactly the same binaries and observations as in the compact view.',
- full:'Rootbit 3.4 uses --compact-errors --fused. Twelve implementations including the full Crust ELF, 140,000 accepted cases each. Output checks cover all 14 selectors. IR equivalence covers ten. Sated uses TheTradoor’s dispatcher. Eight ports use generated formulas, including handwritten sBPF macros. Anchor, Quasar and TypeSOL add layout tags. No CPIs. See the method for differences.',
+ full:'Rootbit 3.4 uses --compact-errors --fused. Twelve implementations with one ELF each, 140,000 accepted cases each. Output checks cover all 14 selectors. IR equivalence covers ten. Sated uses TheTradoor’s dispatcher. Eight ports use generated formulas, including handwritten sBPF macros. Anchor, Quasar and TypeSOL add layout tags. No CPIs. See the method for differences.',
  signed:'Both programs require the state account to sign and receive five 64-bit words. The wrappers perform different layout checks.',
  decisions:'Bounded inputs, identical 80-byte instructions and 48-byte results. This Rootbit benchmark retains checked u64 arithmetic and supports a narrower domain. Rattle includes wider arithmetic, exponential schedules and four additional operations in its ELF. No transfers or CPIs.'
 };
@@ -138,31 +130,13 @@ function select(id){
  if(partial && get('metric').value==='bytes')get('metric').value='mean';
  const options=Object.keys(study[id]['All operations']||{}).filter(k=>k!=='rootbit'&&k!=='matched');
  get('baseline').replaceChildren(...options.map(k=>new Option(study.names[k],k)));
- get('baseline').value=partial||id==='full'?'crust':'assembly';
+ get('baseline').value=partial?'crust':'assembly';
  for(const button of buttons)button.setAttribute('aria-pressed',button.dataset.id===id);
  get('operation').replaceChildren(...Object.keys(study[id]).map(x=>new Option(x,x)));
  render();
 }
 for(const button of buttons)button.onclick=()=>{history.replaceState(null,'','#'+button.dataset.id);select(button.dataset.id)};
 get('baseline').onchange=get('operation').onchange=get('metric').onchange=render;
-for(const [index,[name,row]] of Object.entries(study.full).slice(1).entries()){
- const a=row.rootbit.mean,b=row.crust.mean;
- const item=document.createElement('button');
- item.className='match '+(a===b?'even':a<b?'ours':'theirs');
- item.innerHTML='<small></small><span></span><b></b><i></i>';
- item.children[0].textContent=String(index+1).padStart(2,'0');
- item.children[1].textContent=name;
- item.children[2].textContent=a===b?'Tie':(a<b?'Rootbit':'Crust')+' · '+Math.abs(a-b).toFixed(2);
- item.children[3].style.width=(100*Math.abs(a-b)/Math.max(a,b))+'%';
- item.title='Rootbit '+a.toFixed(2)+' CU / Crust '+b.toFixed(2)+' CU';
- item.setAttribute('aria-label',name+' · '+item.title);
- item.onclick=()=>{
-   history.replaceState(null,'','#full');
-   select('full');get('operation').value=name;get('metric').value='mean';render();
-   document.querySelector('.panel').scrollIntoView();get('operation').focus({preventScroll:true});
- };
- get('matches').append(item);
-}
 function openStudy(){
  if(location.hash==='#claim'){
    select('full');get('operation').value='Receipt claim';get('metric').value='mean';render();
@@ -170,7 +144,7 @@ function openStudy(){
  }
  const id=[...buttons].find(b=>b.dataset.id===location.hash.slice(1))?.dataset.id;
  select(id||'full');
- if(id)document.querySelector('.panel').scrollIntoView();
+ if(id||location.hash==='#crust')document.querySelector('.panel').scrollIntoView();
 }
 
 window.addEventListener('hashchange',openStudy);
