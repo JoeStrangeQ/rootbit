@@ -7,6 +7,7 @@ D=$(realpath "${1:?scratch folder}")
 R=$(realpath "${2:?lean-rattle checkout}")
 test "$(git -C "$R" rev-parse HEAD)" = d9db05979dbe443e50ad96aaa45c0f5a1b36365a
 mkdir -p "$D"/bin/{rattle,rootbit,matched,detailed} "$D"/fast
+bash compare/sated.sh "$D"
 python3 compare/generate.py
 python3 compare/vectors.py > "$D/vectors.csv"
 python3 compare/full.py "$R" > "$D/full.csv"

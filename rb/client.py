@@ -53,6 +53,8 @@ export function encode(args) {
       if (typeof v !== 'bigint' && !Number.isSafeInteger(v)) throw new TypeError(name);
       const n = BigInt(v);
       if (n<0n || n>(type==='u8' ? 255n : 0xffffffffffffffffn)) throw new RangeError(name);
+      const range=abi.ranges?.[abi.rangeFields?.[name]];
+      if(range && (n<BigInt(range.min)||n>BigInt(range.max))) throw new RangeError(abi.rangeFields[name]);
       const kind=abi.enumFields?.[name];
       if(kind && n>=BigInt(abi.enums[kind].length)) throw new RangeError(kind);
       if (type==='u8') view.setUint8(offset,Number(n));
@@ -102,6 +104,10 @@ def typed(abi,rust=False):
             'Ok(values)}']
         out.append("pub fn checked_encode(args:&Args)->Result<Vec<u8>, &'static str>{")
         for f in fields:
+            domain=abi.get('rangeFields',{}).get(f['name'])
+            if domain:
+                bounds=abi['ranges'][domain]
+                out.append(f'if !({bounds["min"]}..={bounds["max"]}).contains(&args.arg_{f["name"]}) {{return Err("{domain}");}}')
             kind=abi.get('enumFields',{}).get(f['name'])
             if kind and len(abi['enums'][kind])<256:
                 limit=len(abi['enums'][kind])
@@ -127,6 +133,10 @@ def typed(abi,rust=False):
             if f['type']=='pubkey':out.append('if(!(x instanceof Uint8Array)||x.length!==32)throw RangeError("pubkey");data.set(x,'+pos+');')
             elif f['type']=='u8':out.append('if(!Number.isInteger(x)||x<0||x>255)throw RangeError("u8");view.setUint8('+pos+',x);')
             else:out.append('if(typeof x!=="bigint"||x<0n||x>0xffffffffffffffffn)throw RangeError("u64");view.setBigUint64('+pos+',x,true);')
+            domain=abi.get('rangeFields',{}).get(f['name'])
+            if domain:
+                bounds=abi['ranges'][domain]
+                out.append(f'if(BigInt(x)<{bounds["min"]}n||BigInt(x)>{bounds["max"]}n)throw RangeError("{domain}");')
             kind=abi.get('enumFields',{}).get(f['name'])
             if kind:out.append(f'if(x>={len(abi["enums"][kind])})throw RangeError("{kind}");')
             out.append('}')

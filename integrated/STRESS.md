@@ -18,7 +18,7 @@ python3 integrated/stress_report.py
 git diff --exit-code -- integrated/stress/REPORT.md docs/stress.js
 ```
 
-The v2.4 replay uses seed 240005. All 360,000
+The v2.5 replay uses seed 250005. All 360,000
 paired successes include two token transfers. Liquidation adds 10,000
 Rootbit-only successes. The harness checks 2,240,000 rejected transactions
 and rollback. These are local simulations.

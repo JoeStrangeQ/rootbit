@@ -45,7 +45,7 @@ book.last = side
 - Use a named index on numeric arrays of 1 to 64 elements. Each dynamic access checks bounds and selects among statically expanded fields. Cost grows with array length. Inputs are read-only.
 - Use a multiline numeric function as the entire right side of an assignment. Arguments are evaluated once. Use straight-line local bindings, guards and a final return. Recursion and nested control flow are unsupported. Import a local module with `use math as m` and refer to its members with `m::double`.
 - Generate the IDL and clients from source to preserve names, enum information and array layouts. Lowered IR alone lacks this metadata. JavaScript and TypeScript clients reject duplicate keys. In Rust use `checked_metas` and `checked_encode` for validation. The program also checks account duplication at runtime.
-- The [playground](https://srmessisol.github.io/rootbit/playground.html) shows register values before each instruction for up to 4,096 local trace steps. LiteSVM measures execution separately.
+- The [playground](https://rootbit.org/playground.html) shows register values before each instruction for up to 4,096 local trace steps. LiteSVM measures execution separately.
 
 let binds an immutable number and var a mutable one. fn declarations are inline numeric expressions. Checked u64 operations reject overflow, underflow and division by zero. require accepts an optional else error number of at least 16. if, else and end form conditional blocks. Finish with accept.
 
@@ -129,3 +129,19 @@ See [the 1.1 guide](V11.md) for prove, mint_to_checked, burn_checked, interface 
 For u64 inputs, use `muldiv(a,b,d)` to compute floor(a × b / d) with an exact 128-bit product and a checked u64 result. For example, `muldiv(5,3,2)` returns 7. `muldiv_up` rounds up to 8. `muldiv_strict` returns floor((a × b − 1) / d), rejecting a zero product. A zero divisor or out-of-range result fails the invocation. Eligible `narrow(a*b/d)` expressions with scalar operands use the same floor routine.
 
 `pow_scaled(base,exponent)` uses scale S = 10^18. It accepts 0 ≤ base ≤ S and 0 ≤ exponent ≤ 65535. Starting at S, process exponent bits from least significant to most significant, multiplying the accumulator by the current factor for set bits and squaring the factor between rounds. Each multiply or square divides by S and rounds down. Exponent zero returns S.
+
+## Named integer ranges in 2.5
+
+Define a range before its first use. Both endpoints are included. The base is `u8` or `u64`, and both decimal bounds must fit it. The storage layout matches the base integer.
+
+```text
+type Bps = u64 0..10000
+input requested:u64
+account config mut owned fee:Bps
+let rate:Bps = Bps(requested)
+config.fee = rate
+```
+
+Scalar inputs and existing account fields are checked on entry. Typed declarations and writes also validate their values. Assign a literal in range, a value of the same named type or an explicit conversion such as `Bps(rate + 1)` as the whole right side. Arithmetic results are ordinary integers. Conversion rejects invalid values without truncating them. An invalid runtime range returns status 13, or 1 in compact mode. Arrays of named ranges are unsupported. The IDL stores the bounds as decimal strings to keep full u64 precision in JavaScript.
+
+[Try the example](https://rootbit.org/playground.html#fees) · [Source](examples/v25/fees.root) · [Test cases](examples/v25/fees.json)

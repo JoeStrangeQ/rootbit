@@ -1,4 +1,6 @@
-# Community replay · Sated vs Rootbit
+# Community replay · Sated vs Rootbit 2.3 and 2.4
+
+**Update for 2.5** · Sated is now part of the [eleven-way replay](EXTENDED_RESULTS.md). Vault Coverage costs 53 CU in Rootbit 2.5 and 54 in Sated. The historical steps below use the v2.4.0 checkout.
 
 [TheTradoor's submission](https://github.com/TheTradoor/Sated/blob/6dd8765/docs/sbpf.md) wins Vault Coverage by 14 CU (20.59% less compute). Both programs dispatch all 14 operations from one ELF each. In each corpus Sated won every Vault Coverage case and Rootbit won every case in the remaining 13 operations.
 

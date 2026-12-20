@@ -1,4 +1,11 @@
 # Release history
+## 2.5.0
+
+- Peel short terminal dispatch branches in optimized compact builds, eliminate redundant field initialization and reuse dead registers in checked subtraction chains.
+- Add named integer ranges, checked conversions, range metadata and client checks. Add a [browser guide](https://rootbit.org/guide.html) and runnable fee example.
+- Verify acceptance and successful state for compact portfolio and fee examples. Apply input bounds in the symbolic multiplication check.
+- Integrate Sated as the eleventh financial implementation and refresh the paired samples. Vault Coverage falls from 68 to 53 CU. The compact financial binary grows by 32 bytes.
+
 ## 2.4.0
 
 - Add named errors, checked enums, typed locals, bounded dynamic array access, multiline functions and aliased imports.

@@ -86,7 +86,9 @@ function build(){
 }
 worker.onmessage=({data})=>{
   if(data.ready){
-    examples.push(data,data.portfolio);ready=true;el('build').disabled=false;el('example').disabled=false;build();return;
+    examples.push(data,data.portfolio,data.fees);ready=true;el('build').disabled=false;el('example').disabled=false;
+    if(location.hash==='#fees'){el('example').selectedIndex=3;el('example').onchange()}else build();
+    return;
   }
   if(data.id!==undefined&&data.id!==version)return;
   if(data.error){status(data.error,true);return}

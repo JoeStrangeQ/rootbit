@@ -93,3 +93,57 @@ def optimize(c):
                 after.add(d)
                 if op&8:after.add(s)
     compact(c,skip)
+    terminal_subtractions(c)
+
+
+def terminal_subtractions(c):
+    """Consume a dead pinned register directly in a checked subtraction chain."""
+    import re
+    code=c.insns
+    labels=set(c.labels.values())
+    skip=set()
+    for i,(op,tmp,src,*_) in enumerate(code):
+        if op!=0xbf or tmp!=2 or src not in range(4,10):
+            continue
+        changes={}
+        dirty=False
+        for j in range(i+1,len(code)):
+            op,d,s,off,k,text=code[j]
+            if j in labels:
+                break
+            if op==5:
+                if dirty and c.labels.get(off)==len(code):
+                    skip.add(i)
+                    for pc,row in changes.items():
+                        code[pc]=row
+                break
+            if op==0xad and off=='error_1' and s not in (tmp,src):
+                if d==src and dirty:
+                    break
+            elif op==0x1f and d==tmp and s not in (src,tmp):
+                dirty=True
+            elif op==LOAD[8] and d==3 and s==1:
+                continue
+            elif op==STORE[8] and d==1 and s==tmp:
+                changes[j]=(op,d,src,off,k,text.replace('r2',f'r{src}'))
+                continue
+            elif op==0xbf and d==tmp and s not in (src,tmp):
+                # The temporary is overwritten. The source must remain dead
+                # on the remainder of this straight-line success path.
+                for q in range(j,len(code)):
+                    a,b,t,target,_,_=code[q]
+                    if q in labels or src in (b,t):
+                        break
+                    if a==5 and c.labels.get(target)==len(code) and dirty:
+                        skip.add(i)
+                        for pc,row in changes.items():
+                            code[pc]=row
+                        break
+                    if a not in (0xbf,0x1f,LOAD[8],STORE[8]) and not (a==0xad and target=='error_1'):
+                        break
+                break
+            else:
+                break
+            if d==tmp:
+                changes[j]=(op,src,s,off,k,re.sub(r'\br2\b',f'r{src}',text))
+    compact(c,skip)

@@ -15,5 +15,5 @@ test ! -L bin || { echo "Use a fresh replay directory" >&2; exit 1; }
 cp -r ../bin .
 python3 "$repo/rootbit.py" --compact-errors --no-short-power "$repo/compare/full.root" -o bin/rootbit/full.so
 export exe
-printf '%s\n' rootbit rattle c rust anchor pinocchio quasar typesol lean assembly |
+printf '%s\n' rootbit rattle c rust anchor pinocchio quasar typesol lean assembly sated |
   xargs -P "${JOBS:-5}" -n1 bash -ec '"$exe" --full "$1" > "$1.csv"' _

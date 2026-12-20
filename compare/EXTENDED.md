@@ -1,6 +1,6 @@
-# Rootbit 2.3 release and development samples
+# Rootbit 2.5 release and development samples
 
-The release uses fresh inputs (seed 270000 + 100 × opcode + batch). None of the 140,000 tuples, including opcode, occur in the v2.2 or v2.3 study, the development set or its Fee schedule holdout. The release and development samples use the same distributions. This is a project-maintained study.
+The release uses 290000 + 100 × opcode + batch. The earlier 280000 series was used during optimization. Every operation has 10,000 unique accepted inputs in the release. The development and short-power holdout panels are archived v2.3 experiments.
 
 ## Reproduction
 
@@ -10,23 +10,16 @@ Use separate scratch directories for finance and signed cases.
 Run from the repository root with the offline Cargo dependencies installed.
 
 ```sh
-bash compare/extended.sh "$DATA" "$RATTLE"
-python3 compare/extended.py finance "$DATA/extended" > control.json
 mkdir -p "$DATA/release"
 cp "$DATA/full.csv" "$DATA/release/"
 ln -sfn ../bin "$DATA/release/bin"
-for port in rootbit assembly c rust pinocchio quasar anchor typesol lean rattle; do
+for port in rootbit assembly c rust pinocchio quasar anchor typesol lean rattle sated; do
     (cd "$DATA" && target/release/decisions --full "$port" > "release/$port.csv")
 done
 python3 compare/extended.py finance "$DATA/release" > finance.json
 bash integrated/extended.sh "$SIGNED"
 python3 compare/extended.py signed "$SIGNED" > signed.json
-bash compare/short_power.sh "$DATA"
-python3 compare/extended.py short "$DATA/extended" > short.json
-bash compare/prove_finance.sh "$DATA/extended/short/bin/rootbit/full.so" > short-proof.json
-bash compare/holdout.sh "$DATA" "$RATTLE"
-python3 compare/extended.py holdout "$DATA/extended/holdout" > holdout.json
-python3 compare/extended_report.py finance.json signed.json short.json holdout.json > compare/EXTENDED_RESULTS.md
+python3 compare/extended_report.py finance.json signed.json compare/extended-{short,holdout}.json > compare/EXTENDED_RESULTS.md
 ```
 
 Finance uses ten batches of 1,000 unique accepted inputs per operation.
@@ -35,7 +28,7 @@ The generator alternates upstream and full-width draws and skips invalid
 results. LiteSVM checks all six output words. The assembly port expands
 expressions mechanically. Each comparison uses the same opcode and case ID.
 
-Signed DeFi uses seed 240005, synthetic accounts, PDA validation, two SPL
+Signed DeFi uses seed 250005, synthetic accounts, PDA validation, two SPL
 Token CPIs and six rollback checks per success. The fee payer receives 10
 simulated SOL to cover all signed success and failure paths. No network
 transactions are sent. Rattle lacks this multi-account settlement path.
@@ -74,4 +67,4 @@ See the [release results](extended-finance.json), [development ablation](extende
 python3 compare/extended_report.py compare/extended-{finance,signed,short,holdout}.json | cmp - compare/EXTENDED_RESULTS.md
 ```
 
-The [proof summary](short-proof.json) binds all 14 operations to the 10,216-byte release ELF.
+The [proof summary](finance-proof.json) binds all 14 operations to the 10,248-byte release ELF.

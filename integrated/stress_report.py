@@ -9,7 +9,7 @@ from stress import generate, groups, impl
 base=Path(__file__).resolve().parent
 folder=base/'stress'
 labels=dict(swap='Swap',stake='Stake',repay='Loan repayment',fill='Order fill',liquidate='Liquidation')
-names=dict(zip(impl,['Rootbit 2.4','sBPF assembly','Optimized C','Optimized Rust','Pinocchio','Quasar','Anchor','TypeSOL','Lean-SVM']))
+names=dict(zip(impl,['Rootbit 2.5','sBPF assembly','Optimized C','Optimized Rust','Pinocchio','Quasar','Anchor','TypeSOL','Lean-SVM']))
 with (folder/'cases.csv').open() as f:
     rows=csv.reader(f)
     next(rows)
@@ -38,7 +38,7 @@ with (folder/'results.csv').open() as f:
         measurements.setdefault((name,g),[]).append(cu)
 if expected:raise ValueError('incomplete stress results')
 data={}
-lines=['# Rootbit 2.4 · signed DeFi stress tests','',
+lines=['# Rootbit 2.5 · signed DeFi stress tests','',
        '[Method](../STRESS.md) · [Fixtures](cases.csv) · [Measurements](results.csv)','']
 for label,selected in [('All paired operations',groups)]+[(labels[g],[g]) for g in labels]:
     rows=data[label]={}

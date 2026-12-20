@@ -2,11 +2,11 @@
 <h1 align="center">Rootbit</h1>
 <p align="center"><strong>Write it. Prove it. Run it.</strong></p>
 <p align="center">A verification-first programming language for Solana</p>
-<p align="center"><a href="CHANGELOG.md">v2.4.0</a> · <a href="LANGUAGE.md">Language</a> · <a href="V15.md">Developer tools</a> · <a href="verified/README.md">Verification</a> · <a href="https://srmessisol.github.io/rootbit/">Benchmark dashboard</a></p>
+<p align="center"><a href="CHANGELOG.md">v2.5.0</a> · <a href="LANGUAGE.md">Language</a> · <a href="V15.md">Developer tools</a> · <a href="verified/README.md">Verification</a> · <a href="https://rootbit.org/">Benchmark dashboard</a></p>
 
 Rootbit compiles account declarations, checked arithmetic, program-derived addresses (PDAs) and cross-program invocations (CPIs) directly to Solana sBPF. You can inspect the binary IR, read the emitted assembly and check supported state transitions with Z3.
 
-Try **Checked portfolio** in the [playground](https://srmessisol.github.io/rootbit/playground.html). Step through a checked array write and inspect the registers, then change the index to 4 to trigger the bounds check. See the [language guide](LANGUAGE.md#checked-data-and-functions-in-24).
+[Install Rootbit and try checked fee limits](https://rootbit.org/guide.html) or try **Checked portfolio** in the [playground](https://rootbit.org/playground.html). Step through a checked array write and inspect the registers, then change the index to 4 to trigger the bounds check. See the [language guide](LANGUAGE.md#checked-data-and-functions-in-24).
 
 ```sh
 python3 rootbit.py test examples/v24/portfolio.root examples/v24/portfolio.json
@@ -68,21 +68,21 @@ See [binary architecture](BINARY.md), [editor support](editor/README.md) and the
 
 ## Compute benchmarks
 
-[Enter the community benchmark challenge](CHALLENGE.md) · [Interactive dashboard](https://srmessisol.github.io/rootbit/#full)
+[Enter the community benchmark challenge](CHALLENGE.md) · [Interactive dashboard](https://rootbit.org/#full)
 
-**Community result** · [Sated by TheTradoor](compare/SATED.md) wins Vault Coverage 54 CU to 68. Including this additional entry, Rootbit leads 13 of 14 financial operations and 130,000 of 140,000 cases.
+**Community result** · TheTradoor’s [Sated](compare/SATED.md) joined the financial suite. On the same fresh inputs Rootbit moved from 68 to 53 CU for Vault Coverage, one CU below Sated. The other 130,000 inputs cost exactly the same in Rootbit 2.4 and 2.5.
 
-The [2.4 study](compare/README.md) replays 10,000 paired inputs per operation across ten implementations. The default compiler preserves diagnostics. The optional `--compact-errors` build merges internal error codes and shares return paths.
+The [32-operation study](compare/README.md) replays 10,000 paired inputs per operation across ten implementations. The default compiler preserves diagnostics. The optional `--compact-errors` build merges internal error codes and shares return paths.
 
 | 32 operations | Mean CU | P95 | Max | Mean ELF |
 |---|---:|---:|---:|---:|
-| Rootbit 2.4 default | 44.899 | 48 | 48 | 736 B |
-| Rootbit 2.4 compact | 45.492 | 48 | 49 | 599 B |
-| Handwritten sBPF | 46.739 | 49 | 50 | 603 B |
+| Rootbit 2.5 default | 44.898 | 48 | 48 | 736 B |
+| Rootbit 2.5 compact | 45.492 | 48 | 49 | 599 B |
+| Handwritten sBPF | 46.741 | 49 | 50 | 603 B |
 
-The [14-operation comparison](compare/REPORT.md#14-financial-and-validator-calculations) uses 10,000 accepted inputs per operation across ten implementations. Rootbit averaged **238.05 CU** against **833.92 CU** for Rattle. The 10,216-byte financial ELF was smallest. See [signed DeFi measurements](integrated/STRESS.md) for the separate nine-way study and [challenge rules](CHALLENGE.md) to contribute a faster port.
+The [14-operation comparison](compare/REPORT.md#14-financial-and-validator-calculations) uses 10,000 accepted inputs per operation across eleven implementations. Rootbit averaged **237.245 CU** against **835.423 CU** for Rattle and **752.063 CU** for Sated. Its 10,248-byte ELF was smallest. Rootbit led all 14 operations on mean, P95 and maximum, and won all 140,000 paired inputs. These results cover the submitted programs on synthetic workloads. See [signed DeFi measurements](integrated/STRESS.md) for the separate nine-way study and [challenge rules](CHALLENGE.md) to contribute a faster port.
 
-[Open the Playground](https://srmessisol.github.io/rootbit/playground.html) to compile, profile and download an ELF in your browser. Supported examples run in a local LiteSVM worker. Measured CU appear separately from estimated instruction counts. The dashboard reports LiteSVM measurements.
+[Open the Playground](https://rootbit.org/playground.html) to compile, profile and download an ELF in your browser. Supported examples run in a local LiteSVM worker. Measured CU appear separately from estimated instruction counts. The dashboard reports LiteSVM measurements.
 
 [TypeScript and IDL](sdk/README.md) · [Verification boundaries](verified/README.md#linked-arithmetic-in-21) · [Public CI](https://github.com/SrMessiSOL/rootbit/actions/workflows/benchmarks.yml)
 
@@ -97,7 +97,7 @@ The [randomized LiteSVM study](integrated/random/REPORT.md) measured nine implem
 
 The 5.75 CU difference applies to the tested binaries and preinitialized states. Independent reproduction is pending. The [fixed suite](integrated/REPORT.md) uses a different input distribution.
 
-[Interactive dashboard](https://srmessisol.github.io/rootbit/) · [Method and reproduction](integrated/README.md) · [Input fixtures](integrated/random/cases.csv) · [Raw measurements](integrated/random/results.csv)
+[Interactive dashboard](https://rootbit.org/) · [Method and reproduction](integrated/README.md) · [Input fixtures](integrated/random/cases.csv) · [Raw measurements](integrated/random/results.csv)
 
 ## Development
 

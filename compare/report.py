@@ -11,18 +11,19 @@ here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parent / "suite"))
 from workloads import GROUPS
 
-names = dict(rootbit="Rootbit 2.4", assembly="Handwritten sBPF", c="Optimized C",
+names = dict(rootbit="Rootbit 2.5", assembly="Handwritten sBPF", c="Optimized C",
              rust="Optimized Rust", lean="Lean-SVM", pinocchio="Pinocchio",
-             anchor="Anchor", typesol="TypeSOL", quasar="Quasar", rattle="Rattle")
+             anchor="Anchor", typesol="TypeSOL", quasar="Quasar", rattle="Rattle", sated="Sated")
 decisions = ["Wallet allowance", "Receipt claim", "Input-fee swap", "Output-fee swap",
              "Add liquidity", "Remove liquidity", "Pump purchase", "Fee schedule",
              "Vesting", "Vault coverage"]
 micro = [(g, op) for g, ops in GROUPS.items() for op, _ in ops]
 kernels = [("kernels",str(i)) for i in range(1,11)]
 wide = [("full", str(i)) for i in range(1,15)]
+native = [n for n in names if n!="sated"]
 pairs = ["rootbit","rattle"]
 entries = {(g,op,k):{} for g,op in micro+kernels+wide
-           for k in (names if g=="full" else pairs if g=="kernels" else [*names,"matched","detailed"])}
+           for k in (names if g=="full" else pairs if g=="kernels" else [*native,"matched","detailed"])}
 sizes = {}
 with gzip.open(here/"results.csv.gz","rt") as f:
     reader = csv.reader(f)
@@ -50,14 +51,14 @@ def section(ops, impls, labels):
         result[label] = summary([item],impls)
     return result
 
-data = dict(names=names, micro=section(micro,names,[o for g,o in micro]),
+data = dict(names=names, micro=section(micro,native,[o for g,o in micro]),
             signed=section(micro,["matched","rattle"],[o for g,o in micro]),
             decisions=section(kernels,pairs,decisions), full=section(wide,names,decisions+["Rent transition","Compute budget","Leader priority","Block admission"]))
-data["detailed"] = section(micro,["detailed",*list(names)[1:]],[o for g,o in micro])
+data["detailed"] = section(micro,["detailed",*native[1:]],[o for g,o in micro])
 for t in data["detailed"].values():
     t["rootbit"]=t.pop("detailed")
 (here.parent/"docs"/"comparison.js").write_text("const study="+json.dumps(data,separators=(',',':'))+";\n")
-lines = ["# Rootbit 2.4 · LiteSVM results","","[Method, domains and caveats](README.md) · [Raw measurements](results.csv.gz)",
+lines = ["# Rootbit 2.5 · LiteSVM results","","[Method, domains and caveats](README.md) · [Raw measurements](results.csv.gz)",
          "", "10,000 paired successes per operation. Lower is better. ELF bytes are averaged over modules.",""]
 for key,title in [('micro','32 operations, compact errors'),('detailed','32 operations, default error codes'),('signed','32 operations, signed state and u64 tag'),('decisions','10 bounded decisions, common layout'),('full','14 financial and validator calculations')]:
     table = data[key]
@@ -65,7 +66,7 @@ for key,title in [('micro','32 operations, compact errors'),('detailed','32 oper
     lines += ["## "+title,"","| Implementation | Mean CU | Median | P95 | Max | ELF bytes |",
               "|---|---:|---:|---:|---:|---:|"]
     for k,r in sorted(rows.items(),key=lambda x:x[1]["mean"]):
-        name = names.get(k,"Rootbit 2.4 (signed)")
+        name = names.get(k,"Rootbit 2.5 (signed)")
         lines.append(f'| {name} | {r["mean"]:.3f} | {r["median"]} | {r["p95"]} | {r["maximum"]} | {r["bytes"]:,} |')
     rb = "matched" if key=="signed" else "rootbit"
     wins = sum(t[rb]["mean"]<t["rattle"]["mean"] for o,t in table.items() if o!="All operations")

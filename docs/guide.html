@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rootbit · Developer guide</title>
+<style>
+:root{color-scheme:dark;--mint:#8fffc0;--line:#25403a}
+*{box-sizing:border-box}body{margin:auto;max-width:1060px;background:#071512;color:#ecfff5;font:16px/1.62 system-ui;padding:0 5% 60px}
+a{color:var(--mint);text-underline-offset:4px}header,nav{display:flex;gap:20px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid var(--line);justify-content:space-between}
+nav{position:sticky;top:0;background:#071512;padding:14px 0;font-size:14px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.02;letter-spacing:-.055em;margin-bottom:24px}h2{margin-top:42px;scroll-margin-top:110px;letter-spacing:-.035em;font-size:28px}
+p{color:#bbd2ca;max-width:74ch}pre{background:#0c231d;border:1px solid var(--line);border-radius:14px;overflow:auto;padding:20px;line-height:1.65}code{color:var(--mint)}
+button{background:var(--mint);color:#07271d;border:0;cursor:pointer;padding:10px 16px;border-radius:7px;font-weight:700}a:focus-visible,button:focus-visible{outline:3px solid #ffce83}
+</style></head><body>
+<header><a href="./">↖ Rootbit 2.5</a><a href="playground.html">Open playground ↗</a></header>
+<h1>Build your first<br>Solana program.</h1>
+<p>Run a checked fee update in the browser or build a counter locally. Both examples work without a wallet.</p>
+<nav><a href="#install">Install</a><a href="#types">Types</a><a href="#test">Test</a><a href="#verify">Verify</a><a href="#results">Results</a></nav>
+<h2 id="install">01 · Install the compiler</h2>
+<p>Use Python 3.10 or later in a virtual environment with Git installed. The verification extra includes Z3.</p>
+<pre><code id="cmd">python3 -m pip install 'rootbit-solana[verify] @ git+https://github.com/SrMessiSOL/rootbit.git@v2.5.0'</code></pre>
+<button id="copy">Copy install command</button>
+<p>Run <code>rootbit --version</code> to check the installed version.</p>
+<h2 id="types">02 · Define a rate in basis points</h2>
+<p>Choose <strong>Fee limits</strong> in the <a href="playground.html#fees">playground</a>. A rate of 25 means 0.25%. The named type accepts whole numbers from 0 through 10,000 inclusive.</p>
+<pre><code>program fees
+type Bps = u64 0..10000
+input requested:u64
+account config mut owned fee:Bps
+let rate:Bps = Bps(requested)
+config.fee = rate
+accept</code></pre>
+<p>The program checks the existing fee, converts the request and writes the result. Change <code>requested</code> to 10001. The transaction should fail with status 13 and leave the stored fee unchanged.</p>
+<h2 id="test">03 · Test the program</h2>
+<p>Download <a href="fees.root">fees.root</a> and <a href="fees.json">fees.json</a> into the same folder. Run three cases and inspect the assembly.</p>
+<pre><code>rootbit test fees.root fees.json
+rootbit --emit asm fees.root -o fees.asm
+rootbit fees.root -o fees.so</code></pre>
+<p>For a new project, run <code>rootbit template counter demo</code>. Read the <a href="https://github.com/SrMessiSOL/rootbit/blob/main/LANGUAGE.md">language reference</a> for accounts, PDAs, imports and cross-program calls.</p>
+<h2 id="verify">04 · Understand the proofs</h2>
+<p>Tests compare concrete outcomes. The <a href="https://github.com/SrMessiSOL/rootbit/blob/main/tests/test_v25.py">symbolic checks</a> compare acceptance and successful state between lowered IR and emitted compact sBPF for the fees and portfolio fixtures under a fixed account layout. Source lowering, invalid account layouts and arbitrary external programs are outside that proof.</p>
+<p>Rootbit is experimental and unaudited. Read the <a href="https://github.com/SrMessiSOL/rootbit/blob/main/SECURITY.md">security boundaries</a> before using it.</p>
+<h2 id="results">05 · Reproduce the measurements</h2>
+<p>Open the <a href="./#full">benchmark dashboard</a> to compare mean, P95, maximum CU and ELF bytes. The <a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/README.md">replay guide</a> covers the pinned inputs and toolchains.</p>
+<script>
+document.getElementById('copy').onclick=async function(){
+ const cmd=document.getElementById('cmd');
+ try{await navigator.clipboard.writeText(cmd.textContent);this.textContent='Copied'}
+ catch{getSelection().selectAllChildren(cmd);this.textContent='Command selected'}
+}
+</script></body></html>

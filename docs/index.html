@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://rootbit.org/">
 <title>Rootbit · A programming language for Solana</title>
 <meta name="description" content="Write Solana programs in Rootbit, inspect sBPF instructions in your browser and compare LiteSVM benchmarks.">
 <style>
@@ -68,17 +69,32 @@ pre{margin:0;border-block:1px solid var(--rule);padding:24px 18px;font:clamp(12p
 .intro p+p{margin-top:9px}
 @media(max-width:850px){.hero{grid-template-columns:1fr;gap:26px}.hero nav{gap:13px;font-size:13px}}
 @media(max-width:420px){header{gap:5px}header a{font-size:12px}.brand{gap:5px}.hero h1{font-size:8.6vw}}
+.hero{position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 76% 47%,#175e4545,transparent 63%)}
+figure{box-shadow:0 24px 70px #0004;position:relative}
+#overview{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:23px 0}
+#overview div{padding:16px 18px;border:1px solid var(--rule);background:#0b201b;border-radius:12px}
+#overview b{display:block;font-size:clamp(23px,3.3vw,38px);color:var(--accent);font-weight:600;letter-spacing:-.05em;line-height:1.3}
+#overview span{color:var(--muted);font-size:14px}
+#overview small{display:block;font:12px var(--mono);margin-top:6px;color:#cce7de}
+.row.peer .bar{background:#ffca83}
+.row.peer b{color:#ffca83}
+#jump{margin:17px 0 0}
+#jump button{margin:4px 8px 4px 0;color:var(--accent)}
+#jump button:last-child{color:#ffca83}
+.results-note{padding:16px 20px;border-left:3px solid #ffca83;background:#122720;border-radius:0 10px 10px 0}
+@media(max-width:760px){#overview{grid-template-columns:1fr 1fr}#overview div{padding:13px}#overview span{font-size:12px}#overview small{font-size:11px}}
 </style>
 <link rel="icon" href="data:,">
 </head>
 <body><main>
-<header><div class="brand"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M2 2h20v6H8v22H2zm22 6h6v10h-6zm-13 9h13v6H11zm10 6h6v7h-6z"/></svg>Rootbit <small>v2.4</small></div><a href="playground.html">Playground ↗</a><a href="https://github.com/SrMessiSOL/rootbit">GitHub ↗</a></header>
+<header><div class="brand"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M2 2h20v6H8v22H2zm22 6h6v10h-6zm-13 9h13v6H11zm10 6h6v7h-6z"/></svg>Rootbit <small>v2.5</small></div><a href="playground.html">Playground ↗</a><a href="https://github.com/SrMessiSOL/rootbit">GitHub ↗</a></header>
 <section class="hero">
 <div>
-<span class="tag">OPEN SOURCE / SOLANA</span>
+<span class="tag">SOLANA &nbsp; / &nbsp; OPEN SOURCE &nbsp; / &nbsp; V2.5</span>
 <h1>Write Solana programs.<br><em>See every instruction.</em></h1>
 <p>Rootbit compiles typed accounts, checked arithmetic and cross-program calls directly to sBPF. Step through a program in your browser and measure its compute cost in LiteSVM.</p>
-<nav><a href="playground.html">Try Rootbit ↗</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/LANGUAGE.md">Language guide</a><a href="#full">Benchmarks ↓</a></nav>
+<nav><a href="playground.html">Run an example ↗</a><a href="guide.html">Developer guide</a><a href="#full">Benchmarks ↓</a></nav>
 <small>Experimental and unaudited · MIT license</small>
 </div>
 <figure>
@@ -95,8 +111,15 @@ pre{margin:0;border-block:1px solid var(--rule);padding:24px 18px;font:clamp(12p
 </section>
 <div class="intro" id="full"><span class="tag">SOLANA / LITESVM · 10,000 CASES PER OPERATION</span>
 <h2>Compute benchmarks</h2>
-<p>Rootbit averaged 238.05 CU and led all 140,000 financial cases in the original ten-way comparison. With Sated included, Rootbit leads 13/14 operations and 130,000/140,000 cases.</p>
-<p><a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/SATED.md">Community replay ↗</a> TheTradoor’s Sated wins Vault Coverage on all 10,000 inputs, 54 CU vs 68.</p>
+<p>Eleven implementations of the same 14 financial operations. Each program ran 140,000 accepted inputs in LiteSVM. The harness checked all six output words before recording compute units.</p>
+<div id="overview">
+<div><span>Operations won</span><b>14 / 14</b><small>Mean · P95 · max</small></div>
+<div><span>Outright wins</span><b>140,000</b><small>0 ties · 0 losses</small></div>
+<div><span>Mean compute</span><b>237.24</b><small>CU per invocation</small></div>
+<div><span>Financial ELF</span><b>10,248 B</b><small>+32 B vs 2.4</small></div>
+</div>
+<p class="results-note"><a href="https://github.com/TheTradoor/Sated/blob/6dd8765/docs/sbpf.md">TheTradoor’s Sated</a> beat Rootbit 2.4 on Vault Coverage. In 2.5, a shorter dispatch path brings Rootbit from 68 to 53 CU. Sated uses 54 CU. The margin is one instruction on this workload.</p>
+<div id="jump"><button data-op="All operations">Compare all 11</button><button data-op="Vault coverage">Inspect Vault Coverage →</button></div>
 <a class="challenge" href="https://github.com/SrMessiSOL/rootbit/blob/main/CHALLENGE.md">Can you beat Rootbit? &nbsp; Enter the benchmark challenge ↗</a></div>
 <section class="panel" aria-label="Benchmark results">
 <div class="tabs" aria-label="Study" role="group">
@@ -119,8 +142,8 @@ pre{margin:0;border-block:1px solid var(--rule);padding:24px 18px;font:clamp(12p
 </section>
 <details open><summary>How to read these results</summary>
 <p>CU measures a successful program invocation in LiteSVM. DeFi stress uses signed transactions. The other studies skip signature verification. Each case has equal weight. P95 uses nearest rank. ELF size includes dispatch and all operations in the selected module. The overview averages module sizes.</p>
-<p>All ten implementations run arithmetic, branching and state updates. The <a href="settlement.html">historical settlement study</a> covers nine implementations with PDA checks and token transfers. Rattle has no measured settlement entry.</p></details>
-<p><a href="https://github.com/SrMessiSOL/rootbit/blob/v2.4.0/compare/REPORT.md">Compute results</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/v2.4.0/compare/README.md">Method</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/v2.4.0/integrated/stress/REPORT.md">DeFi results</a></p>
+<p>All eleven financial implementations run arithmetic, branching and state updates. The <a href="settlement.html">historical settlement study</a> covers nine implementations with PDA checks and token transfers. Rattle and Sated have no measured settlement entry.</p></details>
+<p><a href="https://github.com/SrMessiSOL/rootbit/blob/v2.5.0/compare/REPORT.md">Compute results</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/v2.5.0/compare/README.md">Method</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/v2.5.0/integrated/stress/REPORT.md">DeFi results</a></p>
 <footer><a href="https://github.com/SrMessiSOL/rootbit/tree/main/compare">Method &amp; source ↗</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/REPORT.md">Full report ↗</a><a href="https://raw.githubusercontent.com/SrMessiSOL/rootbit/main/compare/results.csv.gz">Raw CSV.gz ↓</a><a href="settlement.html">Settlement benchmarks →</a></footer>
 </main>
 <script src="comparison.js"></script>
@@ -128,10 +151,10 @@ pre{margin:0;border-block:1px solid var(--rule);padding:24px 18px;font:clamp(12p
 <script>
 const get=id=>document.getElementById(id);
 const notes={
- stress:'Rootbit 2.4 · 40,000 paired successes per implementation. Signed LiteSVM transactions with two token transfers and PDA checks. Four paired actions across nine implementations. Liquidation is Rootbit only and excluded from the aggregate.',
+ stress:'Rootbit 2.5 · 40,000 paired successes per implementation. Signed LiteSVM transactions with two token transfers and PDA checks. Four paired actions across nine implementations. Liquidation is Rootbit only and excluded from the aggregate.',
  micro:'Rootbit uses --compact-errors to share internal failure codes and return sequences. Against handwritten sBPF it won 29 operations by mean CU and tied three. Rattle requires signed state and a wider tag.',
  detailed:'Default Rootbit settings preserve error codes. The nine other implementations use exactly the same binaries and observations as in the compact view.',
- full:'Ten implementations, 140,000 accepted cases each. Rootbit checks leader priority first. Eight ports use generated formulas, including handwritten sBPF macros. Anchor, Quasar and TypeSOL add layout tags. No CPIs. See the method for differences.',
+ full:'Eleven implementations, 140,000 accepted cases each. Sated uses TheTradoor’s dispatcher. Eight ports use generated formulas, including handwritten sBPF macros. Anchor, Quasar and TypeSOL add layout tags. No CPIs. See the method for differences.',
  signed:'Both programs require the state account to sign and receive five 64-bit words. The wrappers perform different layout checks.',
  decisions:'Bounded inputs, identical 80-byte instructions and 48-byte results. This Rootbit benchmark retains checked u64 arithmetic and supports a narrower domain. Rattle includes wider arithmetic, exponential schedules and four additional operations in its ELF. No transfers or CPIs.'
 };
@@ -156,12 +179,20 @@ function render(){
    const el=document.createElement('div');
    el.className='row '+(id==='matched'?'rootbit':id);
    el.innerHTML='<span></span><div class="track"><div class="bar"></div></div><b></b>';
-   el.firstChild.textContent=study.names[id]||'Rootbit 2.4';
+   if(id===peer)el.classList.add("peer");
+   el.firstChild.textContent=study.names[id]||'Rootbit 2.5';
    el.querySelector('.bar').style.width=100*row[m]/rows.at(-1)[1][m]+'%';
    el.lastChild.textContent=fmt(row[m]);get('bars').append(el);
  }
  get('scope').textContent=notes[active];
 }
+for(const jump of document.querySelectorAll("#jump button"))jump.onclick=()=>{
+ history.replaceState(null,"","#full");
+ select("full");get("baseline").value="sated";get("metric").value="mean";
+ get("operation").value=jump.dataset.op;render();
+ document.querySelector(".panel").scrollIntoView({block:"start"});
+ get("operation").focus({preventScroll:true});
+};
 const buttons=document.querySelectorAll('button[data-id]');
 function select(id){
  active=id;

@@ -15,7 +15,7 @@ fn main() {
     let vectors = std::fs::read_to_string(if full { "full.csv" } else { "decisions.csv" }).unwrap();
     println!("impl,group,operation,case,cu,bytes");
     let implementations = if full {
-        "rootbit rattle c rust anchor pinocchio quasar typesol lean assembly"
+        "rootbit rattle c rust anchor pinocchio quasar typesol lean assembly sated"
     } else {
         "rootbit rattle"
     };

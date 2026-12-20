@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       full:
-        description: Rebuild ten implementations including the isolated experimental Rattle snapshot
+        description: Rebuild eleven implementations including the isolated experimental Rattle snapshot
         type: boolean
         default: false
 permissions:
@@ -42,6 +42,7 @@ jobs:
           python3 -m unittest discover -s tests -p test_v22.py
           python3 -m unittest discover -s tests -p test_v23.py
           python3 -m unittest discover -s tests -p test_v24.py
+          python3 -m unittest discover -s tests -p test_v25.py
           python3 tools/playground.py
           git diff --exit-code -- docs/compiler.zip
           bash compare/prove_finance.sh /tmp/full.so | cmp - compare/finance-proof.json

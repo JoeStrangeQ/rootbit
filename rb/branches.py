@@ -147,6 +147,7 @@ def reference(program, env, widths, normalize, specialize=False, intervals=False
                 if op=='+':guard=z.And(guard,z.UGE(result,b) if specialize else z.BVAddNoOverflow(a,b,False))
                 if op=='-':guard=z.And(guard,z.UGE(a,b))
                 if op=='*' and specialize:
+                    if cap(a)*cap(b)<=MASK:return result
                     if intervals and z.is_bv_value(a) and not z.is_bv_value(b):a,b=b,a
                     guard=z.And(guard,z.Or(b==0,z.ULE(a,z.UDiv(word(MASK),b))))
                 elif op=='*':guard=z.And(guard,z.Extract(127,64,z.ZeroExt(64,a)*z.ZeroExt(64,b))==0)

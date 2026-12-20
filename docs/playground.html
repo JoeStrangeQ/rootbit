@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rootbit 2.4 · Playground</title>
+<link rel="icon" href="data:,">
+<title>Rootbit 2.5 · Playground</title>
 <style>
 *{box-sizing:border-box}body{background:#071712;color:#e8f6ef;font:15px/1.5 system-ui;margin:0}main{max-width:1280px;margin:auto;padding:3vw}header,nav,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
 header{border-bottom:1px solid #28483c;padding:12px 0 22px}a,em{color:#8af1b3;text-decoration:none;font-style:normal}h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.04em;margin-bottom:5px}p,small,label{color:#accabe}
@@ -11,13 +12,13 @@ textarea,pre{display:block;width:100%;margin:0;padding:18px;overflow:auto;white-
 @media(max-width:780px){section{grid-template-columns:1fr}textarea,pre{height:300px}.metrics{gap:16px}}
 #debugger{padding:12px}#debugger .tools{padding:0 0 12px}#cursor{width:100%;accent-color:#78e6a2}#frame{min-height:64px;overflow-wrap:anywhere;padding:12px 0;white-space:pre-wrap;font:14px monospace}#registers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:5px}#registers div{padding:8px;border:1px solid #294b40;border-radius:6px;font:13px monospace;overflow-wrap:anywhere}#registers .changed{background:#123d34;color:#90efbf}#debugNote{font-size:13px}
 </style>
-<main><header><b><em>◈</em> Rootbit <small>2.4</small></b><a href="./#full">Benchmarks ↗</a></header>
+<main><header><b><em>◈</em> Rootbit <small>2.5</small></b><a href="./#full">Benchmarks ↗</a></header>
 <h1>Solana playground</h1>
 <p>Compile in your browser. Edit the program or try a test case to see which instructions cost the most. No wallet required.</p>
 <div class="metrics"><div><small>LiteSVM CU</small><br><b id="measured">—</b></div><div><small>Local instructions</small><br><b id="cu">—</b></div><div><small>ELF bytes</small><br><b id="bytes">—</b></div><div><small>Stack bytes</small><br><b id="stack">—</b></div></div>
 <div id="status" role="status">Loading Python and Rootbit…</div>
 <small id="vmstatus" role="status"></small>
-<section><article><nav><select aria-label="Example" id="example"><option>Quote</option><option>Wide finance</option><option>Checked portfolio</option></select>
+<section><article><nav><select aria-label="Example" id="example"><option>Quote</option><option>Wide finance</option><option>Checked portfolio</option><option>Fee limits</option></select>
 <label><input type="checkbox" id="compact" checked> Compact errors</label><button id="build" disabled>Compile ↗</button></nav>
 <textarea id="src" aria-label="Source" spellcheck="false">program quote
 input amount:u64

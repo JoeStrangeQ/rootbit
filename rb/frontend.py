@@ -41,7 +41,7 @@ def unroll(lines):
 def lower_errors(text):
     """Resolve source-only names before loops, layout expansion and IR encoding."""
     names, codes = {}, {}
-    declarations = {'program','input','account','callee','pda','fn','struct','enum'}
+    declarations = {'type','program','input','account','callee','pda','fn','struct','enum'}
     body = False
     rows = text.splitlines()
     for i, row in enumerate(rows):
@@ -91,7 +91,7 @@ def lower(text,metadata=None):
         text=lower_errors(text)
     if re.search(r'(?m)^\s*fn\s+\w+\s*\([^()]*\)\s*(?:#.*)?$',text):
         text=functions(text)
-    if not re.search(r'(?m)^\s*(?:checked\s+enum\s+|(?:let|var)\s+\w+\s*:|enum |struct |for |done\b|init\(|create\(|transfer_checked\(|mint_to_checked\(|burn_checked\(|transfer_fee_checked\(|close\(|(?:input|account) .*\[)',text):
+    if not re.search(r'(?m)^\s*(?:type\s+|checked\s+enum\s+|(?:let|var)\s+\w+\s*:|enum |struct |for |done\b|init\(|create\(|transfer_checked\(|mint_to_checked\(|burn_checked\(|transfer_fee_checked\(|close\(|(?:input|account) .*\[)',text):
         return text
     # Preserve quoted literals while removing comments.
     lines=[re.sub(r'"(?:[^"\\]|\\.)*"|#.*',lambda m:'' if m[0].startswith('#') else m[0],s).strip() for s in text.splitlines()]
@@ -100,12 +100,22 @@ def lower(text,metadata=None):
     for line in unroll(lines):
         if not line:continue
         words=line.split()
+        if words[0]=='type':
+            m=re.fullmatch(r'type\s+(\w+)\s*=\s*(u8|u64)\s+(\d+)\.\.(\d+)',line)
+            check(m,'expected type Name = u64 min..max')
+            name=ident(m[1])
+            check(name not in ('u8','u64','u128','pubkey') and name not in guards.ranges
+                  and name not in enums and name not in structs,'duplicate or reserved type '+name)
+            lo,hi=int(m[3]),int(m[4])
+            check(lo<=hi<1<<int(m[2][1:]),'invalid range for '+name)
+            guards.ranges[name]=(m[2],lo,hi)
+            continue
         checked=words[:2]==['checked','enum']
         if checked:words=words[1:]
         if words[0] in ('struct','enum'):
             check(len(words)>=3,'empty type')
             t=ident(words[1])
-            check(t not in structs and t not in enums,'duplicate type')
+            check(t not in guards.ranges and t not in structs and t not in enums,'duplicate type')
             if words[0]=='struct':structs[t]=words[2:]
             else:
                 vals=[ident(v) for v in words[2:]]
@@ -132,6 +142,9 @@ def lower(text,metadata=None):
                 check(m,'expected field:type or field:type[count]')
                 name,kind,count=m.groups()
                 declared=kind
+                if kind in guards.ranges:
+                    check(not count,'range types require scalar fields')
+                    kind=guards.ranges[kind][0]
                 if kind in enums:kind='u8'
                 if count:
                     check(1<=int(count)<=64,'array length must be 1..64')
@@ -139,7 +152,7 @@ def lower(text,metadata=None):
                 for j in range(int(count or 1)):
                     key=name+(f'__{j}' if count else '')
                     qualified=(obj+'.' if obj else '')+key
-                    guards.field(qualified,declared if declared in guards.enums else kind)
+                    guards.field(qualified,declared if declared in guards.enums or declared in guards.ranges else kind)
                     names.append(key)
                     plain.append(key+':'+kind)
             fields[obj]=names
@@ -215,6 +228,9 @@ def lower(text,metadata=None):
             output.extend([f'require {src}.mint == {mint}.key',f'require {dst}.mint == {mint}.key',f'require {src}.authority == {auth}.key',f'require {amount} > 0',
                 f'invoke({prog}, [{",".join(accounts)}], [{data}])' ])
     if metadata is not None:
+        if guards.ranges:
+            metadata['ranges']={k:dict(base=b,min=str(lo),max=str(hi)) for k,(b,lo,hi) in guards.ranges.items()}
+            metadata['rangeFields']={k:v for k,v in guards.types.items() if v in guards.ranges and ('.' in k or k in fields.get('',[]))}
         metadata.update(enums=enums,checkedEnums=sorted(guards.enums),arrays=arrays,
                         enumFields={k:v for k,v in guards.types.items() if v in guards.enums and ('.' in k or k in fields.get('',[]))})
     return '\n'.join(output)

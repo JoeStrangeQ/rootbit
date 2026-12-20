@@ -5,7 +5,7 @@ from pathlib import Path
 
 NAMES = dict(rootbit="Rootbit", assembly="sBPF assembly", c="Optimized C",
              rust="Optimized Rust", lean="Lean-SVM", pinocchio="Pinocchio",
-             anchor="Anchor", typesol="TypeSOL", quasar="Quasar", rattle="Rattle")
+             anchor="Anchor", typesol="TypeSOL", quasar="Quasar", rattle="Rattle", sated="Sated")
 OPS = dict(enumerate(["Wallet allowance","Receipt claim","Input-fee swap",
     "Output-fee swap","Add liquidity","Remove liquidity","Pump purchase",
     "Fee schedule","Vesting","Vault coverage","Rent transition","Compute budget",
@@ -38,7 +38,7 @@ def render(data, final=False):
 
 
 if __name__=='__main__':
-    print('# Extended replay · v2.4\n')
+    print('# Extended replay · v2.5\n')
     print('Each operation has 10,000 inputs. Lower CU is better. See [reproduction steps](EXTENDED.md).\n')
     print('## Finance and validator calculations\n')
     render(json.loads(Path(sys.argv[1]).read_text()))

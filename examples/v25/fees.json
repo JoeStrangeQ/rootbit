@@ -1,0 +1,5 @@
+[
+  {"inputs":{"requested":25},"accounts":{"config":{"fee":0}},"status":0,"expect":{"config.fee":25}},
+  {"inputs":{"requested":10000},"accounts":{"config":{"fee":25}},"status":0,"expect":{"config.fee":10000}},
+  {"inputs":{"requested":10001},"accounts":{"config":{"fee":25}},"status":13,"expect":{}}
+]

@@ -1,0 +1,7 @@
+program fees
+type Bps = u64 0..10000
+input requested:u64
+account config mut owned fee:Bps
+let rate:Bps = Bps(requested)
+config.fee = rate
+accept

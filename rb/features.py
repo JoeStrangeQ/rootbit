@@ -6,7 +6,7 @@ from .codec import MAX_SOURCE
 
 HEADER=re.compile(r'fn\s+(\w+)\s*\(([^()]*)\)\s*')
 QUOTED=r'"(?:[^"\\]|\\.)*"'
-DECL={'program','struct','enum','checked','input','account','callee','pda','fn','error','invariant','ensures'}
+DECL={'type','program','struct','enum','checked','input','account','callee','pda','fn','error','invariant','ensures'}
 PREFIX='__rb24_'
 
 
@@ -94,6 +94,7 @@ def functions(text):
 class Guards:
     def __init__(self):
         self.enums={}
+        self.ranges={}
         self.types={}
         self.serial=0
         self.guards=[]
@@ -103,7 +104,13 @@ class Guards:
         self.serial+=1
         return PREFIX+'tmp'+str(self.serial)
 
+    def range_checks(self,name,kind):
+        _,lo,hi=self.ranges[kind]
+        return [f'require {name} >= {lo}', f'require {name} <= {hi}']
+
     def field(self,name,kind):
+        if kind in self.ranges:
+            self.guards.extend(self.range_checks(name,kind))
         self.types[name]=kind
         if kind in self.enums:
             self.guards.append(f'require {name} < {self.enums[kind]}')
@@ -114,6 +121,23 @@ class Guards:
         if not target:return
         lhs,declared,expr=target.groups()
         kind=declared or self.types.get(lhs) or self.types.get(lhs+'__0')
+        if kind in self.ranges:
+            # A named domain accepts existing values of the same domain,
+            # literals, or a whole RHS explicit conversion checked below.
+            if expr.isdecimal():
+                _,lo,hi=self.ranges[kind]
+                check(lo<=int(expr)<=hi,f'{lhs} expects {kind} in {lo}..{hi}')
+            else:
+                if self.types.get(expr)!=kind:
+                    try:
+                        call=ast.parse(expr,mode='eval').body
+                    except SyntaxError:
+                        call=None
+                    check(isinstance(call,ast.Call) and isinstance(call.func,ast.Name)
+                          and call.func.id==kind and len(call.args)==1 and not call.keywords
+                          and expr.startswith(kind+'('),
+                          f'{lhs} expects {kind}, use {kind}(value) for a checked conversion')
+            return
         if kind not in self.enums:return
         src=re.sub(r'\[\w+\]$','__0',expr)
         source=self.types.get(src)
@@ -168,6 +192,12 @@ class Guards:
         decl=re.fullmatch(r'(let|var)\s+(\w+)\s*:\s*(\w+)\s*=\s*(.+)',line)
         if decl and decl[3]!='u128':
             head,name,kind,value=decl.groups()
+            if kind in self.ranges:
+                self.types[name]=kind
+                if value.startswith(kind+'('):value=value[len(kind):]
+                output.append(f'{head} {name} = {value}')
+                output.extend(self.range_checks(name,kind))
+                return
             check(kind in ('u8','u64') or kind in self.enums,'unknown local type '+kind)
             self.types[name]=kind
             output.append(f'{head} {name} = {value}')
@@ -177,6 +207,14 @@ class Guards:
         assign=re.fullmatch(r'(\w+(?:\.\w+)?)\s*=(?!=)\s*(.+)',line)
         if assign:
             kind=self.types.get(assign[1])
+            if kind in self.ranges:
+                tmp=self.temp()
+                value=assign[2]
+                if value.startswith(kind+'('):value=value[len(kind):]
+                output.append(f'let {tmp} = {value}')
+                output.extend(self.range_checks(tmp,kind))
+                output.append(f'{assign[1]} = {tmp}')
+                return
             if kind in self.enums or kind=='u8' and '.' not in assign[1]:
                 tmp=self.temp()
                 output.extend([f'let {tmp} = {assign[2]}',

@@ -756,6 +756,7 @@ class Compiler(Assembler):
         if not schedule.layout(self):self.parse_input()
         self.called = False
         line = 0
+        saved_body=self.p.body
         try:
             for line, name, seeds in self.p.pdas:
                 self.sections.append((f"line {line} PDA", len(self.insns)))
@@ -773,6 +774,8 @@ class Compiler(Assembler):
                     elif anchor is not None:self.relative[a.name]=(anchor,delta)
                     if a.size is None:anchor=None
                     elif anchor is not None:delta+=10336+((a.size+7)&~7)
+            if self.fixed and self.late and self.compact_errors:
+                self.p.body=schedule.peel_dispatch(self.p)
             scopes=[]
             uses=schedule.live_after(self.p.body) if self.fixed else {}
             self.payment_pending=False
@@ -796,6 +799,8 @@ class Compiler(Assembler):
             check(not self.blocks, "missing end")
         except (ValueError, RecursionError) as exc:
             raise ValueError(f"line {line}: {exc}") from exc
+        finally:
+            self.p.body=saved_body
         if self.ratios:
             from .localopt import optimize
             if self.modern and self.late:optimize(self)

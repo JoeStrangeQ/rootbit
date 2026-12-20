@@ -1,53 +1,53 @@
 {
   "changes": {},
   "exceptions": [],
-  "inputs_sha256": "4e15611d5441282216bdbcbfbd21ef852cf38b9fe0edf276685f13d0b8366da6",
+  "inputs_sha256": "1fc395b06b99f0d1c8b736e1909f72c5ec1277326902de8bc219e3cf728b4d62",
   "aggregate": {
     "metrics": {
       "rootbit": {
-        "mean": 3116.401875,
+        "mean": 3113.148675,
         "p95": 4086,
-        "maximum": 7659
+        "maximum": 7661
       },
       "assembly": {
-        "mean": 3122.651875,
+        "mean": 3119.398675,
         "p95": 4092,
-        "maximum": 7666
+        "maximum": 7667
       },
       "c": {
-        "mean": 3436.8969,
+        "mean": 3433.6407,
         "p95": 4405,
-        "maximum": 7968
+        "maximum": 7969
       },
       "rust": {
-        "mean": 5704.0875,
+        "mean": 5689.0125,
         "p95": 10201,
-        "maximum": 26703
+        "maximum": 26699
       },
       "pinocchio": {
-        "mean": 6089.3375,
+        "mean": 6074.2625,
         "p95": 10586,
-        "maximum": 27086
+        "maximum": 27085
       },
       "quasar": {
-        "mean": 3361.393225,
+        "mean": 3358.146075,
         "p95": 4329,
-        "maximum": 7882
+        "maximum": 7880
       },
       "anchor": {
-        "mean": 8551.3375,
+        "mean": 8536.2625,
         "p95": 13047,
-        "maximum": 29546
+        "maximum": 29547
       },
       "typesol": {
-        "mean": 3855.395675,
+        "mean": 3852.149525,
         "p95": 4822,
-        "maximum": 8374
+        "maximum": 8375
       },
       "lean": {
-        "mean": 5917.0875,
+        "mean": 5902.0125,
         "p95": 10413,
-        "maximum": 26912
+        "maximum": 26914
       }
     },
     "cases": 40000,
@@ -60,49 +60,49 @@
     "swap": {
       "metrics": {
         "rootbit": {
-          "mean": 3119.2775,
+          "mean": 3112.5096,
           "p95": 4090,
-          "maximum": 7015
+          "maximum": 7340
         },
         "assembly": {
-          "mean": 3126.2775,
+          "mean": 3119.5096,
           "p95": 4097,
-          "maximum": 7022
+          "maximum": 7347
         },
         "c": {
-          "mean": 3440.5184,
+          "mean": 3433.7468,
           "p95": 4412,
-          "maximum": 7328
+          "maximum": 7652
         },
         "rust": {
-          "mean": 5708.4,
+          "mean": 5677.05,
           "p95": 10206,
-          "maximum": 23706
+          "maximum": 25206
         },
         "pinocchio": {
-          "mean": 6095.4,
+          "mean": 6064.05,
           "p95": 10593,
-          "maximum": 24093
+          "maximum": 25593
         },
         "quasar": {
-          "mean": 3366.0111,
+          "mean": 3359.2622,
           "p95": 4335,
-          "maximum": 7242
+          "maximum": 7565
         },
         "anchor": {
-          "mean": 8560.4,
+          "mean": 8529.05,
           "p95": 13058,
-          "maximum": 26558
+          "maximum": 28058
         },
         "typesol": {
-          "mean": 3859.5168,
+          "mean": 3852.7661,
           "p95": 4828,
-          "maximum": 7735
+          "maximum": 8058
         },
         "lean": {
-          "mean": 5924.4,
+          "mean": 5893.05,
           "p95": 10422,
-          "maximum": 23922
+          "maximum": 25422
         }
       },
       "cases": 10000,
@@ -114,49 +114,49 @@
     "stake": {
       "metrics": {
         "rootbit": {
-          "mean": 3108.9408,
+          "mean": 3110.1253,
           "p95": 4084,
-          "maximum": 7659
+          "maximum": 7009
         },
         "assembly": {
-          "mean": 3115.9408,
+          "mean": 3117.1253,
           "p95": 4091,
-          "maximum": 7666
+          "maximum": 7016
         },
         "c": {
-          "mean": 3428.1768,
+          "mean": 3429.3756,
           "p95": 4404,
-          "maximum": 7968
+          "maximum": 7320
         },
         "rust": {
-          "mean": 5685.3,
+          "mean": 5690.85,
           "p95": 10203,
-          "maximum": 26703
+          "maximum": 23703
         },
         "pinocchio": {
-          "mean": 6068.3,
+          "mean": 6073.85,
           "p95": 10586,
-          "maximum": 27086
+          "maximum": 24086
         },
         "quasar": {
-          "mean": 3355.6822,
+          "mean": 3356.8808,
           "p95": 4329,
-          "maximum": 7882
+          "maximum": 7236
         },
         "anchor": {
-          "mean": 8528.3,
+          "mean": 8533.85,
           "p95": 13046,
-          "maximum": 29546
+          "maximum": 26546
         },
         "typesol": {
-          "mean": 3848.1886,
+          "mean": 3849.3837,
           "p95": 4821,
-          "maximum": 8374
+          "maximum": 7728
         },
         "lean": {
-          "mean": 5894.3,
+          "mean": 5899.85,
           "p95": 10412,
-          "maximum": 26912
+          "maximum": 23912
         }
       },
       "cases": 10000,
@@ -168,49 +168,49 @@
     "repay": {
       "metrics": {
         "rootbit": {
-          "mean": 3116.8294,
+          "mean": 3109.9047,
           "p95": 4086,
-          "maximum": 7011
+          "maximum": 7661
         },
         "assembly": {
-          "mean": 3122.8294,
+          "mean": 3115.9047,
           "p95": 4092,
-          "maximum": 7017
+          "maximum": 7667
         },
         "c": {
-          "mean": 3435.0736,
+          "mean": 3428.14,
           "p95": 4405,
-          "maximum": 7321
+          "maximum": 7969
         },
         "rust": {
-          "mean": 5708.6,
+          "mean": 5676.5,
           "p95": 10199,
-          "maximum": 23699
+          "maximum": 26699
         },
         "pinocchio": {
-          "mean": 6094.6,
+          "mean": 6062.5,
           "p95": 10585,
-          "maximum": 24085
+          "maximum": 27085
         },
         "quasar": {
-          "mean": 3359.5664,
+          "mean": 3352.6496,
           "p95": 4327,
-          "maximum": 7234
+          "maximum": 7880
         },
         "anchor": {
-          "mean": 8556.6,
+          "mean": 8524.5,
           "p95": 13047,
-          "maximum": 26547
+          "maximum": 29547
         },
         "typesol": {
-          "mean": 3855.0672,
+          "mean": 3848.155,
           "p95": 4822,
-          "maximum": 7729
+          "maximum": 8375
         },
         "lean": {
-          "mean": 5923.6,
+          "mean": 5891.5,
           "p95": 10414,
-          "maximum": 23914
+          "maximum": 26914
         }
       },
       "cases": 10000,
@@ -222,47 +222,47 @@
     "fill": {
       "metrics": {
         "rootbit": {
-          "mean": 3120.5598,
+          "mean": 3120.0551,
           "p95": 4089,
           "maximum": 7339
         },
         "assembly": {
-          "mean": 3125.5598,
+          "mean": 3125.0551,
           "p95": 4094,
           "maximum": 7344
         },
         "c": {
-          "mean": 3443.8188,
+          "mean": 3443.3004,
           "p95": 4413,
           "maximum": 7653
         },
         "rust": {
-          "mean": 5714.05,
+          "mean": 5711.65,
           "p95": 10201,
           "maximum": 25201
         },
         "pinocchio": {
-          "mean": 6099.05,
+          "mean": 6096.65,
           "p95": 10586,
           "maximum": 25586
         },
         "quasar": {
-          "mean": 3364.3132,
+          "mean": 3363.7917,
           "p95": 4331,
           "maximum": 7561
         },
         "anchor": {
-          "mean": 8560.05,
+          "mean": 8557.65,
           "p95": 13047,
           "maximum": 28047
         },
         "typesol": {
-          "mean": 3858.8101,
+          "mean": 3858.2933,
           "p95": 4825,
           "maximum": 8055
         },
         "lean": {
-          "mean": 5926.05,
+          "mean": 5923.65,
           "p95": 10413,
           "maximum": 25413
         }
@@ -276,9 +276,9 @@
     "liquidate": {
       "metrics": {
         "rootbit": {
-          "mean": 3127.5908,
+          "mean": 3117.9737,
           "p95": 4096,
-          "maximum": 6696
+          "maximum": 7021
         }
       },
       "cases": 10000

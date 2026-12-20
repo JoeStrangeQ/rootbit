@@ -307,3 +307,78 @@ def inline_returns(c):
     c.labels = {k: positions[i] for k, i in c.labels.items()}
     c.sections = [(name, positions[i]) for name, i in c.sections]
     c.repeat_bounds = {positions[i]: n for i, n in c.repeat_bounds.items()}
+
+
+def peel_dispatch(p):
+    """Peel a straight-line leaf of a range-checked input switch.
+
+    Only constant account initializers may precede the switch. Remove an
+    initializer on the peeled path only if the leaf unconditionally replaces
+    that exact field and all RHS values depend solely on immutable inputs.
+    """
+    rows = p.body
+    def match(i, head, op):
+        _, w = rows[i]
+        if len(w) != 2 or w[0] != head:
+            return None
+        e = w[1]
+        if (isinstance(e, ast.Compare) and len(e.ops) == 1 and isinstance(e.ops[0], op)
+            and isinstance(e.left, ast.Name) and e.left.id in p.inputs
+            and isinstance(e.comparators[0], ast.Constant) and type(e.comparators[0].value) is int):
+            return e.left.id, e.comparators[0].value
+
+    def store(w):
+        return len(w)==5 and w[1]=='.' and w[3]=='=' and w[0] in p.accounts
+
+    if len(rows)<12 or rows[-1][1]!=['accept']:
+        return rows
+    lo, hi = match(0,'require',ast.GtE), match(1,'require',ast.LtE)
+    if not lo or not hi or lo[0]!=hi[0]:
+        return rows
+    start=2
+    while store(rows[start][1]) and isinstance(rows[start][1][-1],ast.Constant):
+        start+=1
+    i=start
+    seen=set()
+    floor=lo[1]
+    while (tag:=match(i,"if",(ast.Eq,ast.LtE))) and tag[0]==lo[0] and tag[1] not in seen:
+        if tag[1]>hi[1]:
+            return rows
+        depth=1
+        j=i+1
+        while j<len(rows):
+            head=rows[j][1][0]
+            if depth==1 and head=='else':
+                break
+            depth+=(head=='if')-(head=='end')
+            if not depth:
+                return rows
+            j+=1
+        if j>=len(rows)-1:
+            return rows
+        leaf=rows[i+1:j]
+        if (len(seen)>=3 and match(i,"if",ast.Eq) and floor<=tag[1]<=hi[1] and 1<=len(leaf)<=4
+            and all(store(w) and all(isinstance(t,(ast.Name,ast.Load,ast.BinOp,ast.operator,ast.Constant))
+                    and (not isinstance(t,ast.Name) or t.id in p.inputs) for t in ast.walk(w[-1]))
+                    for _,w in leaf)):
+            # Ensure this is a terminal chain with no common suffix.
+            level=0
+            for k in range(i,len(rows)-1):
+                h=rows[k][1][0]
+                level+=(h=='if')-(h=='end')
+                if not level:
+                    break
+            if k!=len(rows)-2-len(seen) or level or any(w!=['end'] for _,w in rows[k+1:-1]):
+                return rows
+            replaced={tuple(w[:3]) for _,w in leaf}
+            init=[r for r in rows[2:start] if tuple(r[1][:3]) not in replaced]
+            # Every earlier arm implies the upper bound. Check it on
+            # fallthrough before executing any later arm. The only effects
+            # before rejection are constant writes rolled back by the VM.
+            rest=rows[:1]+rows[2:i]+rows[1:2]+rows[j+1:k]+rows[k+1:-1]
+            return [rows[i]]+init+leaf+[rows[j]]+rest+[rows[k],rows[-1]]
+        if match(i,"if",ast.LtE):
+            floor=max(floor, tag[1]+1)
+        seen.add(tag[1])
+        i=j+1
+    return rows

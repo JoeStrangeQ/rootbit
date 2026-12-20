@@ -34,7 +34,7 @@ def paired(rows):
 
 
 def read(folder, signed, short=False, holdout=False):
-    impl = PORTS if signed else PORTS+['rattle']
+    impl = PORTS if signed else PORTS+['rattle']+([] if short or holdout else ['sated'])
     actions = 'swap stake repay fill liquidate'.split() if signed else list(map(str,range(1,15)))
     if holdout:
         actions = ['8']

@@ -1,4 +1,6 @@
-# Rootbit 2.4 verification
+# Rootbit 2.5 verification
+
+[Range and portfolio proofs](../tests/test_v25.py) use independent IR and compact sBPF semantics for the fixed single-account layout. They check equal acceptance and equal state on success. This excludes source lowering and failure status identity. The finance proof now uses proven input bounds to discharge multiplication overflow checks when the product of the two upper bounds fits u64.
 
 The IR verifier models bitwise AND, OR and XOR on the low 64 bits of each operand. The result is an unsigned integer. The single-account instruction checker supports those operators too.
 

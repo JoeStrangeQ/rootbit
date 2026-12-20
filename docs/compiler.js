@@ -45,6 +45,6 @@ def build(source,fixture,compact):
       postMessage({id:data.id,result});
     }catch(e){postMessage({id:data.id,error:String(e)})}
   };
-  postMessage({ready:true,portfolio:{source:py.FS.readFile('portfolio.root',{encoding:'utf8'}),fixture:py.FS.readFile('portfolio.json',{encoding:'utf8'})},source:py.FS.readFile('finance.root',{encoding:'utf8'}),fixture:py.FS.readFile('case.json',{encoding:'utf8'})});
+  postMessage({ready:true,fees:{source:py.FS.readFile('fees.root',{encoding:'utf8'}),fixture:py.FS.readFile('fees.json',{encoding:'utf8'})},portfolio:{source:py.FS.readFile('portfolio.root',{encoding:'utf8'}),fixture:py.FS.readFile('portfolio.json',{encoding:'utf8'})},source:py.FS.readFile('finance.root',{encoding:'utf8'}),fixture:py.FS.readFile('case.json',{encoding:'utf8'})});
 }
 boot().catch(e=>postMessage({error:String(e)}));

@@ -39,7 +39,7 @@ for op in ([8] if holdout else range(1,15)):
     seen=set()
     for batch in range(10 if extended else 1):
         if extended:
-            rng.seed((240000 if holdout else 230000 if sys.argv[2:] else 270000) + 100*op + batch)
+            rng.seed((240000 if holdout else 230000 if sys.argv[2:] else 290000) + 100*op + batch)
         while len(seen)<1000*(batch+1):
             args=wide(op) if len(seen)%2 else candidate(op,rng)
             out=oracle(args)

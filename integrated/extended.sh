@@ -12,7 +12,7 @@ for name in assembly c rust pinocchio quasar anchor typesol lean; do
 done
 PYTHONPATH=integrated python3 -c 'from stress import generate
 print("action,seed,amount,x,y,v")
-for row in generate(240005,10000):print(*row,sep=",")' > "$dir/cases.csv"
+for row in generate(250005,10000):print(*row,sep=",")' > "$dir/cases.csv"
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$dir/target}"
 cargo +stable build --release --offline --locked --manifest-path defi/harness/Cargo.toml --example integrated
 exe=$(realpath "$CARGO_TARGET_DIR/release/examples/integrated")
