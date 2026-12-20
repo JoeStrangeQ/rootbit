@@ -1,4 +1,4 @@
-# Rootbit 1.7 language guide
+# Rootbit 1.8 language guide
 
 See [verification](verified/README.md) for invariant, ensures, old, safe and the verify command.
 Rootbit compiles trusted .root source into binary IR and direct sBPFv3 ELF. No interpreter or project runtime is deployed. See [binary architecture](BINARY.md).
@@ -38,7 +38,11 @@ accept
 
 A wide destination or explicit `let name:u128` promotes the complete expression to checked unsigned 128-bit arithmetic. Operands can be unsigned fields, locals or integer literals. Addition, subtraction, multiplication, division and remainder reject overflow, underflow and zero divisors. Write `state.small = narrow(product / supply)` for a scalar destination. Narrowing rejects a nonzero high word.
 
-The lowering targets ordinary sBPF instructions. Division and remainder use unrolled long division and can substantially increase ELF size. A standalone two-u128 division module measured 84,160 bytes. Large expressions can hit the compiler instruction limit. Wide comparisons, mutable wide locals, direct wide contract syntax and the native C++ frontend are outside this subset. The ten-way study keeps its original scalar workloads. Run the separate [wide checks](compare/README.md#wide-arithmetic-checks) for these operators.
+The lowering targets ordinary sBPF instructions. Division and remainder use a bounded sBPF loop of at most 64 iterations with short paths for smaller operands. The two-u128 division fixture measures 1,136 bytes in 1.8, down from 84,160 in 1.7. Large expressions can hit the compiler instruction limit. Wide comparisons, mutable wide locals, direct wide contract syntax and the native C++ frontend are outside this subset. The ten-way study keeps its original scalar workloads. Run the separate [wide checks](compare/README.md#wide-arithmetic-checks) for these operators.
+
+## Compact errors
+
+Use `python3 rootbit.py --compact-errors file.root -o file.so` to map built-in failure codes below 16 to 1 and allow the fixed scalar backend to share terminal code. Explicit `require ... else 99` errors remain distinct. This changes the error ABI. Keep the default if clients rely on detailed diagnostics. Pass the same flag when verifying against a compact ELF.
 
 ## Solana operations
 

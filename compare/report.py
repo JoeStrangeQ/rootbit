@@ -11,7 +11,7 @@ here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parent / "suite"))
 from workloads import GROUPS
 
-names = dict(rootbit="Rootbit 1.7", assembly="Handwritten sBPF", c="Optimized C",
+names = dict(rootbit="Rootbit 1.8", assembly="Handwritten sBPF", c="Optimized C",
              rust="Optimized Rust", lean="Lean-SVM", pinocchio="Pinocchio",
              anchor="Anchor", typesol="TypeSOL", quasar="Quasar", rattle="Rattle")
 decisions = ["Wallet allowance", "Receipt claim", "Input-fee swap", "Output-fee swap",
@@ -19,12 +19,15 @@ decisions = ["Wallet allowance", "Receipt claim", "Input-fee swap", "Output-fee 
              "Vesting", "Vault coverage"]
 micro = [(g, op) for g, ops in GROUPS.items() for op, _ in ops]
 kernels = [("kernels",str(i)) for i in range(1,11)]
+wide = [("full", str(i)) for i in range(1,11)]
 pairs = ["rootbit","rattle"]
-entries = {(g,op,k):{} for g,op in micro+kernels
-           for k in (pairs if g=="kernels" else [*names,"matched"])}
+entries = {(g,op,k):{} for g,op in micro+kernels+wide
+           for k in (pairs if g in ("kernels","full") else [*names,"matched","detailed"])}
 sizes = {}
 with gzip.open(here/"results.csv.gz","rt") as f:
-    for k,g,op,case,cu,size in list(csv.reader(f))[1:]:
+    reader = csv.reader(f)
+    next(reader)
+    for k,g,op,case,cu,size in reader:
         v = entries[g,op,k]
         if int(case) in v or int(cu)<=0 or int(size)<=0 or sizes.setdefault((g,k),int(size))!=int(size):
             raise ValueError((g,op,k,case))
@@ -49,17 +52,20 @@ def section(ops, impls, labels):
 
 data = dict(names=names, micro=section(micro,names,[o for g,o in micro]),
             signed=section(micro,["matched","rattle"],[o for g,o in micro]),
-            decisions=section(kernels,pairs,decisions))
+            decisions=section(kernels,pairs,decisions), full=section(wide,pairs,decisions))
+data["detailed"] = section(micro,["detailed",*list(names)[1:]],[o for g,o in micro])
+for t in data["detailed"].values():
+    t["rootbit"]=t.pop("detailed")
 (here.parent/"docs"/"comparison.js").write_text("const study="+json.dumps(data,separators=(',',':'))+";\n")
-lines = ["# Rootbit 1.7 · LiteSVM results","","[Method, domains and caveats](README.md) · [Raw measurements](results.csv.gz)",
+lines = ["# Rootbit 1.8 · LiteSVM results","","[Method, domains and caveats](README.md) · [Raw measurements](results.csv.gz)",
          "", "1,000 paired successes per operation. Lower is better. ELF bytes are averaged over modules.",""]
-for key,title in [('micro','32 operations, native layouts'),('signed','32 operations, signed state and u64 tag'),('decisions','10 bounded decisions, common layout')]:
+for key,title in [('micro','32 operations, compact errors'),('detailed','32 operations, default error codes'),('signed','32 operations, signed state and u64 tag'),('decisions','10 bounded decisions, common layout'),('full','10 expanded financial calculations')]:
     table = data[key]
     rows = table["All operations"]
     lines += ["## "+title,"","| Implementation | Mean CU | Median | P95 | Max | ELF bytes |",
               "|---|---:|---:|---:|---:|---:|"]
     for k,r in sorted(rows.items(),key=lambda x:x[1]["mean"]):
-        name = names.get(k,"Rootbit 1.7 (signed)")
+        name = names.get(k,"Rootbit 1.8 (signed)")
         lines.append(f'| {name} | {r["mean"]:.3f} | {r["median"]} | {r["p95"]} | {r["maximum"]} | {r["bytes"]:,} |')
     rb = "matched" if key=="signed" else "rootbit"
     wins = sum(t[rb]["mean"]<t["rattle"]["mean"] for o,t in table.items() if o!="All operations")
@@ -67,7 +73,7 @@ for key,title in [('micro','32 operations, native layouts'),('signed','32 operat
               "| Operation | Rootbit mean CU | Rattle mean CU |","|---|---:|---:|"]
     for o,t in table.items():
         lines.append(f'| {o} | {t[rb]["mean"]:.3f} | {t["rattle"]["mean"]:.3f} |')
-    if key=="micro":
+    if key in ("micro","detailed"):
         deltas=[t["assembly"]["mean"]-t["rootbit"]["mean"] for op,t in table.items() if op!="All operations"]
         lines += ["",f'Against handwritten sBPF by mean CU, Rootbit won {sum(x>0 for x in deltas)}, tied {deltas.count(0)} and lost {sum(x<0 for x in deltas)}.',"",
                   "| Operation | Rootbit mean CU | Handwritten mean CU |","|---|---:|---:|"]

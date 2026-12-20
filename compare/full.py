@@ -1,0 +1,38 @@
+"""Uniform full-width draws mixed with upstream application distributions."""
+import random
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(sys.argv[1])/'vectors'))
+from generate import candidate, row
+from oracle import oracle, U64, U24, MIN_RAISE, HARD_MAX, FEE_MIN, FEE_MAX
+
+rng=random.Random(180010)
+pick=rng.randint
+def wide(op):
+    n=lambda: rng.getrandbits(64)
+    if op==1:return row(op,pick(MIN_RAISE,U64),n(),pick(1,10000),n(),n())
+    if op==2:
+        raised=pick(1,U64)
+        return row(op,pick(0,raised),raised,pick(0,raised),n())
+    if op in (3,4):
+        return row(op,n(),n(),n(),n(),n(),pick(FEE_MIN,FEE_MAX),pick(0,10000))
+    if op==5:return row(op,n(),n(),n(),n(),n(),n())
+    if op==6:return row(op,n(),n(),n(),n(),n(),n())
+    if op==7:return row(op,pick(MIN_RAISE,U64),pick(MIN_RAISE,HARD_MAX))
+    if op==8:
+        mode=pick(0,2)
+        cliff=pick(FEE_MIN,FEE_MAX)
+        periods=pick(0,65535)
+        reduction=pick(0,cliff//max(1,periods) if mode==1 else 10000)
+        return row(op,mode,cliff,periods,n(),reduction,n(),n(),pick(0,U24),pick(0,U24))
+    if op==9:return row(op,n(),n(),n(),n(),n(),n())
+    return row(op,*(n() for _ in range(8)))
+
+for op in range(1,11):
+    seen=set()
+    while len(seen)<1000:
+        args=wide(op) if len(seen)%2 else candidate(op,rng)
+        out=oracle(args)
+        if out[0] and args not in seen:
+            print(len(seen),*args,*out,sep=',')
+            seen.add(args)

@@ -1,4 +1,8 @@
 # Release history
+## 1.8.0
+
+Added opt-in compact errors, shared scalar return paths, last-use register reuse and bounded u128 division. The [comparison](compare/README.md) includes both compiler settings and new wide financial inputs.
+
 ## 1.7.0
 
 Added [checked u128 arithmetic](LANGUAGE.md#checked-wide-integers-17) to the Python compiler and [branch translation validation](verified/README.md#branch-translation-validation) for fixed scalar accounts. Inlining terminal returns lowered mean CU in the [ten-way comparison](compare/REPORT.md) while increasing mean ELF size.

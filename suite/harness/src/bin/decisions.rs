@@ -10,12 +10,19 @@ fn main() {
     let pid = Address::from([42; 32]);
     let payer = Keypair::new();
     let key = Address::new_unique();
-    let vectors = std::fs::read_to_string("decisions.csv").unwrap();
+    let full = std::env::args().nth(1).as_deref() == Some("--full");
+    let group = if full { "full" } else { "kernels" };
+    let vectors = std::fs::read_to_string(if full { "full.csv" } else { "decisions.csv" }).unwrap();
     println!("impl,group,operation,case,cu,bytes");
     for imp in ["rootbit", "rattle"] {
         let mut vm = LiteSVM::new().with_sigverify(false);
         vm.airdrop(&payer.pubkey(), 1000000000).unwrap();
-        let bytes = std::fs::read(format!("bin/{imp}/kernels.so")).unwrap();
+        let file = if full && imp == "rootbit" {
+            "full"
+        } else {
+            "kernels"
+        };
+        let bytes = std::fs::read(format!("bin/{imp}/{file}.so")).unwrap();
         vm.add_program(pid, &bytes).unwrap();
         for line in vectors.lines() {
             let n: Vec<u64> = line.split(',').map(|s| s.parse().unwrap()).collect();
@@ -45,7 +52,7 @@ fn main() {
             let expected: Vec<_> = n[11..].iter().flat_map(|a| a.to_le_bytes()).collect();
             assert_eq!(state.data(), expected, "{imp} {line}");
             println!(
-                "{imp},kernels,{},{},{},{}",
+                "{imp},{group},{},{},{},{}",
                 n[1],
                 n[0],
                 r.meta.compute_units_consumed,

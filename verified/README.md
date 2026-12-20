@@ -1,10 +1,12 @@
-# Rootbit 1.7 verification
+# Rootbit 1.8 verification
 
 The IR verifier models bitwise AND, OR and XOR on the low 64 bits of each operand. The result is an unsigned integer. The single-account instruction checker supports those operators too.
 
 ## Branch translation validation
 
 For fixed single-account scalar programs with a proof or contract, `verify --equivalence` compares the IR against linked sBPF before and after late optimization. The [branch checker](../rb/branches.py) independently explores forward paths, models 64-bit registers and checked source arithmetic, and asks Z3 whether acceptance differs or a successful scalar store disagrees. It assumes a valid loader buffer with the declared size, ownership and account permissions. Error codes, malformed ABI inputs, CPI, PDAs, multi-account branches, and source-to-IR lowering are outside this proof. Unsupported operations, path limits or solver timeouts give no proof.
+
+In 1.8 the validator checks acceptance and per-path output agreement separately. It narrows bit vectors only when every candidate success path on both sides contains the same upper bound, and checks the unsigned residual identity using an integer lemma. Proofs exclude the new wide division loop. Its generated code is tested against Rust in LiteSVM.
 
 Run [the benchmark proof script](../compare/prove.sh) against the replay directory. It also checks ELF identity. The separate settlement checker below retains its straight-line restrictions.
 

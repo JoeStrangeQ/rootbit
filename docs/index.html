@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rootbit 1.7 · Solana compute benchmarks</title>
+<title>Rootbit 1.8 · Solana compute benchmarks</title>
 <meta name="description" content="Compare ten Solana implementations on 32 workloads and explore paired Rattle and Rootbit results.">
 <style>
 *{box-sizing:border-box}
@@ -57,15 +57,17 @@ button{font-size:13px;padding:9px 8px}.tabs{gap:5px}.filters{gap:10px}.intro{pad
 </style>
 </head>
 <body><main>
-<header><div class="brand"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M2 2h20v6H8v22H2zm22 6h6v10h-6zm-13 9h13v6H11zm10 6h6v7h-6z"/></svg>Rootbit <small>v1.7</small></div><a href="https://github.com/SrMessiSOL/rootbit">View on GitHub ↗</a></header>
+<header><div class="brand"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M2 2h20v6H8v22H2zm22 6h6v10h-6zm-13 9h13v6H11zm10 6h6v7h-6z"/></svg>Rootbit <small>v1.8</small></div><a href="https://github.com/SrMessiSOL/rootbit">View on GitHub ↗</a></header>
 <div class="intro"><span class="tag">SOLANA / LITESVM · 1,000 CASES PER OPERATION</span>
 <h1>Compute benchmarks</h1>
-<p>Rootbit averaged 46.33 CU across 32 operations. Handwritten sBPF averaged 46.74 CU and had a lower P95 (49 vs. 52 CU). Compare Rootbit and Rattle with matching signer requirements or test ten financial calculations.</p></div>
+<p>Ten implementations, 32 operations. With compact errors, Rootbit averaged 45.49 CU and 599 bytes per ELF. Handwritten sBPF averaged 46.74 CU and 603 bytes. Switch to default errors to see the cost of preserving diagnostics.</p></div>
 <section class="panel" aria-label="Benchmark results">
 <div class="tabs" aria-label="Study" role="group">
-<button data-id="micro">10 implementations</button>
+<button data-id="micro">Compact errors</button>
+<button data-id="detailed">Default errors</button>
 <button data-id="signed">Matched accounts</button>
-<button data-id="decisions">Financial calculations</button>
+<button data-id="decisions">Bounded finance</button>
+<button data-id="full">Wide finance</button>
 </div>
 <div class="filters" style="margin-top:20px">
 <label>Operation <select id="operation"></select></label>
@@ -86,7 +88,9 @@ button{font-size:13px;padding:9px 8px}.tabs{gap:5px}.filters{gap:10px}.intro{pad
 <script>
 const get=id=>document.getElementById(id);
 const notes={
- micro:'Native layouts. Rootbit won 20 operations by mean CU, tied four and lost eight to handwritten sBPF. Rattle requires a signed state account and a 64-bit tag. Select Matched accounts to apply both requirements to Rootbit.',
+ micro:'Rootbit uses --compact-errors to share internal failure codes and return sequences. Against handwritten sBPF it won 29 operations by mean CU and tied three. Rattle requires signed state and a wider tag.',
+ detailed:'Default Rootbit settings preserve error codes. The nine other implementations use exactly the same binaries and observations as in the compact view.',
+ full:'Expanded domain. Each calculation has 500 upstream draws and 500 wider draws, filtered to accepted cases. Includes exponential schedules and u128 intermediate products. The Rattle ELF also contains four extra operations. No CPIs.',
  signed:'Both programs require the state account to sign and receive five 64-bit words. The wrappers perform different layout checks.',
  decisions:'Bounded inputs, identical 80-byte instructions and 48-byte results. This Rootbit benchmark retains checked u64 arithmetic and supports a narrower domain. Rattle includes wider arithmetic, exponential schedules and four additional operations in its ELF. No transfers or CPIs.'
 };
@@ -95,8 +99,8 @@ function render(){
  const m=get('metric').value, data=study[active][get('operation').value];
  const rows=Object.entries(data).sort((a,b)=>a[1][m]-b[1][m]);
  const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
- const peer=active==='micro'?get('baseline').value:'rattle';
- get('baselineLabel').hidden=active!=='micro';
+ const peer=['micro','detailed'].includes(active)?get('baseline').value:'rattle';
+ get('baselineLabel').hidden=!['micro','detailed'].includes(active);
  get('peer').textContent=study.names[peer];
  get('versus').textContent='vs. '+study.names[peer];
  const a=(data.rootbit||data.matched)[m], b=data[peer][m];
@@ -110,7 +114,7 @@ function render(){
    const el=document.createElement('div');
    el.className='row '+(id==='matched'?'rootbit':id);
    el.innerHTML='<span></span><div class="track"><div class="bar"></div></div><b></b>';
-   el.firstChild.textContent=study.names[id]||'Rootbit 1.7';
+   el.firstChild.textContent=study.names[id]||'Rootbit 1.8';
    el.querySelector('.bar').style.width=100*row[m]/rows.at(-1)[1][m]+'%';
    el.lastChild.textContent=fmt(row[m]);get('bars').append(el);
  }

@@ -10,8 +10,8 @@ for impl in rootbit matched; do
     if [ "$impl" = matched ]; then
       sed -i 's/tag:u8/tag:u64/;s/account cell mut/account cell signer mut/' "$src"
     fi
-    python3 rootbit.py verify "$src" --equivalence --against "$D/bin/$impl/$g.so" -o "$src.json"
-    python3 rootbit.py "$src" -o "$src.so"
+    python3 rootbit.py verify --compact-errors "$src" --equivalence --against "$D/bin/$impl/$g.so" -o "$src.json"
+    python3 rootbit.py --compact-errors "$src" -o "$src.so"
     cmp "$src.so" "$D/bin/$impl/$g.so"
   done
 done

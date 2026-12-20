@@ -1,0 +1,229 @@
+program decisions
+input op:u64 a:u64 b:u64 c:u64 d:u64 e:u64 f:u64 g:u64 h:u64 i:u64
+account out mut owned status:u64 p:u64 q:u64 r:u64 s:u64 t:u64
+require op >= 1
+require op <= 10
+out.status = 1
+out.p = 0
+out.q = 0
+out.r = 0
+out.s = 0
+out.t = 0
+if op == 1
+require a >= 10000000
+require c >= 1
+require c <= 10000
+var soft = a
+if b > a
+soft = b
+end
+let totalWide:u128 = soft*c
+let limit = narrow(totalWide/10000)
+out.p = limit
+var left = 0
+if d < limit
+left = limit-d
+end
+out.q = left
+if e <= left
+out.r = 1
+end
+else
+if op == 2
+require b > 0
+require a <= b
+require c <= b
+out.p = narrow(a*d/b)
+out.q = narrow(a*(b-c)/b)
+else
+if op <= 4
+require f >= 500000
+require f <= 890000000
+require g <= 10000
+let x = a+c
+let y = b+d
+require x > 0
+require y > 0
+var rate = f/2
+if rate > 2500000
+rate = 2500000
+end
+if f > 10000000
+rate = rate+(f-10000000)/10
+end
+var amount = e
+if op == 4
+require x+e > 0
+amount = narrow(y*e/(x+e))
+require amount < b
+end
+let fee = narrow((amount*f+999999999)/1000000000)
+let share = narrow((amount*rate+999999999)/1000000000)
+require fee < amount
+let net = amount-fee
+let reinvest = narrow((fee-share)*g/10000)
+out.s = fee-share-reinvest
+out.t = share
+if op == 3
+require x+net > 0
+let gross = narrow(y*net/(x+net))
+require gross > 0
+require gross < b
+out.p = gross
+out.q = a+net+reinvest
+out.r = b-gross
+else
+out.p = net
+out.q = a+e
+out.r = b-amount+reinvest
+end
+else
+if op == 5
+require e > 0
+if c == 0
+require d > 0
+end
+var minted = 18446744073709551615
+if c > 0
+minted = narrow(a*e/c)
+end
+if d > 0
+let other = narrow(b*e/d)
+if other < minted
+minted = other
+end
+end
+require minted > 0
+require minted >= f
+let ca = narrow((minted*c+e-1)/e)
+let cb = narrow((minted*d+e-1)/e)
+require ca <= a
+require cb <= b
+out.p = minted
+out.q = ca
+out.r = cb
+else
+if op == 6
+require a > 0
+require a <= d
+let aa = narrow(a*b/d)
+let bb = narrow(a*c/d)
+require aa >= e
+require bb >= f
+out.p = aa
+out.q = bb
+else
+if op == 7
+require a >= 10000000
+require b >= 10000000
+require b <= 91492610144
+var budget = a
+if b < a
+budget = b
+end
+let cash = budget-budget/20
+var base = cash*10000/10225
+for j in 0..2
+if base+(base*195+9999)/10000+(base*30+9999)/10000 > cash
+base = base-1
+end
+done
+let den = 30000000000+base
+var bought = narrow((base*1073000000000000-1)/den)
+if bought > 793100000000000
+bought = 793100000000000
+end
+let actual = narrow(30000000000*bought/(1073000000000000-bought)+1)
+let spent = actual+(actual*195+9999)/10000+(actual*30+9999)/10000
+require spent <= cash
+require cash-spent <= 2
+var used = spent+spent/19
+if used > budget
+used = budget
+end
+require used-used/20 == spent
+out.p = bought
+out.q = used
+out.r = used/20
+out.s = spent
+out.t = a-used
+else
+if op == 8
+require a <= 2
+require b >= 500000
+require b <= 890000000
+require c <= 65535
+require h <= 16777215
+require i <= 16777215
+var price = b
+if a == 1
+require c*e <= b
+end
+if a == 2
+require e <= 10000
+end
+if a > 0
+if d > 0
+var k = c
+if g >= f
+if (g-f)/d < c
+k = (g-f)/d
+end
+end
+if a == 1
+price = b-k*e
+else
+var factor = 1000000000000000000
+var power = (10000-e)*100000000000000
+for bit in 0..16
+if k > 0
+if k%2 == 1
+factor = narrow(factor*power/1000000000000000000)
+end
+power = narrow(power*power/1000000000000000000)
+k = k/2
+end
+done
+price = narrow(b*factor/1000000000000000000)
+end
+end
+end
+let variable = narrow((h*h*i+99999999999)/100000000000)
+var total = price+variable
+if total > 890000000
+total = 890000000
+end
+var protocol = total/2
+if protocol > 2500000
+protocol = 2500000
+end
+if total > 10000000
+protocol = protocol+(total-10000000)/10
+end
+out.p = price
+out.q = variable
+out.r = total
+out.s = protocol
+else
+if op == 9
+if f >= a
+var periods = e
+if b > 0
+if (f-a)/b < e
+periods = (f-a)/b
+end
+end
+out.p = c+periods*d
+end
+else
+out.p = a-b-c-d
+out.q = e-f-g-h
+end
+end
+end
+end
+end
+end
+end
+end
+accept

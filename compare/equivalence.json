@@ -1,9 +1,9 @@
 {
   "matched-allocation": {
     "after": {
-      "elf_sha256": "e80f9e2a8e7c41afcc27eee55cb2a33a5c4dc23cee0a7877fe6d599b5e3f07e1",
+      "elf_sha256": "a038d70a9a29ba847bf638af5ec9818d64167ed9aa51b717b5bdc314504f9191",
       "ir_paths": 5,
-      "machine_paths": 25,
+      "machine_paths": 24,
       "solver_queries": 1,
       "status": "proved"
     },
@@ -18,7 +18,7 @@
   },
   "matched-arithmetic": {
     "after": {
-      "elf_sha256": "003fa898a5ca5013e1c175fd3d5cf2d23ce22e3587b5b314f33653a7fb055996",
+      "elf_sha256": "937f1fd2080a2a46ae8ca9a046ae4d80511d12fe1482371916558674cd89bbe1",
       "ir_paths": 4,
       "machine_paths": 23,
       "solver_queries": 1,
@@ -35,7 +35,7 @@
   },
   "matched-flags": {
     "after": {
-      "elf_sha256": "6e73b17e12048c6f8aa0728b9c99b2bd312cf27fd0473e95542aea62633623ea",
+      "elf_sha256": "f83a503b1e63508aced1b94d75c763967f726b100c68283992ed4a80bb8b2d02",
       "ir_paths": 4,
       "machine_paths": 23,
       "solver_queries": 1,
@@ -45,16 +45,16 @@
       "elf_sha256": "ff95f262e36d5ec6b40526b3a693e2e89d4d99bf52dc6a349bb97cd9d1212ee1",
       "ir_paths": 4,
       "machine_paths": 23,
-      "solver_queries": 1,
+      "solver_queries": 2,
       "status": "proved"
     },
     "solver": "4.13.4"
   },
   "matched-ledger": {
     "after": {
-      "elf_sha256": "2807ace1cd279d1bc8b45833e5018a2b48d1a44c1da4d135a2091d323c8f3497",
+      "elf_sha256": "01faa6f97eefc999721cf1e4f7bcc2a0e7c3d376fa28d27709ae1473585bf0db",
       "ir_paths": 5,
-      "machine_paths": 25,
+      "machine_paths": 24,
       "solver_queries": 1,
       "status": "proved"
     },
@@ -69,9 +69,9 @@
   },
   "matched-order": {
     "after": {
-      "elf_sha256": "811eb44028543ddccaeebce6ca742e9503b1c3c35b009dd929d30b961e931469",
+      "elf_sha256": "38d6eef8a5ee75b69173b0598074681e3232358d3b3657d905b28d49a8c3b268",
       "ir_paths": 8,
-      "machine_paths": 29,
+      "machine_paths": 27,
       "solver_queries": 1,
       "status": "proved"
     },
@@ -86,7 +86,7 @@
   },
   "matched-pricing": {
     "after": {
-      "elf_sha256": "aafeb422c834ea92ed9b200ae99c7d44ad58ca87ddcbd96623cb6c0cb040a675",
+      "elf_sha256": "5e9e5f43cf7ebb7622af0a0000e868c30ddb7560308e7bc5edd29660769685ed",
       "ir_paths": 4,
       "machine_paths": 23,
       "solver_queries": 1,
@@ -103,24 +103,24 @@
   },
   "matched-risk": {
     "after": {
-      "elf_sha256": "b8fe019582e1c85c0cac1d7422128d16a12c5e36defb5cc1d3e08464c32d27ba",
+      "elf_sha256": "3b6bd9af907ce8d7ad528896577f997165f994452875635b1b37fd2f6daef639",
       "ir_paths": 6,
-      "machine_paths": 26,
-      "solver_queries": 1,
+      "machine_paths": 25,
+      "solver_queries": 3,
       "status": "proved"
     },
     "before": {
       "elf_sha256": "33756f434890011189d47a2dc81d7ec6f281f57cac1fef86e873d2ba73fec1ac",
       "ir_paths": 6,
       "machine_paths": 26,
-      "solver_queries": 1,
+      "solver_queries": 3,
       "status": "proved"
     },
     "solver": "4.13.4"
   },
   "matched-statistics": {
     "after": {
-      "elf_sha256": "a0f4a7e4b3fca6b1e9515f26fcd2fa6cc749c0ba7a4969095a6363f2e4038197",
+      "elf_sha256": "2054d6607a818d08bfe695a31cd2ad3779cb4c6e4cd8e43d2b5c60932f8933fa",
       "ir_paths": 4,
       "machine_paths": 23,
       "solver_queries": 1,
@@ -137,9 +137,9 @@
   },
   "rootbit-allocation": {
     "after": {
-      "elf_sha256": "019a55d6b241603951a0589a4e5ffbd5df17ebd88f59a439e4743f149faffff1",
+      "elf_sha256": "20c7704e57c3afac2121d30d36ac154ab9b765a9a9dd4242bab7f303e0eae330",
       "ir_paths": 5,
-      "machine_paths": 24,
+      "machine_paths": 23,
       "solver_queries": 1,
       "status": "proved"
     },
@@ -154,7 +154,7 @@
   },
   "rootbit-arithmetic": {
     "after": {
-      "elf_sha256": "d4ad78fa0d8a74966aecbf891cade90c3fcf2de2dd8dd199f9544821fc63d314",
+      "elf_sha256": "710ecd418a5cfb1c9b8deb4ca078c9c4de4c3caebe825938898dbc880ba88af1",
       "ir_paths": 4,
       "machine_paths": 22,
       "solver_queries": 1,
@@ -171,7 +171,7 @@
   },
   "rootbit-flags": {
     "after": {
-      "elf_sha256": "367c54246384cf727bdc3e298e4085cd319c8b18b892ee47eaf67db8344fa6dc",
+      "elf_sha256": "93ae5c581fc31867dc116a15d5961182cc8c159468ea5b0789a7591585fdcd26",
       "ir_paths": 4,
       "machine_paths": 22,
       "solver_queries": 1,
@@ -188,9 +188,9 @@
   },
   "rootbit-ledger": {
     "after": {
-      "elf_sha256": "46028bb9fb977c1298339b33037fc2fba8ef4fd06c857fb86536dde1ccbdc45f",
+      "elf_sha256": "802d8ac7aef7897deb04f0309818b80d239288256194c932ab26caa6158221d8",
       "ir_paths": 5,
-      "machine_paths": 24,
+      "machine_paths": 23,
       "solver_queries": 1,
       "status": "proved"
     },
@@ -205,9 +205,9 @@
   },
   "rootbit-order": {
     "after": {
-      "elf_sha256": "0cc99c750e2c5a4a899c727b28bf00c6f8825ad8064e3febf9157ebcdc0e5b5e",
+      "elf_sha256": "4c88cd4e812f0a57ce26158ebf9c7521bd28a615fb6cad837695bdba588ad1f9",
       "ir_paths": 8,
-      "machine_paths": 28,
+      "machine_paths": 26,
       "solver_queries": 1,
       "status": "proved"
     },
@@ -222,7 +222,7 @@
   },
   "rootbit-pricing": {
     "after": {
-      "elf_sha256": "e1a62f8b710737ecda80ac54656b7a90b24fcd1d427015e7e0e1d7bce670092c",
+      "elf_sha256": "0d3e75b504010ddb56239e10eaab9eb74482c5fa88cce2f3b307e586de02bb05",
       "ir_paths": 4,
       "machine_paths": 22,
       "solver_queries": 1,
@@ -239,24 +239,24 @@
   },
   "rootbit-risk": {
     "after": {
-      "elf_sha256": "aa089cf13c986a42c5c92f99f3a318ba2d264c8d129c97c96f8ecb31913d0c2d",
+      "elf_sha256": "2a072ca2a5dc0b7cfcce92fc546895bb851bce7468a771d04b3bcc3cf2907c8b",
       "ir_paths": 6,
-      "machine_paths": 25,
-      "solver_queries": 1,
+      "machine_paths": 24,
+      "solver_queries": 3,
       "status": "proved"
     },
     "before": {
       "elf_sha256": "62f063de432e8016493e4ff2ab7c9be3b725a22eb41206a7b33f788fdcb3909e",
       "ir_paths": 6,
       "machine_paths": 25,
-      "solver_queries": 1,
+      "solver_queries": 3,
       "status": "proved"
     },
     "solver": "4.13.4"
   },
   "rootbit-statistics": {
     "after": {
-      "elf_sha256": "04c8a720d6bc1cb89513e7b6e489ce5f1f753198efaa42e2b36ac68f9ab6e912",
+      "elf_sha256": "d95bc2c06f90c5e4dabfbd9daae69fb6f10a2a0d8dd7bafc83e4f9fd3bf006e5",
       "ir_paths": 4,
       "machine_paths": 22,
       "solver_queries": 1,

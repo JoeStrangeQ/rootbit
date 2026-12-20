@@ -61,37 +61,14 @@ def lower(source):
             return lo,hi
         check(isinstance(n.op,(ast.Div,ast.Mod)), 'unsupported wide operator')
 
-        # Long division. Subtract before doubling to keep the remainder in u64.
-        q=bind('0',True)
-        r=bind('0',True)
+        args=f'({a},{h},{b},{k})'
+        if isinstance(n.op,ast.Mod):
+            return bind('__rb17remlo'+args), ('0' if k=='0' else bind('__rb17remhi'+args))
+        lo=bind('__rb17quot'+args)
+        if k=='0':return lo,bind(f'{h}/{b}')
         high=bind('0',True)
-        bit=bind('0',True)
-        if k!='0':
-            take=bind('0',True)
-            output.extend([f'if {k} > 0',f'{r} = {h}'])
-            # A divisor >= 2^64 yields a single-word quotient. The shifted
-            # remainder never exceeds the prefix of the dividend processed.
-            for i in reversed(range(64)):
-                output.extend([f'{high} = {high}*2+{r}/{1<<63}',
-                               f'{r} = ({r}%{1<<63})*2+({a}/{1<<i})%2',
-                               f'{take} = 0',f'if {high} > {k}',f'{take} = 1',
-                               'else',f'if {high} == {k}',f'if {r} >= {b}',
-                               f'{take} = 1','end','end','end',
-                               f'{q} = {q}*2+{take}',f'if {take} == 1',
-                               f'{high} = {high}-{k}',f'if {r} < {b}',
-                               f'{high} = {high}-1',f'{r} = {M}-({b}-{r})+1',
-                               'else',f'{r} = {r}-{b}','end','end'])
-            if isinstance(n.op,ast.Div):output.append(f'{high} = 0')
-            output.append('else')
-        output.extend([f'require {b} > 0',f'{r} = {h}%{b}'])
-        for i in reversed(range(64)):
-            output.extend([f'{bit} = ({a}/{1<<i})%2',f'{q} = {q}*2',
-                           f'if {r} >= {b}-{r}',f'{r} = {r}-({b}-{r})+{bit}',
-                           f'{q} = {q}+1','else',f'{r} = {r}+{r}+{bit}',
-                           f'if {r} == {b}',f'{r} = 0',f'{q} = {q}+1','end','end'])
-        if isinstance(n.op,ast.Div):output.append(f'{high} = {h}/{b}')
-        if k!='0':output.append('end')
-        return (r if isinstance(n.op,ast.Mod) else q),high
+        output.extend([f'if {k} == 0',f'{high} = {h}/{b}','end'])
+        return lo,high
 
     budget=0
     for raw in source.splitlines():

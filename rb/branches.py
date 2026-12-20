@@ -16,11 +16,44 @@ compare = dict(zip(("==","!=",">",">=","<","<="),
 math = dict(zip(("+","-","*","/","%","&","|","^"),
                 (operator.add,operator.sub,operator.mul,z.UDiv,z.URem,
                  operator.and_,operator.or_,operator.xor)))
+def ordered(op):
+    # Canonical operand order prevents bit-blasting two equivalent dividers
+    # when register allocation swapped the inputs of a commutative operation.
+    def apply(a,b):
+        a,b=z.simplify(a),z.simplify(b)
+        return op(a,b) if a.get_id()<=b.get_id() else op(b,a)
+    return apply
+
+
+for symbol in ("+","*","&","|","^"):
+    math[symbol]=ordered(math[symbol])
+
 symbols = dict(zip((ast.Eq,ast.NotEq,ast.Gt,ast.GtE,ast.Lt,ast.LtE,
                     ast.Add,ast.Sub,ast.Mult,ast.Div,ast.Mod,ast.BitAnd,ast.BitOr,ast.BitXor),
                    [*compare,*math]))
 
-def reference(program, env, widths):
+
+def checked_remainder(n):
+    """Recognize Euclidean residuals independently of target instruction selection."""
+    if not isinstance(n.op,ast.Sub) or not isinstance(n.left,ast.Name):return False
+    product=n.right
+    if not (isinstance(product,ast.BinOp) and isinstance(product.op,ast.Mult)
+            and isinstance(product.right,ast.Name)):return False
+    quotient=product.left
+    if not (isinstance(quotient,ast.BinOp) and isinstance(quotient.op,ast.Div)
+            and isinstance(quotient.left,ast.Name) and isinstance(quotient.right,ast.Name)
+            and quotient.left.id==n.left.id and quotient.right.id==product.right.id):return False
+    # For unsigned division by nonzero b, a=q*b+r and 0<=r<b.
+    # Check that neither intermediate traps and the residual is r.
+    a,b,q,r=z.Ints('lemma_a lemma_b lemma_q lemma_r')
+    proof=z.Solver()
+    proof.add(a>=0,a<=MASK,b>0,b<=MASK,q>=0,r>=0,r<b,a==q*b+r)
+    proof.add(z.Or(q>MASK,q*b>MASK,q*b>a,a-q*b!=r))
+    check(proof.check()==z.unsat,'Euclidean residual lemma failed')
+    return True
+
+
+def reference(program, env, widths, normalize):
     """Successful IR paths. Overflow and failed requirements remove a path."""
     active = [(env.copy(), z.BoolVal(True))]
     stack = []
@@ -48,10 +81,14 @@ def reference(program, env, widths):
                     check(len(n.ops)==1,'chained comparison')
                     return compare[symbols[type(n.ops[0])]](value(n.left),value(n.comparators[0]))
                 check(isinstance(n,ast.BinOp),'unsupported scalar expression')
+                if normalize and checked_remainder(n):
+                    a,b=value(n.left),value(n.right.right)
+                    guard=z.And(guard,b!=0)
+                    return z.URem(a,b)
                 a,b = value(n.left),value(n.right)
                 op = symbols[type(n.op)]
                 result = math[op](a,b)
-                if op=='+':guard=z.And(guard,z.UGE(result,a))
+                if op=='+':guard=z.And(guard,z.BVAddNoOverflow(a,b,False))
                 if op=='-':guard=z.And(guard,z.UGE(a,b))
                 if op=='*':guard=z.And(guard,z.Extract(127,64,z.ZeroExt(64,a)*z.ZeroExt(64,b))==0)
                 if op in ('/','%'):guard=z.And(guard,b!=0)
@@ -120,6 +157,28 @@ def execute(code, memory, fields):
                 regs[d]=math[alu[base]](regs[d],rhs)
             else:raise ValueError('unsupported branch opcode '+hex(op))
 
+def common_widths(paths):
+    """Reduce bit-blasting only for upper bounds required by every success path."""
+    def caps(expr):
+        if z.is_and(expr):
+            for arg in expr.children():
+                yield from caps(arg)
+            return
+        neg=z.is_not(expr)
+        cmp=expr.arg(0) if neg else expr
+        if cmp.decl().kind() != (z.Z3_OP_UGT if neg else z.Z3_OP_ULEQ):return
+        x,y=map(z.simplify,cmp.children())
+        if z.is_const(x) and x.decl().kind()==z.Z3_OP_UNINTERPRETED and z.is_bv_value(y):
+            yield x,max(1,y.as_long().bit_length())
+    guards=[set(caps(g)) for _,g in paths if not z.is_false(z.simplify(g))]
+    if not guards:return []
+    # Outside these common bounds both programs reject. Inside them,
+    # replacing high bits by zeros is the identity. Keep the exact guards.
+    widths={}
+    for x,w in set.intersection(*guards):widths[x]=min(w,widths.get(x,x.size()))
+    return [(x,z.ZeroExt(x.size()-w,z.Extract(w-1,0,x))) for x,w in widths.items() if w<x.size()]
+
+
 def validate(p,binary):
     check(binary==elf(binary[120:]) and len(binary)%8==0,'unsupported ELF')
     code=list(struct.iter_unpack('<BBhi',binary[120:]))
@@ -142,20 +201,30 @@ def validate(p,binary):
             loc=(1,bias+off,w)
             env[key]=mem[loc]=z.ZeroExt(64-w*8,z.BitVec('data.'+key,w*8))
             if label:fields[loc]=key
-    paths=reference(p,env,widths)
+    paths=reference(p,env,widths,any(op & ~8 == ALU["%"] for op,*_ in code))
     actual=list(execute(code,mem,fields))
     accepted=z.Or(*(g for _,g in paths))
     success=z.Or(*(g for _,g in actual))
-    mismatch=[accepted!=success]
+    replacements=common_widths(paths+actual)
+    queries=0
+    def prove(formula):
+        nonlocal queries
+        if replacements:formula=z.substitute(formula,*replacements)
+        formula=z.simplify(formula,sort_sums=True,som=True)
+        if z.is_false(formula):return
+        solver=z.SolverFor("QF_BV")
+        solver.set(timeout=30000)
+        solver.add(formula)
+        queries+=1
+        result=solver.check()
+        check(result==z.unsat,'branch equivalence '+('counterexample' if result==z.sat else 'inconclusive'))
+    prove(accepted!=success)
+    # Solve path pairs separately. Unrelated arms often have incompatible
+    # guards and expensive division expressions which need never be compared.
     for state,guard in actual:
         if z.is_false(z.simplify(guard)):continue
         for values,cond in paths:
             diff=z.Or(*(state[loc]!=values[key] for loc,key in fields.items()))
-            mismatch.append(z.And(guard,cond,diff))
-    solver=z.Solver()
-    solver.set(timeout=30000)
-    solver.add(z.simplify(z.Or(*mismatch)))
-    result=solver.check()
-    check(result==z.unsat,'branch equivalence '+('counterexample' if result==z.sat else 'inconclusive'))
+            prove(z.And(guard,cond,diff))
     return dict(status='proved',ir_paths=len(paths),machine_paths=len(actual),
-                solver_queries=1,elf_sha256=hashlib.sha256(binary).hexdigest())
+                solver_queries=queries,elf_sha256=hashlib.sha256(binary).hexdigest())

@@ -1,6 +1,6 @@
 """Lower Rootbit's checked, loop-free statements to direct Solana sBPF."""
 import ast
-from . import opt, schedule, tlv
+from . import opt, schedule, tlv, terminal
 from .language import Program, SPL, SPL22, SIZES, address, check, expression
 from .sbpf import Assembler, FP, FIND_PDA, INVOKE, elf, SHA256, CURVE_POINT
 
@@ -14,6 +14,7 @@ class Compiler(Assembler):
     def __init__(self, program, optimize=True):
         super().__init__()
         self.p = program
+        self.compact_errors = False
         self.optimize = optimize
         self.late = optimize
         self.relative = {}
@@ -41,6 +42,9 @@ class Compiler(Assembler):
                         self.uses.update(x.id for x in ast.walk(t) if isinstance(x,ast.Name))
 
     record_bias=0
+
+    def error(self, code):
+        return super().error(1 if self.compact_errors and code < 16 else code)
 
     def load(self,dst,base,off=0,size=8):
         super().load(dst,base,off+(self.record_bias if base==1 else 0),size)
@@ -307,6 +311,10 @@ class Compiler(Assembler):
             self.load(2, *self.relative_base(a,off), SIZES[kind])
         elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
             name = node.func.id
+            if name in ("__rb17quot","__rb17remlo","__rb17remhi"):
+                from .division import emit
+                emit(self,node,env,depth)
+                return
             if name in ("has_extension","extension_u8","extension_u64"):
                 tlv.emit(self,node)
                 return
@@ -411,6 +419,10 @@ class Compiler(Assembler):
             return
         if isinstance(right, ast.Constant) and type(right.value) is int and 0 <= right.value < 1 << 31:
             self.branch(op, lr, right.value, fail)
+        elif (self.fixed and self.late and schedule.schedulable(self,right)
+              and lr!=3 and schedule.cost(right)<=2 and 4 not in self.pinned.values()):
+            schedule.schedule(self,right,[3,4],OPS)
+            self.branch(op,lr,3,fail,reg=True)
         elif self.modern and not self.fixed and isinstance(right,ast.Name):
             self.value(right)
             opcode,_,src,off,imm,text=self.insns.pop()
@@ -585,6 +597,12 @@ class Compiler(Assembler):
                 self.load(2, ref[0], ref[1]+word)
                 self.store(base, off+word, 2)
         else:
+            if self.fixed and self.late and kind=="u64":
+                r=terminal.guarded_sub(self,expr)
+                if r is None:r=terminal.emit(self,expr,OPS)
+                if r is not None:
+                    self.store(*self.relative_base(a,off),r)
+                    return
             self.value(expr)
             if kind == "u8":
                 self.check(">", 2, 255, 11)
@@ -773,8 +791,12 @@ class Compiler(Assembler):
         except (ValueError, RecursionError) as exc:
             raise ValueError(f"line {line}: {exc}") from exc
         if self.fixed:
-            schedule.coalesce(self)
-            if self.late:schedule.inline_returns(self)
+            if not self.repeat_bounds:schedule.coalesce(self)
+            if self.late:
+                terminal.forward(self)
+                schedule.inline_returns(self)
+                if not self.repeat_bounds:terminal.dead_copies(self)
+                if self.compact_errors:terminal.tails(self)
         elif self.modern and self.late:
             schedule.dead_addresses(self)
             schedule.pair_keys(self)
