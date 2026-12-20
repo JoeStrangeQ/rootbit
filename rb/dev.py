@@ -47,6 +47,7 @@ def simulate(c,binary,case,step=False):
     labels=dict((i,k) for k,i in c.sections)
     counts={}
     pc=0
+    frames=[]
     trace=[]
     for _ in range(100000):
         check(0<=pc<len(code),'invalid pc')
@@ -58,7 +59,14 @@ def simulate(c,binary,case,step=False):
         pc+=1
         rhs=r[s] if op&8 else imm&MASK
         kind=op&~8
-        if op==0x95:break
+        if op==0x85 and s==1:
+            frames.append((pc,r[6:10]))
+            pc+=imm
+            continue
+        if op==0x95:
+            if not frames:break
+            pc,r[6:10]=frames.pop()
+            continue
         if op==0xbf:r[d]=r[s]
         elif op==0xb7:r[d]=imm&MASK
         elif op==0x18:

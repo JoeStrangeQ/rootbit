@@ -18,7 +18,17 @@ fn main() {
     let pid = Address::from([42; 32]);
     let payer = Keypair::new();
     let key = Address::new_unique();
-    for op in ["add", "sub", "mul", "div", "rem"] {
+    for op in [
+        "add",
+        "sub",
+        "mul",
+        "div",
+        "rem",
+        "muldiv",
+        "muldiv_up",
+        "muldiv_strict",
+        "pow_scaled",
+    ] {
         let mut vm = LiteSVM::new().with_sigverify(false);
         vm.airdrop(&payer.pubkey(), 1000000000).unwrap();
         vm.add_program(pid, &std::fs::read(format!("{op}.so")).unwrap())
@@ -48,7 +58,7 @@ fn main() {
                 9 => (1, u128::MAX),
                 _ => (a, b),
             };
-            let expected = match op {
+            let mut expected = match op {
                 "add" => a.checked_add(b),
                 "sub" => a.checked_sub(b),
                 "mul" => a.checked_mul(b),
@@ -56,6 +66,74 @@ fn main() {
                 "rem" => a.checked_rem(b),
                 _ => None,
             };
+            let mut data = [a.to_le_bytes(), b.to_le_bytes()].concat();
+            if op.starts_with("muldiv") || op == "pow_scaled" {
+                let scale = 1_000_000_000_000_000_000u128;
+                let (mut x, mut y, mut d) = (next(), next(), next());
+                if i % 3 == 0 {
+                    d = 1u128 << (i % 64);
+                    x %= d;
+                }
+                if i % 3 == 1 {
+                    d = (next() & ((1u128 << 32) - 1)) + 1;
+                    y %= d;
+                }
+                (x, y, d) = match i {
+                    0 => (m, m, m),
+                    1 => (m, m, m - 1),
+                    2 => (m, m, 0),
+                    3 => (0, 1, 1),
+                    4 => (1 << 63, 2, 1),
+                    5 => (m, 1 << 32, 1 << 32),
+                    6 => (m, m - 1, m),
+                    7 => (m, 1 << 63, (1 << 63) + 1),
+                    _ => (x, y, d),
+                };
+                expected = if op == "pow_scaled" {
+                    x %= scale + 1;
+                    y %= 65536;
+                    match i {
+                        0 => y = 0,
+                        1 => y = 65536,
+                        2 => x = scale + 1,
+                        3 => {
+                            x = scale;
+                            y = 65535;
+                        }
+                        4 => {
+                            x = 0;
+                            y = 65535;
+                        }
+                        _ => (),
+                    }
+                    if x > scale || y > 65535 {
+                        None
+                    } else {
+                        let (mut factor, mut base, mut n) = (scale, x, y);
+                        while n > 0 {
+                            if n % 2 == 1 {
+                                factor = factor * base / scale;
+                            }
+                            base = base * base / scale;
+                            n /= 2;
+                        }
+                        Some(factor)
+                    }
+                } else if d == 0 {
+                    None
+                } else {
+                    match op {
+                        "muldiv" => Some(x * y / d),
+                        "muldiv_up" => Some((x * y).div_ceil(d)),
+                        _ => (x * y).checked_sub(1).map(|n| n / d),
+                    }
+                    .filter(|&v| v <= m)
+                };
+                data = [x as u64, y as u64, d as u64]
+                    .into_iter()
+                    .flat_map(u64::to_le_bytes)
+                    .collect();
+            }
             vm.set_account(
                 key,
                 Account {
@@ -70,7 +148,7 @@ fn main() {
             let ix = Instruction {
                 program_id: pid,
                 accounts: vec![AccountMeta::new(key, false)],
-                data: [a.to_le_bytes(), b.to_le_bytes()].concat(),
+                data,
             };
             let mut tx = Transaction::new_with_payer(&[ix], Some(&payer.pubkey()));
             tx.message.recent_blockhash = vm.latest_blockhash();

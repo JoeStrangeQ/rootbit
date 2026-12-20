@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rootbit 1.8 · Solana compute benchmarks</title>
+<title>Rootbit 1.9 · Solana compute benchmarks</title>
 <meta name="description" content="Compare ten Solana implementations on 32 workloads and explore paired Rattle and Rootbit results.">
 <style>
 *{box-sizing:border-box}
@@ -57,10 +57,10 @@ button{font-size:13px;padding:9px 8px}.tabs{gap:5px}.filters{gap:10px}.intro{pad
 </style>
 </head>
 <body><main>
-<header><div class="brand"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M2 2h20v6H8v22H2zm22 6h6v10h-6zm-13 9h13v6H11zm10 6h6v7h-6z"/></svg>Rootbit <small>v1.8</small></div><a href="https://github.com/SrMessiSOL/rootbit">View on GitHub ↗</a></header>
+<header><div class="brand"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M2 2h20v6H8v22H2zm22 6h6v10h-6zm-13 9h13v6H11zm10 6h6v7h-6z"/></svg>Rootbit <small>v1.9</small></div><a href="https://github.com/SrMessiSOL/rootbit">View on GitHub ↗</a></header>
 <div class="intro"><span class="tag">SOLANA / LITESVM · 1,000 CASES PER OPERATION</span>
 <h1>Compute benchmarks</h1>
-<p>Ten implementations, 32 operations. With compact errors, Rootbit averaged 45.49 CU and 599 bytes per ELF. Handwritten sBPF averaged 46.74 CU and 603 bytes. Switch to default errors to see the cost of preserving diagnostics.</p></div>
+<p>Explore 32 operations across ten implementations. In wide finance, Rootbit averaged 325.18 CU against 1,113.88 for Rattle over 10,000 paired inputs. The ELFs measure 10,208 and 18,104 bytes respectively. Rattle includes four extra operations.</p></div>
 <section class="panel" aria-label="Benchmark results">
 <div class="tabs" aria-label="Study" role="group">
 <button data-id="micro">Compact errors</button>
@@ -68,6 +68,7 @@ button{font-size:13px;padding:9px 8px}.tabs{gap:5px}.filters{gap:10px}.intro{pad
 <button data-id="signed">Matched accounts</button>
 <button data-id="decisions">Bounded finance</button>
 <button data-id="full">Wide finance</button>
+<button data-id="stress">DeFi stress</button>
 </div>
 <div class="filters" style="margin-top:20px">
 <label>Operation <select id="operation"></select></label>
@@ -80,14 +81,17 @@ button{font-size:13px;padding:9px 8px}.tabs{gap:5px}.filters{gap:10px}.intro{pad
 <p class="note" id="scope"></p>
 </section>
 <details open><summary>How to read these results</summary>
-<p>CU measures a successful program invocation in LiteSVM. The VM skips transaction signature verification. Each case has equal weight. P95 uses nearest rank. ELF size includes dispatch and all operations in the selected module. The overview averages module sizes.</p>
-<p>All ten implementations run arithmetic, branching and state updates. The <a href="settlement.html">integrated settlement study</a> covers nine implementations with PDA checks and token transfers. Rattle has no measured settlement entry.</p></details>
+<p>CU measures a successful program invocation in LiteSVM. DeFi stress uses signed transactions. The other studies skip signature verification. Each case has equal weight. P95 uses nearest rank. ELF size includes dispatch and all operations in the selected module. The overview averages module sizes.</p>
+<p>All ten implementations run arithmetic, branching and state updates. The <a href="settlement.html">historical settlement study</a> covers nine implementations with PDA checks and token transfers. Rattle has no measured settlement entry.</p></details>
+<p><a href="https://github.com/SrMessiSOL/rootbit/blob/v1.9.0/compare/REPORT.md">Compute results</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/v1.9.0/integrated/stress/REPORT.md">DeFi results</a></p>
 <footer><a href="https://github.com/SrMessiSOL/rootbit/tree/main/compare">Method &amp; source ↗</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/REPORT.md">Full report ↗</a><a href="https://raw.githubusercontent.com/SrMessiSOL/rootbit/main/compare/results.csv.gz">Raw CSV.gz ↓</a><a href="settlement.html">Settlement benchmarks →</a></footer>
 </main>
 <script src="comparison.js"></script>
+<script src="stress.js"></script>
 <script>
 const get=id=>document.getElementById(id);
 const notes={
+ stress:'Signed LiteSVM transactions with two token transfers and PDA checks. Four paired actions across nine implementations. Liquidation is Rootbit only and excluded from the aggregate.',
  micro:'Rootbit uses --compact-errors to share internal failure codes and return sequences. Against handwritten sBPF it won 29 operations by mean CU and tied three. Rattle requires signed state and a wider tag.',
  detailed:'Default Rootbit settings preserve error codes. The nine other implementations use exactly the same binaries and observations as in the compact view.',
  full:'Expanded domain. Each calculation has 500 upstream draws and 500 wider draws, filtered to accepted cases. Includes exponential schedules and u128 intermediate products. The Rattle ELF also contains four extra operations. No CPIs.',
@@ -99,22 +103,23 @@ function render(){
  const m=get('metric').value, data=study[active][get('operation').value];
  const rows=Object.entries(data).sort((a,b)=>a[1][m]-b[1][m]);
  const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
- const peer=['micro','detailed'].includes(active)?get('baseline').value:'rattle';
+ const peer=active==='stress'?'assembly':['micro','detailed'].includes(active)?get('baseline').value:'rattle';
  get('baselineLabel').hidden=!['micro','detailed'].includes(active);
  get('peer').textContent=study.names[peer];
  get('versus').textContent='vs. '+study.names[peer];
- const a=(data.rootbit||data.matched)[m], b=data[peer][m];
- get('rb').textContent=fmt(a); get('rt').textContent=fmt(b);
+ const a=(data.rootbit||data.matched)[m], b=data[peer]?.[m];
+ for(const id of ['rt','delta'])get(id).parentElement.style.display=b===undefined?'none':'';
+ get('rb').textContent=fmt(a); get('rt').textContent=b===undefined?'':fmt(b);
  for(const id of ['rb','rt'])get(id).nextElementSibling.textContent=get('metric').selectedOptions[0].textContent;
  get('difference').textContent=a<=b?'Reduction':'Increase';
- get('delta').textContent=fmt(Math.abs(100*(b-a)/b))+'%';
+ get('delta').textContent=b===undefined?'':fmt(Math.abs(100*(b-a)/b))+'%';
  get('caption').textContent=get('metric').selectedOptions[0].textContent+' · lower is better';
  get('bars').replaceChildren();
  for(const [id,row] of rows){
    const el=document.createElement('div');
    el.className='row '+(id==='matched'?'rootbit':id);
    el.innerHTML='<span></span><div class="track"><div class="bar"></div></div><b></b>';
-   el.firstChild.textContent=study.names[id]||'Rootbit 1.8';
+   el.firstChild.textContent=study.names[id]||'Rootbit 1.9';
    el.querySelector('.bar').style.width=100*row[m]/rows.at(-1)[1][m]+'%';
    el.lastChild.textContent=fmt(row[m]);get('bars').append(el);
  }
@@ -127,7 +132,7 @@ function select(id){
  get('operation').replaceChildren(...Object.keys(study[id]).map(x=>new Option(x,x)));
  render();
 }
-for(const button of buttons)button.onclick=()=>select(button.dataset.id);
+for(const button of buttons)button.onclick=()=>{history.replaceState(null,'','#'+button.dataset.id);select(button.dataset.id)};
 get('baseline').onchange=get('operation').onchange=get('metric').onchange=render;
-select('micro');
+select([...buttons].find(b=>b.dataset.id===location.hash.slice(1))?.dataset.id||'micro');
 </script></body></html>

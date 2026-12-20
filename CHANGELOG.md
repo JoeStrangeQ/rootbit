@@ -1,4 +1,11 @@
 # Release history
+## 1.9.0
+
+- Share checked wide multiply-divide routines and scaled exponentiation across calls. Fuse eligible narrow product quotients and account for internal calls in profiling.
+- Add mathematical checks with `verify-wide` and differential tests for rounding, overflow and loops.
+- Replay 424,000 LiteSVM observations with a rewritten wide finance module. Add signed DeFi stress fixtures and a separate liquidation study.
+- Expose six studies on the [dashboard](https://srmessisol.github.io/rootbit/#full).
+
 ## 1.8.0
 
 Added opt-in compact errors, shared scalar return paths, last-use register reuse and bounded u128 division. The [comparison](compare/README.md) includes both compiler settings and new wide financial inputs.

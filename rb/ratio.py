@@ -1,0 +1,218 @@
+"""Shared sBPFv3 routines for checked, single-rounding wide ratios."""
+from .language import check
+
+B = 1 << 32
+SCALE = 10**18
+MODES = {'muldiv': 0, 'muldiv_up': 1, 'muldiv_strict': 2}
+
+
+def call(c, name):
+    c.emit(0x85, src=1, text='local '+name)
+
+
+def invoke(c, node, env, depth):
+    name=node.func.id
+    power=name=='pow_scaled'
+    check(not node.keywords and len(node.args)==(2 if power else 3),'wrong ratio argument count')
+    c.ratios.add(name)
+    frame=c.frame
+    # r6-r9 are preserved by sBPF internal calls. Protect loader and pinned
+    # registers before staging arguments in the caller's frame.
+    saved={}
+    for reg in (0,1,4,5):
+        saved[reg]=c.reserve(8)
+        c.store(10,saved[reg],reg)
+    args=[]
+    for arg in node.args:
+        c.value(arg,env,depth+1)
+        slot=c.reserve(8)
+        c.store(10,slot,2)
+        args.append(slot)
+    for i,slot in enumerate(args,2):
+        c.load(i,10,slot)
+    if not power:c.const(5,MODES[name])
+    call(c,'power' if power else 'ratio')
+    c.check('!=',5,0,11)
+    c.mov(2,0)
+    for reg,slot in saved.items():c.load(reg,10,slot)
+    c.frame=frame
+
+
+def power(c):
+    # r6 factor, r7 current power, r8 remaining exponent, r9 scale
+    c.const(9,SCALE)
+    c.mov(6,9)
+    c.mov(7,2)
+    c.mov(8,3)
+    c.branch('>',7,9,'bad_ratio',reg=True)
+    c.branch('>',8,65535,'bad_ratio')
+    finish,loop,square=c.label(),c.label(),c.label()
+    c.branch('==',8,0,finish)
+    c.mark(loop)
+    c.mov(2,8)
+    c.alu('&',2,1)
+    c.branch('==',2,0,square)
+    c.mov(2,6)
+    c.mov(3,7)
+    c.mov(4,9)
+    c.const(5,0)
+    call(c,'ratio')
+    c.branch('!=',5,0,'bad_ratio')
+    c.mov(6,0)
+    c.mark(square)
+    c.alu('/',8,2)
+    c.branch('==',8,0,finish)
+    c.mov(2,7)
+    c.mov(3,7)
+    c.mov(4,9)
+    c.const(5,0)
+    call(c,'ratio')
+    c.branch('!=',5,0,'bad_ratio')
+    c.mov(7,0)
+    c.repeat_bounds[len(c.insns)]=15
+    c.branch('!=',8,0,loop)
+    c.mark(finish)
+    c.mov(0,6)
+    c.const(5,0)
+    c.emit(0x95,text='exit')
+
+
+def ratio(c):
+    # r2:r0 = a*b using four base-2^32 partial products.
+    def op(symbol,dst,src):c.alu(symbol,dst,src,reg=True)
+    c.branch('==',4,0,'bad_ratio')
+    c.const(9,B)
+    for low,high in ((6,2),(7,3)):
+        c.mov(low,high)
+        op('%',low,9)
+        op('/',high,9)
+    c.mov(0,6)
+    op('*',0,7)
+    c.mov(8,0)
+    op('/',8,9)
+    op('%',0,9)
+    op('*',7,2)
+    op('+',7,8)
+    op('*',6,3)
+    c.mov(8,7)
+    op('%',8,9)
+    op('+',6,8)
+    op('*',2,3)
+    op('/',7,9)
+    op('+',2,7)
+    c.mov(8,6)
+    op('/',8,9)
+    op('+',2,8)
+    op('*',6,9)
+    op('+',0,6)
+    # Adjust before division. (2^64-1)^2 + d-1 fits 128 bits.
+    adjusted,up,dec=c.label(),c.label(),c.label()
+    c.branch('==',5,0,adjusted)
+    c.branch('==',5,1,up)
+    c.branch('!=',0,0,dec)
+    c.branch('==',2,0,'bad_ratio')
+    c.alu('-',2,1)
+    c.mark(dec)
+    c.alu('-',0,1)
+    c.jump(adjusted)
+    c.mark(up)
+    c.mov(3,4)
+    c.alu('-',3,1)
+    op('+',0,3)
+    c.branch('>=',0,3,adjusted,reg=True)
+    c.alu('+',2,1)
+    c.mark(adjusted)
+    c.branch('>=',2,4,'bad_ratio',reg=True)
+    wide,normalize,done=c.label(),c.label(),c.label()
+    c.branch('!=',2,0,wide)
+    op('/',0,4)
+    c.jump(done)
+    c.mark(wide)
+    c.branch('>=',4,9,normalize,reg=True)
+    # Small divisor. Each digit can be divided in one 64-bit register.
+    c.mov(3,0)
+    op('/',3,9)
+    op('*',2,9)
+    op('+',2,3)
+    c.mov(3,2)
+    op('/',3,4)
+    op('%',2,4)
+    op('*',2,9)
+    op('%',0,9)
+    op('+',0,2)
+    op('/',0,4)
+    op('*',3,9)
+    op('+',0,3)
+    c.jump(done)
+    c.mark(normalize)
+    # Normalize d into [2^63,2^64). Since high<d, shifting the numerator
+    # by the same amount cannot overflow 128 bits.
+    c.const(6,1)
+    for shift in (16,8,4,2,1):
+        skip=c.label()
+        c.const(3,1<<(64-shift))
+        c.branch('>=',4,3,skip,reg=True)
+        c.alu('*',4,1<<shift)
+        c.alu('*',6,1<<shift)
+        c.mark(skip)
+    ready=c.label()
+    c.branch('==',6,1,ready)
+    c.const(3,-1)
+    op('/',3,6)
+    c.alu('+',3,1)
+    c.mov(7,0)
+    op('/',7,3)
+    op('*',2,6)
+    op('+',2,7)
+    op('*',0,6)
+    c.mark(ready)
+    c.mov(3,4)
+    op('/',3,9)
+    op('%',4,9)
+    c.mov(1,3)
+    op('*',1,9)
+    c.mov(6,0)
+    op('/',6,9)
+    op('%',0,9)
+    # Knuth D. r2 is the current remainder; r3:r4 is the divisor.
+    for digit in (6,0):
+        c.mov(5,2)
+        op('/',5,3)
+        c.mov(7,2)
+        op('%',7,3)
+        op('*',7,9)
+        op('+',7,digit)
+        c.mov(8,5)
+        op('*',8,4)
+        exact=c.label()
+        for correction in range(2):
+            c.branch('>=',7,8,exact,reg=True)
+            c.alu('-',5,1)
+            op('-',8,4)
+            op('+',7,1)
+            if not correction:c.branch('<',7,1,exact,reg=True)
+        c.mark(exact)
+        if digit==6:
+            c.mov(2,7)
+            op('-',2,8)
+            c.mov(6,5)
+            op('*',6,9)
+    c.mov(0,6)
+    op('+',0,5)
+    c.mark(done)
+    c.const(5,0)
+    c.emit(0x95,text='exit')
+
+
+def append(c):
+    if 'pow_scaled' in c.ratios:
+        c.mark('power')
+        power(c)
+    c.mark('ratio')
+    ratio(c)
+    c.mark('bad_ratio')
+    c.const(5,1)
+    c.emit(0x95,text='exit')
+    for i,(op,d,s,off,imm,text) in enumerate(c.insns):
+        if op==0x85 and s==1:
+            c.insns[i]=(op,d,s,off,c.labels[text.split()[1]]-i-1,text)

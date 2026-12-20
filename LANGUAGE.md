@@ -1,4 +1,4 @@
-# Rootbit 1.8 language guide
+# Rootbit 1.9 language guide
 
 See [verification](verified/README.md) for invariant, ensures, old, safe and the verify command.
 Rootbit compiles trusted .root source into binary IR and direct sBPFv3 ELF. No interpreter or project runtime is deployed. See [binary architecture](BINARY.md).
@@ -84,3 +84,9 @@ Clock accounts now expose unix_timestamp as raw u64 bits. See protocols/pyth.roo
 Run python3 rootbit.py check integrated/swap.root --budget-cu 10000 --external-cu 4000. The compiler rejects a model exceeding the requested limit before writing the output. The model adds the static worst-case instruction count to the supplied total allowance for all syscalls and nested calls. Programs with syscalls require a positive allowance. This is an assumption supplied by the developer. Actual costs depend on runtime configuration and callee behavior. Measure real workloads separately.
 
 See [the 1.1 guide](V11.md) for prove, mint_to_checked, burn_checked, interface output and editor support. New statement tags require the 1.1 decoder.
+
+## Shared wide arithmetic (Python compiler, 1.9)
+
+For u64 inputs, use `muldiv(a,b,d)` to compute floor(a × b / d) with an exact 128-bit product and a checked u64 result. For example, `muldiv(5,3,2)` returns 7. `muldiv_up` rounds up to 8. `muldiv_strict` returns floor((a × b − 1) / d), rejecting a zero product. A zero divisor or out-of-range result fails the invocation. Eligible `narrow(a*b/d)` expressions with scalar operands use the same floor routine.
+
+`pow_scaled(base,exponent)` uses scale S = 10^18. It accepts 0 ≤ base ≤ S and 0 ≤ exponent ≤ 65535. Starting at S, process exponent bits from least significant to most significant, multiplying the accumulator by the current factor for set bits and squaring the factor between rounds. Each multiply or square divides by S and rounds down. Exponent zero returns S.

@@ -9,7 +9,7 @@ M = (1 << 64) - 1
 
 
 def lower(source):
-    if not re.search(r':\s*u128\b', source):
+    if not re.search(r':\s*u128\b|=\s*narrow\(', source):
         return source
     check('__rb17' not in source, 'reserved wide integer prefix')
     wide, output = {}, []
@@ -70,6 +70,19 @@ def lower(source):
         output.extend([f'if {k} == 0',f'{high} = {h}/{b}','end'])
         return lo,high
 
+    def ratio(node):
+        # Only fuse scalar leaves. Compound operands may require wide
+        # intermediates before the product, so keep their original lowering.
+        if not (isinstance(node,ast.BinOp) and isinstance(node.op,ast.Div)
+                and isinstance(node.left,ast.BinOp) and isinstance(node.left.op,ast.Mult)):
+            return None
+        args=[node.left.left,node.left.right,node.right]
+        for arg in args:
+            if isinstance(arg,ast.Constant) and type(arg.value) is int and 0<=arg.value<=M:continue
+            if not isinstance(arg,(ast.Name,ast.Attribute)) or ast.unparse(arg) in wide:return None
+        return 'muldiv('+','.join(map(ast.unparse,args))+')'
+
+    shadowed=re.search(r'(?m)^\s*fn\s+muldiv\b',source)
     budget=0
     for raw in source.splitlines():
         line=raw.split('#',1)[0].strip()
@@ -92,6 +105,11 @@ def lower(source):
                 check(not (local and narrow),'redundant narrowing')
                 try:node=ast.parse(narrow[1] if narrow else expr,mode='eval').body
                 except SyntaxError as exc:raise ValueError('invalid wide expression') from exc
+                fused=ratio(node) if narrow and not shadowed else None
+                if fused:
+                    check(lhs not in wide,'expected scalar destination')
+                    output.append(f'{lhs} = {fused}')
+                    continue
                 lo,hi=compute(node)
                 if local:
                     key=ident(local[1])

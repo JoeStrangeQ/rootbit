@@ -64,6 +64,31 @@ class State:
             env=self.initial if old else self.env
             check(key in env,'unsupported or unknown value '+key)
             return env[key]
+        if isinstance(node,ast.Call) and not spec and isinstance(node.func,ast.Name):
+            from .ratio import MODES, SCALE
+            name=node.func.id
+            args=[self.value(arg) for arg in node.args]
+            if name in MODES and len(args)==3:
+                a,b,d=args
+                self.conditions.append(d>0)
+                bias={'muldiv':0,'muldiv_up':d-1,'muldiv_strict':-1}[name]
+                return self.bounded((a*b+bias)/d)
+            if name in ('__rb17quot','__rb17remlo','__rb17remhi') and len(args)==4:
+                lo,hi,dl,dh=args
+                n=hi*(1<<64)+lo
+                d=dh*(1<<64)+dl
+                self.conditions.append(d>0)
+                if name=='__rb17remhi':return (n%d)/(1<<64)
+                return (n/d if name=='__rb17quot' else n%d)%(1<<64)
+            if name=='pow_scaled' and len(args)==2:
+                base,count=args
+                self.conditions.extend([base<=SCALE,count<=65535])
+                result=z.IntVal(SCALE)
+                for _ in range(16):
+                    result=z.If(count%2==1,result*base/SCALE,result)
+                    base=base*base/SCALE
+                    count=count/2
+                return result
         if isinstance(node,ast.Call) and spec and isinstance(node.func,ast.Name):
             check(not node.keywords,'contract functions require positional arguments')
             fn=node.func.id

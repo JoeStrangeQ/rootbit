@@ -1,4 +1,4 @@
-# Replaying the Rootbit 1.8 comparisons
+# Replaying the Rootbit 1.9 comparisons
 
 [Dashboard](https://srmessisol.github.io/rootbit/) · [Results](REPORT.md) · [Observations](results.csv.gz) · [Input and ELF hashes](inputs.sha256)
 
@@ -10,7 +10,7 @@ All measurements are local LiteSVM 0.18.1 simulations. Each invocation starts fr
 2. **Matched accounts** (32,000 additional calls). The experimental Rattle backend requires signed state and a whole-word tag. We recompiled Rootbit with both requirements, reusing Rattle observations. Both receive 40 instruction bytes and a 16-byte account. This isolates some ABI cost. Layout validation, error codes and overflow lowering can still differ.
 3. **Financial calculations** (20,000 calls). [Rootbit](kernels.root) and the [reference Rattle program](https://github.com/Lean-Client/lean-rattle/blob/d9db05979dbe443e50ad96aaa45c0f5a1b36365a/kernels.rt) receive identical ten-word instructions and must replace all six output words. Seed 160010 generates 1,000 distinct successful inputs for each of the first ten instructions using the upstream Python oracle. This is a fresh bounded sample, different from the project's 64-sample medians. See [exact ranges](decisions.py). Rattle's 18,104-byte ELF matches its published SHA-256. It includes four additional validator calculations, u128 intermediates and a broader input domain. This Rootbit program retains checked u64 intermediates, limits purchase budgets to one billion, and implements constant and linear schedules only. The purchase inverse splits the numerator into base-one-million limbs to avoid overflow. These results only describe the tested inputs. They do not establish interchangeable programs or equivalent rejection behavior.
 
-4. **Expanded financial calculations** (20,000 calls). [The wide program](full.root) uses checked u128 intermediates and supports the full purchase cap and all three schedule modes. [Seed 180010](full.py) alternates 500 upstream synthetic samples and 500 draws from broader ranges per instruction, including full-width u64 values. Rejection sampling keeps 1,000 unique oracle successes per instruction. These are sampled domains, not exhaustive coverage or rejection equivalence. Both programs had to match all six oracle words. The Rattle binary is identical across financial studies. Rootbit uses the compact flag for both. Its expanded program includes 16 unrolled schedule rounds and is substantially larger than the bounded one.
+4. **Expanded financial calculations** (20,000 calls). [The wide program](full.root) uses checked u128 intermediates and supports the full purchase cap and all three schedule modes. [Seed 180010](full.py) alternates 500 upstream synthetic samples and 500 draws from broader ranges per instruction, including full-width u64 values. Rejection sampling keeps 1,000 unique oracle successes per instruction. These are sampled domains, not exhaustive coverage or rejection equivalence. Both programs had to match all six oracle words. The Rattle binary is identical across financial studies. Rootbit uses the compact flag for both. In 1.9 we rewrote the expanded Rootbit source to share rounded multiply-divide routines and a bounded power loop. Only this ELF changed from 1.8. The reference contains four additional validator calculations so the size comparison measures whole artifacts with different functionality.
 
 The [settlement study](../integrated/random/REPORT.md) is separate. The pinned Rattle backend lacks the required multi-account CPI support. No estimated settlement scores are used.
 
@@ -20,7 +20,7 @@ The [settlement study](../integrated/random/REPORT.md) is separate. The pinned R
 
 ## Wide arithmetic checks
 
-Run `bash compare/wide.sh "$W"` after preparing Cargo below. The independent LiteSVM harness checks 1,000 cases per operator against Rust checked u128, including fixed boundaries and seeded random inputs. The 5,000 checks yielded 3,526 successes and 1,474 expected rejections. They are separate from the ten-way performance ranking. See [harness](../suite/harness/src/bin/wide.rs).
+Run `bash compare/wide.sh "$W"` after preparing Cargo below. The independent LiteSVM harness checks 1,000 cases per operator against Rust checked u128, including fixed boundaries and seeded random inputs. The 9,000 checks yielded 7,253 successes and 1,747 expected rejections. They are separate from the ten-way performance ranking. See [harness](../suite/harness/src/bin/wide.rs).
 
 ## Reproduction
 

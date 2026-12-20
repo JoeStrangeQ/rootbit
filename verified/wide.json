@@ -1,0 +1,22 @@
+{
+  "status": "proved",
+  "solver": "4.13.4",
+  "obligations": [
+    "four partial products reconstruct the u128 product",
+    "32-bit partial products and carry fit u64",
+    "rounding bias fits the numerator",
+    "ceil bias is the least upper quotient",
+    "strict quotient is the greatest integer below the ratio",
+    "restoring division loop preserves quotient and remainder",
+    "long division appends one radix digit",
+    "single-word quotient overflow criterion",
+    "normalization sets the high bit without losing a digit",
+    "32 or 64 restoring iterations reach zero without wrapping",
+    "normalized digit estimate and product bounds",
+    "two digit corrections suffice",
+    "carry shortcut preserves the residual",
+    "fixed-point multiplication remains in scale",
+    "all u16 exponents terminate with the specified rounded product trace"
+  ],
+  "scope": "Integer algorithm models. Excludes instruction encoding and application contracts."
+}

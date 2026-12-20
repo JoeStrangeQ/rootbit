@@ -1,4 +1,4 @@
-# Rootbit 1.8 verification
+# Rootbit 1.9 verification
 
 The IR verifier models bitwise AND, OR and XOR on the low 64 bits of each operand. The result is an unsigned integer. The single-account instruction checker supports those operators too.
 
@@ -58,3 +58,7 @@ The built-ins signed and derived inspect declarations. calls counts modeled oper
 ## Custom interfaces in 1.5
 
 The [custom CPI example](../examples/v15/custom.root) pairs with a [synthetic interface](../examples/v15/custom.json). See [CLI usage](../V15.md). The standard token models remain separate. Custom interface checking is restricted to IR and forgets the values of fields exposed to writes.
+
+## Wide arithmetic in 1.9
+
+Run `python3 rootbit.py verify-wide` with z3-solver 4.13.4.0 to reproduce [these obligations](wide.json). The [model](../rb/wideproof.py) checks arithmetic identities, quotient correction bounds and loop properties under explicit range assumptions. These are algorithmic lemmas. They do not verify instruction selection, register preservation, financial policies or equivalence of the entire wide ELF. The [differential harness](../compare/wide.sh) separately checks compiled programs against Rust.

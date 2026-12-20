@@ -93,6 +93,10 @@ class Assembler:
         for status, name in self.failures.items():
             self.mark(name)
             self.finish(status)
+        if getattr(self,'ratios',None):
+            from .ratio import append
+            self.sections.append(('shared wide arithmetic',len(self.insns)))
+            append(self)
         code = bytearray()
         listing = []
         labels = {}

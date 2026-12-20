@@ -17,8 +17,7 @@ var soft = a
 if b > a
 soft = b
 end
-let totalWide:u128 = soft*c
-let limit = narrow(totalWide/10000)
+let limit = muldiv(soft,c,10000)
 out.p = limit
 var left = 0
 if d < limit
@@ -33,8 +32,8 @@ if op == 2
 require b > 0
 require a <= b
 require c <= b
-out.p = narrow(a*d/b)
-out.q = narrow(a*(b-c)/b)
+out.p = muldiv(a,d,b)
+out.q = muldiv(a,b-c,b)
 else
 if op <= 4
 require f >= 500000
@@ -54,19 +53,19 @@ end
 var amount = e
 if op == 4
 require x+e > 0
-amount = narrow(y*e/(x+e))
+amount = muldiv(y,e,x+e)
 require amount < b
 end
-let fee = narrow((amount*f+999999999)/1000000000)
-let share = narrow((amount*rate+999999999)/1000000000)
+let fee = muldiv_up(amount,f,1000000000)
+let share = muldiv_up(amount,rate,1000000000)
 require fee < amount
 let net = amount-fee
-let reinvest = narrow((fee-share)*g/10000)
+let reinvest = muldiv(fee-share,g,10000)
 out.s = fee-share-reinvest
 out.t = share
 if op == 3
 require x+net > 0
-let gross = narrow(y*net/(x+net))
+let gross = muldiv(y,net,x+net)
 require gross > 0
 require gross < b
 out.p = gross
@@ -85,18 +84,18 @@ require d > 0
 end
 var minted = 18446744073709551615
 if c > 0
-minted = narrow(a*e/c)
+minted = muldiv(a,e,c)
 end
 if d > 0
-let other = narrow(b*e/d)
+let other = muldiv(b,e,d)
 if other < minted
 minted = other
 end
 end
 require minted > 0
 require minted >= f
-let ca = narrow((minted*c+e-1)/e)
-let cb = narrow((minted*d+e-1)/e)
+let ca = muldiv_up(minted,c,e)
+let cb = muldiv_up(minted,d,e)
 require ca <= a
 require cb <= b
 out.p = minted
@@ -106,8 +105,8 @@ else
 if op == 6
 require a > 0
 require a <= d
-let aa = narrow(a*b/d)
-let bb = narrow(a*c/d)
+let aa = muldiv(a,b,d)
+let bb = muldiv(a,c,d)
 require aa >= e
 require bb >= f
 out.p = aa
@@ -129,11 +128,11 @@ base = base-1
 end
 done
 let den = 30000000000+base
-var bought = narrow((base*1073000000000000-1)/den)
+var bought = muldiv_strict(base,1073000000000000,den)
 if bought > 793100000000000
 bought = 793100000000000
 end
-let actual = narrow(30000000000*bought/(1073000000000000-bought)+1)
+let actual = muldiv(30000000000,bought,1073000000000000-bought)+1
 let spent = actual+(actual*195+9999)/10000+(actual*30+9999)/10000
 require spent <= cash
 require cash-spent <= 2
@@ -173,22 +172,13 @@ end
 if a == 1
 price = b-k*e
 else
-var factor = 1000000000000000000
-var power = (10000-e)*100000000000000
-for bit in 0..16
-if k > 0
-if k%2 == 1
-factor = narrow(factor*power/1000000000000000000)
-end
-power = narrow(power*power/1000000000000000000)
-k = k/2
-end
-done
-price = narrow(b*factor/1000000000000000000)
+let power = (10000-e)*100000000000000
+let factor = pow_scaled(power,k)
+price = muldiv(b,factor,1000000000000000000)
 end
 end
 end
-let variable = narrow((h*h*i+99999999999)/100000000000)
+let variable = muldiv_up(h*h,i,100000000000)
 var total = price+variable
 if total > 890000000
 total = 890000000

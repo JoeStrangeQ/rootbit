@@ -14,6 +14,7 @@ class Compiler(Assembler):
     def __init__(self, program, optimize=True):
         super().__init__()
         self.p = program
+        self.ratios = set()
         self.compact_errors = False
         self.optimize = optimize
         self.late = optimize
@@ -311,6 +312,10 @@ class Compiler(Assembler):
             self.load(2, *self.relative_base(a,off), SIZES[kind])
         elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
             name = node.func.id
+            if name not in self.p.functions and name in ("muldiv","muldiv_up","muldiv_strict","pow_scaled"):
+                from .ratio import invoke
+                invoke(self,node,env,depth)
+                return
             if name in ("__rb17quot","__rb17remlo","__rb17remhi"):
                 from .division import emit
                 emit(self,node,env,depth)
@@ -790,7 +795,8 @@ class Compiler(Assembler):
             check(not self.blocks, "missing end")
         except (ValueError, RecursionError) as exc:
             raise ValueError(f"line {line}: {exc}") from exc
-        if self.fixed:
+        if self.ratios:pass
+        elif self.fixed:
             if not self.repeat_bounds:schedule.coalesce(self)
             if self.late:
                 terminal.forward(self)

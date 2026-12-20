@@ -30,7 +30,12 @@ fn main() {
         let mut vm = LiteSVM::new();
         let payer = Keypair::new_from_array([19; 32]);
         vm.airdrop(&payer.pubkey(), 1_000_000_000).unwrap();
-        for (i, g) in ["swap", "stake", "repay", "fill"].iter().enumerate() {
+        let liquidation = std::env::var_os("ROOTBIT_LIQUIDATION").is_some() && imp == "rootbit";
+        for (i, g) in ["swap", "stake", "repay", "fill", "liquidate"]
+            .iter()
+            .take(if liquidation { 5 } else { 4 })
+            .enumerate()
+        {
             let pid = Address::from([43 + i as u8; 32]);
             let elf = std::fs::read(format!("bin/{imp}/{g}.so")).unwrap();
             vm.add_program(pid, &elf).unwrap();
@@ -68,6 +73,7 @@ fn main() {
                     0 => (y * n * 997 / (x * 1000 + n * 997), v + n * 3 / 1000),
                     1 => (n * v / x, v + n * v / x),
                     2 => (n * y / v, v - n),
+                    4 => (n * 105 / 100, v - n),
                     _ => (n / 10, v - n / 10),
                 };
                 for case in [
@@ -77,8 +83,18 @@ fn main() {
                     "wrong_mint",
                     "unsigned",
                     "zero",
+                    "healthy",
+                    "overclose",
                     "valid",
                 ] {
+                    if i != 4 && matches!(case, "healthy" | "overclose") {
+                        continue;
+                    }
+                    let debt = match case {
+                        "healthy" => y * 80 / 100,
+                        "overclose" => v,
+                        _ => v,
+                    };
                     let s = if case == "wrong_pda" {
                         Address::from([71; 32])
                     } else {
@@ -86,13 +102,16 @@ fn main() {
                     };
                     let mut state = 43u64.to_le_bytes().to_vec();
                     state.extend(a.as_ref());
-                    state.extend(v.to_le_bytes());
+                    state.extend(debt.to_le_bytes());
                     state.extend(c.as_ref());
                     state.extend(d.as_ref());
                     vm.set_account(s, account(pid, state)).unwrap();
-                    for (k, m, owner, amount) in
-                        [(c, 7, s, x), (e, 7, a, 20000), (d, 8, s, y), (f, 8, a, 50)]
-                    {
+                    for (k, m, owner, amount) in [
+                        (c, 7, s, x),
+                        (e, 7, a, if case == "overclose" { v } else { 20000 }),
+                        (d, 8, s, y),
+                        (f, 8, a, 50),
+                    ] {
                         let mut data = vec![0; 165];
                         data[..32].fill(if case == "wrong_mint" && k == f { 9 } else { m });
                         data[32..64].copy_from_slice(owner.as_ref());
@@ -124,7 +143,13 @@ fn main() {
                         ],
                         data: [
                             1,
-                            if case == "zero" { 0 } else { n },
+                            if case == "zero" {
+                                0
+                            } else if case == "overclose" {
+                                v / 2 + 1
+                            } else {
+                                n
+                            },
                             q + u64::from(case == "slippage"),
                         ]
                         .into_iter()
