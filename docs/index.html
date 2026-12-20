@@ -26,7 +26,7 @@
 <meta name="twitter:image:alt" content="Rootbit. Write Solana programs. Trace the cost.">
 <title>Rootbit · A programming language for Solana</title>
 <meta name="description" content="Write Solana programs in Rootbit, inspect sBPF instructions in your browser and test account updates.">
-<link rel="stylesheet" href="home.css?v=34">
+<link rel="stylesheet" href="home.css?v=34b">
 <script>
 // Preserve published links into the original dashboard.
 function legacyStudy(){
@@ -48,8 +48,19 @@ window.addEventListener('hashchange',legacyStudy);
 <p>An open-source language that compiles directly to sBPF. Check account constraints, verify arithmetic and trace compute costs instruction by instruction.</p>
 <div class="cta"><a href="guide.html">Get started →</a><a href="playground.html#fees">Open playground ↗</a></div>
 </div>
-<div class="workbench">
-<img src="silicon.svg" width="640" height="540" alt="" class="watermark">
+<figure class="silicon">
+<img src="silicon.svg" width="640" height="540" alt="Rootbit mark drawn as layers of silicon">
+<figcaption><span>.root</span> <span>IR</span> <span>sBPF</span></figcaption>
+</figure>
+</section>
+</div></div>
+<section class="workbench wrap" aria-labelledby="demo-title">
+<div>
+<div class="eyebrow">Interactive example</div>
+<h2 id="demo-title">Set a limit.<br>Test the edge.</h2>
+<p>One basis point is 0.01%. The <code>Bps</code> type allows fees from 0 to 100%. Try 10,000, then add one to see where the program rejects the write.</p>
+<a href="playground.html#fees">Trace this program →</a>
+</div>
 <div class="sample">
 <div class="file"><img src="mark.svg" width="24" height="20" alt="">fees.root <button id="copySource">Copy code</button></div>
 <pre><code id="feeCode"><b>program</b> fees
@@ -64,9 +75,8 @@ config.fee = rate
 <div class="tryline"><input id="requested" type="number" step="1" value="25" min="0" max="10000"><button data-fee="25">25</button><button data-fee="10000">10,000</button><button data-fee="10001">10,001</button></div>
 <output for="requested" id="outcome">✓ In range · config.fee = 25</output>
 </div>
-</div></div>
+</div>
 </section>
-</div></div>
 <section class="start"><div class="wrap">
 <div><div class="eyebrow">01 / Define</div><h2>Type your inputs</h2><p>Give a fee a range of 0 to 10,000 basis points. The compiler generates a check for every conversion.</p><a href="guide.html#types">Learn about types →</a></div>
 <div><div class="eyebrow">02 / Test</div><h2>Try a boundary</h2><p>Change the fee to 10,001 in the playground. Step through the program to find the instruction that rejects it.</p><a href="playground.html#fees">Open the debugger →</a></div>
