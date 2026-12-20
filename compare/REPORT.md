@@ -17,7 +17,7 @@
 | Quasar | 67.242 | 67.0 | 72 | 74 | 2,163 |
 | Lean-SVM | 68.228 | 69.0 | 73 | 73 | 1,512 |
 | TypeSOL | 97.944 | 98.0 | 103 | 104 | 2,137 |
-| Anchor | 1029.461 | 1029.0 | 1034 | 1037 | 72,822 |
+| Anchor | 1029.461 | 1029.0 | 1034 | 1037 | 72,798 |
 
 Rootbit used fewer mean CU than Rattle in 32 of 32 operations.
 
@@ -108,7 +108,7 @@ Against handwritten sBPF by mean CU, Rootbit won 29, tied 3 and lost 0.
 | Quasar | 67.242 | 67.0 | 72 | 74 | 2,163 |
 | Lean-SVM | 68.228 | 69.0 | 73 | 73 | 1,512 |
 | TypeSOL | 97.944 | 98.0 | 103 | 104 | 2,137 |
-| Anchor | 1029.461 | 1029.0 | 1034 | 1037 | 72,822 |
+| Anchor | 1029.461 | 1029.0 | 1034 | 1037 | 72,798 |
 
 Rootbit used fewer mean CU than Rattle in 32 of 32 operations.
 

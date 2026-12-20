@@ -48,3 +48,5 @@ The script checks the input manifests and compares each raw observation. A chang
 ## Public CI
 
 [GitHub Actions](https://github.com/SrMessiSOL/rootbit/actions/workflows/benchmarks.yml) checks the manifest, regenerates the dashboard data, rebuilds the wide ELF, checks the proofs and tests the generated client on every push to main. To rebuild external programs select **Run workflow** and enable **full**. This invokes [rebuild.sh](rebuild.sh) on a fresh Linux runner and checks every binary hash before comparing 432,000 recorded rows. Allow additional time for compiler and Cargo downloads. The full run depends on external package hosts and the pinned unofficial Rattle snapshot. Only the upstream restricted Docker runner executes that compiler. No wallet or RPC is needed.
+
+The 2.0 Anchor build remaps Cargo registry source paths to /build/cargo/registry/src. This makes embedded diagnostic strings independent of the build account. The historical Anchor hashes used the original paths.

@@ -5,6 +5,9 @@ w=$(realpath "$1")
 obj=$HOME/.cache/solana/v1.57/platform-tools/llvm/bin/llvm-objcopy
 for impl in "$2"; do
     mkdir -p bin/$impl
+    if [ "$impl" = anchor ]; then
+       export RUSTFLAGS="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}/registry/src=/build/cargo/registry/src"
+    fi
     if [ "$impl" = quasar ]; then
        pkg=$w/qbuild; lib=kernels; target=$pkg/target
     else
