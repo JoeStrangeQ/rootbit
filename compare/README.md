@@ -60,3 +60,5 @@ The script checks the input manifests and compares each raw observation. A chang
 The Anchor build remaps Cargo registry source paths to /build/cargo/registry/src. This makes embedded diagnostic strings independent of the build account. The historical Anchor hashes used the original paths.
 
 The [combined finance checks](../verified/README.md#combined-checks-in-22) bind dispatch, local helper checks and arithmetic obligations to the reported build.
+
+See the [extended v2.3 development results](EXTENDED_RESULTS.md) for new samples and the optional short-power experiment.

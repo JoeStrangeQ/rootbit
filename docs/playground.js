@@ -10,13 +10,14 @@ function measure(){
       if(data.id!==version)return;
       clearTimeout(timer);
       el('measured').textContent=data.cu??'—';
-      el('vmstatus').textContent=data.error||'LiteSVM 0.18.1 · local simulation';
+      el('vmstatus').textContent=data.error||('LiteSVM 0.18.1 · '+(data.matched?'writable account data matches local execution':'local simulation'));
+      if(data.error)status('Simulation failed · '+data.error,true);
       if(data.reset){vm.terminate();vm=null}
     };
     vm.onerror=()=>{clearTimeout(timer);el('vmstatus').textContent='Could not start LiteSVM.';vm.terminate();vm=null};
   }
   el('vmstatus').textContent='Simulating in LiteSVM…';
-  vm.postMessage({id:version,elf:result.elf,wire:result.wire});
+  vm.postMessage({id:version,elf:result.elf,wire:result.wire,expected:result.writes});
   timer=setTimeout(()=>{vm.terminate();vm=null;el('vmstatus').textContent='LiteSVM timed out. Compile to retry.'},45000);
 }
 function status(msg,bad=false){

@@ -37,6 +37,7 @@ jobs:
           python3 compare/helpers.py /tmp/full.so | cmp - verified/helpers.json
           python3 -m unittest discover -s tests -p test_v21.py
           python3 -m unittest discover -s tests -p test_v22.py
+          python3 -m unittest discover -s tests -p test_v23.py
           python3 tools/playground.py
           git diff --exit-code -- docs/compiler.zip
           bash compare/prove_finance.sh /tmp/full.so | cmp - compare/finance-proof.json

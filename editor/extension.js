@@ -17,7 +17,11 @@ exports.activate = function (ctx) {
           if(words.includes('clockvar')){names.add('slot');names.add('unix_timestamp');}
         }
       } else {
-        names = new Set('program input account callee pda require prove invariant ensures let var if else end invoke accept signer mut owned token token2022 mint2022 clockvar transfer_checked transfer_fee_checked'.split(' '));
+        names = new Set('program input account callee pda require prove invariant ensures let var if else end invoke accept signer mut owned token token2022 mint2022 clockvar transfer_checked transfer_fee_checked muldiv muldiv_up muldiv_strict pow_scaled'.split(' '));
+        for(const line of doc.getText().split('\n')){
+          if(!/^\s*input\s/.test(line))continue;
+          for(const field of line.matchAll(/(\w+)\s*:/g))names.add(field[1]);
+        }
         for(const m of doc.getText().matchAll(/^\s*(?:account|callee|let|var|fn)\s+(\w+)/gm))names.add(m[1]);
       }
       return [...names].map(k=>new vscode.CompletionItem(k));

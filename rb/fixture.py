@@ -19,3 +19,15 @@ def pack(program,case):
         accounts.extend(a.size.to_bytes(2,'little'))
         accounts.extend(raw[88:])
     return bytes(inputs),bytes(accounts)
+
+
+def writable_state(program, state):
+    """Encode successful simulator fields in instruction account order."""
+    writes=[]
+    for name,a in program.accounts.items():
+        if 'mut' not in a.flags:
+            continue
+        raw=bytearray(a.size+88)
+        fields(raw,0,a.fields,{k:state[name+'.'+k] for k in a.fields})
+        writes.append((name,bytes(raw[88:])))
+    return writes

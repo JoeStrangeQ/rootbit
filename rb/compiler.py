@@ -16,6 +16,7 @@ class Compiler(Assembler):
         self.p = program
         self.ratios = set()
         self.compact_errors = False
+        self.short_power = False
         self.optimize = optimize
         self.late = optimize
         self.relative = {}

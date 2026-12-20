@@ -36,6 +36,7 @@ def main():
     parser.add_argument("--version", action="version",version="Rootbit 2.2.0")
     parser.add_argument("src", type=Path, nargs="?" if cmd in ("build","check","deps","packages") else None,default=Path("src/main.root"))
     parser.add_argument("--compact-errors",action="store_true",help="merge built-in failure codes into status 1")
+    parser.add_argument("--short-power",action="store_true",help="exit scaled powers when the remaining factor rounds to zero")
     parser.add_argument("--equivalence",action="store_true",help="prove linked scalar branches and settlement kernels before and after late optimization")
     parser.add_argument("--cpi-spec",type=Path,help="pin custom CPI interface for verification")
     parser.add_argument("--against",type=Path,help="require an exact match with a rebuilt ELF during verify")
@@ -80,6 +81,7 @@ def main():
         if blob.startswith((MAGIC,ir.MAGIC)):
             compiler = Compiler(Program(blob), not args.no_opt)
             compiler.compact_errors=args.compact_errors
+            compiler.short_power=args.short_power
             if args.cpi_spec:compiler.p.cpi_spec=json.loads(args.cpi_spec.read_text())
             elf, asm = compiler.build(verify_all=cmd=="verify")
         else:

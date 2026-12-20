@@ -1,0 +1,287 @@
+{
+  "changes": {},
+  "exceptions": [],
+  "inputs_sha256": "3ef775b1c73d9e052ed9a06371826653d30e42d6f573ec80a524bfdfd3d23d1b",
+  "aggregate": {
+    "metrics": {
+      "rootbit": {
+        "mean": 3115.6701,
+        "p95": 4086,
+        "maximum": 7661
+      },
+      "assembly": {
+        "mean": 3121.9201,
+        "p95": 4092,
+        "maximum": 7667
+      },
+      "c": {
+        "mean": 3436.1679,
+        "p95": 4405,
+        "maximum": 7969
+      },
+      "rust": {
+        "mean": 5700.7125,
+        "p95": 10201,
+        "maximum": 26699
+      },
+      "pinocchio": {
+        "mean": 6085.9625,
+        "p95": 10586,
+        "maximum": 27085
+      },
+      "quasar": {
+        "mean": 3360.6669,
+        "p95": 4329,
+        "maximum": 7880
+      },
+      "anchor": {
+        "mean": 8547.9625,
+        "p95": 13047,
+        "maximum": 29547
+      },
+      "typesol": {
+        "mean": 3854.668925,
+        "p95": 4822,
+        "maximum": 8375
+      },
+      "lean": {
+        "mean": 5913.7125,
+        "p95": 10413,
+        "maximum": 26914
+      }
+    },
+    "cases": 40000,
+    "wins": 40000,
+    "ties": 0,
+    "losses": 0,
+    "worst_delta": -5
+  },
+  "operations": {
+    "swap": {
+      "metrics": {
+        "rootbit": {
+          "mean": 3117.4584,
+          "p95": 4090,
+          "maximum": 6690
+        },
+        "assembly": {
+          "mean": 3124.4584,
+          "p95": 4097,
+          "maximum": 6697
+        },
+        "c": {
+          "mean": 3438.704,
+          "p95": 4412,
+          "maximum": 7004
+        },
+        "rust": {
+          "mean": 5700,
+          "p95": 10206,
+          "maximum": 22206
+        },
+        "pinocchio": {
+          "mean": 6087,
+          "p95": 10593,
+          "maximum": 22593
+        },
+        "quasar": {
+          "mean": 3364.2052,
+          "p95": 4335,
+          "maximum": 6919
+        },
+        "anchor": {
+          "mean": 8552,
+          "p95": 13058,
+          "maximum": 25058
+        },
+        "typesol": {
+          "mean": 3857.708,
+          "p95": 4828,
+          "maximum": 7412
+        },
+        "lean": {
+          "mean": 5916,
+          "p95": 10422,
+          "maximum": 22422
+        }
+      },
+      "cases": 10000,
+      "wins": 10000,
+      "ties": 0,
+      "losses": 0,
+      "worst_delta": -7
+    },
+    "stake": {
+      "metrics": {
+        "rootbit": {
+          "mean": 3118.8315,
+          "p95": 4084,
+          "maximum": 6359
+        },
+        "assembly": {
+          "mean": 3125.8315,
+          "p95": 4091,
+          "maximum": 6366
+        },
+        "c": {
+          "mean": 3438.0912,
+          "p95": 4404,
+          "maximum": 6672
+        },
+        "rust": {
+          "mean": 5731.2,
+          "p95": 10203,
+          "maximum": 20703
+        },
+        "pinocchio": {
+          "mean": 6114.2,
+          "p95": 10586,
+          "maximum": 21086
+        },
+        "quasar": {
+          "mean": 3365.5785,
+          "p95": 4329,
+          "maximum": 6590
+        },
+        "anchor": {
+          "mean": 8574.2,
+          "p95": 13046,
+          "maximum": 23546
+        },
+        "typesol": {
+          "mean": 3858.0724,
+          "p95": 4821,
+          "maximum": 7082
+        },
+        "lean": {
+          "mean": 5940.2,
+          "p95": 10412,
+          "maximum": 20912
+        }
+      },
+      "cases": 10000,
+      "wins": 10000,
+      "ties": 0,
+      "losses": 0,
+      "worst_delta": -7
+    },
+    "repay": {
+      "metrics": {
+        "rootbit": {
+          "mean": 3116.0786,
+          "p95": 4086,
+          "maximum": 7661
+        },
+        "assembly": {
+          "mean": 3122.0786,
+          "p95": 4092,
+          "maximum": 7667
+        },
+        "c": {
+          "mean": 3434.3284,
+          "p95": 4405,
+          "maximum": 7969
+        },
+        "rust": {
+          "mean": 5705.15,
+          "p95": 10199,
+          "maximum": 26699
+        },
+        "pinocchio": {
+          "mean": 6091.15,
+          "p95": 10585,
+          "maximum": 27085
+        },
+        "quasar": {
+          "mean": 3358.8219,
+          "p95": 4327,
+          "maximum": 7880
+        },
+        "anchor": {
+          "mean": 8553.15,
+          "p95": 13047,
+          "maximum": 29547
+        },
+        "typesol": {
+          "mean": 3854.3243,
+          "p95": 4822,
+          "maximum": 8375
+        },
+        "lean": {
+          "mean": 5920.15,
+          "p95": 10414,
+          "maximum": 26914
+        }
+      },
+      "cases": 10000,
+      "wins": 10000,
+      "ties": 0,
+      "losses": 0,
+      "worst_delta": -6
+    },
+    "fill": {
+      "metrics": {
+        "rootbit": {
+          "mean": 3110.3119,
+          "p95": 4089,
+          "maximum": 6689
+        },
+        "assembly": {
+          "mean": 3115.3119,
+          "p95": 4094,
+          "maximum": 6694
+        },
+        "c": {
+          "mean": 3433.548,
+          "p95": 4413,
+          "maximum": 7005
+        },
+        "rust": {
+          "mean": 5666.5,
+          "p95": 10201,
+          "maximum": 22201
+        },
+        "pinocchio": {
+          "mean": 6051.5,
+          "p95": 10586,
+          "maximum": 22586
+        },
+        "quasar": {
+          "mean": 3354.062,
+          "p95": 4331,
+          "maximum": 6915
+        },
+        "anchor": {
+          "mean": 8512.5,
+          "p95": 13047,
+          "maximum": 25047
+        },
+        "typesol": {
+          "mean": 3848.571,
+          "p95": 4825,
+          "maximum": 7409
+        },
+        "lean": {
+          "mean": 5878.5,
+          "p95": 10413,
+          "maximum": 22413
+        }
+      },
+      "cases": 10000,
+      "wins": 10000,
+      "ties": 0,
+      "losses": 0,
+      "worst_delta": -5
+    },
+    "liquidate": {
+      "metrics": {
+        "rootbit": {
+          "mean": 3118.4238,
+          "p95": 4096,
+          "maximum": 7021
+        }
+      },
+      "cases": 10000
+    }
+  }
+}

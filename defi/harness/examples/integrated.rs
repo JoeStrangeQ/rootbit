@@ -29,7 +29,8 @@ fn main() {
     for imp in std::env::args().skip(1) {
         let mut vm = LiteSVM::new();
         let payer = Keypair::new_from_array([19; 32]);
-        vm.airdrop(&payer.pubkey(), 1_000_000_000).unwrap();
+        // Cover transaction fees for the 50,000-case signed stress replay.
+        vm.airdrop(&payer.pubkey(), 10_000_000_000).unwrap();
         let liquidation = std::env::var_os("ROOTBIT_LIQUIDATION").is_some() && imp == "rootbit";
         for (i, g) in ["swap", "stake", "repay", "fill", "liquidate"]
             .iter()

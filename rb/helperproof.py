@@ -21,14 +21,32 @@ alu={v:k for k,v in ALU.items()}
 jumps={v:k for k,v in JUMPS.items()}
 
 
+def link_edge(outgoing, entry):
+    """Match a successor's symbolic entry state against the decoded edge."""
+    check(entry.keys() <= outgoing.keys(), 'missing live register at cut point')
+    # Entry variables are universally quantified. Bind each once so that
+    # repeated registers, constants and derived terms must agree as well.
+    bindings={}
+    for reg,term in entry.items():
+        if z.is_const(term) and term.decl().kind()==z.Z3_OP_UNINTERPRETED:
+            bindings.setdefault(term,outgoing[reg])
+    for reg,term in entry.items():
+        instantiated=z.substitute(term,*bindings.items()) if bindings else term
+        check(z.is_true(z.simplify(instantiated==outgoing[reg])),
+              f'incompatible cut point r{reg}')
+
+
 def prove(binary,ratio,power):
-    check(power==ratio-31 and elf(binary[120:])==binary,'unexpected arithmetic layout')
+    width=ratio-power
+    loop=8-width
+    check(width in (31,32) and elf(binary[120:])==binary,'unexpected arithmetic layout')
     code=list(struct.iter_unpack('<BBhi',binary[120:]))[power:]
-    check(len(code)==177,'unexpected helper size')
+    check(len(code)==146+width,'unexpected helper size')
     results={}
     def calls(a,b):
         return summary("muldiv",[a,b,word(S)])[0]
-    boundaries=set()
+    boundaries={}
+    edges=[]
     incoming=set()
     nested=0
 
@@ -37,7 +55,7 @@ def prove(binary,ratio,power):
         # Guards are matched in both directions by consuming each arm once.
         nonlocal nested
         check(src not in boundaries,'overlapping helper entry')
-        boundaries.add(src)
+        boundaries[src]=init.copy()
         pending=[(src,init,z.BoolVal(True))]
         visits=0
         count=len(expected)
@@ -45,8 +63,8 @@ def prove(binary,ratio,power):
             pc,r,g=pending.pop()
             while True:
                 visits+=1
-                check(visits<1000 and -31<=pc<146,'invalid helper control flow')
-                op,ds,off,k=code[pc+31]
+                check(visits<1000 and -width<=pc<146,'invalid helper control flow')
+                op,ds,off,k=code[pc+width]
                 d,s=ds&15,ds>>4
                 if (pc in stops and visits>1) or op==0x95:
                     dest='exit' if op==0x95 else pc
@@ -56,7 +74,9 @@ def prove(binary,ratio,power):
                         if not z.is_true(z.simplify(test==g)):continue
                         for reg,v in live.items():
                             check(z.is_true(z.simplify(r[reg]==v)),f'{label}: incorrect r{reg}')
-                        if dest!='exit':incoming.add(dest)
+                        if dest!='exit':
+                            incoming.add(dest)
+                            edges.append((dest,{i:r[i] for i in live}))
                         expected.pop(index)
                         break
                     else:raise ValueError(f'{label}: unrecognized edge to {dest}: {g}')
@@ -68,7 +88,7 @@ def prove(binary,ratio,power):
                     check(z.is_true(z.simplify(z.And(r[4]==S,r[5]==0))),'incorrect power scaling')
                     # Only calls on scaled inputs may specialize success.
                     # Their range and product closure are checked in refinement.
-                    check(src==-23 and all(any(z.eq(v,init[i]) for i in (6,7))
+                    check(src==loop and all(any(z.eq(v,init[i]) for i in (6,7))
                                             for v in (r[2],r[3])),'unbounded nested input')
                     nested+=1
                     product=calls(r[2],r[3])
@@ -79,8 +99,8 @@ def prove(binary,ratio,power):
                     pc+=off
                     continue
                 if op==0x18:
-                    check(code[pc+31][:3]==(0,0,0),'bad constant')
-                    r[d]=word((k&0xffffffff)+(code[pc+31][3]<<32))
+                    check(code[pc+width][:3]==(0,0,0),'bad constant')
+                    r[d]=word((k&0xffffffff)+(code[pc+width][3]<<32))
                     pc+=1
                     continue
                 rhs=r[s] if op&8 else word(k)
@@ -157,18 +177,33 @@ def prove(binary,ratio,power):
 
     init={6:word(S),7:a,8:b,9:word(S)}
     ok=z.ULE(a,S)
-    verify('power domain',-31,{-23,-3,144},{2:a,3:b},[
+    verify('power domain',-width,{loop,-3,144},{2:a,3:b},[
         (z.Not(ok),144,{}),(z.And(ok,z.UGT(b,65535)),144,{}),
         (z.And(ok,z.ULE(b,65535),b==0),-3,{6:word(S)}),
-        (z.And(ok,z.ULE(b,65535),b!=0),-23,init)])
+        (z.And(ok,z.ULE(b,65535),b!=0),loop,init)])
     n,x,y=z.BitVecs('remaining factor accumulator',64)
     rest=div(n,2)
     arms=[]
     for test,acc in [((n&1)==0,y),((n&1)!=0,calls(y,x))]:
         arms.append((z.And(test,rest==0),-3,{6:acc}))
-        arms.append((z.And(test,rest!=0,rest!=0),-23,{6:acc,7:calls(x,x),8:rest,9:word(S)}))
-    verify('power loop step',-23,{-23,-3},{6:y,7:x,8:n,9:word(S)},arms)
+        square=calls(x,x)
+        repeat=square!=0 if width==32 else rest!=0
+        arms.append((z.And(test,rest!=0,repeat),loop,{6:acc,7:square,8:rest,9:word(S)}))
+        if width==32:
+            arms.append((z.And(test,rest!=0,z.Not(repeat)),'exit',{0:square,5:word(0)}))
+    if width==32:
+        # On the short edge the factor is zero and at least one exponent
+        # bit remains set. Unroll the reference suffix for any accumulator.
+        suffix=y
+        for i in range(16):
+            suffix=z.If(z.Extract(i,i,n)==1,calls(suffix,word(0)),suffix)
+        solver=z.SolverFor('QF_BV')
+        solver.add(n!=0,z.ULE(n,65535),suffix!=0)
+        check(solver.check()==z.unsat,'invalid zero-factor exit')
+    verify('power loop step',loop,{loop,-3},{6:y,7:x,8:n,9:word(S)},arms)
     verify('power return',-3,set(),{6:y},[(yes,'exit',{0:y,5:word(0)})])
-    check(boundaries==incoming|{-31,0} and nested==3,'incomplete helper graph')
+    check(set(boundaries)==incoming|{-width,0} and nested==3,'incomplete helper graph')
+    for dest,outgoing in edges:
+        link_edge(outgoing,boundaries[dest])
     return dict(elf_sha256=hashlib.sha256(binary).hexdigest(),edges=results,
                 model=lemmas(),scope='Decoded register transitions and integer lemmas. Composition uses the documented cut-point invariants and the sBPF local-call ABI.')

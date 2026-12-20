@@ -70,7 +70,13 @@ def power(c):
     c.branch('!=',5,0,'bad_ratio')
     c.mov(7,0)
     c.repeat_bounds[len(c.insns)]=15
-    c.branch('!=',8,0,loop)
+    if c.short_power:
+        # A positive exponent remains. The last square returned (r0,r5)
+        # equal to (0,0) on fallthrough, already the final result and status.
+        c.branch('!=',7,0,loop)
+        c.emit(0x95,text='exit')
+    else:
+        c.branch('!=',8,0,loop)
     c.mark(finish)
     c.mov(0,6)
     c.const(5,0)
