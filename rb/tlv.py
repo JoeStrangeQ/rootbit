@@ -35,7 +35,6 @@ def emit(c,node):
     c.branch("<",3,2,absent)
     c.load(4,2,0,2)
     c.branch("==",4,0,absent)
-    c.check(">",4,len(NAMES),7)
     c.check("<",3,4,7)
     c.alu("-",3,4)
     c.branch("==",4,kind,found)
