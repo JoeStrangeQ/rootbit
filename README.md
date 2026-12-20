@@ -70,6 +70,8 @@ See [binary architecture](BINARY.md), [editor support](editor/README.md) and the
 
 [Enter the community benchmark challenge](CHALLENGE.md) · [Interactive dashboard](https://srmessisol.github.io/rootbit/#full)
 
+**Community result** · [Sated by TheTradoor](compare/SATED.md) wins Vault Coverage 54 CU to 68. Including this additional entry, Rootbit leads 13 of 14 financial operations and 130,000 of 140,000 cases.
+
 The [2.4 study](compare/README.md) replays 10,000 paired inputs per operation across ten implementations. The default compiler preserves diagnostics. The optional `--compact-errors` build merges internal error codes and shares return paths.
 
 | 32 operations | Mean CU | P95 | Max | Mean ELF |
