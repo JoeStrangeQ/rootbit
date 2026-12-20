@@ -62,7 +62,7 @@ state.value = pow_scaled(base,exponent)
 accept
 """))
         c=Compiler(program)
-        c.short_power=True
+        self.assertTrue(c.short_power)
         c.compact_errors=True
         elf=c.build()[0]
         scale=10**18
@@ -78,3 +78,17 @@ accept
             dev.simulate(c,elf,dict(inputs=dict(base=base,exponent=exponent),
                 accounts={'state':{'value':19}},status=0 if valid else 1,
                 expect={'state.value':result if valid else 19}))
+
+    @unittest.skipUnless(find_spec('z3'), 'requires z3')
+    def test_corrupted_limb_cannot_be_lifted(self):
+        import z3
+        from rb.cutproof import link
+        from rb.branches import word
+        h,l,d = z3.BitVecs('hi lo d',64)
+        b=1<<32
+        out={3:z3.UDiv(d,b),4:z3.URem(d,b),2:h,6:z3.UDiv(l,b),0:z3.URem(l,b)}
+        init={0:l,2:h,4:d}
+        link(94,init,[(True,102,out)])
+        out[0]=out[0]+word(1)
+        with self.assertRaises(ValueError):
+            link(94,init,[(True,102,out)])

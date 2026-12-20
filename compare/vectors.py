@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "suite"))
 from workloads import GROUPS
 
-rng = random.Random(160032)
+rng = random.Random(230032)
 for group, rows in GROUPS.items():
     for op, (name, expr) in enumerate(rows):
         # Evaluate only the repository's fixed, unsigned arithmetic expressions.
@@ -16,7 +16,7 @@ for group, rows in GROUPS.items():
             if isinstance(node, ast.Div):
                 node.__class__ = ast.FloorDiv
         code = compile(tree, "<workload>", "eval")
-        for case in range(1000):
+        for case in range(10000):
             env = dict(x=rng.randint(1, 10000), y=rng.randint(1, 10000),
                        z=rng.randint(1, 10000), v=rng.randint(0, 10000))
             expected = eval(code, {"__builtins__": {}}, env)

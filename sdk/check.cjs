@@ -16,6 +16,6 @@ for (const line of fs.readFileSync(process.argv[3], 'utf8').trim().split('\n')) 
   assert.deepEqual([status,p,q,r,s,t],row.slice(11));
   ops[Number(args.op)-1]++;
 }
-assert.deepEqual(ops,new Array(14).fill(1000));
+assert.deepEqual(ops,new Array(14).fill(10000));
 assert.throws(()=>sdk.decode_out(new Uint8Array(47)),RangeError);
 assert.throws(()=>sdk.decodeInstruction(new Uint8Array(81)),RangeError);

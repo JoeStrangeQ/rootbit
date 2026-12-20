@@ -348,7 +348,7 @@ def validate(p,binary,*,operation=None,targets=None,intervals=False):
                 queries+=1
                 if quick.check()==z.unsat:return
         solver=z.SolverFor("QF_UFBV" if targets else "QF_BV")
-        solver.set(timeout=90000 if targets else 30000)
+        solver.set(timeout=240000 if targets else 30000)
         solver.add(formula)
         queries+=1
         result=solver.check()

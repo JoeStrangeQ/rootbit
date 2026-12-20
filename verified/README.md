@@ -1,4 +1,4 @@
-# Rootbit 2.2 verification
+# Rootbit 2.3 verification
 
 The IR verifier models bitwise AND, OR and XOR on the low 64 bits of each operand. The result is an unsigned integer. The single-account instruction checker supports those operators too.
 
@@ -93,4 +93,10 @@ The argument combines these results under the following invariants. The normaliz
 
 Run `bash compare/prove_finance.sh /tmp/full.so | cmp - compare/finance-proof.json`. The checker rebuilds the IR, requires byte identity with the measured ELF and binds all dispatch proofs and decoded helper transitions to that digest. Nested power calls must target the ratio routine with the expected operands. [Additional obligations](../rb/refinement.py) cover limb reconstruction, quotient corrections, normalization, fixed-point closure and exponent termination.
 
-This is a compositional check with a trusted mapping from live registers to arithmetic invariants. The connection between the 128-bit contracts and the helper lemmas still relies on that mapping, so a single end-to-end mechanized theorem remains open. The checks assume the fixed account layout, sBPF call semantics, the decoder and Z3. They exclude arbitrary programs, runtime behavior and business requirements.
+## Linked arithmetic in 2.3
+
+The [cut checker](../rb/cutproof.py) now consumes the same symbolic register expressions matched against decoded instructions. It checks the product limbs, carry and borrow, 32 normalization paths, small-divisor division and both corrected quotient digits. It verifies the interface to the 128-bit IR formulas and the 16-round power expansion. The new early exit needs a zero square and a positive remaining exponent. The suffix proof shows that its result is zero for any accumulator.
+
+The proof is compositional. The real-valued relaxation overapproximates integer division witnesses with unit gaps. Algebra on bounded representatives is lifted modulo 2^64. Each accepted edge must match the successor register template. A failed, unknown or timed-out obligation prevents the combined report. Reproduce with the finance commands above.
+
+The statement covers equal acceptance and all six output words on success for these 14 operations under the valid fixed ABI. It trusts the decoder, the handwritten cut rules, the verifier implementation, local-call semantics and Z3. It is not a proof of the parser, runtime, arbitrary programs, rejection codes, CU bounds or the signed DeFi suite. The checker does not produce an independently kernel-checked proof.

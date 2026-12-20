@@ -29,14 +29,14 @@ python3 rootbit.py --compact-errors compare/kernels.root -o "$D/bin/rootbit/kern
 bash compare/prove.sh "$D"
 python3 compare/summarize.py "$D" | cmp - compare/equivalence.json
 export CARGO_TARGET_DIR="$D/target"
-cargo +stable build --locked --offline --manifest-path suite/harness/Cargo.toml
+cargo +stable build --release --locked --offline --manifest-path suite/harness/Cargo.toml
 cd "$D"
 sha256sum -c "$repo/compare/inputs.sha256"
 export ROOTBIT_VECTORS="$D/vectors.csv"
 for impl in rootbit matched detailed assembly c rust lean typesol pinocchio anchor quasar rattle; do
-    target/debug/rootbit-suite "$impl" > "fast/$impl.csv"
+    target/release/rootbit-suite "$impl" > "fast/$impl.csv"
 done
-target/debug/decisions --full > fast/full.csv
-target/debug/decisions > fast/decisions.csv
+target/release/decisions --full > fast/full.csv
+target/release/decisions > fast/decisions.csv
 { head -1 fast/rootbit.csv; for f in fast/*.csv; do tail -n+2 "$f"; done; } > replay.csv
 gzip -dc "$repo/compare/results.csv.gz" | cmp - replay.csv

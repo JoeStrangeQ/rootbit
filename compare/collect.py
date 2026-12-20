@@ -11,7 +11,6 @@ from rb.language import Program
 blob=ir.encode(Path("compare/full.root").read_text())
 c=Compiler(Program(blob))
 c.compact_errors=True
-c.short_power=os.environ.get("ROOTBIT_SHORT_POWER")=="1"
 binary=Path(os.environ["ELF"]).read_bytes()
 if c.build()[0]!=binary: raise ValueError("wrong ELF")
 digest=hashlib.sha256(binary).hexdigest()

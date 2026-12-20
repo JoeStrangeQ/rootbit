@@ -1,7 +1,6 @@
 """Check every dispatch arm against the linked binary, assuming local helper contracts."""
 import json
 import sys
-import os
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -15,7 +14,6 @@ def verify(binary, op, blob=None):
     program = Program(blob)
     compiler = Compiler(program)
     compiler.compact_errors = True
-    compiler.short_power = os.environ.get("ROOTBIT_SHORT_POWER")=="1"
     if compiler.build()[0] != binary:
         raise ValueError('measured ELF differs from compiler output')
     targets = {compiler.labels[k]:k for k in ('power','ratio')}

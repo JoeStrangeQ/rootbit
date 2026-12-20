@@ -37,6 +37,8 @@ def link_edge(outgoing, entry):
 
 
 def prove(binary,ratio,power):
+    from .cutproof import contracts,link
+    contracts()
     width=ratio-power
     loop=8-width
     check(width in (31,32) and elf(binary[120:])==binary,'unexpected arithmetic layout')
@@ -56,6 +58,8 @@ def prove(binary,ratio,power):
         nonlocal nested
         check(src not in boundaries,'overlapping helper entry')
         boundaries[src]=init.copy()
+        if src>=0:
+            link(src,init,expected)
         pending=[(src,init,z.BoolVal(True))]
         visits=0
         count=len(expected)

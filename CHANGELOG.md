@@ -1,4 +1,11 @@
 # Release history
+## 2.3.0
+
+- Exit scaled powers early when the remaining positive power must be zero. Use `--no-short-power` for the control build.
+- Link decoded arithmetic expressions to the integer checks and validate the 14-operation financial build.
+- Publish 10,000 cases per operation, signed settlement measurements and a [community benchmark challenge](CHALLENGE.md).
+- Compare local and LiteSVM account writes in the browser and complete input names and arithmetic routines in VS Code.
+
 ## 2.2.0
 
 - Reuse register values and remove dead stack saves around local arithmetic calls in acyclic fixed-layout programs.

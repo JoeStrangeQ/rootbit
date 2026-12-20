@@ -7,8 +7,8 @@ from generate import candidate, row
 from oracle import oracle, U64, U24, MIN_RAISE, HARD_MAX, FEE_MIN, FEE_MAX
 
 holdout = sys.argv[2:] == ["--holdout"]
-extended = holdout or sys.argv[2:] == ["--extended"]
-if sys.argv[2:] and not extended: raise SystemExit("expected --extended or --holdout")
+extended = not sys.argv[2:] or holdout or sys.argv[2:] == ["--development"]
+if sys.argv[2:] and not extended: raise SystemExit("expected --development or --holdout")
 rng=random.Random(180010)
 pick=rng.randint
 def wide(op):
@@ -39,7 +39,7 @@ for op in ([8] if holdout else range(1,15)):
     seen=set()
     for batch in range(10 if extended else 1):
         if extended:
-            rng.seed((240000 if holdout else 230000) + 100*op + batch)
+            rng.seed((240000 if holdout else 230000 if sys.argv[2:] else 250000) + 100*op + batch)
         while len(seen)<1000*(batch+1):
             args=wide(op) if len(seen)%2 else candidate(op,rng)
             out=oracle(args)

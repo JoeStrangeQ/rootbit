@@ -11,7 +11,7 @@ here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parent / "suite"))
 from workloads import GROUPS
 
-names = dict(rootbit="Rootbit 2.2", assembly="Handwritten sBPF", c="Optimized C",
+names = dict(rootbit="Rootbit 2.3", assembly="Handwritten sBPF", c="Optimized C",
              rust="Optimized Rust", lean="Lean-SVM", pinocchio="Pinocchio",
              anchor="Anchor", typesol="TypeSOL", quasar="Quasar", rattle="Rattle")
 decisions = ["Wallet allowance", "Receipt claim", "Input-fee swap", "Output-fee swap",
@@ -33,7 +33,7 @@ with gzip.open(here/"results.csv.gz","rt") as f:
             raise ValueError((g,op,k,case))
         v[int(case)] = int(cu)
 for key, data in entries.items():
-    if data.keys()!=set(range(1000)):
+    if data.keys()!=set(range(10000)):
         raise ValueError(key)
 
 def summary(ops, impls):
@@ -57,15 +57,15 @@ data["detailed"] = section(micro,["detailed",*list(names)[1:]],[o for g,o in mic
 for t in data["detailed"].values():
     t["rootbit"]=t.pop("detailed")
 (here.parent/"docs"/"comparison.js").write_text("const study="+json.dumps(data,separators=(',',':'))+";\n")
-lines = ["# Rootbit 2.2 · LiteSVM results","","[Method, domains and caveats](README.md) · [Raw measurements](results.csv.gz)",
-         "", "1,000 paired successes per operation. Lower is better. ELF bytes are averaged over modules.",""]
+lines = ["# Rootbit 2.3 · LiteSVM results","","[Method, domains and caveats](README.md) · [Raw measurements](results.csv.gz)",
+         "", "10,000 paired successes per operation. Lower is better. ELF bytes are averaged over modules.",""]
 for key,title in [('micro','32 operations, compact errors'),('detailed','32 operations, default error codes'),('signed','32 operations, signed state and u64 tag'),('decisions','10 bounded decisions, common layout'),('full','14 financial and validator calculations')]:
     table = data[key]
     rows = table["All operations"]
     lines += ["## "+title,"","| Implementation | Mean CU | Median | P95 | Max | ELF bytes |",
               "|---|---:|---:|---:|---:|---:|"]
     for k,r in sorted(rows.items(),key=lambda x:x[1]["mean"]):
-        name = names.get(k,"Rootbit 2.2 (signed)")
+        name = names.get(k,"Rootbit 2.3 (signed)")
         lines.append(f'| {name} | {r["mean"]:.3f} | {r["median"]} | {r["p95"]} | {r["maximum"]} | {r["bytes"]:,} |')
     rb = "matched" if key=="signed" else "rootbit"
     wins = sum(t[rb]["mean"]<t["rattle"]["mean"] for o,t in table.items() if o!="All operations")

@@ -1,9 +1,6 @@
-# Extended replay for v2.3 development
+# Rootbit 2.3 release and development samples
 
-This experiment keeps the v2.2 measurements separate. The finance compiler and
-the ten measured ELFs are unchanged. The study tests generalization to other
-inputs drawn from the same distributions. It cannot establish performance on
-arbitrary programs.
+The release uses fresh inputs (seed 250000 + 100 × opcode + batch). None of the 140,000 tuples, including opcode, occur in the v2.2 study, the development set or its Fee schedule holdout. The release and development samples use the same distributions. This is a project-maintained study.
 
 ## Reproduction
 
@@ -14,19 +11,26 @@ Run from the repository root with the offline Cargo dependencies installed.
 
 ```sh
 bash compare/extended.sh "$DATA" "$RATTLE"
-python3 compare/extended.py finance "$DATA/extended" > finance.json
+python3 compare/extended.py finance "$DATA/extended" > control.json
+mkdir -p "$DATA/release"
+cp "$DATA/full.csv" "$DATA/release/"
+ln -sfn ../bin "$DATA/release/bin"
+for port in rootbit assembly c rust pinocchio quasar anchor typesol lean rattle; do
+    (cd "$DATA" && target/release/decisions --full "$port" > "release/$port.csv")
+done
+python3 compare/extended.py finance "$DATA/release" > finance.json
 bash integrated/extended.sh "$SIGNED"
 python3 compare/extended.py signed "$SIGNED" > signed.json
 bash compare/short_power.sh "$DATA"
 python3 compare/extended.py short "$DATA/extended" > short.json
-ROOTBIT_SHORT_POWER=1 bash compare/prove_finance.sh "$DATA/extended/short/bin/rootbit/full.so" > short-proof.json
+bash compare/prove_finance.sh "$DATA/extended/short/bin/rootbit/full.so" > short-proof.json
 bash compare/holdout.sh "$DATA" "$RATTLE"
 python3 compare/extended.py holdout "$DATA/extended/holdout" > holdout.json
 python3 compare/extended_report.py finance.json signed.json short.json holdout.json > compare/EXTENDED_RESULTS.md
 ```
 
 Finance uses ten batches of 1,000 unique accepted inputs per operation.
-The seed is 230000 + 100 times the opcode + the zero-based batch index.
+The development seed is 230000 + 100 times the opcode + the zero-based batch index.
 The generator alternates upstream and full-width draws and skips invalid
 results. LiteSVM checks all six output words. The assembly port expands
 expressions mechanically. Each comparison uses the same opcode and case ID.
@@ -51,28 +55,23 @@ to zero with positive exponent remaining. The domain checks and the
 zero-exponent case precede this exit. A 16-bit suffix must still contain
 a set bit, so multiplying the accumulator by zero is inevitable. The new
 edge has a separate bit-vector check. The loop still has the original
-16-round bound. The opt-in ELF adds one instruction (8 bytes).
+16-round bound. The default ELF adds one instruction (8 bytes).
 
 The 12 baseline losses to Lean-SVM on the extended finance sample suggested
 this change. These inputs therefore serve as development cases for the
-optional build. They are not an independent evaluation of that optimization.
+development build. They are not an independent evaluation of that optimization.
 The linked checker matches each edge against the successor's register
-template, including constants and derived expressions. The mapping between
-the register model and integer lemmas still needs human review.
+template, including constants and derived expressions. See the [arithmetic checks](../verified/README.md#linked-arithmetic-in-23) for the proof boundary.
 
 The separate Fee schedule holdout uses seeds 240800 through 240809. The
 validator requires no overlap with the development inputs for opcode 8.
 It only evaluates this one operation on new data. Results are maintained
 by the project and have not been independently audited.
 
-The baseline [finance summary](extended-finance.json) includes each of the
-12 losing case IDs. See also the [short power](extended-short.json),
-[holdout](extended-holdout.json) and [signed](extended-signed.json)
-summaries. Regenerate the report from these files without rerunning the VM
-with the following command.
+See the [release results](extended-finance.json), [development ablation](extended-short.json), [holdout](extended-holdout.json) and [signed sample](extended-signed.json). The twelve development exceptions are listed in [control.json](control.json). Regenerate the report from these files.
 
 ```sh
 python3 compare/extended_report.py compare/extended-{finance,signed,short,holdout}.json | cmp - compare/EXTENDED_RESULTS.md
 ```
 
-The [conditional proof summary](short-proof.json) binds all 14 operations to the 10,216-byte trial ELF.
+The [proof summary](short-proof.json) binds all 14 operations to the 10,216-byte release ELF.

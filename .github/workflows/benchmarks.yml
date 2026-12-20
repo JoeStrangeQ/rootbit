@@ -28,6 +28,9 @@ jobs:
       - run: |
           sha256sum --quiet -c SHA256SUMS
           python3 compare/report.py
+          python3 integrated/stress_report.py
+          git diff --exit-code -- docs/stress.js integrated/stress/REPORT.md
+          python3 compare/extended_report.py compare/extended-{finance,signed,short,holdout}.json | cmp - compare/EXTENDED_RESULTS.md
           python3 rootbit.py --emit ts compare/full.root -o sdk/finance.ts
           python3 rootbit.py --emit idl compare/full.root -o sdk/finance.json
           git diff --exit-code -- compare/REPORT.md docs/comparison.js sdk
