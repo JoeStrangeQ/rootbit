@@ -70,6 +70,8 @@ See [binary architecture](BINARY.md), [editor support](editor/README.md) and the
 
 [Enter the community benchmark challenge](CHALLENGE.md) · [Interactive dashboard](https://rootbit.org/#full)
 
+**Crust comparison** · [Reproduce the eight shared operations](compare/community/README.md) or [open the chart](https://rootbit.org/#community). Crust used less compute on all 80,000 common inputs using two partial ELFs. This comparison includes Sated, Rootbit 2.5 and two experimental Rootbit builds. The full ranking requires all 14 operations in one ELF.
+
 **Community result** · TheTradoor’s [Sated](compare/SATED.md) joined the financial suite. On the same fresh inputs Rootbit moved from 68 to 53 CU for Vault Coverage, one CU below Sated. The other 130,000 inputs cost exactly the same in Rootbit 2.4 and 2.5.
 
 The [32-operation study](compare/README.md) replays 10,000 paired inputs per operation across ten implementations. The default compiler preserves diagnostics. The optional `--compact-errors` build merges internal error codes and shares return paths.

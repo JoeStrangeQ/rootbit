@@ -8,12 +8,13 @@ from rb import branches, ir
 from rb.compiler import Compiler
 from rb.language import Program
 
-def verify(binary, op, blob=None):
+def verify(binary, op, blob=None, *, fast_returns=False):
     if blob is None:
         blob=ir.encode(Path(__file__).with_name('full.root').read_text())
     program = Program(blob)
     compiler = Compiler(program)
     compiler.compact_errors = True
+    compiler.fast_returns = fast_returns
     if compiler.build()[0] != binary:
         raise ValueError('measured ELF differs from compiler output')
     targets = {compiler.labels[k]:k for k in ('power','ratio')}

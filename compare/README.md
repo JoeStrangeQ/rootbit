@@ -4,6 +4,8 @@
 
 All measurements are local LiteSVM 0.18.1 simulations. Each invocation starts from its supplied state. The harness checks every output byte before logging transaction CU. Signature verification is disabled for randomized simulations, with account signer flags retained. No signing cost, network timing or throughput is measured. P95 uses nearest rank. Sizes are whole ELF files, averaged over modules for the overview. The data contains 5,580,000 successful simulations including two additional Rootbit controls.
 
+See the [Crust and Sated replay](community/README.md) for the separate eight-operation comparison.
+
 ## Comparisons
 
 1. **Native layouts** (3,200,000 calls). The [32 expressions](../suite/workloads.py) share eight dispatchers per implementation. Seed 250032 samples x, y, z uniformly from 1–10,000 and v from 0–10,000. Expected values use Python integers and floor division. Each module must also reject the eight malformed cases described in the [original suite](../suite/README.md). The eight historical competitors use the exact binaries identified by the original manifest. The compact build uses `--compact-errors`. Built-in failures share status 1 and repeated success tails can share instructions. Explicit custom codes remain separate. The handwritten program also has a single failure status. All nine competitor binaries and the original seeds are unchanged from 1.7. A further 32,000 calls use the default Rootbit compiler with distinct error codes. Both tabs share the same nine competitor observations.

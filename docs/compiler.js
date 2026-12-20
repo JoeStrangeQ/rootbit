@@ -14,11 +14,12 @@ from rb.profile import analyze
 from rb.dev import simulate
 from rb.fixture import pack,writable_state
 import base64,json
-def build(source,fixture,compact):
+def build(source,fixture,compact,fast):
     if len(source.encode())>16384:raise ValueError("Source exceeds 16 KiB")
     metadata={}
     c=Compiler(Program(encode(source,metadata)))
     c.compact_errors=compact
+    c.fast_returns=fast
     binary,listing=c.build()
     abi=interface(c.p,metadata)
     output=dict(assembly=listing,idl=abi,typescript=typed(abi),profile=analyze(c),
@@ -41,7 +42,7 @@ def build(source,fixture,compact):
   const build=py.globals.get("build");
   self.onmessage=({data})=>{
     try{
-      const result=build(data.source,data.fixture,data.compact);
+      const result=build(data.source,data.fixture,data.compact,Boolean(data.fast));
       postMessage({id:data.id,result});
     }catch(e){postMessage({id:data.id,error:String(e)})}
   };

@@ -36,12 +36,14 @@ def main():
     parser.add_argument("--version", action="version",version="Rootbit 2.5.0")
     parser.add_argument("src", type=Path, nargs="?" if cmd in ("build","check","deps","packages") else None,default=Path("src/main.root"))
     parser.add_argument("--compact-errors",action="store_true",help="merge built-in failure codes into status 1")
+    parser.add_argument("--fast-returns",action="store_true",help="inline success exits in optimized fixed-layout arithmetic programs with wide helpers")
     parser.add_argument("--short-power",action=argparse.BooleanOptionalAction,default=None,help="exit scaled powers when the remaining factor rounds to zero")
     parser.add_argument("--equivalence",action="store_true",help="prove linked scalar branches and settlement kernels before and after late optimization")
     parser.add_argument("--cpi-spec",type=Path,help="pin custom CPI interface for verification")
     parser.add_argument("--against",type=Path,help="require an exact match with a rebuilt ELF during verify")
     parser.add_argument("--registry",default="builtin",help="builtin, local catalog directory or HTTPS URL")
     parser.add_argument("--sha256",help="trusted digest for an exact package")
+    parser.add_argument("--budget-bytes",type=int,help="reject a linked ELF larger than this byte limit")
     parser.add_argument("--budget-cu", type=int, help="reject if modeled local instructions plus external allowance exceed this limit")
     parser.add_argument("--external-cu", type=int, help="assumed total syscall and CPI cost, including retries")
     parser.add_argument("--no-opt", action="store_true", help="use the 0.5 code generator")
@@ -82,6 +84,7 @@ def main():
         if blob.startswith((MAGIC,ir.MAGIC)):
             compiler = Compiler(Program(blob), not args.no_opt)
             compiler.compact_errors=args.compact_errors
+            compiler.fast_returns=args.fast_returns
             if args.short_power is not None:compiler.short_power=args.short_power
             if args.cpi_spec:compiler.p.cpi_spec=json.loads(args.cpi_spec.read_text())
             elf, asm = compiler.build(verify_all=cmd=="verify")
@@ -90,6 +93,8 @@ def main():
                 raise ValueError("this output requires a modern Rootbit program")
             elf = legacy.compile_program(blob)
             asm = "\n".join(legacy.listing(elf))
+        if args.budget_bytes is not None and len(elf)>args.budget_bytes:
+            raise ValueError(f"ELF size {len(elf)} exceeds budget of {args.budget_bytes} bytes")
         if args.external_cu is not None and args.budget_cu is None:
             raise ValueError("--external-cu requires --budget-cu")
         if args.budget_cu is not None:

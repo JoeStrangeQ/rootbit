@@ -17,6 +17,7 @@ class Compiler(Assembler):
         self.ratios = set()
         self.compact_errors = False
         self.short_power = optimize
+        self.fast_returns = False
         self.optimize = optimize
         self.late = optimize
         self.relative = {}
@@ -803,7 +804,10 @@ class Compiler(Assembler):
             self.p.body=saved_body
         if self.ratios:
             from .localopt import optimize
-            if self.modern and self.late:optimize(self)
+            if self.modern and self.late:
+                optimize(self)
+                if self.fast_returns and self.fixed and not self.repeat_bounds:
+                    schedule.inline_returns(self)
         elif self.fixed:
             if not self.repeat_bounds:schedule.coalesce(self)
             if self.late:

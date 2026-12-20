@@ -1,6 +1,26 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#061614">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rootbit">
+<meta property="og:title" content="Rootbit · Developer guide">
+<meta property="og:url" content="https://rootbit.org/guide.html">
+<meta property="og:description" content="Write Solana programs, step through sBPF instructions and compare compute costs in LiteSVM. Open source and ready to try in your browser.">
+<meta property="og:image" content="https://rootbit.org/rootbit-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rootbit. Write Solana programs. Trace the cost.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Rootbitlang">
+<meta name="twitter:title" content="Rootbit · Developer guide">
+<meta name="twitter:description" content="Compile Solana programs directly to sBPF. Try the debugger and explore reproducible compute benchmarks.">
+<meta name="twitter:image" content="https://rootbit.org/rootbit-card.png">
+<meta name="twitter:image:alt" content="Rootbit. Write Solana programs. Trace the cost.">
 <title>Rootbit · Developer guide</title>
 <style>
 :root{color-scheme:dark;--mint:#8fffc0;--line:#25403a}
@@ -10,8 +30,9 @@ nav{position:sticky;top:0;background:#071512;padding:14px 0;font-size:14px;borde
 h1{font-size:clamp(38px,7vw,68px);line-height:1.02;letter-spacing:-.055em;margin-bottom:24px}h2{margin-top:42px;scroll-margin-top:110px;letter-spacing:-.035em;font-size:28px}
 p{color:#bbd2ca;max-width:74ch}pre{background:#0c231d;border:1px solid var(--line);border-radius:14px;overflow:auto;padding:20px;line-height:1.65}code{color:var(--mint)}
 button{background:var(--mint);color:#07271d;border:0;cursor:pointer;padding:10px 16px;border-radius:7px;font-weight:700}a:focus-visible,button:focus-visible{outline:3px solid #ffce83}
-</style></head><body>
-<header><a href="./">↖ Rootbit 2.5</a><a href="playground.html">Open playground ↗</a></header>
+</style>
+<link rel="stylesheet" href="identity.css"></head><body>
+<header><a class="wordmark" href="./"><img src="mark.svg" alt="">Rootbit <small>v2.5</small></a><a href="playground.html">Open playground ↗</a></header>
 <h1>Build your first<br>Solana program.</h1>
 <p>Run a checked fee update in the browser or build a counter locally. Both examples work without a wallet.</p>
 <nav><a href="#install">Install</a><a href="#types">Types</a><a href="#test">Test</a><a href="#verify">Verify</a><a href="#results">Results</a></nav>
@@ -36,6 +57,7 @@ accept</code></pre>
 rootbit --emit asm fees.root -o fees.asm
 rootbit fees.root -o fees.so</code></pre>
 <p>For a new project, run <code>rootbit template counter demo</code>. Read the <a href="https://github.com/SrMessiSOL/rootbit/blob/main/LANGUAGE.md">language reference</a> for accounts, PDAs, imports and cross-program calls.</p>
+<p>In the current development build, <code>--budget-bytes 4096</code> fails the build before writing an ELF larger than 4 KiB. Try <strong>Fast returns</strong> with Wide finance in the playground to trade a larger binary for fewer instructions. Both options are newer than the v2.5.0 package.</p>
 <h2 id="verify">04 · Understand the proofs</h2>
 <p>Tests compare concrete outcomes. The <a href="https://github.com/SrMessiSOL/rootbit/blob/main/tests/test_v25.py">symbolic checks</a> compare acceptance and successful state between lowered IR and emitted compact sBPF for the fees and portfolio fixtures under a fixed account layout. Source lowering, invalid account layouts and arbitrary external programs are outside that proof.</p>
 <p>Rootbit is experimental and unaudited. Read the <a href="https://github.com/SrMessiSOL/rootbit/blob/main/SECURITY.md">security boundaries</a> before using it.</p>
