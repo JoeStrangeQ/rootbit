@@ -1,0 +1,103 @@
+{
+  "arms": [
+    {
+      "elf_sha256": "95551ebbee8bd671e75116f8232395a3799ea39b97c70ed5634343fb4714e9d8",
+      "ir_paths": 8,
+      "machine_paths": 15,
+      "operation": 1,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "95551ebbee8bd671e75116f8232395a3799ea39b97c70ed5634343fb4714e9d8",
+      "ir_paths": 1,
+      "machine_paths": 7,
+      "operation": 2,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "95551ebbee8bd671e75116f8232395a3799ea39b97c70ed5634343fb4714e9d8",
+      "ir_paths": 4,
+      "machine_paths": 83,
+      "operation": 3,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "95551ebbee8bd671e75116f8232395a3799ea39b97c70ed5634343fb4714e9d8",
+      "ir_paths": 4,
+      "machine_paths": 79,
+      "operation": 4,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "95551ebbee8bd671e75116f8232395a3799ea39b97c70ed5634343fb4714e9d8",
+      "ir_paths": 12,
+      "machine_paths": 84,
+      "operation": 5,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "95551ebbee8bd671e75116f8232395a3799ea39b97c70ed5634343fb4714e9d8",
+      "ir_paths": 1,
+      "machine_paths": 7,
+      "operation": 6,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "95551ebbee8bd671e75116f8232395a3799ea39b97c70ed5634343fb4714e9d8",
+      "ir_paths": 32,
+      "machine_paths": 385,
+      "operation": 7,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "95551ebbee8bd671e75116f8232395a3799ea39b97c70ed5634343fb4714e9d8",
+      "ir_paths": 160,
+      "machine_paths": 888,
+      "operation": 8,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "95551ebbee8bd671e75116f8232395a3799ea39b97c70ed5634343fb4714e9d8",
+      "ir_paths": 4,
+      "machine_paths": 20,
+      "operation": 9,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "95551ebbee8bd671e75116f8232395a3799ea39b97c70ed5634343fb4714e9d8",
+      "ir_paths": 1,
+      "machine_paths": 7,
+      "operation": 10,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "95551ebbee8bd671e75116f8232395a3799ea39b97c70ed5634343fb4714e9d8",
+      "ir_paths": 6,
+      "machine_paths": 11,
+      "operation": 11,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "95551ebbee8bd671e75116f8232395a3799ea39b97c70ed5634343fb4714e9d8",
+      "ir_paths": 28,
+      "machine_paths": 70,
+      "operation": 12,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "95551ebbee8bd671e75116f8232395a3799ea39b97c70ed5634343fb4714e9d8",
+      "ir_paths": 16,
+      "machine_paths": 126,
+      "operation": 13,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "95551ebbee8bd671e75116f8232395a3799ea39b97c70ed5634343fb4714e9d8",
+      "ir_paths": 4,
+      "machine_paths": 9,
+      "operation": 14,
+      "status": "proved"
+    }
+  ],
+  "scope": "Acceptance and successful state per opcode for a valid fixed account ABI. Local ratio and power calls assumed deterministic with their specified ABI. No proof of their machine bodies."
+}

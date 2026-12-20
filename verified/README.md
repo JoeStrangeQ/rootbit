@@ -1,4 +1,4 @@
-# Rootbit 1.9 verification
+# Rootbit 2.0 verification
 
 The IR verifier models bitwise AND, OR and XOR on the low 64 bits of each operand. The result is an unsigned integer. The single-account instruction checker supports those operators too.
 
@@ -62,3 +62,17 @@ The [custom CPI example](../examples/v15/custom.root) pairs with a [synthetic in
 ## Wide arithmetic in 1.9
 
 Run `python3 rootbit.py verify-wide` with z3-solver 4.13.4.0 to reproduce [these obligations](wide.json). The [model](../rb/wideproof.py) checks arithmetic identities, quotient correction bounds and loop properties under explicit range assumptions. These are algorithmic lemmas. They do not verify instruction selection, register preservation, financial policies or equivalence of the entire wide ELF. The [differential harness](../compare/wide.sh) separately checks compiled programs against Rust.
+
+## Financial dispatch in 2.0
+
+Run the following with Python 3.12 and z3-solver 4.13.4.0.
+
+```sh
+python3 rootbit.py --compact-errors compare/full.root -o /tmp/full.so
+bash compare/prove_finance.sh /tmp/full.so > /tmp/proof.json
+cmp /tmp/proof.json compare/finance-proof.json
+```
+
+The [checker](../compare/verify_finance.py) rebuilds the compact ELF, checks byte equality, and specializes the opcode to each value from 1 to 14. All other input words and initial output fields remain symbolic. It compares accepting paths and all six final words on success under the valid single fixed-size writable owned account ABI. The solver can replace identical nonlinear subexpressions with shared fresh variables. Only an unsatisfiable result closes a goal this way. Otherwise it checks the original expression. Failure and timeout stop publication of a complete [summary](../compare/finance-proof.json).
+
+The result is conditional. Both sides share abstract deterministic result and success functions for ratio and scaled power. The proof assumes those subroutines implement the same functions, preserve the caller frame and callee-saved registers, terminate and have no memory side effects. It checks the target, call arguments and handling of success. The separate integer lemmas and differential tests do not discharge the full machine-code contracts. The proof excludes malformed accounts, unknown opcodes, failure codes, CU limits, source parsing and equivalence to Rattle.

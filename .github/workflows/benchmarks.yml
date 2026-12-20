@@ -1,0 +1,64 @@
+name: Rootbit benchmarks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Rebuild ten implementations including the isolated experimental Rattle snapshot
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install z3-solver==4.13.4.0
+      - run: |
+          sha256sum --quiet -c SHA256SUMS
+          python3 compare/report.py
+          python3 rootbit.py --emit ts compare/full.root -o sdk/finance.ts
+          python3 rootbit.py --emit idl compare/full.root -o sdk/finance.json
+          git diff --exit-code -- compare/REPORT.md docs/comparison.js sdk
+          python3 rootbit.py --compact-errors compare/full.root -o /tmp/full.so
+          grep ' bin/rootbit/full.so$' compare/inputs.sha256 | sed 's|bin/rootbit/full.so|/tmp/full.so|' | sha256sum -c -
+          python3 rootbit.py verify-wide | cmp - verified/wide.json
+          bash compare/prove_finance.sh /tmp/full.so | cmp - compare/finance-proof.json
+      - run: |
+          git clone https://github.com/Lean-Client/lean-rattle.git /tmp/reference
+          git -C /tmp/reference checkout d9db05979dbe443e50ad96aaa45c0f5a1b36365a
+          python3 compare/full.py /tmp/reference > /tmp/full.csv
+          grep ' full.csv$' compare/inputs.sha256 | sed 's|full.csv|/tmp/full.csv|' | sha256sum -c -
+          npx --yes --package typescript@5.8.3 tsc --strict --target ES2020 --module commonjs --outDir /tmp sdk/finance.ts
+          node sdk/check.cjs /tmp/finance.js /tmp/full.csv
+  replay:
+    if: github.event_name == 'workflow_dispatch' && inputs.full
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y elan zstd
+          pip install z3-solver==4.13.4.0
+          rustup toolchain install stable --profile minimal
+          bash compare/rebuild.sh

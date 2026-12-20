@@ -26,9 +26,13 @@ def wide(op):
         reduction=pick(0,cliff//max(1,periods) if mode==1 else 10000)
         return row(op,mode,cliff,periods,n(),reduction,n(),n(),pick(0,U24),pick(0,U24))
     if op==9:return row(op,n(),n(),n(),n(),n(),n())
+    if op==11:return row(op,n(),pick(0,10485760),n(),pick(0,10485760),rng.getrandbits(32),pick(1,2))
+    if op==12:return row(op,pick(0,1),rng.getrandbits(32),rng.getrandbits(32),1024*pick(32,256),n(),pick(1,65535))
+    if op==13:return row(op,pick(1,12),*(pick(0,16320) for _ in range(3)),pick(0,64),n(),pick(0,1400000),pick(0,67108864),n())
+    if op==14:return row(op,pick(0,50000000),pick(0,50000000),pick(0,20000000),rng.getrandbits(32),rng.getrandbits(32))
     return row(op,*(n() for _ in range(8)))
 
-for op in range(1,11):
+for op in range(1,15):
     seen=set()
     while len(seen)<1000:
         args=wide(op) if len(seen)%2 else candidate(op,rng)

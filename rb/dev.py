@@ -129,6 +129,10 @@ def run(argv):
         p=sub.add_parser(name)
         p.add_argument('source',type=Path)
         p.add_argument('cases',type=Path)
+        if name=='debug':
+            p.add_argument('--line',type=int)
+            p.add_argument('--case',type=int)
+            p.add_argument('--compact-errors',action='store_true')
     p=sub.add_parser('trace')
     p.add_argument('source',type=Path)
     p.add_argument('elf',type=Path)
@@ -167,6 +171,13 @@ def run(argv):
     cases=json.loads(project.read(a.cases))
     check(isinstance(cases,list) and cases,'empty test suite')
     c=Compiler(Program(ir.encode(project.source(a.source))))
+    c.compact_errors=getattr(a,'compact_errors',False)
     binary,_=c.build()
+    index=getattr(a,'case',None)
+    check(index is None or 0<=index<len(cases),'case out of range')
     for i,case in enumerate(cases):
-        print(json.dumps(dict(case=i,**simulate(c,binary,case,a.cmd=='debug'))))
+        if index is not None and i!=index:continue
+        result=simulate(c,binary,case,a.cmd=='debug')
+        if a.cmd=='debug' and a.line is not None:
+            result['steps']=[s for s in result['steps'] if s['section'].startswith(f'line {a.line} ')]
+        print(json.dumps(dict(case=i,**result)))

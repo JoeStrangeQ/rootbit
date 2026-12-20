@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rootbit 1.9 · Solana compute benchmarks</title>
+<title>Rootbit 2.0 · Solana compute benchmarks</title>
 <meta name="description" content="Compare ten Solana implementations on 32 workloads and explore paired Rattle and Rootbit results.">
 <style>
 *{box-sizing:border-box}
@@ -57,17 +57,17 @@ button{font-size:13px;padding:9px 8px}.tabs{gap:5px}.filters{gap:10px}.intro{pad
 </style>
 </head>
 <body><main>
-<header><div class="brand"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M2 2h20v6H8v22H2zm22 6h6v10h-6zm-13 9h13v6H11zm10 6h6v7h-6z"/></svg>Rootbit <small>v1.9</small></div><a href="https://github.com/SrMessiSOL/rootbit">View on GitHub ↗</a></header>
+<header><div class="brand"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M2 2h20v6H8v22H2zm22 6h6v10h-6zm-13 9h13v6H11zm10 6h6v7h-6z"/></svg>Rootbit <small>v2.0</small></div><a href="https://github.com/SrMessiSOL/rootbit">View on GitHub ↗</a></header>
 <div class="intro"><span class="tag">SOLANA / LITESVM · 1,000 CASES PER OPERATION</span>
 <h1>Compute benchmarks</h1>
-<p>Explore 32 operations across ten implementations. In wide finance, Rootbit averaged 325.18 CU against 1,113.88 for Rattle over 10,000 paired inputs. The ELFs measure 10,208 and 18,104 bytes respectively. Rattle includes four extra operations.</p></div>
+<p>Explore 32 operations across ten implementations. In wide finance, Rootbit averaged 264.67 CU against 828.63 for Rattle across the same 14 operations. Rootbit led in 13 by mean CU. Rattle led on leader priority. The ELFs measure 12,672 and 18,104 bytes respectively.</p></div>
 <section class="panel" aria-label="Benchmark results">
 <div class="tabs" aria-label="Study" role="group">
 <button data-id="micro">Compact errors</button>
 <button data-id="detailed">Default errors</button>
 <button data-id="signed">Matched accounts</button>
 <button data-id="decisions">Bounded finance</button>
-<button data-id="full">Wide finance</button>
+<button data-id="full">Wide finance · 14</button>
 <button data-id="stress">DeFi stress</button>
 </div>
 <div class="filters" style="margin-top:20px">
@@ -83,7 +83,7 @@ button{font-size:13px;padding:9px 8px}.tabs{gap:5px}.filters{gap:10px}.intro{pad
 <details open><summary>How to read these results</summary>
 <p>CU measures a successful program invocation in LiteSVM. DeFi stress uses signed transactions. The other studies skip signature verification. Each case has equal weight. P95 uses nearest rank. ELF size includes dispatch and all operations in the selected module. The overview averages module sizes.</p>
 <p>All ten implementations run arithmetic, branching and state updates. The <a href="settlement.html">historical settlement study</a> covers nine implementations with PDA checks and token transfers. Rattle has no measured settlement entry.</p></details>
-<p><a href="https://github.com/SrMessiSOL/rootbit/blob/v1.9.0/compare/REPORT.md">Compute results</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/v1.9.0/integrated/stress/REPORT.md">DeFi results</a></p>
+<p><a href="https://github.com/SrMessiSOL/rootbit/blob/v2.0.0/compare/REPORT.md">Compute results</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/v2.0.0/integrated/stress/REPORT.md">DeFi results</a></p>
 <footer><a href="https://github.com/SrMessiSOL/rootbit/tree/main/compare">Method &amp; source ↗</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/REPORT.md">Full report ↗</a><a href="https://raw.githubusercontent.com/SrMessiSOL/rootbit/main/compare/results.csv.gz">Raw CSV.gz ↓</a><a href="settlement.html">Settlement benchmarks →</a></footer>
 </main>
 <script src="comparison.js"></script>
@@ -91,10 +91,10 @@ button{font-size:13px;padding:9px 8px}.tabs{gap:5px}.filters{gap:10px}.intro{pad
 <script>
 const get=id=>document.getElementById(id);
 const notes={
- stress:'Signed LiteSVM transactions with two token transfers and PDA checks. Four paired actions across nine implementations. Liquidation is Rootbit only and excluded from the aggregate.',
+ stress:'Historical v1.9 study. Signed LiteSVM transactions with two token transfers and PDA checks. Four paired actions across nine implementations. Liquidation is Rootbit only and excluded from the aggregate.',
  micro:'Rootbit uses --compact-errors to share internal failure codes and return sequences. Against handwritten sBPF it won 29 operations by mean CU and tied three. Rattle requires signed state and a wider tag.',
  detailed:'Default Rootbit settings preserve error codes. The nine other implementations use exactly the same binaries and observations as in the compact view.',
- full:'Expanded domain. Each calculation has 500 upstream draws and 500 wider draws, filtered to accepted cases. Includes exponential schedules and u128 intermediate products. The Rattle ELF also contains four extra operations. No CPIs.',
+ full:'Expanded domain. Each calculation has 500 upstream draws and 500 wider draws, filtered to accepted cases. Includes exponential schedules and u128 intermediate products. Both ELFs include all 14 operations. No CPIs.',
  signed:'Both programs require the state account to sign and receive five 64-bit words. The wrappers perform different layout checks.',
  decisions:'Bounded inputs, identical 80-byte instructions and 48-byte results. This Rootbit benchmark retains checked u64 arithmetic and supports a narrower domain. Rattle includes wider arithmetic, exponential schedules and four additional operations in its ELF. No transfers or CPIs.'
 };
@@ -119,7 +119,7 @@ function render(){
    const el=document.createElement('div');
    el.className='row '+(id==='matched'?'rootbit':id);
    el.innerHTML='<span></span><div class="track"><div class="bar"></div></div><b></b>';
-   el.firstChild.textContent=study.names[id]||'Rootbit 1.9';
+   el.firstChild.textContent=study.names[id]||'Rootbit 2.0';
    el.querySelector('.bar').style.width=100*row[m]/rows.at(-1)[1][m]+'%';
    el.lastChild.textContent=fmt(row[m]);get('bars').append(el);
  }

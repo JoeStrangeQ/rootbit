@@ -1,4 +1,11 @@
 # Release history
+## 2.0.0
+
+- Compare ten financial and four validator operations on identical accepted inputs. Publish 432,000 LiteSVM observations across the main studies and controls.
+- Verify dispatch paths against the measured ELF with explicit local helper assumptions.
+- Generate TypeScript readers and embedded IDL. Filter local traces by case and line.
+- Add continuous checks and an opt-in ten-implementation rebuild on GitHub Actions.
+
 ## 1.9.0
 
 - Share checked wide multiply-divide routines and scaled exponentiation across calls. Fuse eligible narrow product quotients and account for internal calls in profiling.

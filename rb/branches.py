@@ -53,7 +53,16 @@ def checked_remainder(n):
     return True
 
 
-def reference(program, env, widths, normalize):
+def summary(name,args):
+    # Abstract result and success flag shared by the IR and a pinned local call.
+    from .ratio import MODES
+    check(name in MODES or name=='pow_scaled','unsupported routine')
+    sig=[z.BitVecSort(64)]*len(args)
+    return (z.Function(name,*sig,z.BitVecSort(64))(*args),
+            z.Function(name+'_ok',*sig,z.BoolSort())(*args))
+
+
+def reference(program, env, widths, normalize, specialize=False):
     """Successful IR paths. Overflow and failed requirements remove a path."""
     active = [(env.copy(), z.BoolVal(True))]
     stack = []
@@ -80,6 +89,10 @@ def reference(program, env, widths, normalize):
                 if isinstance(n,ast.Compare):
                     check(len(n.ops)==1,'chained comparison')
                     return compare[symbols[type(n.ops[0])]](value(n.left),value(n.comparators[0]))
+                if specialize and isinstance(n,ast.Call):
+                    result,ok=summary(n.func.id,[value(a) for a in n.args])
+                    guard=z.And(guard,ok)
+                    return result
                 check(isinstance(n,ast.BinOp),'unsupported scalar expression')
                 if normalize and checked_remainder(n):
                     a,b=value(n.left),value(n.right.right)
@@ -88,14 +101,19 @@ def reference(program, env, widths, normalize):
                 a,b = value(n.left),value(n.right)
                 op = symbols[type(n.op)]
                 result = math[op](a,b)
-                if op=='+':guard=z.And(guard,z.BVAddNoOverflow(a,b,False))
+                if op=='+':guard=z.And(guard,z.UGE(result,b) if specialize else z.BVAddNoOverflow(a,b,False))
                 if op=='-':guard=z.And(guard,z.UGE(a,b))
-                if op=='*':guard=z.And(guard,z.Extract(127,64,z.ZeroExt(64,a)*z.ZeroExt(64,b))==0)
+                if op=='*' and specialize:
+                    guard=z.And(guard,z.Or(b==0,z.ULE(a,z.UDiv(word(MASK),b))))
+                elif op=='*':guard=z.And(guard,z.Extract(127,64,z.ZeroExt(64,a)*z.ZeroExt(64,b))==0)
                 if op in ('/','%'):guard=z.And(guard,b!=0)
                 return result
             if head in ('require','if'):
                 pred = value(row[1])
-                if head=='if':other.append((values.copy(),z.And(guard,z.Not(pred))))
+                if head=='if':
+                    known=z.simplify(pred) if specialize else pred
+                    if not z.is_true(known):other.append((values.copy(),z.And(guard,z.Not(pred))))
+                    if z.is_false(known):continue
                 guard=z.And(guard,pred)
             elif head!='prove':
                 check('=' in row,'unsupported branch statement')
@@ -108,12 +126,15 @@ def reference(program, env, widths, normalize):
         active=out
     return active
 
-def execute(code, memory, fields):
+def execute(code, memory, fields, targets=None):
     reads={v:k for k,v in LOAD.items()}
     writes={v:k for k,v in STORE.items()}
     jumps={v:k for k,v in JUMPS.items()}
     alu={v:k for k,v in ALU.items()}
-    pending=[(0,{},memory,z.BoolVal(True))]
+    pointer=z.BitVec('abi_base',64)
+    initial={k:z.BitVec('entry_'+str(k),64) for k in range(10)} if targets else {}
+    initial[1]=pointer
+    pending=[(0,initial,memory,z.BoolVal(True))]
     visits=0
     while pending:
         pc,regs,mem,guard=pending.pop()
@@ -125,6 +146,20 @@ def execute(code, memory, fields):
             pc+=1
             base=op & ~8
             check(d<=10 and s<=10,'invalid register')
+            if op==0x85 and s==1 and targets:
+                target=targets[pc+imm]
+                if target=='ratio':
+                    from .ratio import MODES
+                    name=next(k for k,v in MODES.items() if v==z.simplify(regs[5]).as_long())
+                    args=[regs[i] for i in (2,3,4)]
+                else:
+                    check(target=='power','unknown helper')
+                    name,args='pow_scaled',[regs[2],regs[3]]
+                result,ok=summary(name,args)
+                for i in range(1,5):
+                    regs[i]=z.FreshConst(z.BitVecSort(64))
+                regs[0],regs[5]=result,z.If(ok,word(0),word(1))
+                continue
             if op==0x95:
                 yield mem,z.And(guard,regs[0]==0)
                 break
@@ -135,14 +170,25 @@ def execute(code, memory, fields):
                     continue
                 rhs=regs[s] if op&8 else word(imm)
                 cond=compare[jumps[base]](regs[d],rhs)
-                pending.append((pc+off,regs.copy(),mem.copy(),z.And(guard,cond)))
+                known=z.simplify(cond) if targets is not None else cond
+                if z.is_true(known):
+                    pc+=off
+                    continue
+                if not z.is_false(known):
+                    pending.append((pc+off,regs.copy(),mem.copy(),z.And(guard,cond)))
                 guard=z.And(guard,z.Not(cond))
                 continue
             if op in writes:
+                if d==1:check(z.eq(z.simplify(regs[1]),pointer),'invalid output base')
                 loc=(d,off,writes[op])
                 check(loc in fields or (d==10 and off in range(-4096,0,8) and writes[op]==8),'invalid store')
                 mem[loc]=regs[s] & ((1<<(8*writes[op]))-1)
                 continue
+            if targets and d==1 and op in reads and s==10:
+                regs[1]=mem[s,off,reads[op]]
+                check(z.eq(z.simplify(regs[1]),pointer),'invalid restored base')
+                continue
+            if op in reads and s==1:check(z.eq(z.simplify(regs[1]),pointer),'invalid input base')
             check(d not in (1,10),'changed base register')
             if op in reads:regs[d]=mem[s,off,reads[op]]
             elif op==0xbf:regs[d]=regs[s]
@@ -179,7 +225,7 @@ def common_widths(paths):
     return [(x,z.ZeroExt(x.size()-w,z.Extract(w-1,0,x))) for x,w in widths.items() if w<x.size()]
 
 
-def validate(p,binary):
+def validate(p,binary,*,operation=None,targets=None):
     check(binary==elf(binary[120:]) and len(binary)%8==0,'unsupported ELF')
     code=list(struct.iter_unpack('<BBhi',binary[120:]))
     a,=p.accounts.values()
@@ -200,9 +246,11 @@ def validate(p,binary):
             w=widths[key]=SIZES[kind]
             loc=(1,bias+off,w)
             env[key]=mem[loc]=z.ZeroExt(64-w*8,z.BitVec('data.'+key,w*8))
+            if key=="op" and operation is not None:
+                env[key]=mem[loc]=word(operation)
             if label:fields[loc]=key
-    paths=reference(p,env,widths,any(op & ~8 == ALU["%"] for op,*_ in code))
-    actual=list(execute(code,mem,fields))
+    paths=reference(p,env,widths,any(op & ~8 == ALU["%"] for op,*_ in code),operation is not None)
+    actual=list(execute(code,mem,fields,targets))
     accepted=z.Or(*(g for _,g in paths))
     success=z.Or(*(g for _,g in actual))
     replacements=common_widths(paths+actual)
@@ -212,8 +260,27 @@ def validate(p,binary):
         if replacements:formula=z.substitute(formula,*replacements)
         formula=z.simplify(formula,sort_sums=True,som=True)
         if z.is_false(formula):return
-        solver=z.SolverFor("QF_BV")
-        solver.set(timeout=30000)
+        if targets:
+            # Forget non-linear terms first. Unsat for arbitrary replacements
+            # implies unsat for the concrete functions. Fall back on SAT/unknown.
+            seen=set()
+            todo=[formula]
+            abstract=[]
+            while todo:
+                t=todo.pop()
+                if t.get_id() in seen:continue
+                seen.add(t.get_id())
+                if t.decl().kind() in (z.Z3_OP_BUDIV_I,z.Z3_OP_BMUL,z.Z3_OP_BUREM_I):
+                    abstract.append((t,z.FreshConst(t.sort())))
+                else:todo.extend(t.children())
+            if abstract:
+                quick=z.SolverFor("QF_UFBV")
+                quick.set(timeout=500)
+                quick.add(z.substitute(formula,*abstract))
+                queries+=1
+                if quick.check()==z.unsat:return
+        solver=z.SolverFor("QF_UFBV" if targets else "QF_BV")
+        solver.set(timeout=90000 if targets else 30000)
         solver.add(formula)
         queries+=1
         result=solver.check()
@@ -226,5 +293,5 @@ def validate(p,binary):
         for values,cond in paths:
             diff=z.Or(*(state[loc]!=values[key] for loc,key in fields.items()))
             prove(z.And(guard,cond,diff))
-    return dict(status='proved',ir_paths=len(paths),machine_paths=len(actual),
+    return dict(**({'operation':operation} if operation is not None else {}),status='proved',ir_paths=len(paths),machine_paths=len(actual),
                 solver_queries=queries,elf_sha256=hashlib.sha256(binary).hexdigest())

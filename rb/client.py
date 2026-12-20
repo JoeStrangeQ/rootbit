@@ -105,4 +105,26 @@ def typed(abi,rust=False):
             key=json.dumps(a['address']) if a['address'] else 'accounts['+json.dumps(a['name'])+']'
             out.append('{pubkey:'+key+',isSigner:'+json.dumps(a['signer'])+',isWritable:'+json.dumps(a['writable'])+'},')
         out+=[']};}']
+        out.extend(decoders(abi))
     return '\n'.join(out)+'\n'
+
+
+def decoders(abi):
+    """Generate strict readers for fixed-size instruction and account layouts."""
+    out=['export const idl = '+json.dumps(abi,indent=2)+' as const;']
+    def reader(name,size,fields):
+        out.append(f'export function {name}(data:Uint8Array) {{')
+        out.append(f'if(data.byteLength!=={size}) throw RangeError("{name} length");')
+        out.append('const v=new DataView(data.buffer,data.byteOffset,data.byteLength);')
+        out.append('return {')
+        for field in fields:
+            pos=field['offset']
+            value={'u8':f'v.getUint8({pos})','u64':f'v.getBigUint64({pos},true)',
+                   'pubkey':f'Uint8Array.from(data.subarray({pos},{pos+32}))'}[field['type']]
+            out.append('['+json.dumps(field['name'])+']: '+value+',')
+        out.append('};}')
+    reader('decodeInstruction',abi['instructionBytes'],abi['inputs'])
+    for account in abi['accounts']:
+        if account['size'] is not None and account['fields']:
+            reader('decode_'+account['name'],account['size'],account['fields'])
+    return out

@@ -2,7 +2,7 @@
 <h1 align="center">Rootbit</h1>
 <p align="center"><strong>Write it. Prove it. Run it.</strong></p>
 <p align="center">A verification-first programming language for Solana</p>
-<p align="center"><a href="CHANGELOG.md">v1.9.0</a> · <a href="LANGUAGE.md">Language</a> · <a href="V15.md">Developer tools</a> · <a href="verified/README.md">Verification</a> · <a href="https://srmessisol.github.io/rootbit/">Benchmark dashboard</a></p>
+<p align="center"><a href="CHANGELOG.md">v2.0.0</a> · <a href="LANGUAGE.md">Language</a> · <a href="V15.md">Developer tools</a> · <a href="verified/README.md">Verification</a> · <a href="https://srmessisol.github.io/rootbit/">Benchmark dashboard</a></p>
 
 Rootbit compiles account declarations, checked arithmetic, program-derived addresses (PDAs) and cross-program invocations (CPIs) directly to Solana sBPF. You can inspect the binary IR, read the emitted assembly and check supported state transitions with Z3.
 
@@ -59,15 +59,17 @@ See [binary architecture](BINARY.md), [editor support](editor/README.md) and the
 
 ## Compute benchmarks
 
-The [1.9 study](compare/README.md) replays 1,000 paired inputs per operation across ten implementations. The default compiler preserves diagnostics. The optional `--compact-errors` build merges internal error codes and shares return paths.
+The [2.0 study](compare/README.md) replays 1,000 paired inputs per operation across ten implementations. The default compiler preserves diagnostics. The optional `--compact-errors` build merges internal error codes and shares return paths.
 
 | 32 operations | Mean CU | P95 | Max | Mean ELF |
 |---|---:|---:|---:|---:|
-| Rootbit 1.9 default | 44.898 | 48 | 48 | 736 B |
-| Rootbit 1.9 compact | 45.492 | 48 | 49 | 599 B |
+| Rootbit 2.0 default | 44.898 | 48 | 48 | 736 B |
+| Rootbit 2.0 compact | 45.492 | 48 | 49 | 599 B |
 | Handwritten sBPF | 46.739 | 49 | 50 | 603 B |
 
-The [expanded financial comparison](compare/REPORT.md#10-expanded-financial-calculations) uses shared wide arithmetic in the rewritten Rootbit program. Rootbit averaged 325.18 CU against 1,113.88 for Rattle and led on mean CU in all ten calculations. Its ELF measures 10,208 bytes against 18,104 for Rattle, which includes four extra calculations. [Signed DeFi stress tests](integrated/STRESS.md) cover nine implementations and an additional Rootbit-only liquidation. These measurements are specific to the programs, distributions and VM used here.
+The [14-operation comparison](compare/REPORT.md#14-financial-and-validator-calculations) runs the same ten financial and four validator calculations in both ELFs. Rootbit averaged **264.67 CU** against **828.63 CU** for Rattle, with 12,672 and 18,104 bytes respectively. Rootbit led on 13 operations. Rattle led on leader priority (138 vs 178 CU). These results describe accepted synthetic inputs in LiteSVM. The [earlier signed DeFi study](integrated/STRESS.md) is separate.
+
+[Generated TypeScript and IDL](sdk/README.md) · [Verification boundaries](verified/README.md#financial-dispatch-in-20) · [Public CI](https://github.com/SrMessiSOL/rootbit/actions/workflows/benchmarks.yml)
 
 ### Integrated settlement (1.5)
 

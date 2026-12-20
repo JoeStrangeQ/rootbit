@@ -1,4 +1,4 @@
-# Rootbit 1.9 · LiteSVM results
+# Rootbit 2.0 · LiteSVM results
 
 [Method, domains and caveats](README.md) · [Raw measurements](results.csv.gz)
 
@@ -8,7 +8,7 @@
 
 | Implementation | Mean CU | Median | P95 | Max | ELF bytes |
 |---|---:|---:|---:|---:|---:|
-| Rootbit 1.9 | 45.492 | 45.0 | 48 | 49 | 599 |
+| Rootbit 2.0 | 45.492 | 45.0 | 48 | 49 | 599 |
 | Handwritten sBPF | 46.739 | 46.0 | 49 | 50 | 603 |
 | Optimized C | 53.052 | 52.0 | 58 | 60 | 729 |
 | Optimized Rust | 53.226 | 53.0 | 58 | 60 | 781 |
@@ -99,7 +99,7 @@ Against handwritten sBPF by mean CU, Rootbit won 29, tied 3 and lost 0.
 
 | Implementation | Mean CU | Median | P95 | Max | ELF bytes |
 |---|---:|---:|---:|---:|---:|
-| Rootbit 1.9 | 44.898 | 44.0 | 48 | 48 | 736 |
+| Rootbit 2.0 | 44.898 | 44.0 | 48 | 48 | 736 |
 | Handwritten sBPF | 46.739 | 46.0 | 49 | 50 | 603 |
 | Optimized C | 53.052 | 52.0 | 58 | 60 | 729 |
 | Optimized Rust | 53.226 | 53.0 | 58 | 60 | 781 |
@@ -190,7 +190,7 @@ Against handwritten sBPF by mean CU, Rootbit won 32, tied 0 and lost 0.
 
 | Implementation | Mean CU | Median | P95 | Max | ELF bytes |
 |---|---:|---:|---:|---:|---:|
-| Rootbit 1.9 (signed) | 47.492 | 47.0 | 50 | 51 | 615 |
+| Rootbit 2.0 (signed) | 47.492 | 47.0 | 50 | 51 | 615 |
 | Rattle | 64.442 | 64.0 | 68 | 72 | 1,166 |
 
 Rootbit used fewer mean CU than Rattle in 32 of 32 operations.
@@ -235,7 +235,7 @@ Rootbit used fewer mean CU than Rattle in 32 of 32 operations.
 
 | Implementation | Mean CU | Median | P95 | Max | ELF bytes |
 |---|---:|---:|---:|---:|---:|
-| Rootbit 1.9 | 136.115 | 95.5 | 319 | 324 | 7,288 |
+| Rootbit 2.0 | 136.115 | 95.5 | 319 | 324 | 7,288 |
 | Rattle | 621.254 | 434.5 | 1862 | 1868 | 18,104 |
 
 Rootbit used fewer mean CU than Rattle in 10 of 10 operations.
@@ -254,18 +254,18 @@ Rootbit used fewer mean CU than Rattle in 10 of 10 operations.
 | Vesting | 69.220 | 122.617 |
 | Vault coverage | 73.000 | 142.000 |
 
-## 10 expanded financial calculations
+## 14 financial and validator calculations
 
 | Implementation | Mean CU | Median | P95 | Max | ELF bytes |
 |---|---:|---:|---:|---:|---:|
-| Rootbit 1.9 | 325.180 | 279.0 | 535 | 2461 | 10,208 |
-| Rattle | 1113.882 | 1138.0 | 2362 | 11782 | 18,104 |
+| Rootbit 2.0 | 264.667 | 180.0 | 529 | 2461 | 12,672 |
+| Rattle | 828.627 | 295.0 | 2284 | 11782 | 18,104 |
 
-Rootbit used fewer mean CU than Rattle in 10 of 10 operations.
+Rootbit used fewer mean CU than Rattle in 13 of 14 operations.
 
 | Operation | Rootbit mean CU | Rattle mean CU |
 |---|---:|---:|
-| All operations | 325.180 | 1113.882 |
+| All operations | 264.667 | 828.627 |
 | Wallet allowance | 129.457 | 281.538 |
 | Receipt claim | 258.851 | 995.811 |
 | Input-fee swap | 442.733 | 1238.338 |
@@ -275,4 +275,8 @@ Rootbit used fewer mean CU than Rattle in 10 of 10 operations.
 | Pump purchase | 516.665 | 1925.962 |
 | Fee schedule | 522.275 | 1976.188 |
 | Vesting | 75.758 | 142.594 |
-| Vault coverage | 73.000 | 142.000 |
+| Vault coverage | 75.000 | 142.000 |
+| Rent transition | 80.725 | 105.684 |
+| Compute budget | 109.975 | 118.840 |
+| Leader priority | 178.000 | 138.000 |
+| Block admission | 82.842 | 99.431 |
