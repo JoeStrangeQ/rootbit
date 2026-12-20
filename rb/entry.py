@@ -41,8 +41,11 @@ class Entry:
             self.take(0x79,2,1,off+8*i)
             if self.cached!=data:
                 word=int.from_bytes(data[8*i:8*i+8],'little')
-                self.take(0x18,r,imm=word)
-                self.take(0,imm=word>>32)
+                if word < 2**31:
+                    self.take(0xb7,r,imm=word)
+                else:
+                    self.take(0x18,r,imm=word)
+                    self.take(0,imm=word>>32)
             self.branch(0x5d,2,s=r)
         self.cached=data
 
@@ -77,6 +80,8 @@ class Entry:
                     self.m.mem['stack',slot]=(8,(name,0))
             if 'signer' in a.flags:self.byte(1,1)
             if 'mut' in a.flags:self.byte(2,1)
+            if 'clockvar' in a.flags:
+                self.literal(8,address('SysvarC1ock11111111111111111111111111111111'))
             if a.target:
                 self.literal(8,a.target)
                 self.byte(3,1)
