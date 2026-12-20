@@ -33,8 +33,10 @@ def paired(rows):
     return result
 
 
-def read(folder, signed, short=False, holdout=False):
-    impl = PORTS if signed else PORTS+['rattle']+([] if short or holdout else ['sated'])
+def read(folder, signed, short=False, holdout=False, *, signed_extras=()):
+    require(len(set(signed_extras))==len(signed_extras)
+            and set(signed_extras)<=({'crust','sated'} if signed else set()), 'invalid signed port')
+    impl = PORTS+list(signed_extras) if signed else PORTS+['rattle']+([] if short or holdout else ['sated'])
     actions = 'swap stake repay fill liquidate'.split() if signed else list(map(str,range(1,15)))
     if holdout:
         actions = ['8']

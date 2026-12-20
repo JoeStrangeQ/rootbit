@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" fill="none">
+<defs>
+ <pattern id="dot" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r=".9" fill="#7bd6ac" opacity=".48"/></pattern>
+ <pattern id="line" width="5" height="5" patternUnits="userSpaceOnUse"><path stroke="#044d36" opacity=".28" d="M0 0V5"/></pattern>
+ <linearGradient id="top" x2=".84" y2="1"><stop stop-color="#ebfff4"/><stop offset=".4" stop-color="#8fffc0"/><stop offset="1" stop-color="#28e6aa"/></linearGradient>
+ <linearGradient id="rim"><stop stop-color="#45be90"/><stop offset=".3" stop-color="#c3ffe4"/><stop offset=".41" stop-color="#1dab83"/><stop offset=".88" stop-color="#0b8166"/><stop offset="1" stop-color="#68ffc1"/></linearGradient>
+ <path id="mark" d="M0 57h20l10 19L57 17h64l13 25-24 32H98l30 36h-25L73 74H59l9-17h34l11-16-5-8H68L31 112ZM125 0h15v15h-15z"/>
+ <g id="slice" transform="matrix(3.34 -.61 .84 2.63 35 125)"><use href="#mark" stroke-width=".32"/></g>
+ <g id="plate" stroke="url(#rim)" fill="#0b644c" fill-opacity=".18">
+  <use href="#slice" y="18"/><use href="#slice" y="12"/><use href="#slice" y="6"/><use href="#slice"/>
+ </g>
+ <path id="cross" d="M-6 0H6M0-6V6" stroke="#9af6cb"/>
+</defs>
+<path fill="url(#dot)" d="M0 0H640V540H0Z"/>
+<path d="M9 45H631M9 495H631M45 9V531M603 9V531" stroke="#82ffc4" stroke-opacity=".2"/>
+<use href="#cross" x="45" y="45"/><use href="#cross" x="603" y="45"/><use href="#cross" x="45" y="495"/><use href="#cross" x="603" y="495"/>
+<use href="#plate" y="86" opacity=".6"/><use href="#plate" y="49"/>
+<use href="#plate" y="10" fill-opacity="1"/><use href="#plate"/>
+<use href="#slice" fill="url(#top)" stroke="#d6ffed"/>
+<use href="#slice" fill="url(#line)"/>
+</svg>

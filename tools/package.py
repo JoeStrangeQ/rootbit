@@ -22,7 +22,7 @@ with ZipFile(app,'a') as z:
 app.chmod(0o755)
 manifest='''<?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
-<Metadata><Identity Language="en-US" Id="rootbit-language" Version="3.2.0" Publisher="rootbit-local"/>
+<Metadata><Identity Language="en-US" Id="rootbit-language" Version="3.3.0" Publisher="rootbit-local"/>
 <DisplayName>Rootbit Language</DisplayName><Description xml:space="preserve">Rootbit syntax and diagnostics</Description>
 <Categories>Programming Languages</Categories><Properties><Property Id="Microsoft.VisualStudio.Code.Engine" Value="^1.85.0"/></Properties></Metadata>
 <Installation><InstallationTarget Id="Microsoft.VisualStudio.Code"/></Installation>
@@ -31,7 +31,7 @@ manifest='''<?xml version="1.0" encoding="utf-8"?>
 types='''<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
 <Default Extension="json" ContentType="application/json"/><Default Extension="js" ContentType="application/javascript"/><Default Extension="md" ContentType="text/markdown"/><Default Extension="vsixmanifest" ContentType="text/xml"/>
 </Types>'''
-with ZipFile(dist/'rootbit-3.2.0.vsix','w') as z:
+with ZipFile(dist/'rootbit-3.3.0.vsix','w') as z:
     for k,v in [('extension.vsixmanifest',manifest),('[Content_Types].xml',types)]:
         ET.fromstring(v)
         put(z,k,v)

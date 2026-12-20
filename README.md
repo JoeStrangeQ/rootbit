@@ -2,7 +2,7 @@
 <h1 align="center">Rootbit</h1>
 <p align="center"><strong>Write it. Prove it. Run it.</strong></p>
 <p align="center">A verification-first programming language for Solana</p>
-<p align="center"><a href="CHANGELOG.md">v3.2.0</a> · <a href="LANGUAGE.md">Language</a> · <a href="V15.md">Developer tools</a> · <a href="verified/README.md">Verification</a> · <a href="https://rootbit.org/">Benchmark dashboard</a></p>
+<p align="center"><a href="CHANGELOG.md">v3.3.0</a> · <a href="LANGUAGE.md">Language</a> · <a href="V15.md">Developer tools</a> · <a href="verified/README.md">Verification</a> · <a href="https://rootbit.org/">Benchmark dashboard</a></p>
 
 Rootbit compiles account declarations, checked arithmetic, program-derived addresses (PDAs) and cross-program invocations (CPIs) directly to Solana sBPF. You can inspect the binary IR, read the emitted assembly and check supported state transitions with Z3.
 
@@ -70,9 +70,9 @@ See [binary architecture](BINARY.md), [editor support](editor/README.md) and the
 
 [Enter the community benchmark challenge](CHALLENGE.md) · [Interactive dashboard](https://rootbit.org/#full)
 
-**Rootbit 3.2** · [Crust now covers all 14 operations](https://rootbit.org/#crust) in one ELF. Rootbit leads six by mean CU, ties Vault and trails on seven. On the original eight selectors Rootbit leads four against the full Crust binary and one against the historical split binaries.
+**Rootbit 3.3** · [Crust now covers all 14 operations](https://rootbit.org/#crust) in one ELF. Rootbit leads six by mean CU, ties Vault and trails on seven. On the original eight selectors Rootbit leads four against the full Crust binary and one against the historical split binaries.
 
-**Same-input control** · [Bounded arithmetic and register forwarding](compare/PRECISION.md) reduce the 14-operation mean from 199.058 to 163.102 CU and save 192 ELF bytes. See the [TypeScript adapters](sdk/README.md). The [signed settlement replay](compare/signed32.json) measures four actions across nine programs and a separate Rootbit liquidation. Micro studies retain the 2.6 baseline.
+**Same-input control** · [Compact wide division and register reuse](compare/COMPACT33.md) reduce the 14-operation mean from 163.062 to 161.533 CU and save 224 ELF bytes. See the [TypeScript adapters](sdk/README.md). The [signed settlement replay](compare/signed33.json) measures four actions across nine programs and a separate Rootbit liquidation. Micro studies retain the 2.6 baseline.
 
 The [32-operation study](compare/README.md) replays 10,000 paired inputs per operation across ten implementations. The default compiler preserves diagnostics. The optional `--compact-errors` build merges internal error codes and shares return paths.
 
@@ -82,7 +82,7 @@ The [32-operation study](compare/README.md) replays 10,000 paired inputs per ope
 | Rootbit 2.6 compact | 45.492 | 48 | 49 | 599 B |
 | Handwritten sBPF | 46.739 | 49 | 50 | 603 B |
 
-The [14-operation comparison](compare/precision-finance.json) uses 10,000 accepted inputs per operation across twelve implementations. Rootbit still leads the previous ten rivals on all 140,000 inputs. Crust averages 154.415 CU and leads on 71,894 paired cases. Rootbit has the smallest full ELF at 9,496 bytes. These are synthetic workloads. See the [challenge](CHALLENGE.md) to contribute a port.
+The [14-operation comparison](compare/compact33-finance.json) uses 10,000 accepted inputs per operation across twelve implementations. Rootbit still leads the previous ten rivals on all 140,000 inputs. Crust averages 154.383 CU and leads on 70,011 paired cases. Rootbit has the smallest full ELF at 9,272 bytes. These are synthetic workloads. See the [challenge](CHALLENGE.md) to contribute a port.
 
 [Open the Playground](https://rootbit.org/playground.html) to compile, profile and download an ELF in your browser. Supported examples run in a local LiteSVM worker. Measured CU appear separately from estimated instruction counts. The dashboard reports LiteSVM measurements.
 

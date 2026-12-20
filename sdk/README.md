@@ -26,7 +26,7 @@ To inspect a local fixture use `python3 rootbit.py debug compare/full.root sdk/r
 
 ## Solana adapters in 3.1
 
-Install the TypeScript tarball from the [3.2 release](https://github.com/SrMessiSOL/rootbit/releases/tag/v3.2.0) with `npm install ./rootbit-solana-client-3.2.0.tgz`. The package includes the finance example. Generate a client for another program using the CLI above.
+Install the TypeScript tarball from the [3.3 release](https://github.com/SrMessiSOL/rootbit/releases/tag/v3.3.0) with `npm install ./rootbit-solana-client-3.3.0.tgz`. The package includes the finance example. Generate a client for another program using the CLI above.
 
 ```ts
 import { toWeb3, toKit, decodeOwned } from 'rootbit-solana-client'

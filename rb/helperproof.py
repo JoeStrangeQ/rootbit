@@ -47,6 +47,8 @@ def prove(binary,ratio,power):
     short=scaled or width in (32,35)
     check((scaled or width in (31,32,34,35)) and elf(binary[120:])==binary,'unexpected arithmetic layout')
     code=list(struct.iter_unpack('<BBhi',binary[120:]))[power:]
+    if len(code)==151+width:
+        code=compact_cuts(code,width)
     check(len(code)==146+width,'unexpected helper size')
     results={}
     def calls(a,b):
@@ -243,3 +245,34 @@ def scaled_proof(binary,power):
     s.add(z.Or((h*b+l)*(k*b+m)!=(h*k+t)*b*b+w*b+r,
                w*b+r>=b*b,h*m+k*l+u>=2**64,h*k+t>=2**64))
     check(s.check()==z.unsat,'scaled product bound')
+
+
+def compact_cuts(code,width):
+    """Validate new edges, then use the established logical cut addresses."""
+    check(width==29,'unexpected compact power')
+    raw=code[width:]
+    check(raw[60:63]==[(24,3,0,0),(0,0,0,-(1<<31)),(61,52,34,0)],
+          'invalid normalization shortcut')
+    # For a high-bit-set divisor every normalization comparison succeeds.
+    # The multiplier remains 1, the split overwrites scratch r3.
+    d=z.BitVec('already_normalized',64)
+    solver=z.Solver()
+    solver.add(ge(d,word(1<<63)),z.Or(*(lt(d,word(1<<(64-k))) for k in (16,8,4,2,1))))
+    check(solver.check()==z.unsat,'normalization bypass')
+    check(raw[100]==(123,26,-8,0) and raw[146]==(121,161,-8,0),'ABI save pair')
+    # Check all digit paths stay inside the save/restore region. No other
+    # stack accesses are accepted by the arithmetic interpreter.
+    remove={60,61,62,100,146}
+    def logical(i):
+        return i-sum(j<i for j in remove)
+    result=[]
+    for i,(op,ds,o,k) in enumerate(code,-width):
+        if i in remove:continue
+        if op==5 or op&~8 in jumps:
+            dest=i+1+o
+            check(dest not in remove-{146} and
+                  (101<=i<146)==(101<=dest<=146),'invalid compact edge')
+            o=logical(dest)-logical(i)-1
+        if 101<=i<146:check(op not in (149,133),'early digit exit')
+        result.append((op,ds,o,k))
+    return result

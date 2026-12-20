@@ -184,7 +184,11 @@ def ratio(c):
     c.mark(normalize)
     # Normalize d into [2^63,2^64). Since high<d, shifting the numerator
     # by the same amount cannot overflow 128 bits.
+    ready=c.label()
     c.const(6,1)
+    if getattr(c,'compact_wide',False):
+        c.const(3,1<<63)
+        c.branch('>=',4,3,ready,reg=True)
     for shift in (16,8,4,2,1):
         skip=c.label()
         c.const(3,1<<(64-shift))
@@ -192,7 +196,6 @@ def ratio(c):
         c.alu('*',4,1<<shift)
         c.alu('*',6,1<<shift)
         c.mark(skip)
-    ready=c.label()
     c.branch('==',6,1,ready)
     c.const(3,-1)
     op('/',3,6)
@@ -206,6 +209,7 @@ def ratio(c):
     c.mov(3,4)
     op('/',3,9)
     op('%',4,9)
+    if getattr(c,'compact_wide',False):c.store(10,-8,1)
     c.mov(1,3)
     op('*',1,9)
     c.mov(6,0)
@@ -236,6 +240,7 @@ def ratio(c):
             op('*',6,9)
     c.mov(0,6)
     op('+',0,5)
+    if getattr(c,'compact_wide',False):c.load(1,10,-8)
     c.mark(done)
     c.const(5,0)
     c.emit(0x95,text='exit')

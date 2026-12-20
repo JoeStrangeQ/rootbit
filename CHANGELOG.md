@@ -1,4 +1,10 @@
 # Release history
+## 3.3.0
+
+- Add `--compact-errors --compact-wide` to reuse registers and preserve the input pointer across wide arithmetic calls. Already normalized divisors skip the scaling ladder.
+- Prove Compute Budget for a total of nine linked selectors. Check all fourteen for confined writes and stale output dependence.
+- Refresh the dashboard and compiler playground. [Full replay](compare/COMPACT33.md) includes a separate [settlement submission contract](integrated/SETTLEMENT33.md).
+
 ## 3.2.0
 
 - Add opt-in `--compact-errors --precision` for exact bounded products, fixed-point powers and register forwarding across frame restores.

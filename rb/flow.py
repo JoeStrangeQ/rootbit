@@ -5,7 +5,7 @@ reverse={v:k for k,v in {**JUMPS,**ALU}.items()}
 
 
 def optimize(c):
-    for n in range(6 if getattr(c,"tuned",False) else 3):
+    for n in range(11 if getattr(c,"compact_wide",False) else 6 if getattr(c,"tuned",False) else 3):
         sweep(c,n)
 
 
@@ -32,7 +32,8 @@ def sweep(c,n):
     if any(op==133 and i not in frozen and t not in ('local ratio','local power')
            for i,(op,d,s,o,k,t) in enumerate(code)):return
     # An intersection at each join keeps only values available on every incoming edge.
-    incoming={0:{}}
+    preserve=getattr(c,"compact_wide",False)
+    incoming={0:{1:("base",)} if preserve else {}}
     erase=set()
     for i,(op,d,s,o,k,t) in enumerate(code):
         state=incoming.pop(i,{})
@@ -54,6 +55,13 @@ def sweep(c,n):
                     a.const(d,value-(1<<64))
                     code[i]=a.insns[0]
                     erase.add(i+1)
+            if preserve and op&~8 in JUMPS.values() and d in state:
+                alias=next((r for r in range(d+1,10) if state.get(r)==state[d]),None)
+                if alias is not None:
+                    a=Assembler()
+                    a.branch(reverse[op&~8],alias,s if op&8 else k,o,reg=bool(op&8))
+                    code[i]=a.insns[0]
+                    d=alias
             # Use an equivalent live register directly in a comparison or ALU source.
             if op&8 and (op&~8 in JUMPS.values() or op&~8 in ALU.values()) and s in (2,3) and s in state:
                 src=next((r for r in (0,4,5,6,7,8,9) if state.get(r)==state[s]),None)
@@ -65,7 +73,7 @@ def sweep(c,n):
                     s=src
         if i in frozen:state={}
         elif op==133:
-            state={key:v for key,v in state.items() if key<0 or key>=6}
+            state={key:v for key,v in state.items() if key<0 or key>=6 or (preserve and key==1)}
             state[0]=("return",i)
         elif op==123 and d==10:
             if s in state and state.get(o)==state[s]:erase.add(i)
@@ -105,7 +113,10 @@ def sweep(c,n):
                     if not {21:x==y,85:x!=y,37:x>y,53:x>=y,165:x<y,181:x<=y}[op&~8]:
                         erase.add(i)
             if op&7==7:state[d]=('def',i)
-        elif op==24:state[d]=('def',i)
+        elif op==24:
+            value=('wide',k,code[i+1][4]) if preserve else ('def',i)
+            if state.get(d)==value:erase.update((i,i+1))
+            state[d]=value
         for j in successors[i]:
             if j in incoming:
                 incoming[j]={r:v for r,v in state.items() if incoming[j].get(r)==v}
@@ -128,7 +139,7 @@ def sweep(c,n):
         if i in erase or op in (0,5):continue
         if op==149:used.add(0)
         elif op==133:
-            used.difference_update(range(6))
+            used.difference_update((0,2,3,4,5) if preserve else range(6))
             used.update((2,3,4,5) if t=='local ratio' else (2,3))
         elif op in STORE.values():
             if d==10:
@@ -157,11 +168,14 @@ def sweep(c,n):
         else:used.update(range(10))
     if getattr(c,"tuned",False):
         from .tuned import coalesce,promote,consume
-        if n==5:
+        if n==(10 if getattr(c,"compact_wide",False) else 5):
             from .tuned import selective
             selective(c,live,successors,frozen)
             return
-        if n==4 and getattr(c,"precision",False):
+        if 5<=n<10 and getattr(c,"compact_wide",False):
+            from .compact import reuse
+            reuse(c,live,frozen,erase)
+        elif n==4 and getattr(c,"precision",False):
             from .precision import forward_returns
             forward_returns(c,live,frozen,erase)
         elif n in (2,4):consume(c,live,frozen,erase)

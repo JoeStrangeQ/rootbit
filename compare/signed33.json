@@ -1,0 +1,349 @@
+{
+  "changes": {},
+  "exceptions": [],
+  "inputs_sha256": "2f624de60f579a75473642da1feb187b9cd3f7b7ce5bcd4dcd491152777e7c2c",
+  "aggregate": {
+    "metrics": {
+      "rootbit": {
+        "mean": 3113.964925,
+        "p95": 4086,
+        "maximum": 7984
+      },
+      "assembly": {
+        "mean": 3120.214925,
+        "p95": 4092,
+        "maximum": 7991
+      },
+      "c": {
+        "mean": 3434.475,
+        "p95": 4405,
+        "maximum": 8292
+      },
+      "rust": {
+        "mean": 5692.875,
+        "p95": 10201,
+        "maximum": 28203
+      },
+      "pinocchio": {
+        "mean": 6078.125,
+        "p95": 10586,
+        "maximum": 28586
+      },
+      "quasar": {
+        "mean": 3358.98155,
+        "p95": 4329,
+        "maximum": 8205
+      },
+      "anchor": {
+        "mean": 8540.125,
+        "p95": 13047,
+        "maximum": 31046
+      },
+      "typesol": {
+        "mean": 3852.98125,
+        "p95": 4822,
+        "maximum": 8697
+      },
+      "lean": {
+        "mean": 5905.875,
+        "p95": 10413,
+        "maximum": 28412
+      }
+    },
+    "cases": 40000,
+    "wins": 40000,
+    "ties": 0,
+    "losses": 0,
+    "worst_delta": -5
+  },
+  "operations": {
+    "swap": {
+      "metrics": {
+        "rootbit": {
+          "mean": 3118.7648,
+          "p95": 4090,
+          "maximum": 6690
+        },
+        "assembly": {
+          "mean": 3125.7648,
+          "p95": 4097,
+          "maximum": 6697
+        },
+        "c": {
+          "mean": 3440.0324,
+          "p95": 4412,
+          "maximum": 7004
+        },
+        "rust": {
+          "mean": 5706.15,
+          "p95": 10206,
+          "maximum": 22206
+        },
+        "pinocchio": {
+          "mean": 6093.15,
+          "p95": 10593,
+          "maximum": 22593
+        },
+        "quasar": {
+          "mean": 3365.5343,
+          "p95": 4335,
+          "maximum": 6919
+        },
+        "anchor": {
+          "mean": 8558.15,
+          "p95": 13058,
+          "maximum": 25058
+        },
+        "typesol": {
+          "mean": 3859.0323,
+          "p95": 4828,
+          "maximum": 7412
+        },
+        "lean": {
+          "mean": 5922.15,
+          "p95": 10422,
+          "maximum": 22422
+        }
+      },
+      "cases": 10000,
+      "wins": 10000,
+      "ties": 0,
+      "losses": 0,
+      "worst_delta": -7
+    },
+    "stake": {
+      "metrics": {
+        "rootbit": {
+          "mean": 3114.7768,
+          "p95": 4084,
+          "maximum": 7984
+        },
+        "assembly": {
+          "mean": 3121.7768,
+          "p95": 4091,
+          "maximum": 7991
+        },
+        "c": {
+          "mean": 3434.0412,
+          "p95": 4404,
+          "maximum": 8292
+        },
+        "rust": {
+          "mean": 5712.45,
+          "p95": 10203,
+          "maximum": 28203
+        },
+        "pinocchio": {
+          "mean": 6095.45,
+          "p95": 10586,
+          "maximum": 28586
+        },
+        "quasar": {
+          "mean": 3361.5352,
+          "p95": 4329,
+          "maximum": 8205
+        },
+        "anchor": {
+          "mean": 8555.45,
+          "p95": 13046,
+          "maximum": 31046
+        },
+        "typesol": {
+          "mean": 3854.0349,
+          "p95": 4821,
+          "maximum": 8697
+        },
+        "lean": {
+          "mean": 5921.45,
+          "p95": 10412,
+          "maximum": 28412
+        }
+      },
+      "cases": 10000,
+      "wins": 10000,
+      "ties": 0,
+      "losses": 0,
+      "worst_delta": -7
+    },
+    "repay": {
+      "metrics": {
+        "rootbit": {
+          "mean": 3105.5202,
+          "p95": 4086,
+          "maximum": 6361
+        },
+        "assembly": {
+          "mean": 3111.5202,
+          "p95": 4092,
+          "maximum": 6367
+        },
+        "c": {
+          "mean": 3423.766,
+          "p95": 4405,
+          "maximum": 6673
+        },
+        "rust": {
+          "mean": 5656.25,
+          "p95": 10199,
+          "maximum": 20699
+        },
+        "pinocchio": {
+          "mean": 6042.25,
+          "p95": 10585,
+          "maximum": 21085
+        },
+        "quasar": {
+          "mean": 3348.2925,
+          "p95": 4327,
+          "maximum": 6588
+        },
+        "anchor": {
+          "mean": 8504.25,
+          "p95": 13047,
+          "maximum": 23547
+        },
+        "typesol": {
+          "mean": 3843.7945,
+          "p95": 4822,
+          "maximum": 7083
+        },
+        "lean": {
+          "mean": 5871.25,
+          "p95": 10414,
+          "maximum": 20914
+        }
+      },
+      "cases": 10000,
+      "wins": 10000,
+      "ties": 0,
+      "losses": 0,
+      "worst_delta": -6
+    },
+    "fill": {
+      "metrics": {
+        "rootbit": {
+          "mean": 3116.7979,
+          "p95": 4089,
+          "maximum": 6689
+        },
+        "assembly": {
+          "mean": 3121.7979,
+          "p95": 4094,
+          "maximum": 6694
+        },
+        "c": {
+          "mean": 3440.0604,
+          "p95": 4413,
+          "maximum": 7005
+        },
+        "rust": {
+          "mean": 5696.65,
+          "p95": 10201,
+          "maximum": 22201
+        },
+        "pinocchio": {
+          "mean": 6081.65,
+          "p95": 10586,
+          "maximum": 22586
+        },
+        "quasar": {
+          "mean": 3360.5642,
+          "p95": 4331,
+          "maximum": 6915
+        },
+        "anchor": {
+          "mean": 8542.65,
+          "p95": 13047,
+          "maximum": 25047
+        },
+        "typesol": {
+          "mean": 3855.0633,
+          "p95": 4825,
+          "maximum": 7409
+        },
+        "lean": {
+          "mean": 5908.65,
+          "p95": 10413,
+          "maximum": 22413
+        }
+      },
+      "cases": 10000,
+      "wins": 10000,
+      "ties": 0,
+      "losses": 0,
+      "worst_delta": -5
+    },
+    "liquidate": {
+      "metrics": {
+        "rootbit": {
+          "mean": 3124.6387,
+          "p95": 4096,
+          "maximum": 6696
+        }
+      },
+      "cases": 10000
+    }
+  },
+  "seed": 560033,
+  "excluded": {
+    "crust": "No signed settlement ELF set supplied",
+    "sated": "No signed settlement ELF set supplied"
+  },
+  "program_sha256": {
+    "rootbit": {
+      "swap": "9ffd72a25e73b24d921b93775da2e980a79147fab4e68cf7a995ae3b3a94bcf5",
+      "stake": "280b137e59a056c78ba4ab763157837be0b23ac149102e507db614bd48557d58",
+      "repay": "4e5e8d1ee687e145b8a9d2f206915361cd15d2e647608c30be557f34976eea53",
+      "fill": "d72bcf387a0ab694b89f89b7ea9c9cfd0090171160ee5a4f798a7f7dcfeb0c6c",
+      "liquidate": "bb6e83e0a5236e392ecc79c32f4b027a81dc1605ee82f90f9ac4c4cf86c6f2ab"
+    },
+    "assembly": {
+      "swap": "c07b161afee46b741e218a7e9d0707af720566b3357b30c5f6458e7bd9b1db0c",
+      "stake": "e38bdd45c66841bb436d597a811386e44e2ad0583c76c2e6c008e908b401f897",
+      "repay": "03a119cc2e65d3dd2d2ea14968f7f48285b29a0ab9ad962f1ca29fbbc8e52c09",
+      "fill": "f49b81d4eb14c4495080d98757b025fd7798b3ccdfefaebe85a39d5438961207"
+    },
+    "c": {
+      "swap": "684096d7905b38c191c6eb35a2b22be773372ff2f5c55cc8e5800b7eb529b6ad",
+      "stake": "f806e4843c9f372c1d5f79d83c10ff3e335bc9b575b9ca3eb36b707d159f0b26",
+      "repay": "c566681ab01b31d14884847d9bce1b0b13c5076b7ffdd4735339ca56f69e8ba1",
+      "fill": "c5c3e3ef344915b8b6fc8afefef4ef48131f7443efeb2b5c7d3e8a925d39a497"
+    },
+    "rust": {
+      "swap": "1f4f9be063357065bb783cbfd78eb3ac50c264d87381d80e56b84d5268959f0d",
+      "stake": "78011c7609a8f2df60169c5bcff7669531fd98d8f25b56b33bbd90a6c3d8aca3",
+      "repay": "a3fa02a3fca6e553f1499ff4443d4b67efdcd5a8ef0db3e42faaf6cfbd544e67",
+      "fill": "1fc3707c1a5e1773de73912ff739b5281d52671ec522e7fd146ae45dfeded48f"
+    },
+    "pinocchio": {
+      "swap": "441392fe56e4c64df116bf99cbd87414ef61196ae7cadf0a7c9a2ad9ebf23c90",
+      "stake": "a5c305b8f719cfe720948c234b5e6a2a658e089e3dd6d3f459bd8cab473334c4",
+      "repay": "0b9ae81c523dabfa7dafcd36019917917ea608e2c1ae2fce6baa2930d36085b3",
+      "fill": "a3027700043eb26c128d7adc8b5f3fc775cf125a6a50f7a054a498fafe85b7e1"
+    },
+    "quasar": {
+      "swap": "ca5ff3a9115733b094876a5f1752536ceb05792c41cc1232fe20e6b8a729f991",
+      "stake": "30ae3523bc1b3ef71bcf99fb082357e00b22d721e47cf58676c73972b9744731",
+      "repay": "339ebef8ebc02979b8986e8a782091ea5e607404dd78f464613876e770d91202",
+      "fill": "ef2108922274f90bdb19b2c70247d8a41a83e3b1beeff15729ede9d0955b5e3f"
+    },
+    "anchor": {
+      "swap": "9718f5d595f3b8ecef7e0bd8fe90e4a05abcd78ae6724bc6f954be27174096a7",
+      "stake": "3429e0e7e8250ae81764e5dbb0f7011fc5162cbc307b19354aa46040ab5ca20e",
+      "repay": "f7112e5b6014eda1807ab0cfcecc48bad4f055e86a3660f40eba3440f2f02837",
+      "fill": "2c0706b00deab0567a6df7b68bf7e925286df80e017e0bd0631cad665aaddeba"
+    },
+    "typesol": {
+      "swap": "c8ae43f2117fef0e7455b438dd05b0461ad4332b16b85dc10c8dc26d9a05e719",
+      "stake": "bd5656b5e354215f52ed4d919a36e05963e745ad4f325495a51a88c947b723b0",
+      "repay": "7a86616bf3f061c5e6cefc71a90c209fcb8e383b1023b33fb2ddfe311745b0f5",
+      "fill": "80a64f83e5f8ce2a07925f5aad366f43f277da57558b2d1a9a6cdfc3b51954ce"
+    },
+    "lean": {
+      "swap": "591d945a7a9010aa0372d9c621ddac0305346696fadcf511ef14a629448d2eb9",
+      "stake": "7a30486a04de4a0ee174bdbdaa2bc56f3bb91ca5abf8b2c19bb95659fcb847c2",
+      "repay": "246a6861014a7d402bb6b23640771fd7a21f397e92c3da9c91c72d4bd4ab898a",
+      "fill": "a28b3b8390e679cfc7947460aa766935561ed2bde92a370bb0e5fabf1efe5309"
+    }
+  }
+}

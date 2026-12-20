@@ -299,6 +299,9 @@ def switch(c,start,head):
         else:groups.append((x,x,j))
     if len(groups)>24:return False
     weights=[(hi-lo+1)*(1+48/(bodies[j]-j)) for lo,hi,j in groups]
+    if getattr(c,'compact_wide',False):
+        # Give short arms a higher relative weight, limiting outliers.
+        weights=[(hi-lo+1)*(1+128/max(16,bodies[j]-j)) for lo,hi,j in groups]
     lower=None
     global_alloc=getattr(c,'global_alloc',False)
     if global_alloc:

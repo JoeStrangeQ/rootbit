@@ -52,6 +52,8 @@ jobs:
           python3 compare/proof31.py | cmp - compare/tuned-proof.json
           python3 -m unittest discover -s tests -p test_v32.py
           python3 compare/proof32.py | cmp - compare/precision-proof.json
+          python3 -m unittest discover -s tests -p test_v33.py
+          python3 compare/proof33.py | cmp - compare/compact33-proof.json
           python3 compare/proof30.py | cmp - compare/global-proof.json
           python3 compare/proof29.py | cmp - compare/adaptive-proof.json
           python3 compare/proof28.py | cmp - compare/paired-proof.json

@@ -82,7 +82,7 @@ def summary(name,args):
     return acc,valid
 
 
-def reference(program, env, widths, normalize, specialize=False, intervals=False, align_add=False):
+def reference(program, env, widths, normalize, specialize=False, intervals=False, align_add=False, carry=False):
     """Successful IR paths. Overflow and failed requirements remove a path."""
     active = [(env.copy(), z.BoolVal(True))]
     stack = []
@@ -119,6 +119,13 @@ def reference(program, env, widths, normalize, specialize=False, intervals=False
                     return word(n.value)
                 if isinstance(n,ast.Compare):
                     check(len(n.ops)==1,'chained comparison')
+                    if carry and isinstance(n.ops[0],ast.Gt):
+                        rhs=n.comparators[0]
+                        if (isinstance(rhs,ast.BinOp) and isinstance(rhs.op,ast.Sub)
+                                and isinstance(rhs.left,ast.Constant) and rhs.left.value==MASK):
+                            # x > MAX-y iff x+y wraps below y.
+                            x,y=value(n.left),value(rhs.right)
+                            return z.ULT(x+y,y)
                     return compare[symbols[type(n.ops[0])]](value(n.left),value(n.comparators[0]))
                 if specialize and isinstance(n,ast.Call):
                     args=[value(a) for a in n.args]
@@ -228,7 +235,7 @@ def execute(code, memory, fields, targets=None, intervals=False):
                     check(target=='power','unknown helper')
                     name,args='pow_scaled',[regs[2],regs[3]]
                 result,ok=summary(name,args)
-                for i in range(1,5):
+                for i in range(2 if targets.get("preserves_base") else 1,5):
                     regs[i]=z.FreshConst(z.BitVecSort(64))
                 regs[0],regs[5]=result,z.If(ok,word(0),word(1))
                 continue
@@ -321,7 +328,7 @@ def canonical_words(expr):
     return visit(expr)
 
 
-def validate(p,binary,*,operation=None,targets=None,intervals=False,incremental=False,split_zero=None,outputs_only=False):
+def validate(p,binary,*,operation=None,targets=None,intervals=False,incremental=False,split_zero=None,outputs_only=False,signed_factors=False):
     check(binary==elf(binary[120:]) and len(binary)%8==0,'unsupported ELF')
     code=list(struct.iter_unpack('<BBhi',binary[120:]))
     a,=p.accounts.values()
@@ -364,7 +371,7 @@ def validate(p,binary,*,operation=None,targets=None,intervals=False,incremental=
                 pending.extend(node.children())
         check(count>0,'no candidate success')
         return dict(operation=operation,candidate_paths=count)
-    paths=reference(p,env,widths,any(op & ~8 == ALU["%"] for op,*_ in code),operation is not None,intervals,incremental)
+    paths=reference(p,env,widths,any(op & ~8 == ALU["%"] for op,*_ in code),operation is not None,intervals,incremental,signed_factors)
     actual=list(execute(code,mem,fields,targets,intervals))
     accepted=z.Or(*(g for _,g in paths))
     success=z.Or(*(g for _,g in actual))
@@ -401,7 +408,7 @@ def validate(p,binary,*,operation=None,targets=None,intervals=False,incremental=
                 else:todo.extend(t.children())
             if abstract:
                 quick=z.SolverFor("QF_UFBV")
-                quick.set(timeout=8000)
+                quick.set(timeout=30000 if signed_factors else 8000)
                 if incremental:
                     # Preserve congruence when two paths pick equal operands.
                     # A fresh function per operation and sort overapproximates
@@ -416,7 +423,19 @@ def validate(p,binary,*,operation=None,targets=None,intervals=False,incremental=
                             sig=tuple(x.sort() for x in args)+(t.sort(),)
                             if (kind,sig) not in functions:
                                 functions[kind,sig]=z.FreshFunction(*sig)
+                            # Preserve multiplication by opposite constants across
+                            # carry tests after modular subtraction is distributed.
+                            negative=False
+                            if signed_factors and kind==z.Z3_OP_BMUL:
+                                for i,arg in enumerate(args):
+                                    if z.is_bv_value(arg) and arg.as_signed_long()<0:
+                                        args[i]=z.simplify(-arg)
+                                        negative=not negative
                             value=functions[kind,sig](*args)
+                            if signed_factors and kind==z.Z3_OP_BMUL and len(args)==2:
+                                for i,arg in enumerate(args):
+                                    if z.is_bv_value(arg) and arg.as_long()==1:value=args[1-i]
+                            if negative:value=-value
                         else:value=t.decl()(*args) if args else t
                         cache[t]=value
                         return value
@@ -433,9 +452,18 @@ def validate(p,binary,*,operation=None,targets=None,intervals=False,incremental=
         if incremental:solver.pop()
         check(result==z.unsat,'branch equivalence '+('counterexample' if result==z.sat else 'inconclusive'))
     prove(accepted!=success)
+    if signed_factors:
+        # All path pairs at once so shared predicates remain shared in the DAG.
+        differences=[]
+        for state,guard in actual:
+            if z.is_false(z.simplify(guard)):continue
+            for values,cond in paths:
+                diff=z.Or(*(state[loc]!=values[key] for loc,key in fields.items()))
+                differences.append(z.And(guard,cond,diff))
+        prove(z.Or(*differences))
     # Solve path pairs separately. Unrelated arms often have incompatible
     # guards and expensive division expressions which need never be compared.
-    for state,guard in actual:
+    for state,guard in ([] if signed_factors else actual):
         if z.is_false(z.simplify(guard)):continue
         for values,cond in paths:
             diff=z.Or(*(state[loc]!=values[key] for loc,key in fields.items()))
