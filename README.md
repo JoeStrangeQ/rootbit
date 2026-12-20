@@ -2,7 +2,7 @@
 <h1 align="center">Rootbit</h1>
 <p align="center"><strong>Write it. Prove it. Run it.</strong></p>
 <p align="center">A verification-first programming language for Solana</p>
-<p align="center"><a href="CHANGELOG.md">v1.6.0</a> · <a href="LANGUAGE.md">Language</a> · <a href="V15.md">Developer tools</a> · <a href="verified/README.md">Verification</a> · <a href="https://srmessisol.github.io/rootbit/">Benchmark dashboard</a></p>
+<p align="center"><a href="CHANGELOG.md">v1.7.0</a> · <a href="LANGUAGE.md">Language</a> · <a href="V15.md">Developer tools</a> · <a href="verified/README.md">Verification</a> · <a href="https://srmessisol.github.io/rootbit/">Benchmark dashboard</a></p>
 
 Rootbit compiles account declarations, checked arithmetic, program-derived addresses (PDAs) and cross-program invocations (CPIs) directly to Solana sBPF. You can inspect the binary IR, read the emitted assembly and check supported state transitions with Z3.
 
@@ -59,7 +59,7 @@ See [binary architecture](BINARY.md), [editor support](editor/README.md) and the
 
 ## Compute benchmarks
 
-The [1.6 study](compare/README.md) runs 1,000 paired inputs per operation across ten implementations. On 32 microbenchmarks, handwritten sBPF averaged 46.74 CU, Rootbit 47.08 CU and Rattle 64.44 CU. With Rattle’s signed state and 64-bit tag, Rootbit averaged 49.08 CU. The [report](compare/REPORT.md) also covers ten financial calculations on a bounded shared domain.
+The [1.7 study](compare/README.md) runs 1,000 paired inputs per operation across ten implementations. On 32 microbenchmarks, handwritten sBPF averaged 46.74 CU, Rootbit 46.33 CU and Rattle 64.44 CU. With Rattle’s signed state and 64-bit tag, Rootbit averaged 48.33 CU. Handwritten sBPF retained the lower P95 (49 vs. 52 CU) and smaller mean ELF (603 vs. 786 bytes). The [report](compare/REPORT.md) also covers ten financial calculations on a bounded shared domain.
 
 ### Integrated settlement (1.5)
 

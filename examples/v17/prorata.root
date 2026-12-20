@@ -1,0 +1,6 @@
+program prorata
+input amount:u64 shares:u64 supply:u64
+account state mut owned value:u128
+let product:u128 = amount * shares
+state.value = product / supply
+accept

@@ -1,4 +1,4 @@
-# Rootbit 1.6 language guide
+# Rootbit 1.7 language guide
 
 See [verification](verified/README.md) for invariant, ensures, old, safe and the verify command.
 Rootbit compiles trusted .root source into binary IR and direct sBPFv3 ELF. No interpreter or project runtime is deployed. See [binary architecture](BINARY.md).
@@ -22,6 +22,23 @@ Place program first, followed by declarations and then statements. u8, u64 and p
 Arrays have fixed lengths from 1 through 64. Use constant indices or a loop index. for i in 0..4 repeats the body for 0, 1, 2 and 3. Loops are statically unrolled, at most 64 iterations and eight nested levels, with expansion and instruction limits. Use a var declared outside the loop for accumulators. Declarations in a repeated body can conflict. Dynamic indexing, recursive structs and while loops are unavailable.
 
 let binds an immutable number and var a mutable one. fn declarations are inline numeric expressions. Checked u64 operations reject overflow, underflow and division by zero. require accepts an optional else error number of at least 16. if, else and end form conditional blocks. Finish with accept.
+
+## Checked wide integers (1.7)
+
+The Python compiler accepts `u128` fields in packed inputs and accounts. A wide field occupies 16 little-endian bytes. The compiler lowers it to two u64 fields suffixed `__rb17lo` and `__rb17hi`, in that order. These names appear in generated clients, IR and local test fixtures. The prefix `__rb17` is reserved in wide programs.
+
+~~~text
+program prorata
+input amount:u64 shares:u64 supply:u64
+account state mut owned value:u128
+let product:u128 = amount * shares
+state.value = product / supply
+accept
+~~~
+
+A wide destination or explicit `let name:u128` promotes the complete expression to checked unsigned 128-bit arithmetic. Operands can be unsigned fields, locals or integer literals. Addition, subtraction, multiplication, division and remainder reject overflow, underflow and zero divisors. Write `state.small = narrow(product / supply)` for a scalar destination. Narrowing rejects a nonzero high word.
+
+The lowering targets ordinary sBPF instructions. Division and remainder use unrolled long division and can substantially increase ELF size. A standalone two-u128 division module measured 84,160 bytes. Large expressions can hit the compiler instruction limit. Wide comparisons, mutable wide locals, direct wide contract syntax and the native C++ frontend are outside this subset. The ten-way study keeps its original scalar workloads. Run the separate [wide checks](compare/README.md#wide-arithmetic-checks) for these operators.
 
 ## Solana operations
 

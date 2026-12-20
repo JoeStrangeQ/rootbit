@@ -23,6 +23,7 @@ done
 "$R/rattle-sbf" build "$R/kernels.rt" -o "$D/bin/rattle/kernels.so"
 python3 rootbit.py compare/kernels.root -o "$D/bin/rootbit/kernels.so"
 bash compare/prove.sh "$D"
+python3 compare/summarize.py "$D" | cmp - compare/equivalence.json
 export CARGO_TARGET_DIR="$D/target"
 cargo +stable build --locked --offline --manifest-path suite/harness/Cargo.toml
 cd "$D"

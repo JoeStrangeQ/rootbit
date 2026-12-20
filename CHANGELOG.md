@@ -1,4 +1,8 @@
 # Release history
+## 1.7.0
+
+Added [checked u128 arithmetic](LANGUAGE.md#checked-wide-integers-17) to the Python compiler and [branch translation validation](verified/README.md#branch-translation-validation) for fixed scalar accounts. Inlining terminal returns lowered mean CU in the [ten-way comparison](compare/REPORT.md) while increasing mean ELF size.
+
 ## 1.6.0
 
 Added unsigned 64-bit bitwise operations to the IR verifier, paired LiteSVM benchmarks for ten implementations and a signed-layout control. See the [method](compare/README.md) and [results](compare/REPORT.md).

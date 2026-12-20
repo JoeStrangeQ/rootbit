@@ -11,7 +11,7 @@ here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parent / "suite"))
 from workloads import GROUPS
 
-names = dict(rootbit="Rootbit 1.6", assembly="Handwritten sBPF", c="Optimized C",
+names = dict(rootbit="Rootbit 1.7", assembly="Handwritten sBPF", c="Optimized C",
              rust="Optimized Rust", lean="Lean-SVM", pinocchio="Pinocchio",
              anchor="Anchor", typesol="TypeSOL", quasar="Quasar", rattle="Rattle")
 decisions = ["Wallet allowance", "Receipt claim", "Input-fee swap", "Output-fee swap",
@@ -51,7 +51,7 @@ data = dict(names=names, micro=section(micro,names,[o for g,o in micro]),
             signed=section(micro,["matched","rattle"],[o for g,o in micro]),
             decisions=section(kernels,pairs,decisions))
 (here.parent/"docs"/"comparison.js").write_text("const study="+json.dumps(data,separators=(',',':'))+";\n")
-lines = ["# Rootbit 1.6 · LiteSVM results","","[Method, domains and caveats](README.md) · [Raw measurements](results.csv.gz)",
+lines = ["# Rootbit 1.7 · LiteSVM results","","[Method, domains and caveats](README.md) · [Raw measurements](results.csv.gz)",
          "", "1,000 paired successes per operation. Lower is better. ELF bytes are averaged over modules.",""]
 for key,title in [('micro','32 operations, native layouts'),('signed','32 operations, signed state and u64 tag'),('decisions','10 bounded decisions, common layout')]:
     table = data[key]
@@ -59,7 +59,7 @@ for key,title in [('micro','32 operations, native layouts'),('signed','32 operat
     lines += ["## "+title,"","| Implementation | Mean CU | Median | P95 | Max | ELF bytes |",
               "|---|---:|---:|---:|---:|---:|"]
     for k,r in sorted(rows.items(),key=lambda x:x[1]["mean"]):
-        name = names.get(k,"Rootbit 1.6 (signed)")
+        name = names.get(k,"Rootbit 1.7 (signed)")
         lines.append(f'| {name} | {r["mean"]:.3f} | {r["median"]} | {r["p95"]} | {r["maximum"]} | {r["bytes"]:,} |')
     rb = "matched" if key=="signed" else "rootbit"
     wins = sum(t[rb]["mean"]<t["rattle"]["mean"] for o,t in table.items() if o!="All operations")
@@ -67,5 +67,11 @@ for key,title in [('micro','32 operations, native layouts'),('signed','32 operat
               "| Operation | Rootbit mean CU | Rattle mean CU |","|---|---:|---:|"]
     for o,t in table.items():
         lines.append(f'| {o} | {t[rb]["mean"]:.3f} | {t["rattle"]["mean"]:.3f} |')
+    if key=="micro":
+        deltas=[t["assembly"]["mean"]-t["rootbit"]["mean"] for op,t in table.items() if op!="All operations"]
+        lines += ["",f'Against handwritten sBPF by mean CU, Rootbit won {sum(x>0 for x in deltas)}, tied {deltas.count(0)} and lost {sum(x<0 for x in deltas)}.',"",
+                  "| Operation | Rootbit mean CU | Handwritten mean CU |","|---|---:|---:|"]
+        for op,t in table.items():
+            lines.append(f'| {op} | {t["rootbit"]["mean"]:.3f} | {t["assembly"]["mean"]:.3f} |')
     lines.append("")
 (here/"REPORT.md").write_text("\n".join(lines))

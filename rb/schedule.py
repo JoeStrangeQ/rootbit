@@ -288,3 +288,21 @@ def dead_addresses(c):
     skip={i for i,(op,d,s,off,_,_) in enumerate(c.insns)
           if op==STORE[8] and d==10 and s==1 and off in slots}
     if skip:compact(c,skip)
+
+
+def inline_returns(c):
+    """Replace unconditional edges to the common success epilogue by returns."""
+    old = c.insns
+    c.insns = []
+    positions = []
+    for insn in old:
+        positions.append(len(c.insns))
+        op, _, _, target, _, _ = insn
+        if op == 5 and c.labels.get(target) == len(old):
+            c.finish(0)
+        else:
+            c.insns.append(insn)
+    positions.append(len(c.insns))
+    c.labels = {k: positions[i] for k, i in c.labels.items()}
+    c.sections = [(name, positions[i]) for name, i in c.sections]
+    c.repeat_bounds = {positions[i]: n for i, n in c.repeat_bounds.items()}

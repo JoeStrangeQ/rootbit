@@ -772,7 +772,9 @@ class Compiler(Assembler):
             check(not self.blocks, "missing end")
         except (ValueError, RecursionError) as exc:
             raise ValueError(f"line {line}: {exc}") from exc
-        if self.fixed:schedule.coalesce(self)
+        if self.fixed:
+            schedule.coalesce(self)
+            if self.late:schedule.inline_returns(self)
         elif self.modern and self.late:
             schedule.dead_addresses(self)
             schedule.pair_keys(self)

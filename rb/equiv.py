@@ -1,4 +1,4 @@
-"""Translation validation for straight-line settlement kernels in linked ELF."""
+"""Translation validation for settlement and fixed scalar kernels in linked ELF."""
 import ast
 import hashlib
 import struct
@@ -323,6 +323,9 @@ class Machine:
 
 def validate(blob,c,binary):
     p=Program(blob)
+    if c.fixed:
+        from .branches import validate as branch_validate
+        return branch_validate(p,binary)
     check(not c.fixed and c.reg_input and not p.functions,'expected multi-account scalar kernel with inputs')
     rows=p.body[:-1]
     check(all(w[0] not in ('if','else','end','var','close') for _,w in rows),'straight-line kernels only')
@@ -382,7 +385,7 @@ def compare(blob,c,binary):
             assumptions.append('Solana SHA, curve validation and canonical PDA syscall contracts')
         if any(w[0]=='invoke' for _,w in c.p.body):
             assumptions.append('Successful standard token operations, stable addresses, no hooks or unmodeled extensions')
-        return dict(scope='Entry validation, straight-line guards, scalar state and supported token CPI descriptors',
+        return dict(scope='Valid fixed account ABI, branch acceptance and scalar state' if c.fixed else 'Entry validation, straight-line guards, scalar state and supported token CPI descriptors',
                     assumptions=assumptions,before=before,after=after)
     except (KeyError,IndexError,TypeError,AttributeError) as e:
         raise ValueError('unsupported machine state '+str(e)) from e

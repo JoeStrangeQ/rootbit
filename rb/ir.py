@@ -12,7 +12,8 @@ SIGNS = "+ - * / % & | ^ == != < <= > >=".split()
 def encode(source):
     from .language import expression
     from .frontend import lower
-    source=lower(source)
+    from .wide import lower as lower_wide
+    source=lower_wide(lower(source))
     pool = {}
     def sym(s):
         i = pool.setdefault(s,len(pool))
