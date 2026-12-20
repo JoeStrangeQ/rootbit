@@ -21,6 +21,7 @@ class Compiler(Assembler):
         self.specialize = optimize
         self.live_alloc = False
         self.paired = False
+        self.adaptive = False
         self.optimize = optimize
         self.late = optimize
         self.relative = {}
@@ -820,6 +821,9 @@ class Compiler(Assembler):
                             allocate(self)
                             if self.paired:
                                 from .paired import optimize as pair_ratios
+                                if self.adaptive:
+                                    from .adaptive import optimize as adapt
+                                    adapt(self)
                                 pair_ratios(self)
         elif self.fixed:
             if not self.repeat_bounds:schedule.coalesce(self)

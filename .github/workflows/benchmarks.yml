@@ -46,6 +46,8 @@ jobs:
           python3 -m unittest discover -s tests -p test_v26.py
           python3 -m unittest discover -s tests -p "test_*27.py"
           python3 -m unittest discover -s tests -p test_v28.py
+          python3 -m unittest discover -s tests -p test_v29.py
+          python3 compare/proof29.py | cmp - compare/adaptive-proof.json
           python3 compare/proof28.py | cmp - compare/paired-proof.json
           python3 compare/live.py | cmp - compare/live-proof.json
           python3 compare/community/shared.py

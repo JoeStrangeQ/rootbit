@@ -1,4 +1,10 @@
 # Release history
+## 2.9.0
+
+- Add opt-in cost-directed dispatch, selective output initialization and integer simplifications with `--compact-errors --adaptive`.
+- Check the linked Receipt Claim block against the paired arithmetic rules.
+- [Replay all 12 implementations](compare/ADAPTIVE.md) and ship the new compiler in the browser playground.
+
 ## 2.8.0
 
 - Add opt-in paired ratio lowering for eligible terminal floor divisions. [Run Receipt Claim](https://rootbit.org/playground.html#claim).

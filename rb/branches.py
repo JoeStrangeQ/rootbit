@@ -192,6 +192,20 @@ def execute(code, memory, fields, targets=None, intervals=False):
     while pending:
         pc,regs,mem,guard=pending.pop()
         while True:
+            if targets and pc==targets.get('pair'):
+                from .pairproof import certify
+                check(pc==certify(code),'wrong pair entry')
+                check(z.eq(regs[1],pointer),'pair output base')
+                a,d,x,y=(regs[k] for k in (9,0,6,8))
+                proof=z.Solver()
+                proof.add(guard,z.Or(d==0,z.UGT(a,d),z.UGT(y,d)))
+                check(proof.check()==z.unsat,'unproved ratio domain')
+                for off,v in [(104,x),(112,d-y)]:
+                    check((1,off,8) in fields,'pair output')
+                    mem[1,off,8],ok=summary('muldiv',[a,v,d])
+                    guard=z.And(guard,ok)
+                yield mem,guard
+                break
             visits+=1
             check(0<=pc<len(code) and visits<=20000,'branch validation limit')
             op,ds,off,imm=code[pc]
