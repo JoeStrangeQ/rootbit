@@ -11,7 +11,7 @@ here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parent / "suite"))
 from workloads import GROUPS
 
-names = dict(rootbit="Rootbit 2.0", assembly="Handwritten sBPF", c="Optimized C",
+names = dict(rootbit="Rootbit 2.1", assembly="Handwritten sBPF", c="Optimized C",
              rust="Optimized Rust", lean="Lean-SVM", pinocchio="Pinocchio",
              anchor="Anchor", typesol="TypeSOL", quasar="Quasar", rattle="Rattle")
 decisions = ["Wallet allowance", "Receipt claim", "Input-fee swap", "Output-fee swap",
@@ -22,7 +22,7 @@ kernels = [("kernels",str(i)) for i in range(1,11)]
 wide = [("full", str(i)) for i in range(1,15)]
 pairs = ["rootbit","rattle"]
 entries = {(g,op,k):{} for g,op in micro+kernels+wide
-           for k in (pairs if g in ("kernels","full") else [*names,"matched","detailed"])}
+           for k in (names if g=="full" else pairs if g=="kernels" else [*names,"matched","detailed"])}
 sizes = {}
 with gzip.open(here/"results.csv.gz","rt") as f:
     reader = csv.reader(f)
@@ -52,12 +52,12 @@ def section(ops, impls, labels):
 
 data = dict(names=names, micro=section(micro,names,[o for g,o in micro]),
             signed=section(micro,["matched","rattle"],[o for g,o in micro]),
-            decisions=section(kernels,pairs,decisions), full=section(wide,pairs,decisions+["Rent transition","Compute budget","Leader priority","Block admission"]))
+            decisions=section(kernels,pairs,decisions), full=section(wide,names,decisions+["Rent transition","Compute budget","Leader priority","Block admission"]))
 data["detailed"] = section(micro,["detailed",*list(names)[1:]],[o for g,o in micro])
 for t in data["detailed"].values():
     t["rootbit"]=t.pop("detailed")
 (here.parent/"docs"/"comparison.js").write_text("const study="+json.dumps(data,separators=(',',':'))+";\n")
-lines = ["# Rootbit 2.0 · LiteSVM results","","[Method, domains and caveats](README.md) · [Raw measurements](results.csv.gz)",
+lines = ["# Rootbit 2.1 · LiteSVM results","","[Method, domains and caveats](README.md) · [Raw measurements](results.csv.gz)",
          "", "1,000 paired successes per operation. Lower is better. ELF bytes are averaged over modules.",""]
 for key,title in [('micro','32 operations, compact errors'),('detailed','32 operations, default error codes'),('signed','32 operations, signed state and u64 tag'),('decisions','10 bounded decisions, common layout'),('full','14 financial and validator calculations')]:
     table = data[key]
@@ -65,7 +65,7 @@ for key,title in [('micro','32 operations, compact errors'),('detailed','32 oper
     lines += ["## "+title,"","| Implementation | Mean CU | Median | P95 | Max | ELF bytes |",
               "|---|---:|---:|---:|---:|---:|"]
     for k,r in sorted(rows.items(),key=lambda x:x[1]["mean"]):
-        name = names.get(k,"Rootbit 2.0 (signed)")
+        name = names.get(k,"Rootbit 2.1 (signed)")
         lines.append(f'| {name} | {r["mean"]:.3f} | {r["median"]} | {r["p95"]} | {r["maximum"]} | {r["bytes"]:,} |')
     rb = "matched" if key=="signed" else "rootbit"
     wins = sum(t[rb]["mean"]<t["rattle"]["mean"] for o,t in table.items() if o!="All operations")
@@ -73,7 +73,7 @@ for key,title in [('micro','32 operations, compact errors'),('detailed','32 oper
               "| Operation | Rootbit mean CU | Rattle mean CU |","|---|---:|---:|"]
     for o,t in table.items():
         lines.append(f'| {o} | {t[rb]["mean"]:.3f} | {t["rattle"]["mean"]:.3f} |')
-    if key in ("micro","detailed"):
+    if key in ("micro","detailed","full"):
         deltas=[t["assembly"]["mean"]-t["rootbit"]["mean"] for op,t in table.items() if op!="All operations"]
         lines += ["",f'Against handwritten sBPF by mean CU, Rootbit won {sum(x>0 for x in deltas)}, tied {deltas.count(0)} and lost {sum(x<0 for x in deltas)}.',"",
                   "| Operation | Rootbit mean CU | Handwritten mean CU |","|---|---:|---:|"]

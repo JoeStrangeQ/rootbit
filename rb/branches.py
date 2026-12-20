@@ -62,7 +62,7 @@ def summary(name,args):
             z.Function(name+'_ok',*sig,z.BoolSort())(*args))
 
 
-def reference(program, env, widths, normalize, specialize=False):
+def reference(program, env, widths, normalize, specialize=False, intervals=False):
     """Successful IR paths. Overflow and failed requirements remove a path."""
     active = [(env.copy(), z.BoolVal(True))]
     stack = []
@@ -79,6 +79,17 @@ def reference(program, env, widths, normalize, specialize=False):
             continue
         out, other = [], []
         for values, guard in active:
+            limits={}
+            def cap(x):
+                if z.is_bv_value(x):return x.as_long()
+                hi=limits.get(x,MASK)
+                pending=[guard]
+                while pending:
+                    g=pending.pop()
+                    if z.is_and(g):pending.extend(g.children())
+                    elif g.decl().kind()==z.Z3_OP_ULEQ and z.eq(g.arg(0),x) and z.is_bv_value(g.arg(1)):
+                        hi=min(hi,g.arg(1).as_long())
+                return hi
             def value(n):
                 nonlocal guard
                 if isinstance(n, (ast.Name,ast.Attribute)):
@@ -101,12 +112,27 @@ def reference(program, env, widths, normalize, specialize=False):
                 a,b = value(n.left),value(n.right)
                 op = symbols[type(n.op)]
                 result = math[op](a,b)
+                if intervals:
+                    x,y=cap(a),cap(b)
+                    if op in ('+','*'):
+                        bound=x+y if op=='+' else x*y
+                        if bound<=MASK:
+                            limits[result]=bound
+                            return result
+                    if op=='/' and z.is_bv_value(b) and b.as_long():
+                        limits[result]=x//b.as_long()
+                if intervals and op=='+' and z.is_bv_value(b) and b.as_long()==1:
+                    guard=z.And(guard,canonical_words(z.simplify(result,som=True))!=0)
+                    return result
                 if op=='+':guard=z.And(guard,z.UGE(result,b) if specialize else z.BVAddNoOverflow(a,b,False))
                 if op=='-':guard=z.And(guard,z.UGE(a,b))
                 if op=='*' and specialize:
+                    if intervals and z.is_bv_value(a) and not z.is_bv_value(b):a,b=b,a
                     guard=z.And(guard,z.Or(b==0,z.ULE(a,z.UDiv(word(MASK),b))))
                 elif op=='*':guard=z.And(guard,z.Extract(127,64,z.ZeroExt(64,a)*z.ZeroExt(64,b))==0)
-                if op in ('/','%'):guard=z.And(guard,b!=0)
+                if op in ('/','%'):
+                    if intervals:b=canonical_words(z.simplify(b,som=True))
+                    guard=z.And(guard,b!=0)
                 return result
             if head in ('require','if'):
                 pred = value(row[1])
@@ -126,7 +152,7 @@ def reference(program, env, widths, normalize, specialize=False):
         active=out
     return active
 
-def execute(code, memory, fields, targets=None):
+def execute(code, memory, fields, targets=None, intervals=False):
     reads={v:k for k,v in LOAD.items()}
     writes={v:k for k,v in STORE.items()}
     jumps={v:k for k,v in JUMPS.items()}
@@ -199,7 +225,9 @@ def execute(code, memory, fields, targets=None):
                 pc+=1
             elif base in alu:
                 rhs=regs[s] if op&8 else word(imm)
-                if alu[base] in ('/','%'):guard=z.And(guard,rhs!=0)
+                if alu[base] in ('/','%'):
+                    if intervals:rhs=canonical_words(z.simplify(rhs,som=True))
+                    guard=z.And(guard,rhs!=0)
                 regs[d]=math[alu[base]](regs[d],rhs)
             else:raise ValueError('unsupported branch opcode '+hex(op))
 
@@ -225,7 +253,25 @@ def common_widths(paths):
     return [(x,z.ZeroExt(x.size()-w,z.Extract(w-1,0,x))) for x,w in widths.items() if w<x.size()]
 
 
-def validate(p,binary,*,operation=None,targets=None):
+def canonical_words(expr):
+    """Sort flattened modular sums/products after Z3 distributes constants."""
+    cache={}
+    def visit(t):
+        if t in cache:return cache[t]
+        args=[visit(x) for x in t.children()]
+        kind=t.decl().kind()
+        if kind in (z.Z3_OP_BADD,z.Z3_OP_BMUL):
+            args.sort(key=lambda x:x.get_id())
+            result=args[0]
+            for x in args[1:]:
+                result=result+x if kind==z.Z3_OP_BADD else result*x
+        else:result=t.decl()(*args) if args else t
+        cache[t]=result
+        return result
+    return visit(expr)
+
+
+def validate(p,binary,*,operation=None,targets=None,intervals=False):
     check(binary==elf(binary[120:]) and len(binary)%8==0,'unsupported ELF')
     code=list(struct.iter_unpack('<BBhi',binary[120:]))
     a,=p.accounts.values()
@@ -249,8 +295,8 @@ def validate(p,binary,*,operation=None,targets=None):
             if key=="op" and operation is not None:
                 env[key]=mem[loc]=word(operation)
             if label:fields[loc]=key
-    paths=reference(p,env,widths,any(op & ~8 == ALU["%"] for op,*_ in code),operation is not None)
-    actual=list(execute(code,mem,fields,targets))
+    paths=reference(p,env,widths,any(op & ~8 == ALU["%"] for op,*_ in code),operation is not None,intervals)
+    actual=list(execute(code,mem,fields,targets,intervals))
     accepted=z.Or(*(g for _,g in paths))
     success=z.Or(*(g for _,g in actual))
     replacements=common_widths(paths+actual)
@@ -259,6 +305,8 @@ def validate(p,binary,*,operation=None,targets=None):
         nonlocal queries
         if replacements:formula=z.substitute(formula,*replacements)
         formula=z.simplify(formula,sort_sums=True,som=True)
+        if intervals:
+            formula=z.simplify(canonical_words(formula))
         if z.is_false(formula):return
         if targets:
             # Forget non-linear terms first. Unsat for arbitrary replacements

@@ -1,0 +1,160 @@
+"""Translation validation of the finance ELF's register-only arithmetic routines.
+
+Offsets are relative to the linked ratio entry. If the lowering changes, these
+cut points must be reviewed. No memory, indirect jumps or syscalls are allowed.
+"""
+import hashlib
+import struct
+import z3 as z
+from .branches import word, compare
+import operator
+math={"+":operator.add,"-":operator.sub,"*":operator.mul,"/":z.UDiv,"%":z.URem,"&":operator.and_}
+from .sbpf import ALU,JUMPS,elf
+from .language import check
+from .wideproof import prove as lemmas
+
+B=1<<32
+S=10**18
+div,mod=z.UDiv,z.URem
+lt,ge=z.ULT,z.UGE
+alu={v:k for k,v in ALU.items()}
+jumps={v:k for k,v in JUMPS.items()}
+
+
+def prove(binary,ratio,power):
+    check(power==ratio-31 and elf(binary[120:])==binary,'unexpected arithmetic layout')
+    code=list(struct.iter_unpack('<BBhi',binary[120:]))[power:]
+    check(len(code)==177,'unexpected helper size')
+    results={}
+    calls=z.Function('rounded_product',*[z.BitVecSort(64)]*3)
+
+    def verify(label,src,stops,init,expected):
+        # Each expected arm gives its guard, successor and live register map.
+        # Guards are matched in both directions by consuming each arm once.
+        pending=[(src,init,z.BoolVal(True))]
+        visits=0
+        count=len(expected)
+        while pending:
+            pc,r,g=pending.pop()
+            while True:
+                visits+=1
+                check(visits<1000 and -31<=pc<146,'invalid helper control flow')
+                op,ds,off,k=code[pc+31]
+                d,s=ds&15,ds>>4
+                if pc in stops and visits>1 or op==0x95:
+                    dest='exit' if op==0x95 else pc
+                    if z.is_false(z.simplify(g)):break
+                    for index,(test,end,live) in enumerate(expected):
+                        if end!=dest:continue
+                        if not z.is_true(z.simplify(test==g)):continue
+                        for reg,v in live.items():
+                            check(z.is_true(z.simplify(r[reg]==v)),f'{label}: incorrect r{reg}')
+                        expected.pop(index)
+                        break
+                    else:raise ValueError(f'{label}: unrecognized edge to {dest}: {g}')
+                    break
+                pc+=1
+                base=op&~8
+                if op==0x85:
+                    check(s==1 and pc+k==0 and pc<0,'bad nested call')
+                    check(z.is_true(z.simplify(z.And(r[4]==S,r[5]==0))),'incorrect power scaling')
+                    product=calls(r[2],r[3])
+                    r={i:v for i,v in r.items() if i>=6}
+                    r[0],r[5]=product,word(0)
+                    continue
+                if op==5:
+                    pc+=off
+                    continue
+                if op==0x18:
+                    check(code[pc+31][:3]==(0,0,0),'bad constant')
+                    r[d]=word((k&0xffffffff)+(code[pc+31][3]<<32))
+                    pc+=1
+                    continue
+                rhs=r[s] if op&8 else word(k)
+                if base in jumps:
+                    cond=compare[jumps[base]](r[d],rhs)
+                    if not z.is_false(z.simplify(cond)):
+                        pending.append((pc+off,r.copy(),z.And(g,cond)))
+                    if z.is_true(z.simplify(cond)):break
+                    g=z.And(g,z.Not(cond))
+                elif base==0xb7:r[d]=rhs
+                elif base in alu:r[d]=math[alu[base]](r[d],rhs)
+                else:raise ValueError(f'{label}: unexpected opcode {op}')
+        check(not expected,label+': missing edge')
+        results[label]=count
+
+    yes=z.BoolVal(True)
+    a,b,d,mode,hi,lo=z.BitVecs('a b d mode hi lo',64)
+    a0,a1,b0,b1=mod(a,B),div(a,B),mod(b,B),div(b,B)
+    p=a0*b0
+    t=a1*b0+div(p,B)
+    u=a0*b1+mod(t,B)
+    verify('partial products',0,{28,144},{2:a,3:b,4:d,5:mode},[
+        (d==0,144,{}),(d!=0,28,{0:mod(p,B)+u*B,2:a1*b1+div(t,B)+div(u,B),4:d,5:mode,9:word(B)})])
+    def state(h,l):return {2:h,0:l,4:d,9:word(B)}
+    new=lo+(d-1)
+    verify('rounding and carry',28,{40,144},{**state(hi,lo),5:mode},[
+        (mode==0,40,state(hi,lo)),
+        (z.And(mode!=0,mode==1,ge(new,d-1)),40,state(hi,new)),
+        (z.And(mode!=0,mode==1,lt(new,d-1)),40,state(hi+1,new)),
+        (z.And(mode!=0,mode!=1,lo!=0),40,state(hi,lo-1)),
+        (z.And(mode!=0,mode!=1,lo==0,hi==0),144,{}),
+        (z.And(mode!=0,mode!=1,lo==0,hi!=0),40,state(hi-1,lo-1))])
+    top=hi*B+div(lo,B)
+    small=div(top,d)*B+div(mod(lo,B)+mod(top,d)*B,d)
+    verify('division selection and short quotients',40,{59,142,144},state(hi,lo),[
+        (ge(hi,d),144,{}),(z.And(lt(hi,d),hi==0),142,{0:div(lo,d)}),
+        (z.And(lt(hi,d),hi!=0,ge(d,B)),59,state(hi,lo)),
+        (z.And(lt(hi,d),hi!=0,lt(d,B)),142,{0:small})])
+    norm=[]
+    def extend(k,x,m,g):
+        if k:
+            cond=ge(x,word(1<<(64-k)))
+            extend(k//2,x,m,z.And(g,cond))
+            extend(k//2,x*(1<<k),m*(1<<k),z.And(g,z.Not(cond)))
+        else:
+            h,l=(hi*m+div(lo,word((1<<64)//m)),lo*m) if m>1 else (hi,lo)
+            norm.append((g,94,{0:l,2:h,4:x,6:word(m),9:word(B)}))
+    extend(16,d,1,yes)
+    verify('32 normalization paths',59,{94},state(hi,lo),norm)
+    H,L,R,T,A=z.BitVecs('H L R T A',64)
+    verify('limb split',94,{102},state(hi,lo),[(yes,102,{
+        3:div(d,B),4:mod(d,B),1:div(d,B)*B,2:hi,6:div(lo,B),0:mod(lo,B),9:word(B)})])
+    for first in (True,False):
+        q=div(R,H)
+        left=mod(R,H)*B+T
+        right=q*L
+        step=H*B
+        adjust=left+step
+        borrow=lt(left,right)
+        carry=lt(adjust,step)
+        again=lt(adjust,right-L)
+        arms=[]
+        for guard,n in [(z.Not(borrow),0),(z.And(borrow,carry),1),
+                        (z.And(borrow,z.Not(carry),z.Not(again)),1),
+                        (z.And(borrow,z.Not(carry),again),2)]:
+            if first:
+                live={1:step,2:left+step*n-(right-L*n),3:H,4:L,6:(q-n)*B,9:word(B),0:A}
+            else:live={0:A+(q-n)}
+            arms.append((guard,123 if first else 142,live))
+        verify('high digit' if first else 'low digit',102 if first else 123,
+               {123 if first else 142},{0:A if first else T,1:step,2:R,3:H,4:L,6:T if first else A,9:word(B)},arms)
+    verify('success',142,set(),{0:A},[(yes,'exit',{0:A,5:word(0)})])
+    verify('rejection',144,set(),{},[(yes,'exit',{5:word(1)})])
+
+    init={6:word(S),7:a,8:b,9:word(S)}
+    ok=z.ULE(a,S)
+    verify('power domain',-31,{-23,-3,144},{2:a,3:b},[
+        (z.Not(ok),144,{}),(z.And(ok,z.UGT(b,65535)),144,{}),
+        (z.And(ok,z.ULE(b,65535),b==0),-3,{6:word(S)}),
+        (z.And(ok,z.ULE(b,65535),b!=0),-23,init)])
+    n,x,y=z.BitVecs('remaining factor accumulator',64)
+    rest=div(n,2)
+    arms=[]
+    for test,acc in [((n&1)==0,y),((n&1)!=0,calls(y,x))]:
+        arms.append((z.And(test,rest==0),-3,{6:acc}))
+        arms.append((z.And(test,rest!=0,rest!=0),-23,{6:acc,7:calls(x,x),8:rest,9:word(S)}))
+    verify('power loop step',-23,{-23,-3},{6:y,7:x,8:n,9:word(S)},arms)
+    verify('power return',-3,set(),{6:y},[(yes,'exit',{0:y,5:word(0)})])
+    return dict(elf_sha256=hashlib.sha256(binary).hexdigest(),edges=results,
+                model=lemmas(),scope='Decoded register transitions and integer lemmas. Composition uses the documented cut-point invariants and the sBPF local-call ABI.')

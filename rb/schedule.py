@@ -45,6 +45,7 @@ def register(c,n):
 
 def cost(n):
     if not isinstance(n,ast.BinOp):return 1
+    if isinstance(n.right,ast.Constant) and 0<=n.right.value<2**31:return cost(n.left)
     a,b=cost(n.left),cost(n.right)
     return max(a,b)+int(a==b)
 
@@ -57,7 +58,7 @@ def schedule(c,node,regs,ops):
         elif node.id in c.locals:c.load(dst,10,c.locals[node.id][0])
         else:
             offset,kind=c.p.inputs[node.id]
-            c.load(dst,0,offset,SIZES[kind])
+            c.load(dst,1 if c.fixed else 0,(c.fixed or 0)+offset,SIZES[kind])
         return
     left,right=node.left,node.right
     op=ops[type(node.op)]
@@ -83,7 +84,7 @@ def schedule(c,node,regs,ops):
 
 def schedulable(c,n):
     return (c.modern and (c.fixed or c.reg_input) and isinstance(n,ast.BinOp) and bounds(n,c.facts) is not None
-            and cost(n)<=(2 if 4 in c.pinned.values() else 3) and all(t.id in c.pinned or t.id in c.locals or (not c.fixed and t.id in c.p.inputs and c.p.inputs[t.id][1]!="pubkey") for t in ast.walk(n) if isinstance(t,ast.Name)))
+            and cost(n)<=(2 if 4 in c.pinned.values() else 3) and all(t.id in c.pinned or t.id in c.locals or (t.id in c.p.inputs and c.p.inputs[t.id][1]!="pubkey") for t in ast.walk(n) if isinstance(t,ast.Name)))
 
 def coalesce(c):
     """Reuse an immutable register after its last read on every successor path.

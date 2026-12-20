@@ -161,7 +161,7 @@ struct Compiler {
 int main(int argc,char**argv){
  Compiler c;
  try{
-   if(argc==2&&string(argv[1])=="--version"){cout<<"Rootbit native scalar 2.0.0\n";return 0;}
+   if(argc==2&&string(argv[1])=="--version"){cout<<"Rootbit native scalar 2.1.0\n";return 0;}
    need(argc==4&&string(argv[2])=="-o","usage: rootbit-native FILE.root -o FILE.so");
    need(filesystem::file_size(argv[1])<=1048576,"input too large");
    need(!filesystem::exists(argv[3])||!filesystem::equivalent(argv[1],argv[3]),"choose a separate output");

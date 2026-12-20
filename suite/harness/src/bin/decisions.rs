@@ -14,10 +14,26 @@ fn main() {
     let group = if full { "full" } else { "kernels" };
     let vectors = std::fs::read_to_string(if full { "full.csv" } else { "decisions.csv" }).unwrap();
     println!("impl,group,operation,case,cu,bytes");
-    for imp in ["rootbit", "rattle"] {
+    let implementations = if full {
+        "rootbit rattle c rust anchor pinocchio quasar typesol lean assembly"
+    } else {
+        "rootbit rattle"
+    };
+    for imp in implementations.split_whitespace() {
+        if let Some(only) = std::env::args().nth(2) {
+            if imp != only {
+                continue;
+            }
+        }
+        let tag = matches!(imp, "quasar" | "typesol");
+        let header = if tag || imp == "anchor" {
+            42u64.to_le_bytes().to_vec()
+        } else {
+            vec![]
+        };
         let mut vm = LiteSVM::new().with_sigverify(false);
         vm.airdrop(&payer.pubkey(), 1000000000).unwrap();
-        let file = if full && imp == "rootbit" {
+        let file = if full && imp != "rattle" {
             "full"
         } else {
             "kernels"
@@ -31,7 +47,7 @@ fn main() {
                 key,
                 Account {
                     owner: pid,
-                    data: vec![0xff; 48],
+                    data: [header.clone(), vec![0xff; 48]].concat(),
                     lamports: 10000000,
                     rent_epoch: u64::MAX,
                     ..Default::default()
@@ -41,7 +57,11 @@ fn main() {
             let ix = Instruction {
                 program_id: pid,
                 accounts: vec![AccountMeta::new(key, false)],
-                data: n[1..11].iter().flat_map(|a| a.to_le_bytes()).collect(),
+                data: tag
+                    .then_some(1u8)
+                    .into_iter()
+                    .chain(n[1..11].iter().flat_map(|a| a.to_le_bytes()))
+                    .collect(),
             };
             let mut tx = Transaction::new_with_payer(&[ix], Some(&payer.pubkey()));
             tx.message.recent_blockhash = vm.latest_blockhash();
@@ -50,7 +70,11 @@ fn main() {
                 .unwrap_or_else(|e| panic!("{imp} {line} {e:?}"));
             let state = &r.post_accounts.iter().find(|p| p.0 == key).unwrap().1;
             let expected: Vec<_> = n[11..].iter().flat_map(|a| a.to_le_bytes()).collect();
-            assert_eq!(state.data(), expected, "{imp} {line}");
+            assert_eq!(
+                state.data(),
+                [header.clone(), expected].concat(),
+                "{imp} {line}"
+            );
             println!(
                 "{imp},{group},{},{},{},{}",
                 n[1],

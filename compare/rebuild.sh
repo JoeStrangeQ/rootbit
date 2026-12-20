@@ -52,4 +52,4 @@ docker pull debian:bookworm-slim
   bash native.sh "$W"
 )
 cargo +stable fetch --locked --manifest-path suite/harness/Cargo.toml
-bash compare/replay.sh "$W/replay" "$W/lean-rattle"
+bash compare/replay.sh "$W/replay" "$W/lean-rattle" "$W"

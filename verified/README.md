@@ -1,4 +1,4 @@
-# Rootbit 2.0 verification
+# Rootbit 2.1 verification
 
 The IR verifier models bitwise AND, OR and XOR on the low 64 bits of each operand. The result is an unsigned integer. The single-account instruction checker supports those operators too.
 
@@ -76,3 +76,17 @@ cmp /tmp/proof.json compare/finance-proof.json
 The [checker](../compare/verify_finance.py) rebuilds the compact ELF, checks byte equality, and specializes the opcode to each value from 1 to 14. All other input words and initial output fields remain symbolic. It compares accepting paths and all six final words on success under the valid single fixed-size writable owned account ABI. The solver can replace identical nonlinear subexpressions with shared fresh variables. Only an unsatisfiable result closes a goal this way. Otherwise it checks the original expression. Failure and timeout stop publication of a complete [summary](../compare/finance-proof.json).
 
 The result is conditional. Both sides share abstract deterministic result and success functions for ratio and scaled power. The proof assumes those subroutines implement the same functions, preserve the caller frame and callee-saved registers, terminate and have no memory side effects. It checks the target, call arguments and handling of success. The separate integer lemmas and differential tests do not discharge the full machine-code contracts. The proof excludes malformed accounts, unknown opcodes, failure codes, CU limits, source parsing and equivalence to Rattle.
+
+## Linked arithmetic in 2.1
+
+The dispatch proof above still uses abstract local calls. A second checker now examines the linked helper instructions, using the exact same ELF hash. Rebuild the ELF as above and run
+
+```sh
+python3 compare/helpers.py /tmp/full.so | cmp - verified/helpers.json
+```
+
+The [machine checker](../rb/helperproof.py) interprets register operations as unsigned 64-bit bit-vectors. It compares outgoing guards, destinations and live register values to specifications at 64 edges. These cover partial products, rounding, short division, 32 normalization paths, both quotient digits, correction branches, rejection, power initialization and one loop step. Tests mutate the domain guard, exponent mask and quotient correction to detect changes. The [23 model obligations](wide.json) include normalization, quotient bounds, carry and borrow, preservation of scale and the 16-bit exponent trace.
+
+The argument combines these results under the following invariants. The normalized high numerator is less than the divisor, both radix digits are below 2^32 and each corrected remainder is less than the divisor. The accumulator and factor remain between zero and the scale, so a nested floor product with that scale succeeds. The exponent halves after each step, so at most sixteen steps are needed. Register preservation across local calls follows the sBPF ABI.
+
+The connection between the word-level transitions and the mathematical invariants is a reviewed argument. It is not yet a single mechanically checked refinement theorem. In particular, the power step models its nested floor product by a deterministic function under the range invariant. The checker does not prove Solana runtime behavior, business requirements or the reference programs.

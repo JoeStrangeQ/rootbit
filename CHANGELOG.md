@@ -1,4 +1,11 @@
 # Release history
+## 2.1.0
+
+- Schedule immediate expressions with fewer temporaries and load unpinned inputs from the fixed account layout. Prioritize leader priority in the finance program.
+- Publish 544,000 LiteSVM measurements, including the 14-operation suite for ten implementations.
+- Validate arithmetic helper transitions in the measured ELF against word-level specifications. Extend the arithmetic lemmas and add instruction mutation tests.
+- Compile in a browser worker with a downloadable ELF, generated TypeScript, IDL, local instruction profile and static bounds.
+
 ## 2.0.0
 
 - Compare ten financial and four validator operations on identical accepted inputs. Publish 432,000 LiteSVM observations across the main studies and controls.

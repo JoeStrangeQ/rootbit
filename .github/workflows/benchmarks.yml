@@ -34,6 +34,10 @@ jobs:
           python3 rootbit.py --compact-errors compare/full.root -o /tmp/full.so
           grep ' bin/rootbit/full.so$' compare/inputs.sha256 | sed 's|bin/rootbit/full.so|/tmp/full.so|' | sha256sum -c -
           python3 rootbit.py verify-wide | cmp - verified/wide.json
+          python3 compare/helpers.py /tmp/full.so | cmp - verified/helpers.json
+          python3 -m unittest discover -s tests -p test_v21.py
+          python3 tools/playground.py
+          git diff --exit-code -- docs/compiler.zip
           bash compare/prove_finance.sh /tmp/full.so | cmp - compare/finance-proof.json
       - run: |
           git clone https://github.com/Lean-Client/lean-rattle.git /tmp/reference

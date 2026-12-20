@@ -1,0 +1,15 @@
+"""Reproducible compiler bundle for the static GitHub Pages worker."""
+import json
+from pathlib import Path
+from zipfile import ZipFile,ZipInfo,ZIP_STORED
+
+root=Path(__file__).resolve().parents[1]
+modules='__init__ client codec compiler dev division frontend ir language opt profile project ratio registry sbpf schedule terminal tlv wide'
+with ZipFile(root/'docs/compiler.zip','w') as bundle:
+    for name in modules.split():
+        path=f'rb/{name}.py'
+        bundle.writestr(ZipInfo(path),(root/path).read_bytes(),compress_type=ZIP_STORED)
+    bundle.writestr(ZipInfo('finance.root'),(root/'compare/full.root').read_bytes(),compress_type=ZIP_STORED)
+    case=json.loads((root/'sdk/rent.json').read_text())[0]
+    case.pop('expect',None)
+    bundle.writestr(ZipInfo('case.json'),json.dumps(case,indent=2),compress_type=ZIP_STORED)

@@ -15,7 +15,7 @@ def verify(binary, op):
     if compiler.build()[0] != binary:
         raise ValueError('measured ELF differs from compiler output')
     targets = {compiler.labels[k]:k for k in ('power','ratio')}
-    return branches.validate(program,binary,operation=op,targets=targets)
+    return branches.validate(program,binary,operation=op,targets=targets,intervals=(op==13))
 
 if __name__ == '__main__':
     print(json.dumps(verify(Path(sys.argv[1]).read_bytes(),int(sys.argv[2])),sort_keys=True))

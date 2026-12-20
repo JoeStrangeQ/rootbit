@@ -1,4 +1,4 @@
-# Rootbit 2.0 · LiteSVM results
+# Rootbit 2.1 · LiteSVM results
 
 [Method, domains and caveats](README.md) · [Raw measurements](results.csv.gz)
 
@@ -8,7 +8,7 @@
 
 | Implementation | Mean CU | Median | P95 | Max | ELF bytes |
 |---|---:|---:|---:|---:|---:|
-| Rootbit 2.0 | 45.492 | 45.0 | 48 | 49 | 599 |
+| Rootbit 2.1 | 45.492 | 45.0 | 48 | 49 | 599 |
 | Handwritten sBPF | 46.739 | 46.0 | 49 | 50 | 603 |
 | Optimized C | 53.052 | 52.0 | 58 | 60 | 729 |
 | Optimized Rust | 53.226 | 53.0 | 58 | 60 | 781 |
@@ -99,7 +99,7 @@ Against handwritten sBPF by mean CU, Rootbit won 29, tied 3 and lost 0.
 
 | Implementation | Mean CU | Median | P95 | Max | ELF bytes |
 |---|---:|---:|---:|---:|---:|
-| Rootbit 2.0 | 44.898 | 44.0 | 48 | 48 | 736 |
+| Rootbit 2.1 | 44.898 | 44.0 | 48 | 48 | 736 |
 | Handwritten sBPF | 46.739 | 46.0 | 49 | 50 | 603 |
 | Optimized C | 53.052 | 52.0 | 58 | 60 | 729 |
 | Optimized Rust | 53.226 | 53.0 | 58 | 60 | 781 |
@@ -190,7 +190,7 @@ Against handwritten sBPF by mean CU, Rootbit won 32, tied 0 and lost 0.
 
 | Implementation | Mean CU | Median | P95 | Max | ELF bytes |
 |---|---:|---:|---:|---:|---:|
-| Rootbit 2.0 (signed) | 47.492 | 47.0 | 50 | 51 | 615 |
+| Rootbit 2.1 (signed) | 47.492 | 47.0 | 50 | 51 | 615 |
 | Rattle | 64.442 | 64.0 | 68 | 72 | 1,166 |
 
 Rootbit used fewer mean CU than Rattle in 32 of 32 operations.
@@ -235,7 +235,7 @@ Rootbit used fewer mean CU than Rattle in 32 of 32 operations.
 
 | Implementation | Mean CU | Median | P95 | Max | ELF bytes |
 |---|---:|---:|---:|---:|---:|
-| Rootbit 2.0 | 136.115 | 95.5 | 319 | 324 | 7,288 |
+| Rootbit 2.1 | 136.115 | 95.5 | 319 | 324 | 7,288 |
 | Rattle | 621.254 | 434.5 | 1862 | 1868 | 18,104 |
 
 Rootbit used fewer mean CU than Rattle in 10 of 10 operations.
@@ -258,25 +258,53 @@ Rootbit used fewer mean CU than Rattle in 10 of 10 operations.
 
 | Implementation | Mean CU | Median | P95 | Max | ELF bytes |
 |---|---:|---:|---:|---:|---:|
-| Rootbit 2.0 | 264.667 | 180.0 | 529 | 2461 | 12,672 |
+| Rootbit 2.1 | 262.382 | 154.5 | 530 | 2462 | 12,416 |
+| Lean-SVM | 421.892 | 281.0 | 937 | 3955 | 20,904 |
+| Optimized Rust | 736.079 | 274.5 | 2273 | 11552 | 14,824 |
+| Optimized C | 745.293 | 271.5 | 2268 | 11678 | 15,792 |
+| Quasar | 755.997 | 295.5 | 2289 | 11570 | 16,240 |
+| Pinocchio | 771.803 | 306.5 | 2329 | 11634 | 15,392 |
 | Rattle | 828.627 | 295.0 | 2284 | 11782 | 18,104 |
+| TypeSOL | 842.598 | 354.5 | 2521 | 11254 | 28,136 |
+| Handwritten sBPF | 987.969 | 708.0 | 2723 | 13105 | 11,288 |
+| Anchor | 1941.905 | 1479.5 | 3483 | 12807 | 87,944 |
 
-Rootbit used fewer mean CU than Rattle in 13 of 14 operations.
+Rootbit used fewer mean CU than Rattle in 14 of 14 operations.
 
 | Operation | Rootbit mean CU | Rattle mean CU |
 |---|---:|---:|
-| All operations | 264.667 | 828.627 |
-| Wallet allowance | 129.457 | 281.538 |
-| Receipt claim | 258.851 | 995.811 |
-| Input-fee swap | 442.733 | 1238.338 |
-| Output-fee swap | 442.371 | 1243.390 |
-| Add liquidity | 515.672 | 2093.011 |
-| Remove liquidity | 275.019 | 1099.990 |
-| Pump purchase | 516.665 | 1925.962 |
-| Fee schedule | 522.275 | 1976.188 |
-| Vesting | 75.758 | 142.594 |
-| Vault coverage | 75.000 | 142.000 |
-| Rent transition | 80.725 | 105.684 |
-| Compute budget | 109.975 | 118.840 |
-| Leader priority | 178.000 | 138.000 |
+| All operations | 262.382 | 828.627 |
+| Wallet allowance | 130.457 | 281.538 |
+| Receipt claim | 259.851 | 995.811 |
+| Input-fee swap | 443.733 | 1238.338 |
+| Output-fee swap | 443.371 | 1243.390 |
+| Add liquidity | 516.672 | 2093.011 |
+| Remove liquidity | 276.019 | 1099.990 |
+| Pump purchase | 517.665 | 1925.962 |
+| Fee schedule | 523.275 | 1976.188 |
+| Vesting | 76.758 | 142.594 |
+| Vault coverage | 76.000 | 142.000 |
+| Rent transition | 81.725 | 105.684 |
+| Compute budget | 110.975 | 118.840 |
+| Leader priority | 134.000 | 138.000 |
 | Block admission | 82.842 | 99.431 |
+
+Against handwritten sBPF by mean CU, Rootbit won 12, tied 0 and lost 2.
+
+| Operation | Rootbit mean CU | Handwritten mean CU |
+|---|---:|---:|
+| All operations | 262.382 | 987.969 |
+| Wallet allowance | 130.457 | 415.056 |
+| Receipt claim | 259.851 | 1181.663 |
+| Input-fee swap | 443.733 | 2058.632 |
+| Output-fee swap | 443.371 | 2072.225 |
+| Add liquidity | 516.672 | 2581.373 |
+| Remove liquidity | 276.019 | 1327.163 |
+| Pump purchase | 517.665 | 1521.559 |
+| Fee schedule | 523.275 | 1999.577 |
+| Vesting | 76.758 | 73.052 |
+| Vault coverage | 76.000 | 71.000 |
+| Rent transition | 81.725 | 107.245 |
+| Compute budget | 110.975 | 119.222 |
+| Leader priority | 134.000 | 216.000 |
+| Block admission | 82.842 | 87.794 |

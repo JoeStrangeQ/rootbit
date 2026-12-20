@@ -23,6 +23,7 @@ for src in suite/src/*/program.root; do
     "$R/rattle-sbf" build "$repo/compare/rattle/$g.rt" --stateful -o "$D/bin/rattle/$g.so"
 done
 "$R/rattle-sbf" build "$R/kernels.rt" -o "$D/bin/rattle/kernels.so"
+bash compare/ports/build.sh "${3:-$D}" "$D"
 python3 rootbit.py --compact-errors compare/full.root -o "$D/bin/rootbit/full.so"
 python3 rootbit.py --compact-errors compare/kernels.root -o "$D/bin/rootbit/kernels.so"
 bash compare/prove.sh "$D"

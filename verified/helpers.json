@@ -1,0 +1,48 @@
+{
+  "elf_sha256": "6d9a6bff063cc21567cf8d64a3982b8a583e14690fb6b05b5573957d8801b762",
+  "edges": {
+    "partial products": 2,
+    "rounding and carry": 6,
+    "division selection and short quotients": 4,
+    "32 normalization paths": 32,
+    "limb split": 1,
+    "high digit": 4,
+    "low digit": 4,
+    "success": 1,
+    "rejection": 1,
+    "power domain": 4,
+    "power loop step": 4,
+    "power return": 1
+  },
+  "model": {
+    "status": "proved",
+    "solver": "4.13.4",
+    "obligations": [
+      "four partial products reconstruct the u128 product",
+      "32-bit partial products and carry fit u64",
+      "rounding bias fits the numerator",
+      "ceil bias is the least upper quotient",
+      "strict quotient is the greatest integer below the ratio",
+      "restoring division loop preserves quotient and remainder",
+      "long division appends one radix digit",
+      "single-word quotient overflow criterion",
+      "normalization sets the high bit without losing a digit",
+      "32 or 64 restoring iterations reach zero without wrapping",
+      "normalized digit estimate and product bounds",
+      "two digit corrections suffice",
+      "carry shortcut preserves the residual",
+      "fixed-point multiplication remains in scale",
+      "all u16 exponents terminate with the specified rounded product trace",
+      "rounding carry detected by low word comparison",
+      "strict subtraction borrows exactly one word",
+      "short quotient digit stays within one word",
+      "normalization preserves the Euclidean quotient",
+      "normalized numerator fits the register pair",
+      "first digit estimate cannot overrun the correction product",
+      "corrected digit fits its radix",
+      "fixed-point helper quotient fits one word"
+    ],
+    "scope": "Integer algorithm models. Excludes instruction encoding and application contracts."
+  },
+  "scope": "Decoded register transitions and integer lemmas. Composition uses the documented cut-point invariants and the sBPF local-call ABI."
+}

@@ -95,5 +95,30 @@ def prove():
         power=times(power,power)
     obligation('all u16 exponents terminate with the specified rounded product trace',[],
                remaining==0,acc==expected)
+    # Machine-to-integer boundaries for the linked local helpers.
+    M=B**2
+    carry=z.If(a+b>=M,1,0)
+    low=a+b-carry*M
+    obligation('rounding carry detected by low word comparison',
+               [a>=0,a<M,b>=0,b<M],(low<b)==(a+b>=M),low>=0,low<M,
+               (h+carry)*M+low==h*M+a+b)
+    borrow=z.If(a==0,1,0)
+    obligation('strict subtraction borrows exactly one word',
+               [a>=0,a<=M-1,z.Or(a==0,a>=1),h>=0,h<M,z.Or(h==0,h>=1),a+h*M>=1],
+               h>=borrow,(h-borrow)*M+a-1+borrow*M==h*M+a-1)
+    obligation('short quotient digit stays within one word',
+               [D>=1,D<=B-1,R>=0,R<=D-1,*limb(T)],R*B+T<M,R*B+T<B*D)
+    obligation('normalization preserves the Euclidean quotient',
+               [D>0,R>=0,R<D,T>=1],(D*Q+R)*T==D*T*Q+R*T,R*T>=0,R*T<D*T)
+    obligation('normalized numerator fits the register pair',
+               [D>0,R>=0,R<=D-1,T>=1,T*D<M,L>=0,L<=M-1],
+               (R*M+L)*T<M*M)
+    obligation('first digit estimate cannot overrun the correction product',
+               [E>=0,E<=B+1,*limb(L)],E*L<M)
+    obligation('corrected digit fits its radix',
+               [D>0,R>=0,R<=D-1,*limb(T),U*D<=R*B+T,(U+1)*D>R*B+T,
+                z.Or(U>=0,U<=-1)],U>=0,U<B)
+    obligation('fixed-point helper quotient fits one word',
+               [a>=0,a<=SCALE,b>=0,b<=SCALE],a*b<SCALE*M)
     return dict(status='proved',solver=z.get_version_string(),obligations=results,
                 scope='Integer algorithm models. Excludes instruction encoding and application contracts.')
