@@ -112,7 +112,8 @@ def sweep(c,n):
             else:incoming[j]=state.copy()
     if getattr(c,"tuned",False):
         from .tuned import ranges
-        ranges(c,successors,frozen,erase)
+        calls=[] if n==0 and getattr(c,"precision",False) else None
+        ranges(c,successors,frozen,erase,calls)
     live={len(code):set()}
     for i in reversed(range(len(code))):
         op,d,s,o,k,t=code[i]
@@ -160,7 +161,10 @@ def sweep(c,n):
             from .tuned import selective
             selective(c,live,successors,frozen)
             return
-        if n in (2,4):consume(c,live,frozen,erase)
+        if n==4 and getattr(c,"precision",False):
+            from .precision import forward_returns
+            forward_returns(c,live,frozen,erase)
+        elif n in (2,4):consume(c,live,frozen,erase)
         elif n==1:promote(c,live,frozen,erase,successors)
         else:coalesce(c,live,successors,frozen,erase)
     new=[]
@@ -169,6 +173,10 @@ def sweep(c,n):
         reloc.append(len(new))
         if i not in erase:new.append(row)
     reloc.append(len(new))
+    if getattr(c,"precision",False) and n==0:
+        from .precision import specialize
+        calls=[(reloc[i],state) for i,state in calls]
     c.insns=new
     c.labels={k:reloc[i] for k,i in c.labels.items()}
     c.sections=[(k,reloc[i]) for k,i in c.sections]
+    if getattr(c,"precision",False) and n==0:specialize(c,calls)

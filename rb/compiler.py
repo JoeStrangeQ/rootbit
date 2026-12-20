@@ -24,6 +24,7 @@ class Compiler(Assembler):
         self.adaptive = False
         self.global_alloc = False
         self.tuned = False
+        self.precision = False
         self.optimize = optimize
         self.late = optimize
         self.relative = {}

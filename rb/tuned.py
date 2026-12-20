@@ -31,7 +31,7 @@ def refine(op,x,y):
     return x
 
 
-def ranges(c,edges,frozen,erase):
+def ranges(c,edges,frozen,erase,calls=None):
     inverse={21:85,85:21,37:181,53:165,165:53,181:37}
     swap={21:21,85:85,37:165,53:181,165:37,181:53}
     incoming={0:{}}
@@ -39,14 +39,23 @@ def ranges(c,edges,frozen,erase):
     no_carry=None
     for i,(op,d,s,o,k,_) in enumerate(c.insns):
         state=incoming.pop(i,{})
+        if calls is not None and op==133:calls.append((i,state.copy()))
         base=op&~8
         x=state.get(d,ANY)
         y=state.get(s,ANY) if op&8 else const(k)
         carry=no_carry if i not in labels else None
         no_carry=None
+        # The fixed ABI instruction bytes are immutable. Track the originating
+        # offset until a register is overwritten or the paths disagree.
+        track=getattr(c,'precision',False)
+        if track and (op in LOAD.values() or op==24 or op&7==7):
+            state.pop(20+d,None)
         if i in frozen:state={}
-        elif op==133:state={r:v for r,v in state.items() if r<0 or r>=6}
+        elif op==133:state={r:v for r,v in state.items() if r<0 or 6<=r<=10 or r>=100000}
         elif op==123 and d==10:state[o]=state.get(s,ANY)
+        elif track and op==121 and s==1 and o>=c.fixed:
+            state[20+d]=(o,o)
+            state[d]=state.get(100000+o,ANY)
         elif op in LOAD.values():state[d]=state.get(o,ANY) if s==10 else ANY
         elif op in (183,191):state[d]=y
         elif op==24:state[d]=const(k+(c.insns[i+1][4]<<32))
@@ -64,6 +73,10 @@ def ranges(c,edges,frozen,erase):
                     cmp=base if taken else inverse[base]
                     out[d]=refine(cmp,x,y)
                     if op&8 and d!=s:out[s]=refine(swap[cmp],y,x)
+                    if track:
+                        for reg in ((d,s) if op&8 else (d,)):
+                            lo,hi=out.get(20+reg,ANY)
+                            if lo==hi:out[100000+lo]=out[reg]
                     if any(l>h for l,h in out.values()):continue
             if j in incoming:
                 prev=incoming[j]
@@ -144,7 +157,7 @@ def selective(c,live,edges,frozen):
         for child in children:preds[child]+=1
     insert={}
     remove=set()
-    budget=48
+    budget=0 if getattr(c,"precision",False) else 48
     for i in reversed(range(len(code))):
         op,d,s,o,k,t=code[i]
         if op!=121 or s!=1 or o<10352 or d in (1,10) or i in frozen:continue

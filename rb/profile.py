@@ -5,7 +5,12 @@ from .sbpf import FIND_PDA, INVOKE, SHA256, CURVE_POINT
 def analyze(compiler):
     insns = compiler.insns
     lower, upper = {}, {}
-    for pc in reversed(range(len(insns))):
+    order=list(reversed(range(len(insns))))
+    # Power calls the preceding leaf. Account for it before the loop bound.
+    if "scaled" in compiler.labels:
+        lo,hi=compiler.labels["scaled"],compiler.labels["power"]
+        order=list(reversed(range(lo,hi)))+[i for i in order if not lo<=i<hi]
+    for pc in order:
         op, _, _, offset, imm, _ = insns[pc]
         if op == 0x95:
             lower[pc] = upper[pc] = 1

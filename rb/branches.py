@@ -256,6 +256,10 @@ def execute(code, memory, fields, targets=None, intervals=False):
                 check(loc in fields or (d==10 and off in range(-4096,0,8) and writes[op]==8),'invalid store')
                 mem[loc]=regs[s] & ((1<<(8*writes[op]))-1)
                 continue
+            if targets and d==1 and op==191:
+                check(z.eq(z.simplify(regs[s]),pointer),"invalid register restore")
+                regs[1]=regs[s]
+                continue
             if targets and d==1 and op in reads and s==10:
                 regs[1]=mem[s,off,reads[op]]
                 check(z.eq(z.simplify(regs[1]),pointer),'invalid restored base')
@@ -317,7 +321,7 @@ def canonical_words(expr):
     return visit(expr)
 
 
-def validate(p,binary,*,operation=None,targets=None,intervals=False,incremental=False,split_zero=None):
+def validate(p,binary,*,operation=None,targets=None,intervals=False,incremental=False,split_zero=None,outputs_only=False):
     check(binary==elf(binary[120:]) and len(binary)%8==0,'unsupported ELF')
     code=list(struct.iter_unpack('<BBhi',binary[120:]))
     a,=p.accounts.values()
@@ -341,6 +345,25 @@ def validate(p,binary,*,operation=None,targets=None,intervals=False,incremental=
             if key=="op" and operation is not None:
                 env[key]=mem[loc]=word(operation)
             if label:fields[loc]=key
+    if outputs_only:
+        # The interpreter validates every read and write address. For each
+        # potential success, reject dependence on the old account contents.
+        old={env[name].get_id() for name in fields.values()}
+        seen={}
+        count=0
+        for state,guard in execute(code,mem,fields,targets,intervals):
+            if z.is_false(z.simplify(guard)):continue
+            count+=1
+            check(z.is_true(z.simplify(state[1,96,8]==1)),'missing success status')
+            pending=[guard]+[state[loc] for loc in fields]
+            while pending:
+                node=pending.pop()
+                if node.get_id() in seen:continue
+                check(node.get_id() not in old,'depends on stale output')
+                seen[node.get_id()]=node
+                pending.extend(node.children())
+        check(count>0,'no candidate success')
+        return dict(operation=operation,candidate_paths=count)
     paths=reference(p,env,widths,any(op & ~8 == ALU["%"] for op,*_ in code),operation is not None,intervals,incremental)
     actual=list(execute(code,mem,fields,targets,intervals))
     accepted=z.Or(*(g for _,g in paths))

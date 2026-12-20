@@ -41,9 +41,11 @@ def prove(binary,ratio,power):
     contracts()
     width=ratio-power
     loop=8-width
-    identity=width in (34,35)
-    short=width in (32,35)
-    check(width in (31,32,34,35) and elf(binary[120:])==binary,'unexpected arithmetic layout')
+    scaled=width==29
+    if scaled:scaled_proof(binary,power)
+    identity=scaled or width in (34,35)
+    short=scaled or width in (32,35)
+    check((scaled or width in (31,32,34,35)) and elf(binary[120:])==binary,'unexpected arithmetic layout')
     code=list(struct.iter_unpack('<BBhi',binary[120:]))[power:]
     check(len(code)==146+width,'unexpected helper size')
     results={}
@@ -90,8 +92,8 @@ def prove(binary,ratio,power):
                 pc+=1
                 base=op&~8
                 if op==0x85:
-                    check(s==1 and pc+k==0 and pc<0,'bad nested call')
-                    check(z.is_true(z.simplify(z.And(r[4]==S,r[5]==0))),'incorrect power scaling')
+                    check(s==1 and pc+k==(-width-18 if scaled else 0) and pc<0,'bad nested call')
+                    check(scaled or z.is_true(z.simplify(z.And(r[4]==S,r[5]==0))),'incorrect power scaling')
                     # Only calls on scaled inputs may specialize success.
                     # Their range and product closure are checked in refinement.
                     check(src==loop and all(any(z.eq(v,init[i]) for i in (6,7))
@@ -222,3 +224,22 @@ def prove(binary,ratio,power):
         link_edge(outgoing,boundaries[dest])
     return dict(elf_sha256=hashlib.sha256(binary).hexdigest(),edges=results,
                 model=lemmas(),scope='Decoded register transitions and integer lemmas. Composition uses the documented cut-point invariants and the sBPF local-call ABI.')
+
+
+def scaled_proof(binary,power):
+    b=10**9
+    ops=list(struct.iter_unpack('<BBhi',binary[120:]))[power-18:power]
+    # This schedule computes lm/B first, then hm+kl+floor(lm/B).
+    expected=[(191,36,0,0),(191,53,0,0),(151,4,0,b),(151,5,0,b),
+              (55,2,0,b),(55,3,0,b),(191,64,0,0),(47,80,0,0),(55,0,0,b),
+              (47,52,0,0),(47,37,0,0),(15,64,0,0),(15,80,0,0),(55,0,0,b),
+              (47,50,0,0),(15,32,0,0),(183,5,0,0),(149,0,0,0)]
+    check(ops==expected,'unrecognized scaled product')
+    h,k,l,m,u,r,t,w=z.Reals('h k l m u r t w')
+    s=z.SolverFor('QF_NRA')
+    for v in (h,k,l,m,u,r,t,w):s.add(v>=0)
+    s.add(h<=b,k<=b,l<b,m<b,u<b,r<b,w<=b-1,l*m==u*b+r,
+          h*m+k*l+u==t*b+w)
+    s.add(z.Or((h*b+l)*(k*b+m)!=(h*k+t)*b*b+w*b+r,
+               w*b+r>=b*b,h*m+k*l+u>=2**64,h*k+t>=2**64))
+    check(s.check()==z.unsat,'scaled product bound')

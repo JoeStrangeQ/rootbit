@@ -79,20 +79,26 @@ def power(c):
         c.mark(multiply)
     c.mov(2,6)
     c.mov(3,7)
-    c.mov(4,9)
-    c.const(5,0)
-    call(c,'ratio')
-    c.branch('!=',5,0,'bad_ratio')
+    if getattr(c,'precision',False):
+        call(c,'scaled')
+    else:
+        c.mov(4,9)
+        c.const(5,0)
+        call(c,'ratio')
+        c.branch('!=',5,0,'bad_ratio')
     c.mov(6,0)
     c.mark(square)
     c.alu('/',8,2)
     c.branch('==',8,0,finish)
     c.mov(2,7)
     c.mov(3,7)
-    c.mov(4,9)
-    c.const(5,0)
-    call(c,'ratio')
-    c.branch('!=',5,0,'bad_ratio')
+    if getattr(c,'precision',False):
+        call(c,'scaled')
+    else:
+        c.mov(4,9)
+        c.const(5,0)
+        call(c,'ratio')
+        c.branch('!=',5,0,'bad_ratio')
     c.mov(7,0)
     c.repeat_bounds[len(c.insns)]=15
     if c.short_power:
@@ -237,6 +243,9 @@ def ratio(c):
 
 def append(c):
     if 'pow_scaled' in c.ratios:
+        if getattr(c,'precision',False):
+            from .precision import scaled
+            scaled(c)
         c.mark('power')
         power(c)
     c.mark('ratio')

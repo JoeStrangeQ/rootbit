@@ -1,4 +1,10 @@
 # Release history
+## 3.2.0
+
+- Add opt-in `--compact-errors --precision` for exact bounded products, fixed-point powers and register forwarding across frame restores.
+- Recheck 14 selectors for stale outputs and write confinement. Prove linked equivalence on eight selectors under the documented ABI.
+- Rerun 140,000 cases per full ELF and 370,000 signed settlements in separate LiteSVM studies. [Results and scope](compare/PRECISION.md).
+
 ## 3.1.0
 
 - Add optional selective input loads, dispatch specialization, interval propagation and register reuse via `--compact-errors --tuned`.
