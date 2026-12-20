@@ -1,11 +1,14 @@
 """Reproducible compiler bundle for the static GitHub Pages worker."""
 import json
+import argparse
 from pathlib import Path
 from zipfile import ZipFile,ZipInfo,ZIP_STORED
 
 root=Path(__file__).resolve().parents[1]
 modules='__init__ adaptive client codec compact compiler dev division fixture features flow frontend ir language layouts localopt opt paired precision profile project ratio registry sbpf schedule solana terminal tlv tuned wide'
-with ZipFile(root/'docs/compiler.zip','w') as bundle:
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--output', type=Path, default=root/'docs/compiler.zip')
+with ZipFile(parser.parse_args().output,'w') as bundle:
     for name in modules.split():
         path=f'rb/{name}.py'
         bundle.writestr(ZipInfo(path),(root/path).read_bytes(),compress_type=ZIP_STORED)

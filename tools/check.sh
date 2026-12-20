@@ -2,8 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 # Install z3-solver==4.13.4.0 in the active Python environment before running.
-(python3 tools/bootstrap.py)
-(python3 -m unittest discover -s tests)
+bash tools/regressions.sh
 (bash verified/reproduce.sh)
 (python3 tools/package.py && dist/rootbit check examples/v08/update.root)
 (node --check editor/extension.js)
