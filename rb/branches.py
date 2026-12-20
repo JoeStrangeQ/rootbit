@@ -54,12 +54,32 @@ def checked_remainder(n):
 
 
 def summary(name,args):
-    # Abstract result and success flag shared by the IR and a pinned local call.
-    from .ratio import MODES
-    check(name in MODES or name=='pow_scaled','unsupported routine')
-    sig=[z.BitVecSort(64)]*len(args)
-    return (z.Function(name,*sig,z.BitVecSort(64))(*args),
-            z.Function(name+'_ok',*sig,z.BoolSort())(*args))
+    """Exact unsigned arithmetic at the verified local-call boundaries."""
+    from .ratio import MODES, SCALE
+    def wide(x):
+        return z.ZeroExt(64,x)
+    def low(x):
+        return z.Extract(63,0,x)
+    if name in MODES:
+        a,b,d=map(wide,args)
+        product=a*b
+        bias={'muldiv':0,'muldiv_up':d-1,'muldiv_strict':-1}[name]
+        # (2**64-1)**2 + (2**64-2) fits in 128 bits.
+        quotient=z.UDiv(product+bias,d)
+        valid=z.And(d!=0,z.Extract(127,64,quotient)==0)
+        if name=='muldiv_strict':
+            valid=z.And(valid,product!=0)
+        return low(quotient),valid
+    check(name=='pow_scaled','unsupported routine')
+    base,count=args
+    valid=z.And(z.ULE(base,SCALE),z.ULE(count,65535))
+    acc=word(SCALE)
+    def times(x,y):
+        return low(z.UDiv(wide(x)*wide(y),SCALE))
+    for bit in range(16):
+        acc=z.If(z.Extract(bit,bit,count)==1,times(acc,base),acc)
+        base=times(base,base)
+    return acc,valid
 
 
 def reference(program, env, widths, normalize, specialize=False, intervals=False):

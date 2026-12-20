@@ -28,7 +28,7 @@ for op in range(1,15):
 if {r['elf_sha256'] for r in reports} != {digest}:
     raise ValueError('mixed binaries')
 print(json.dumps(dict(
-    scope='Acceptance and successful state for the fixed account ABI. Compositional checks under the local-call ABI and cut-point mapping.',
+    scope='Acceptance and successful state for the fixed account ABI. 128-bit local arithmetic contracts under the local-call ABI and cut-point mapping.',
     ir_sha256=hashlib.sha256(blob).hexdigest(),elf_sha256=digest,
     helper_edges=helpers['edges'],arithmetic=list(bridges),
     arms=reports),indent=2,sort_keys=True))

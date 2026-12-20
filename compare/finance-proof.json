@@ -115,7 +115,7 @@
     {
       "elf_sha256": "bafb6224c8223dd0eb8ac634512e970ea5d6b3aa8d557acbcfe435020e6dc5c4",
       "ir_paths": 32,
-      "machine_paths": 385,
+      "machine_paths": 297,
       "operation": 7,
       "status": "proved"
     },
@@ -185,5 +185,5 @@
     "success": 1
   },
   "ir_sha256": "e02efffcc3f4895d021aba2a19bfb375e03ba9f76ba2a5dd21e5dde2a2acba7b",
-  "scope": "Acceptance and successful state for the fixed account ABI. Compositional checks under the local-call ABI and cut-point mapping."
+  "scope": "Acceptance and successful state for the fixed account ABI. 128-bit local arithmetic contracts under the local-call ABI and cut-point mapping."
 }

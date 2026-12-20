@@ -75,11 +75,11 @@ cmp /tmp/proof.json compare/finance-proof.json
 
 The [checker](../compare/verify_finance.py) rebuilds the compact ELF, checks byte equality, and specializes the opcode to each value from 1 to 14. All other input words and initial output fields remain symbolic. It compares accepting paths and all six final words on success under the valid single fixed-size writable owned account ABI. The solver can replace identical nonlinear subexpressions with shared fresh variables. Only an unsatisfiable result closes a goal this way. Otherwise it checks the original expression. Failure and timeout stop publication of a complete [summary](../compare/finance-proof.json).
 
-The result is conditional. Both sides share abstract deterministic result and success functions for ratio and scaled power. The proof assumes those subroutines implement the same functions, preserve the caller frame and callee-saved registers, terminate and have no memory side effects. It checks the target, call arguments and handling of success. The separate integer lemmas and differential tests do not discharge the full machine-code contracts. The proof excludes malformed accounts, unknown opcodes, failure codes, CU limits, source parsing and equivalence to Rattle.
+The dispatch proof uses explicit 128-bit unsigned products and quotients for floor, ceiling and strict rounding. It rejects zero denominators, strict underflow and quotients wider than 64 bits. Scaled powers use 16 rounds with a floor after each scaled product. This result assumes the linked routines satisfy those contracts and the local-call ABI. The proof excludes malformed accounts, unknown opcodes, failure codes, CU limits, source parsing and equivalence to Rattle.
 
 ## Linked arithmetic in 2.1
 
-The dispatch proof above still uses abstract local calls. A second checker now examines the linked helper instructions, using the exact same ELF hash. Rebuild the ELF as above and run
+A second checker examines the linked helper instructions, using the exact same ELF hash. Rebuild the ELF as above and run
 
 ```sh
 python3 compare/helpers.py /tmp/full.so | cmp - verified/helpers.json
@@ -93,4 +93,4 @@ The argument combines these results under the following invariants. The normaliz
 
 Run `bash compare/prove_finance.sh /tmp/full.so | cmp - compare/finance-proof.json`. The checker rebuilds the IR, requires byte identity with the measured ELF and binds all dispatch proofs and decoded helper transitions to that digest. Nested power calls must target the ratio routine with the expected operands. [Additional obligations](../rb/refinement.py) cover limb reconstruction, quotient corrections, normalization, fixed-point closure and exponent termination.
 
-This is a compositional check with a trusted mapping from live registers to arithmetic invariants. The dispatch proof abstracts local calls. The connection between its abstract functions and the helper lemmas still relies on that mapping, so a single end-to-end mechanized theorem remains open. The checks assume the fixed account layout, sBPF call semantics, the decoder and Z3. They exclude arbitrary programs, runtime behavior and business requirements.
+This is a compositional check with a trusted mapping from live registers to arithmetic invariants. The connection between the 128-bit contracts and the helper lemmas still relies on that mapping, so a single end-to-end mechanized theorem remains open. The checks assume the fixed account layout, sBPF call semantics, the decoder and Z3. They exclude arbitrary programs, runtime behavior and business requirements.
