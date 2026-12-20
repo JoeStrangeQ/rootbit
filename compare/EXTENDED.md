@@ -1,6 +1,6 @@
-# Rootbit 2.5 release and development samples
+# Rootbit 2.6 release and development samples
 
-The release uses 290000 + 100 × opcode + batch. The earlier 280000 series was used during optimization. Every operation has 10,000 unique accepted inputs in the release. The development and short-power holdout panels are archived v2.3 experiments.
+The release uses 310000 + 100 × opcode + batch. The earlier 280000 series was used during optimization. Every operation has 10,000 unique accepted inputs in the release. The development and short-power holdout panels are archived v2.3 experiments.
 
 ## Reproduction
 
@@ -28,7 +28,7 @@ The generator alternates upstream and full-width draws and skips invalid
 results. LiteSVM checks all six output words. The assembly port expands
 expressions mechanically. Each comparison uses the same opcode and case ID.
 
-Signed DeFi uses seed 250005, synthetic accounts, PDA validation, two SPL
+Signed DeFi uses seed 260005, synthetic accounts, PDA validation, two SPL
 Token CPIs and six rollback checks per success. The fee payer receives 10
 simulated SOL to cover all signed success and failure paths. No network
 transactions are sent. Rattle lacks this multi-account settlement path.
@@ -67,4 +67,4 @@ See the [release results](extended-finance.json), [development ablation](extende
 python3 compare/extended_report.py compare/extended-{finance,signed,short,holdout}.json | cmp - compare/EXTENDED_RESULTS.md
 ```
 
-The [proof summary](finance-proof.json) binds all 14 operations to the 10,248-byte release ELF.
+The [proof summary](finance-proof.json) binds all 14 operations to the 10,304-byte release ELF.

@@ -147,3 +147,68 @@ def terminal_subtractions(c):
             if d==tmp:
                 changes[j]=(op,src,s,off,k,re.sub(r'\br2\b',f'r{src}',text))
     compact(c,skip)
+
+
+def shorten_dispatch(c):
+    """Skip the first half of a chain of increasing unsigned equality tests.
+
+    The skip edge follows only consecutive taken branches that read the
+    same register with no intervening instructions or register writes.
+    """
+    code=c.insns
+    taken=set()
+    candidates=[]
+    for pc,(op,d,_,_,_,_) in enumerate(code):
+        if op!=JUMPS['!='] or pc in taken:
+            continue
+        chain=[]
+        pos=pc
+        while pos<len(code):
+            ins,r,_,target,value,_=code[pos]
+            if (ins!=op or r!=d or value<0 or target not in c.labels or
+                    c.labels[target]<=pos or (chain and value<=chain[-1][1])):
+                break
+            chain.append((pos,value,target))
+            taken.add(pos)
+            pos=c.labels[target]
+        if len(chain)>=5:
+            pivot=chain[len(chain)//2-1]
+            candidates.append((pc,d,pivot[1],pivot[2]))
+    for pc,r,limit,label in reversed(candidates):
+        code.insert(pc,(JUMPS['>'],r,0,label,limit,f'if r{r} > {limit} goto {label}'))
+        c.labels={k:i+(i>pc) for k,i in c.labels.items()}
+        c.sections=[(k,i+(i>pc)) for k,i in c.sections]
+
+
+def reuse_zero(c):
+    """Sink independent constant stores into the return-zero epilogue."""
+    code=c.insns
+    labels=set(c.labels.values())
+    skip=set()
+    for i,ins in enumerate(code):
+        if ins[:5]!=(0xb7,2,0,0,0):
+            continue
+        j=i+1
+        while j<len(code) and code[j][:3]==(STORE[8],1,2) and j not in labels:
+            j+=1
+        if j==i+1:
+            continue
+        offsets={row[3] for row in code[i+1:j]}
+        for k in range(j,len(code)-1):
+            op,d,s,off,imm,_=code[k]
+            if k in labels or 2 in (d,s):
+                break
+            if code[k][:5]==(0xb7,0,0,0,0) and code[k+1][0]==0x95:
+                stores=[(STORE[8],1,0,n,0,f'st64 [r1+{n}], r0') for _,_,_,n,_,_ in code[i+1:j]]
+                code[i:k+1]=[ins]+code[j:k+1]+stores
+                skip.add(i)
+                break
+            if op==0xad and off=='error_1':
+                continue
+            if op==0x1f and d not in (1,10):
+                continue
+            if op in (LOAD[8],STORE[8]) and (s if op==LOAD[8] else d)==1:
+                if op==LOAD[8] and d==1:break
+                if all(abs(off-x)>=8 for x in offsets):continue
+            break
+    if skip:compact(c,skip)

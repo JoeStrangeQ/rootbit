@@ -1,4 +1,4 @@
-"""Check all 14 arms of the optional fast-return build against the original IR."""
+"""Check all 14 arms of the default fast-return build against the original IR."""
 import json,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))

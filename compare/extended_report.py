@@ -38,7 +38,7 @@ def render(data, final=False):
 
 
 if __name__=='__main__':
-    print('# Extended replay · v2.5\n')
+    print('# Extended replay · v2.6\n')
     print('Each operation has 10,000 inputs. Lower CU is better. See [reproduction steps](EXTENDED.md).\n')
     print('## Finance and validator calculations\n')
     render(json.loads(Path(sys.argv[1]).read_text()))

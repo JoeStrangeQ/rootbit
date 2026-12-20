@@ -8,7 +8,7 @@ from rb import branches, ir
 from rb.compiler import Compiler
 from rb.language import Program
 
-def verify(binary, op, blob=None, *, fast_returns=False):
+def verify(binary, op, blob=None, *, fast_returns=True):
     if blob is None:
         blob=ir.encode(Path(__file__).with_name('full.root').read_text())
     program = Program(blob)

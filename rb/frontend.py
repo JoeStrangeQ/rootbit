@@ -83,6 +83,9 @@ def lower(text,metadata=None):
     check(len(text)<=MAX_SOURCE,'source too large')
     from .features import Guards,functions,PREFIX
     check(PREFIX not in text,'reserved compiler prefix '+PREFIX)
+    if re.search(r'(?m)^\s*(?:match\s|struct\s)',text):
+        from .layouts import expand
+        text=expand(text)
     guards=Guards()
     if metadata is not None:
         metadata.clear()

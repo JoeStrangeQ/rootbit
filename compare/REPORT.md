@@ -1,4 +1,4 @@
-# Rootbit 2.5 · LiteSVM results
+# Rootbit 2.6 · LiteSVM results
 
 [Method, domains and caveats](README.md) · [Raw measurements](results.csv.gz)
 
@@ -8,22 +8,22 @@
 
 | Implementation | Mean CU | Median | P95 | Max | ELF bytes |
 |---|---:|---:|---:|---:|---:|
-| Rootbit 2.5 | 45.492 | 45.0 | 48 | 49 | 599 |
-| Handwritten sBPF | 46.741 | 46.0 | 49 | 50 | 603 |
-| Optimized C | 53.054 | 52.0 | 58 | 60 | 729 |
+| Rootbit 2.6 | 45.492 | 45.0 | 48 | 49 | 599 |
+| Handwritten sBPF | 46.739 | 46.0 | 49 | 50 | 603 |
+| Optimized C | 53.053 | 52.0 | 58 | 60 | 729 |
 | Optimized Rust | 53.230 | 53.0 | 58 | 60 | 781 |
 | Pinocchio | 61.261 | 61.0 | 66 | 69 | 845 |
-| Rattle | 64.444 | 64.0 | 68 | 72 | 1,166 |
-| Quasar | 67.245 | 67.0 | 72 | 74 | 2,163 |
-| Lean-SVM | 68.230 | 69.0 | 73 | 73 | 1,512 |
-| TypeSOL | 97.947 | 98.0 | 103 | 104 | 2,137 |
-| Anchor | 1029.464 | 1029.0 | 1034 | 1037 | 72,798 |
+| Rattle | 64.443 | 64.0 | 68 | 72 | 1,166 |
+| Quasar | 67.246 | 67.0 | 72 | 74 | 2,163 |
+| Lean-SVM | 68.229 | 69.0 | 73 | 73 | 1,512 |
+| TypeSOL | 97.946 | 98.0 | 103 | 104 | 2,137 |
+| Anchor | 1029.465 | 1029.0 | 1034 | 1037 | 72,798 |
 
 Rootbit used fewer mean CU than Rattle in 32 of 32 operations.
 
 | Operation | Rootbit mean CU | Rattle mean CU |
 |---|---:|---:|
-| All operations | 45.492 | 64.444 |
+| All operations | 45.492 | 64.443 |
 | add | 43.000 | 62.000 |
 | multiply | 44.000 | 61.000 |
 | divide | 45.000 | 63.000 |
@@ -32,36 +32,36 @@ Rootbit used fewer mean CU than Rattle in 32 of 32 operations.
 | union | 44.000 | 61.000 |
 | toggle | 45.000 | 60.000 |
 | select bits | 48.000 | 64.000 |
-| minimum | 42.495 | 62.000 |
-| maximum | 43.497 | 61.000 |
-| distance | 45.500 | 61.500 |
-| cap sum | 46.164 | 63.836 |
+| minimum | 42.505 | 62.000 |
+| maximum | 43.500 | 61.000 |
+| distance | 45.493 | 61.507 |
+| cap sum | 46.166 | 63.834 |
 | constant product out | 45.000 | 68.000 |
 | fee in bps | 45.000 | 64.000 |
 | gross up | 48.000 | 68.000 |
 | price impact bps | 46.000 | 68.000 |
 | credit | 43.000 | 62.000 |
-| debit floor | 45.000 | 66.520 |
+| debit floor | 45.000 | 66.505 |
 | interest | 47.000 | 65.000 |
 | masked update | 46.000 | 63.000 |
 | pro rata | 45.000 | 66.000 |
 | round up shares | 48.000 | 68.000 |
-| linear vesting | 46.001 | 62.004 |
+| linear vesting | 46.003 | 62.009 |
 | split remainder | 44.000 | 64.000 |
 | mean | 45.000 | 65.000 |
 | weighted mean | 49.000 | 72.000 |
 | squared norm | 48.000 | 65.000 |
 | moving average | 46.000 | 64.000 |
 | utilization | 45.000 | 68.000 |
-| health threshold | 46.241 | 64.518 |
-| reserve shortfall | 47.835 | 66.835 |
+| health threshold | 46.254 | 64.493 |
+| reserve shortfall | 47.833 | 66.833 |
 | haircut | 47.000 | 67.000 |
 
 Against handwritten sBPF by mean CU, Rootbit won 29, tied 3 and lost 0.
 
 | Operation | Rootbit mean CU | Handwritten mean CU |
 |---|---:|---:|
-| All operations | 45.492 | 46.741 |
+| All operations | 45.492 | 46.739 |
 | add | 43.000 | 44.000 |
 | multiply | 44.000 | 45.000 |
 | divide | 45.000 | 46.000 |
@@ -70,51 +70,51 @@ Against handwritten sBPF by mean CU, Rootbit won 29, tied 3 and lost 0.
 | union | 44.000 | 45.000 |
 | toggle | 45.000 | 46.000 |
 | select bits | 48.000 | 49.000 |
-| minimum | 42.495 | 44.010 |
-| maximum | 43.497 | 45.005 |
-| distance | 45.500 | 47.500 |
-| cap sum | 46.164 | 47.671 |
+| minimum | 42.505 | 43.989 |
+| maximum | 43.500 | 45.001 |
+| distance | 45.493 | 47.507 |
+| cap sum | 46.166 | 47.668 |
 | constant product out | 45.000 | 46.000 |
 | fee in bps | 45.000 | 46.000 |
 | gross up | 48.000 | 49.000 |
 | price impact bps | 46.000 | 48.000 |
 | credit | 43.000 | 44.000 |
-| debit floor | 45.000 | 46.507 |
+| debit floor | 45.000 | 46.502 |
 | interest | 47.000 | 49.000 |
 | masked update | 46.000 | 48.000 |
 | pro rata | 45.000 | 45.000 |
 | round up shares | 48.000 | 48.000 |
-| linear vesting | 46.001 | 46.502 |
+| linear vesting | 46.003 | 46.505 |
 | split remainder | 44.000 | 46.000 |
 | mean | 45.000 | 46.000 |
 | weighted mean | 49.000 | 49.000 |
 | squared norm | 48.000 | 50.000 |
 | moving average | 46.000 | 48.000 |
 | utilization | 45.000 | 46.000 |
-| health threshold | 46.241 | 48.518 |
-| reserve shortfall | 47.835 | 48.000 |
+| health threshold | 46.254 | 48.493 |
+| reserve shortfall | 47.833 | 48.000 |
 | haircut | 47.000 | 49.000 |
 
 ## 32 operations, default error codes
 
 | Implementation | Mean CU | Median | P95 | Max | ELF bytes |
 |---|---:|---:|---:|---:|---:|
-| Rootbit 2.5 | 44.898 | 44.0 | 48 | 48 | 736 |
-| Handwritten sBPF | 46.741 | 46.0 | 49 | 50 | 603 |
-| Optimized C | 53.054 | 52.0 | 58 | 60 | 729 |
+| Rootbit 2.6 | 44.899 | 44.0 | 48 | 48 | 736 |
+| Handwritten sBPF | 46.739 | 46.0 | 49 | 50 | 603 |
+| Optimized C | 53.053 | 52.0 | 58 | 60 | 729 |
 | Optimized Rust | 53.230 | 53.0 | 58 | 60 | 781 |
 | Pinocchio | 61.261 | 61.0 | 66 | 69 | 845 |
-| Rattle | 64.444 | 64.0 | 68 | 72 | 1,166 |
-| Quasar | 67.245 | 67.0 | 72 | 74 | 2,163 |
-| Lean-SVM | 68.230 | 69.0 | 73 | 73 | 1,512 |
-| TypeSOL | 97.947 | 98.0 | 103 | 104 | 2,137 |
-| Anchor | 1029.464 | 1029.0 | 1034 | 1037 | 72,798 |
+| Rattle | 64.443 | 64.0 | 68 | 72 | 1,166 |
+| Quasar | 67.246 | 67.0 | 72 | 74 | 2,163 |
+| Lean-SVM | 68.229 | 69.0 | 73 | 73 | 1,512 |
+| TypeSOL | 97.946 | 98.0 | 103 | 104 | 2,137 |
+| Anchor | 1029.465 | 1029.0 | 1034 | 1037 | 72,798 |
 
 Rootbit used fewer mean CU than Rattle in 32 of 32 operations.
 
 | Operation | Rootbit mean CU | Rattle mean CU |
 |---|---:|---:|
-| All operations | 44.898 | 64.444 |
+| All operations | 44.899 | 64.443 |
 | add | 42.000 | 62.000 |
 | multiply | 43.000 | 61.000 |
 | divide | 44.000 | 63.000 |
@@ -123,36 +123,36 @@ Rootbit used fewer mean CU than Rattle in 32 of 32 operations.
 | union | 43.000 | 61.000 |
 | toggle | 44.000 | 60.000 |
 | select bits | 48.000 | 64.000 |
-| minimum | 42.495 | 62.000 |
-| maximum | 43.497 | 61.000 |
-| distance | 45.500 | 61.500 |
-| cap sum | 46.164 | 63.836 |
+| minimum | 42.505 | 62.000 |
+| maximum | 43.500 | 61.000 |
+| distance | 45.493 | 61.507 |
+| cap sum | 46.166 | 63.834 |
 | constant product out | 44.000 | 68.000 |
 | fee in bps | 44.000 | 64.000 |
 | gross up | 47.000 | 68.000 |
 | price impact bps | 46.000 | 68.000 |
 | credit | 42.000 | 62.000 |
-| debit floor | 44.507 | 66.520 |
+| debit floor | 44.502 | 66.505 |
 | interest | 46.000 | 65.000 |
 | masked update | 46.000 | 63.000 |
 | pro rata | 43.000 | 66.000 |
 | round up shares | 46.000 | 68.000 |
-| linear vesting | 45.501 | 62.004 |
+| linear vesting | 45.502 | 62.009 |
 | split remainder | 44.000 | 64.000 |
 | mean | 44.000 | 65.000 |
 | weighted mean | 48.000 | 72.000 |
 | squared norm | 48.000 | 65.000 |
 | moving average | 46.000 | 64.000 |
 | utilization | 44.000 | 68.000 |
-| health threshold | 46.241 | 64.518 |
-| reserve shortfall | 47.835 | 66.835 |
+| health threshold | 46.254 | 64.493 |
+| reserve shortfall | 47.833 | 66.833 |
 | haircut | 47.000 | 67.000 |
 
 Against handwritten sBPF by mean CU, Rootbit won 32, tied 0 and lost 0.
 
 | Operation | Rootbit mean CU | Handwritten mean CU |
 |---|---:|---:|
-| All operations | 44.898 | 46.741 |
+| All operations | 44.899 | 46.739 |
 | add | 42.000 | 44.000 |
 | multiply | 43.000 | 45.000 |
 | divide | 44.000 | 46.000 |
@@ -161,43 +161,43 @@ Against handwritten sBPF by mean CU, Rootbit won 32, tied 0 and lost 0.
 | union | 43.000 | 45.000 |
 | toggle | 44.000 | 46.000 |
 | select bits | 48.000 | 49.000 |
-| minimum | 42.495 | 44.010 |
-| maximum | 43.497 | 45.005 |
-| distance | 45.500 | 47.500 |
-| cap sum | 46.164 | 47.671 |
+| minimum | 42.505 | 43.989 |
+| maximum | 43.500 | 45.001 |
+| distance | 45.493 | 47.507 |
+| cap sum | 46.166 | 47.668 |
 | constant product out | 44.000 | 46.000 |
 | fee in bps | 44.000 | 46.000 |
 | gross up | 47.000 | 49.000 |
 | price impact bps | 46.000 | 48.000 |
 | credit | 42.000 | 44.000 |
-| debit floor | 44.507 | 46.507 |
+| debit floor | 44.502 | 46.502 |
 | interest | 46.000 | 49.000 |
 | masked update | 46.000 | 48.000 |
 | pro rata | 43.000 | 45.000 |
 | round up shares | 46.000 | 48.000 |
-| linear vesting | 45.501 | 46.502 |
+| linear vesting | 45.502 | 46.505 |
 | split remainder | 44.000 | 46.000 |
 | mean | 44.000 | 46.000 |
 | weighted mean | 48.000 | 49.000 |
 | squared norm | 48.000 | 50.000 |
 | moving average | 46.000 | 48.000 |
 | utilization | 44.000 | 46.000 |
-| health threshold | 46.241 | 48.518 |
-| reserve shortfall | 47.835 | 48.000 |
+| health threshold | 46.254 | 48.493 |
+| reserve shortfall | 47.833 | 48.000 |
 | haircut | 47.000 | 49.000 |
 
 ## 32 operations, signed state and u64 tag
 
 | Implementation | Mean CU | Median | P95 | Max | ELF bytes |
 |---|---:|---:|---:|---:|---:|
-| Rootbit 2.5 (signed) | 47.492 | 47.0 | 50 | 51 | 615 |
-| Rattle | 64.444 | 64.0 | 68 | 72 | 1,166 |
+| Rootbit 2.6 (signed) | 47.492 | 47.0 | 50 | 51 | 615 |
+| Rattle | 64.443 | 64.0 | 68 | 72 | 1,166 |
 
 Rootbit used fewer mean CU than Rattle in 32 of 32 operations.
 
 | Operation | Rootbit mean CU | Rattle mean CU |
 |---|---:|---:|
-| All operations | 47.492 | 64.444 |
+| All operations | 47.492 | 64.443 |
 | add | 45.000 | 62.000 |
 | multiply | 46.000 | 61.000 |
 | divide | 47.000 | 63.000 |
@@ -206,106 +206,106 @@ Rootbit used fewer mean CU than Rattle in 32 of 32 operations.
 | union | 46.000 | 61.000 |
 | toggle | 47.000 | 60.000 |
 | select bits | 50.000 | 64.000 |
-| minimum | 44.495 | 62.000 |
-| maximum | 45.497 | 61.000 |
-| distance | 47.500 | 61.500 |
-| cap sum | 48.164 | 63.836 |
+| minimum | 44.505 | 62.000 |
+| maximum | 45.500 | 61.000 |
+| distance | 47.493 | 61.507 |
+| cap sum | 48.166 | 63.834 |
 | constant product out | 47.000 | 68.000 |
 | fee in bps | 47.000 | 64.000 |
 | gross up | 50.000 | 68.000 |
 | price impact bps | 48.000 | 68.000 |
 | credit | 45.000 | 62.000 |
-| debit floor | 47.000 | 66.520 |
+| debit floor | 47.000 | 66.505 |
 | interest | 49.000 | 65.000 |
 | masked update | 48.000 | 63.000 |
 | pro rata | 47.000 | 66.000 |
 | round up shares | 50.000 | 68.000 |
-| linear vesting | 48.001 | 62.004 |
+| linear vesting | 48.003 | 62.009 |
 | split remainder | 46.000 | 64.000 |
 | mean | 47.000 | 65.000 |
 | weighted mean | 51.000 | 72.000 |
 | squared norm | 50.000 | 65.000 |
 | moving average | 48.000 | 64.000 |
 | utilization | 47.000 | 68.000 |
-| health threshold | 48.241 | 64.518 |
-| reserve shortfall | 49.835 | 66.835 |
+| health threshold | 48.254 | 64.493 |
+| reserve shortfall | 49.833 | 66.833 |
 | haircut | 49.000 | 67.000 |
 
 ## 10 bounded decisions, common layout
 
 | Implementation | Mean CU | Median | P95 | Max | ELF bytes |
 |---|---:|---:|---:|---:|---:|
-| Rootbit 2.5 | 136.206 | 95.5 | 319 | 324 | 7,288 |
-| Rattle | 621.518 | 434.5 | 1862 | 1868 | 18,104 |
+| Rootbit 2.6 | 136.213 | 95.5 | 319 | 324 | 7,288 |
+| Rattle | 621.549 | 434.5 | 1862 | 1868 | 18,104 |
 
 Rootbit used fewer mean CU than Rattle in 10 of 10 operations.
 
 | Operation | Rootbit mean CU | Rattle mean CU |
 |---|---:|---:|
-| All operations | 136.206 | 621.518 |
-| Wallet allowance | 81.942 | 269.350 |
+| All operations | 136.213 | 621.549 |
+| Wallet allowance | 81.949 | 269.353 |
 | Receipt claim | 81.000 | 437.000 |
-| Input-fee swap | 191.843 | 888.928 |
-| Output-fee swap | 190.820 | 891.935 |
-| Add liquidity | 136.991 | 811.495 |
+| Input-fee swap | 191.841 | 888.942 |
+| Output-fee swap | 190.852 | 891.940 |
+| Add liquidity | 136.998 | 811.499 |
 | Remove liquidity | 81.000 | 432.000 |
-| Pump purchase | 318.546 | 1862.940 |
-| Fee schedule | 136.926 | 355.021 |
-| Vesting | 69.990 | 124.509 |
+| Pump purchase | 318.547 | 1862.899 |
+| Fee schedule | 136.864 | 355.128 |
+| Vesting | 70.077 | 124.732 |
 | Vault coverage | 73.000 | 142.000 |
 
 ## 14 financial and validator calculations
 
 | Implementation | Mean CU | Median | P95 | Max | ELF bytes |
 |---|---:|---:|---:|---:|---:|
-| Rootbit 2.5 | 237.245 | 129.0 | 488 | 2367 | 10,248 |
-| Lean-SVM | 423.874 | 281.0 | 937 | 4182 | 20,904 |
-| Optimized Rust | 741.724 | 270.5 | 2274 | 12056 | 14,824 |
-| Optimized C | 751.039 | 267.5 | 2269 | 12180 | 15,792 |
-| Sated | 752.063 | 287.0 | 2293 | 12626 | 15,672 |
-| Quasar | 761.639 | 291.5 | 2290 | 12074 | 16,240 |
-| Pinocchio | 777.437 | 305.0 | 2330 | 12136 | 15,392 |
-| Rattle | 835.423 | 295.0 | 2285 | 12387 | 18,104 |
-| TypeSOL | 847.862 | 351.5 | 2522 | 12207 | 28,136 |
-| Handwritten sBPF | 995.285 | 710.0 | 2722 | 14216 | 11,288 |
-| Anchor | 1947.550 | 1475.5 | 3484 | 13311 | 87,944 |
+| Rootbit 2.6 | 232.781 | 128.5 | 488 | 2258 | 10,304 |
+| Lean-SVM | 424.142 | 281.0 | 937 | 3991 | 20,904 |
+| Optimized Rust | 742.066 | 272.0 | 2274 | 11571 | 14,824 |
+| Optimized C | 751.405 | 268.0 | 2269 | 11694 | 15,792 |
+| Sated | 752.523 | 285.0 | 2293 | 12133 | 15,672 |
+| Quasar | 761.981 | 293.0 | 2290 | 11589 | 16,240 |
+| Pinocchio | 777.789 | 305.0 | 2330 | 11651 | 15,392 |
+| Rattle | 835.746 | 295.0 | 2285 | 11800 | 18,104 |
+| TypeSOL | 848.136 | 352.0 | 2522 | 11694 | 28,136 |
+| Handwritten sBPF | 995.974 | 710.0 | 2721 | 13197 | 11,288 |
+| Anchor | 1947.903 | 1476.5 | 3484 | 12824 | 87,944 |
 
 Rootbit used fewer mean CU than Rattle in 14 of 14 operations.
 
 | Operation | Rootbit mean CU | Rattle mean CU |
 |---|---:|---:|
-| All operations | 237.245 | 835.423 |
-| Wallet allowance | 112.268 | 281.516 |
-| Receipt claim | 233.634 | 989.372 |
-| Input-fee swap | 416.418 | 1239.239 |
-| Output-fee swap | 418.769 | 1243.114 |
-| Add liquidity | 471.798 | 2092.337 |
-| Remove liquidity | 251.881 | 1101.572 |
-| Pump purchase | 465.692 | 1926.493 |
-| Fee schedule | 468.676 | 2074.300 |
-| Vesting | 68.007 | 144.132 |
-| Vault coverage | 53.000 | 142.000 |
-| Rent transition | 73.721 | 105.656 |
-| Compute budget | 95.211 | 118.757 |
-| Leader priority | 120.500 | 138.000 |
-| Block admission | 71.851 | 99.429 |
+| All operations | 232.781 | 835.746 |
+| Wallet allowance | 65.756 | 281.524 |
+| Receipt claim | 233.034 | 992.194 |
+| Input-fee swap | 415.400 | 1239.384 |
+| Output-fee swap | 417.861 | 1243.622 |
+| Add liquidity | 471.717 | 2089.169 |
+| Remove liquidity | 251.746 | 1101.391 |
+| Pump purchase | 463.642 | 1926.225 |
+| Fee schedule | 467.448 | 2079.681 |
+| Vesting | 65.800 | 143.313 |
+| Vault coverage | 51.000 | 142.000 |
+| Rent transition | 71.739 | 105.680 |
+| Compute budget | 93.448 | 118.829 |
+| Leader priority | 119.500 | 138.000 |
+| Block admission | 70.849 | 99.425 |
 
 Against handwritten sBPF by mean CU, Rootbit won 14, tied 0 and lost 0.
 
 | Operation | Rootbit mean CU | Handwritten mean CU |
 |---|---:|---:|
-| All operations | 237.245 | 995.285 |
-| Wallet allowance | 112.268 | 415.164 |
-| Receipt claim | 233.634 | 1170.381 |
-| Input-fee swap | 416.418 | 2077.773 |
-| Output-fee swap | 418.769 | 2053.480 |
-| Add liquidity | 471.798 | 2565.682 |
-| Remove liquidity | 251.881 | 1327.173 |
-| Pump purchase | 465.692 | 1522.532 |
-| Fee schedule | 468.676 | 2126.959 |
-| Vesting | 68.007 | 73.562 |
-| Vault coverage | 53.000 | 71.000 |
-| Rent transition | 73.721 | 107.284 |
-| Compute budget | 95.211 | 119.199 |
-| Leader priority | 120.500 | 216.000 |
-| Block admission | 71.851 | 87.806 |
+| All operations | 232.781 | 995.974 |
+| Wallet allowance | 65.756 | 415.185 |
+| Receipt claim | 233.034 | 1174.825 |
+| Input-fee swap | 415.400 | 2079.152 |
+| Output-fee swap | 417.861 | 2054.465 |
+| Add liquidity | 471.717 | 2565.170 |
+| Remove liquidity | 251.746 | 1327.214 |
+| Pump purchase | 463.642 | 1522.250 |
+| Fee schedule | 467.448 | 2130.481 |
+| Vesting | 65.800 | 73.305 |
+| Vault coverage | 51.000 | 71.000 |
+| Rent transition | 71.739 | 107.315 |
+| Compute budget | 93.448 | 119.473 |
+| Leader priority | 119.500 | 216.000 |
+| Block admission | 70.849 | 87.801 |

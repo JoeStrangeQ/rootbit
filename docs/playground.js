@@ -86,8 +86,8 @@ function build(){
 }
 worker.onmessage=({data})=>{
   if(data.ready){
-    examples.push(data,data.portfolio,data.fees);ready=true;el('build').disabled=false;el('example').disabled=false;
-    if(location.hash==='#fees'){el('example').selectedIndex=3;el('example').onchange()}else build();
+    examples.push(data,data.portfolio,data.fees,data.orders);ready=true;el('build').disabled=false;el('example').disabled=false;
+    if(['#fees','#portfolio','#orders'].includes(location.hash)){el('example').selectedIndex={'#fees':3,'#orders':4,'#portfolio':2}[location.hash];el('example').onchange()}else build();
     return;
   }
   if(data.id!==undefined&&data.id!==version)return;

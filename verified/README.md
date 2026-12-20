@@ -1,4 +1,4 @@
-# Rootbit 2.5 verification
+# Rootbit 2.6 verification
 
 [Range and portfolio proofs](../tests/test_v25.py) use independent IR and compact sBPF semantics for the fixed single-account layout. They check equal acceptance and equal state on success. This excludes source lowering and failure status identity. The finance proof now uses proven input bounds to discharge multiplication overflow checks when the product of the two upper bounds fits u64.
 
@@ -102,3 +102,20 @@ The [cut checker](../rb/cutproof.py) now consumes the same symbolic register exp
 The proof is compositional. The real-valued relaxation overapproximates integer division witnesses with unit gaps. Algebra on bounded representatives is lifted modulo 2^64. Each accepted edge must match the successor register template. A failed, unknown or timed-out obligation prevents the combined report. Reproduce with the finance commands above.
 
 The statement covers equal acceptance and all six output words on success for these 14 operations under the valid fixed ABI. It trusts the decoder, the handwritten cut rules, the verifier implementation, local-call semantics and Z3. It is not a proof of the parser, runtime, arbitrary programs, rejection codes, CU bounds or the signed DeFi suite. The checker does not produce an independently kernel-checked proof.
+
+## Bounded division and the 2.6 financial build
+
+For a positive constant d below 2^31 and a multiplier y bounded by d,
+write x = qd + r with 0 ≤ r < d. Integer division gives
+floor(xy/d) = qy + floor(ry/d). The [integer lemma](../rb/branches.py)
+checks both floor inequalities and the unsigned word bounds for each
+supported denominator it uses. The compiler requires a pinned multiplier
+and a static upper bound. Other products can still use the wide helper.
+
+[The certificate](../compare/finance-proof.json) binds acceptance and
+successful output agreement to the compact financial ELF under the fixed
+ABI and helper contracts. It includes the new dispatch branches, register
+reuse and specialized division as emitted. This is translation validation
+for that program. It does not prove the optimizer correct on arbitrary
+source, the frontend lowering, or safety of deployed programs. The
+[order fixture](../tests/test_v26.py) has its own IR to ELF check.

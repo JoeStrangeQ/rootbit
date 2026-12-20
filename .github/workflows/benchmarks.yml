@@ -43,6 +43,7 @@ jobs:
           python3 -m unittest discover -s tests -p test_v23.py
           python3 -m unittest discover -s tests -p test_v24.py
           python3 -m unittest discover -s tests -p test_v25.py
+          python3 -m unittest discover -s tests -p test_v26.py
           python3 -m unittest discover -s tests -p test_community.py
           python3 compare/community/prove.py | cmp - compare/community/fast-proof.json
           python3 tools/playground.py

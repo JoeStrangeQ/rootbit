@@ -121,7 +121,13 @@ def reference(program, env, widths, normalize, specialize=False, intervals=False
                     check(len(n.ops)==1,'chained comparison')
                     return compare[symbols[type(n.ops[0])]](value(n.left),value(n.comparators[0]))
                 if specialize and isinstance(n,ast.Call):
-                    result,ok=summary(n.func.id,[value(a) for a in n.args])
+                    args=[value(a) for a in n.args]
+                    if (n.func.id=="muldiv" and isinstance(n.args[0],ast.Name) and z.is_bv_value(args[2]) and
+                            0<args[2].as_long()<1<<31 and cap(args[1])<=args[2].as_long()):
+                        x,y,d=args
+                        prove_bounded(d.as_long())
+                        return z.UDiv(x,d)*y + z.UDiv(z.URem(x,d)*y,d)
+                    result,ok=summary(n.func.id,args)
                     guard=z.And(guard,ok)
                     return result
                 check(isinstance(n,ast.BinOp),'unsupported scalar expression')
@@ -344,7 +350,7 @@ def validate(p,binary,*,operation=None,targets=None,intervals=False):
                 else:todo.extend(t.children())
             if abstract:
                 quick=z.SolverFor("QF_UFBV")
-                quick.set(timeout=500)
+                quick.set(timeout=8000)
                 quick.add(z.substitute(formula,*abstract))
                 queries+=1
                 if quick.check()==z.unsat:return
@@ -364,3 +370,19 @@ def validate(p,binary,*,operation=None,targets=None,intervals=False):
             prove(z.And(guard,cond,diff))
     return dict(**({'operation':operation} if operation is not None else {}),status='proved',ir_paths=len(paths),machine_paths=len(actual),
                 solver_queries=queries,elf_sha256=hashlib.sha256(binary).hexdigest())
+
+
+def prove_bounded(d):
+    """Prove the floor identity and each machine bound over mathematical integers."""
+    check(0 < d < 1 << 31, 'invalid constant divisor')
+    q,r,y,t=z.Ints('quot rem factor tail')
+    s=z.Solver()
+    s.set(timeout=10000)
+    s.add(q>=0,r>=0,r<d,q*d+r<=MASK,y>=0,y<=d,t>=0,t*d<=r*y,r*y<(t+1)*d)
+    for goal in (q*y<=q*d,r*y<=r*d,t<=r,q*y+t<=MASK,r*y<=MASK,
+                 (q*y+t)*d<=(q*d+r)*y,(q*d+r)*y<(q*y+t+1)*d):
+        s.push()
+        s.add(z.Not(z.simplify(goal,som=True)))
+        check(s.check()==z.unsat,'unproved division bound '+str(goal))
+        s.pop()
+        s.add(goal)

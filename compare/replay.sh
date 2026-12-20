@@ -38,6 +38,7 @@ for impl in rootbit matched detailed assembly c rust lean typesol pinocchio anch
     target/release/rootbit-suite "$impl" > "fast/$impl.csv"
 done
 target/release/decisions --full > fast/full.csv
+target/release/decisions --full rootbit --reject >/dev/null
 target/release/decisions > fast/decisions.csv
 { head -1 fast/rootbit.csv; for f in fast/*.csv; do tail -n+2 "$f"; done; } > replay.csv
 gzip -dc "$repo/compare/results.csv.gz" | cmp - replay.csv

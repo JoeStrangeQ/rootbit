@@ -10,6 +10,10 @@ fn main() {
     let pid = Address::from([42; 32]);
     let payer = Keypair::new();
     let key = Address::new_unique();
+    let reject = std::env::args().nth(3).as_deref() == Some("--reject");
+    if reject {
+        assert_eq!(std::env::args().nth(2).as_deref(), Some("rootbit"));
+    }
     let full = std::env::args().nth(1).as_deref() == Some("--full");
     let group = if full { "full" } else { "kernels" };
     let vectors = std::fs::read_to_string(if full { "full.csv" } else { "decisions.csv" }).unwrap();
@@ -41,8 +45,16 @@ fn main() {
         let bytes = std::fs::read(format!("bin/{imp}/{file}.so")).unwrap();
         vm.add_program(pid, &bytes).unwrap();
         for line in vectors.lines() {
-            let n: Vec<u64> = line.split(',').map(|s| s.parse().unwrap()).collect();
+            let mut n: Vec<u64> = line.split(',').map(|s| s.parse().unwrap()).collect();
             assert_eq!(n.len(), 17);
+            if reject {
+                assert!(full);
+                n[1] = match n[0] % 3 {
+                    0 => 0,
+                    1 => 15,
+                    _ => n[2] | (1 << 63),
+                };
+            }
             vm.set_account(
                 key,
                 Account {
@@ -65,6 +77,13 @@ fn main() {
             };
             let mut tx = Transaction::new_with_payer(&[ix], Some(&payer.pubkey()));
             tx.message.recent_blockhash = vm.latest_blockhash();
+            if reject {
+                let err = vm
+                    .simulate_transaction(tx)
+                    .expect_err("invalid operation accepted");
+                assert!(format!("{:?}", err.err).contains("Custom("), "{err:?}");
+                continue;
+            }
             let r = vm
                 .simulate_transaction(tx)
                 .unwrap_or_else(|e| panic!("{imp} {line} {e:?}"));

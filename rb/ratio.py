@@ -14,6 +14,25 @@ def invoke(c, node, env, depth):
     name=node.func.id
     power=name=='pow_scaled'
     check(not node.keywords and len(node.args)==(2 if power else 3),'wrong ratio argument count')
+    if c.fixed and c.specialize and not env and name=='muldiv':
+        import ast
+        x,y,den=node.args
+        # For x=q*d+r and y<=d both products and the sum fit u64.
+        # Keep y live in a pinned input register and use two scratch registers.
+        if (isinstance(den,ast.Constant) and type(den.value) is int and
+                0<den.value<1<<31 and isinstance(y,ast.Name) and y.id in c.p.inputs
+                and y.id in c.pinned and c.pinned[y.id] not in (2,3)
+                and c.facts.get(y.id,(0,1<<64))[1]<=den.value):
+            c.value(x,env,depth+1)
+            reg=c.pinned[y.id]
+            c.mov(3,2)
+            c.alu('/',2,den.value)
+            c.alu('%',3,den.value)
+            c.alu('*',2,reg,reg=True)
+            c.alu('*',3,reg,reg=True)
+            c.alu('/',3,den.value)
+            c.alu('+',2,3,reg=True)
+            return
     c.ratios.add(name)
     frame=c.frame
     # r6-r9 are preserved by sBPF internal calls. Protect loader and pinned

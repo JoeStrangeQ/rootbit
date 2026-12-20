@@ -145,3 +145,45 @@ config.fee = rate
 Scalar inputs and existing account fields are checked on entry. Typed declarations and writes also validate their values. Assign a literal in range, a value of the same named type or an explicit conversion such as `Bps(rate + 1)` as the whole right side. Arithmetic results are ordinary integers. Conversion rejects invalid values without truncating them. An invalid runtime range returns status 13, or 1 in compact mode. Arrays of named ranges are unsupported. The IDL stores the bounds as decimal strings to keep full u64 precision in JavaScript.
 
 [Try the example](https://rootbit.org/playground.html#fees) · [Source](examples/v25/fees.root) · [Test cases](examples/v25/fees.json)
+
+## Generic layouts and matching in 2.6
+
+[Run the example](https://rootbit.org/playground.html#orders) or execute
+`python3 rootbit.py test examples/v26/orders.root examples/v26/orders.json`.
+
+```rootbit
+program orders
+checked enum Side Buy Sell
+struct Position amount:u64
+struct Pair<T> bid:T ask:T
+input side:Side size:u64
+account book mut owned :Pair<Position>
+match side
+case Side.Buy
+    book.bid.amount = size
+case _
+    book.ask.amount = size
+end
+accept
+```
+
+A product may have a single type parameter. Use a named argument such as
+`Pair<u64>` or `Pair<Position>`. Declare layouts before use. The compiler expands
+fields in declaration order without runtime type tags. In fixtures and the
+lowered interface, `book.bid.amount` becomes `book.bid__amount`. Layout expansion
+allows up to eight levels, forbids cycles and reserves double underscores
+in member names. Generic functions and dynamic containers are outside this subset.
+
+Match a single scalar name or field. Arms are tested in order and accept decimal
+integers or enum variants. End with a required `case _`. A checked enum rejects
+invalid input tags before matching. This release supports up to 32 arms including
+the fallback, with straight-line bodies. It does not infer exhaustiveness or
+destructure values. Pattern comparisons use numeric tags after lowering.
+
+### Build controls
+
+Optimized fixed-layout builds can inline wide arithmetic returns. Use
+`--no-fast-returns` to disable that pass and the following dispatch and zero-store
+passes. Use `--no-specialize` to disable bounded division, dispatch shortening
+and zero-store reuse. Both switches together with `--compact-errors` reproduce
+the previous financial ELF. `--budget-bytes 4096` rejects output over 4 KiB.

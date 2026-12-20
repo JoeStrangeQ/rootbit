@@ -17,7 +17,8 @@ class Compiler(Assembler):
         self.ratios = set()
         self.compact_errors = False
         self.short_power = optimize
-        self.fast_returns = False
+        self.fast_returns = optimize
+        self.specialize = optimize
         self.optimize = optimize
         self.late = optimize
         self.relative = {}
@@ -808,6 +809,10 @@ class Compiler(Assembler):
                 optimize(self)
                 if self.fast_returns and self.fixed and not self.repeat_bounds:
                     schedule.inline_returns(self)
+                    if self.specialize and self.compact_errors:
+                        from .localopt import shorten_dispatch, reuse_zero
+                        shorten_dispatch(self)
+                        reuse_zero(self)
         elif self.fixed:
             if not self.repeat_bounds:schedule.coalesce(self)
             if self.late:

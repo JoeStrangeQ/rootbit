@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from randomized import groups,impl
 
-def generate(seed=250005,count=10000):
+def generate(seed=260005,count=10000):
     rng=random.Random(seed)
     for g in groups+['liquidate']:
         for i,k in enumerate(rng.sample(range(256,2**32),count)):

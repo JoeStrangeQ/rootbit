@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "suite"))
 from workloads import GROUPS
 
-rng = random.Random(250032)
+rng = random.Random(260032)
 for group, rows in GROUPS.items():
     for op, (name, expr) in enumerate(rows):
         # Evaluate only the repository's fixed, unsigned arithmetic expressions.

@@ -1,0 +1,90 @@
+"""Expand single-parameter product types and scalar matches before type checking."""
+import re
+from .language import check, ident
+from .codec import MAX_SOURCE
+
+TOKEN = r'"(?:[^"\\]|\\.)*"|#.*'
+PATH = r'\b\w+(?:\.\w+)+\b'
+
+
+def expand(text):
+    types, paths, output = {}, {}, []
+    budget = 16384
+
+    def fields(spec, prefix='', stack=()):
+        nonlocal budget
+        m = re.fullmatch(r'(\w+)(?:<(\w+)>)?', spec)
+        check(m and m[1] in types, 'unknown layout '+spec)
+        name, arg = m.groups()
+        param, items = types[name]
+        check(bool(param)==bool(arg), 'wrong layout arity')
+        check(name not in stack and len(stack)<8, 'recursive or deep layout')
+        for key, kind in items:
+            budget -= 1
+            check(budget>=0, 'layout expansion too large')
+            if param:
+                kind = re.sub(r'\b'+param+r'\b',lambda _:arg,kind)
+            path = prefix+key
+            if kind.split('<')[0] in types:
+                yield from fields(kind,path+'.',stack+(name,))
+            else:
+                yield path, kind
+
+    match = None
+    for raw in text.splitlines():
+        line = re.sub(TOKEN,lambda m:'' if m[0].startswith('#') else m[0],raw).strip()
+        if not line:
+            continue
+        words = line.split()
+        op = words[0]
+        if op=='struct':
+            m = re.fullmatch(r'(\w+)(?:<(\w+)>)?',words[1]) if len(words)>2 else None
+            check(m and m[1] not in types,'bad or duplicate struct')
+            name = ident(m[1])
+            items = []
+            seen = set()
+            for field in words[2:]:
+                key, _, kind = field.partition(':')
+                check(kind and ident(key) not in seen and '__' not in key,'invalid layout field')
+                items.append((key,kind))
+                seen.add(key)
+            types[name]=(m[2],items)
+            continue
+        if op in ('input','account') and words[-1].startswith(':'):
+            root = words[1]+'.' if op=='account' else ''
+            words.pop()
+            for path,kind in fields(line.split()[-1][1:]):
+                flat = path.replace('.','__')
+                paths[root+path] = root+flat
+                words.append(flat+':'+kind)
+            line = ' '.join(words)
+        line = re.sub(TOKEN+'|'+PATH,lambda m:paths.get(m[0],m[0]),line)
+        if op=='match':
+            check(match is None and re.fullmatch(r'match\s+\w+(?:\.\w+)?',line),'expected scalar match')
+            match = line.split()[1]
+            seen_cases = set()
+            continue
+        if op=='case':
+            check(match and len(words)==2 and '_' not in seen_cases,'unexpected case')
+            key = words[1]
+            check(key not in seen_cases and len(seen_cases)<32,'duplicate or excessive case')
+            if seen_cases:
+                output.append('else')
+            if key!='_':
+                check(re.fullmatch(r'(?:0|[1-9]\d*|\w+\.\w+)',key),'expected integer or enum variant')
+                output.append(f'if {match} == {key}')
+            check(key!='_' or seen_cases,'expected a pattern before default')
+            seen_cases.add(key)
+            continue
+        if match:
+            if op=='end':
+                check('_' in seen_cases,'match needs case _')
+                output.extend(['end']*(len(seen_cases)-1))
+                match=None
+                continue
+            check(seen_cases and op not in ('if','else','for','fn'),'expected flat case body')
+        output.append(line)
+    check(match is None,'unterminated match')
+    result='\n'.join(output)
+    check(len(result)<=MAX_SOURCE,'expanded source too large')
+    return result

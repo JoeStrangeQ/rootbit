@@ -12,7 +12,7 @@ Contributions to any implementation are welcome. The current [leaderboard](https
 
 ## Run a comparison
 
-Start from [v2.5.0](https://github.com/SrMessiSOL/rootbit/tree/v2.5.0). Read the [ABI, build steps and seed policy](compare/README.md). The default replay checks reference hashes. Keep that baseline intact. For a quick finance comparison, prepare a scratch directory with the pinned vectors and your ELF in the slot for the implementation you changed. Run the commands below from the repository root with DATA pointing to an empty scratch directory and RATTLE pointing to the pinned lean-rattle checkout.
+Start from [v2.6.0](https://github.com/SrMessiSOL/rootbit/tree/v2.6.0). Read the [ABI, build steps and seed policy](compare/README.md). The default replay checks reference hashes. Keep that baseline intact. For a quick finance comparison, prepare a scratch directory with the pinned vectors and your ELF in the slot for the implementation you changed. Run the commands below from the repository root with DATA pointing to an empty scratch directory and RATTLE pointing to the pinned lean-rattle checkout.
 
 ```sh
 mkdir -p "$DATA/bin/c"

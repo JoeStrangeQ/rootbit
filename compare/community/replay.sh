@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run from the Rootbit checkout with the 2.5 finance replay, pinned Crust checkout and a new output directory.
+# Run from the Rootbit checkout with the 2.6 finance replay, pinned Crust checkout and a new output directory.
 set -euo pipefail
 source_dir=$(realpath "${1:?prepared Rootbit replay}")
 crust=$(realpath "${2:?Crust checkout}")
@@ -30,8 +30,9 @@ python3 compare/community/subsets.py "$out"
 # Temporary harness slots preserve the exact layout and Crust receipt labels.
 for group in wide six fast; do
     src="$out/$group.root"
-    if [ "$group" = fast ]; then src=compare/full.root; fi
-    python3 rootbit.py --fast-returns --compact-errors "$src" -o "$out/$group/bin/c/full.so"
+    flags=()
+    if [ "$group" = fast ]; then src=compare/full.root; flags=(--no-fast-returns --no-specialize); fi
+    python3 rootbit.py "${flags[@]}" --compact-errors "$src" -o "$out/$group/bin/c/full.so"
     (cd "$out/$group"; "$exe" --full c >trial.csv)
 done
 for group in wide six base; do

@@ -1,4 +1,12 @@
 # Release history
+## 2.6.0
+
+- Add generic structs with one type parameter, nested fixed layouts and scalar pattern matching. [Run the order example](https://rootbit.org/playground.html#orders).
+- Specialize bounded constant-divisor muldiv, skip groups of comparison branches and reuse the return register for zero stores. Optimized wide programs now use fast returns by default.
+- Check the quotient decomposition with integer arithmetic and validate all 14 financial paths against the release ELF. Add invalid-selector simulations.
+- Refresh the [full benchmark](compare/REPORT.md) and [separate Crust comparison](compare/community/RESULTS.md) with 10,000 cases per operation. The full ELF grew by 56 bytes. Rootbit won all 14 operations in the full suite. Crust won all eight shared operations.
+- Refresh the compiler playground, guide and benchmark dashboard.
+
 ## 2.5.0
 
 - Peel short terminal dispatch branches in optimized compact builds, eliminate redundant field initialization and reuse dead registers in checked subtraction chains.

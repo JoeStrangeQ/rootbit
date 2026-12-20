@@ -5,7 +5,7 @@ import sys
 sys.path.insert(0, str(Path(sys.argv[1]) / "vectors"))
 from oracle import oracle
 
-r = Random(250010)
+r = Random(260010)
 pick = r.randint
 def draw(op):
     n = lambda: pick(1, 1000000)

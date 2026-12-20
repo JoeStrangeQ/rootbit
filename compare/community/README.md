@@ -2,19 +2,19 @@
 
 [Dashboard](https://rootbit.org/#community) · [Results](RESULTS.md) · [Paired data](cases.csv.gz) · [Hashes](inputs.sha256)
 
-We reproduced [Solizardking's Crust](https://github.com/Solizardking/Crust/tree/98afa78de1ab010acda1f068feac1ae990b8c611) on the accepted v2.5.0 inputs. The source profiles, native ELFs, filtered inputs and both result CSV files match the upstream [six-operation](https://github.com/Solizardking/Crust/blob/98afa78de1ab010acda1f068feac1ae990b8c611/native/receipts/finance-six-op.json) and [two-operation](https://github.com/Solizardking/Crust/blob/98afa78de1ab010acda1f068feac1ae990b8c611/native/receipts/finance-wide-two-op.json) receipts. The same LiteSVM harness checked the complete output account before recording CU. [Sated](https://github.com/TheTradoor/Sated/blob/6dd8765/docs/sbpf.md) and Rootbit stable reproduced their 14-operation v2.5 results byte for byte.
+We built [Crust](https://github.com/Solizardking/Crust/tree/98afa78de1ab010acda1f068feac1ae990b8c611) from pinned sources, using the new 2.6 inputs. The same LiteSVM harness checked all six output words before recording CU for each program including [Sated](../SATED.md).
 
-Crust used less compute on all 80,000 shared inputs, 34.56% less than Rootbit 2.5 by aggregate mean. This is a comparison of concrete builds on the original public corpus. It does not test rejection parity, new seeds, or the six missing operations. The [eleven-way study](../REPORT.md) still requires one dispatcher covering all 14 operations. The partial builds are excluded from that ranking.
+Crust won all eight operations and all 80,000 shared cases. Its two ELFs cover a subset of the full program. Compare the split Rootbit build to see the effect of narrowing coverage.
 
 | Build | Operations per ELF | ELF bytes |
 |---|---|---|
 | Rootbit 2.5 | 14 | 10,248 |
 | Sated | 14 | 15,672 |
-| Rootbit fast | 14 | 10,344 |
+| Rootbit 2.6 | 14 | 10,304 |
 | Crust | 1–2 and 9–14 separately | 2,560 and 2,184 |
-| Rootbit split | 1–2 and 9–14 separately | 2,152 and 3,104 |
+| Rootbit split | 1–2 and 9–14 separately | 2,112 and 3,104 |
 
-The split Rootbit experiment restricts the dispatcher by opcode range and keeps the formulas in [full.root](../full.root). Both experimental builds enable compact errors and fast returns. Temporary harness slots `rootbit` and `c` select the same fixed account layout and are mapped explicitly in [report.py](report.py). Each input has equal weight. P95 is nearest rank. The combined chart omits ELF size because the binaries cover different workloads.
+The split Rootbit experiment restricts the dispatcher by opcode range and keeps the formulas in [full.root](../full.root). The fast directory holds the 2.5 control compiled with --no-fast-returns --no-specialize. Its binary matches the previous release. Temporary harness slots `rootbit` and `c` select the same fixed account layout and are mapped explicitly in [report.py](report.py). Each input has equal weight. P95 is nearest rank. The combined chart omits ELF size because the binaries cover different workloads.
 
 ## Replay
 
@@ -29,10 +29,6 @@ python3 compare/community/prove.py | cmp - compare/community/fast-proof.json
 
 The final command needs the verification extra. It checks the optimized full Rootbit binary against the original IR for all 14 operations under the [existing proof assumptions](../../verified/README.md). It makes no equivalence claim for the split builds, Crust or Sated.
 
-## Compiler preview
+## Same-input control
 
-`--fast-returns` inlines success exits in eligible optimized fixed-layout programs with wide helpers. It saved one CU on 130,000 full-suite inputs, left 10,000 unchanged and added 96 bytes. Keep the default for the stable benchmark. Use `--budget-bytes` to prevent an oversized build from replacing an artifact.
-
-```sh
-python3 rootbit.py --compact-errors --fast-returns --budget-bytes 10344 compare/full.root -o /tmp/fast.so
-```
+On the full suite 120,000 cases got cheaper and 20,000 were unchanged. The mean dropped from 237.317 to 232.781 CU. The 2.6 binary costs 56 extra bytes. The raw control is pinned in inputs.sha256 under fast/trial.csv.

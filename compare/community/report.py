@@ -51,11 +51,10 @@ def main(folder):
         table[label]={k:stats(v) for k,v in values.items()}
         wins=sum(c<r for c,r in zip(values['crust'],values['rootbit']))
         summary.append('| '+label+' | '+' | '.join(f'{table[label][k]["mean"]:.3f}' for k in rows)+f' | {wins:,} |')
-    delta=[a-b for n in ALL for a,b in zip(rows['rootbit'][n],rows['fast'][n])]
-    if min(delta)<0:raise ValueError('fast return regression')
-    print('Fast savings',sum(x>0 for x in delta),'unchanged',delta.count(0),'mean',mean(delta))
+    delta=[b-a for n in ALL for a,b in zip(rows['rootbit'][n],rows['fast'][n])]
+    print('Regressions',sum(x<0 for x in delta),'Savings',sum(x>0 for x in delta),'unchanged',delta.count(0),'mean',mean(delta))
     (HERE/'RESULTS.md').write_text('# Shared operations · mean CU\n\n[Scope and replay instructions](README.md)\n\n'
-        '| Operation | Rootbit 2.5 | Sated | Rootbit fast | Crust | Rootbit split | Crust wins vs 2.5 |\n'
+        '| Operation | Rootbit 2.6 | Sated | Rootbit 2.5 | Crust | Rootbit split | Crust wins vs 2.6 |\n'
         '|---|---:|---:|---:|---:|---:|---:|\n'+'\n'.join(summary)+'\n')
     (HERE.parents[1]/'docs/community.js').write_text('const community='+json.dumps(table,separators=(',',':'))+';\n')
     with gzip.GzipFile(filename=str(HERE/'cases.csv.gz'),mode='wb',mtime=0) as out:

@@ -110,33 +110,54 @@ figure{box-shadow:0 24px 70px #0004;position:relative}
 <link rel="stylesheet" href="home.css">
 </head>
 <body><main>
-<header><a class="wordmark" href="./"><img src="mark.svg" alt="">Rootbit <small>v2.5</small></a><nav aria-label="Main">
-<a href="guide.html">Guide</a><a href="#full">Benchmarks</a><a href="playground.html">Playground</a><a href="https://github.com/SrMessiSOL/rootbit">GitHub ↗</a></nav></header>
+<header><a class="wordmark" href="./"><img src="mark.svg" alt="">Rootbit <small>v2.6</small></a><nav aria-label="Main">
+<a href="guide.html">Get started</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/LANGUAGE.md">Language</a><a href="#full">Benchmarks</a><a href="playground.html">Playground</a><a href="https://github.com/SrMessiSOL/rootbit">GitHub ↗</a></nav></header>
 <section class="hero">
 <div>
-<span class="tag">OPEN SOURCE &nbsp; / &nbsp; SOLANA LANGUAGE</span>
-<h1>Write Solana<br>programs.<br><em>Trace the cost.</em></h1>
-<p>Rootbit compiles directly to sBPF. Step through each instruction in your browser and measure compute units in LiteSVM.</p>
-<nav><a href="playground.html#fees">Open playground ↗</a><a href="guide.html">Developer guide</a></nav>
-<small>MIT license · Experimental and unaudited</small>
+<a class="edition" href="https://github.com/SrMessiSOL/rootbit/blob/main/CHANGELOG.md">New in 2.6 &nbsp; / &nbsp; Generic layouts &amp; match ↗</a>
+<h1>Build for Solana.<br><em>Trace every<br>instruction.</em></h1>
+<p>Write checked arithmetic and account rules in Rootbit. Compile directly to sBPF and trace the compute cost of each instruction.</p>
+<nav><a href="guide.html">Get started →</a><a href="playground.html#orders">Try in browser</a></nav>
+<small>Open source · MIT · Experimental and unaudited</small>
 </div>
-<figure>
-<figcaption><span>fees.root</span><a href="https://github.com/SrMessiSOL/rootbit/blob/main/examples/v25/fees.root">Source ↗</a></figcaption>
-<pre><code><b>program</b> fees</code><code><b>type</b> <span>Bps</span> = u64 <i>0..10000</i></code><code><b>input</b> requested:<span>u64</span></code><code><b>account</b> config mut owned fee:<span>Bps</span></code><code> </code><code><b>let</b> rate:<span>Bps</span> = Bps(requested)</code><code>config.fee = rate</code><code>accept</code></pre>
-<figcaption><span>LiteSVM · Sample run</span><strong>35 CU</strong></figcaption>
+<figure class="samples">
+<figcaption><div id="files"><button aria-pressed="true">orders.root</button><button aria-pressed="false">fees.root</button></div><button id="copycode">Copy</button></figcaption><pre><code><b>program</b> orders</code><code><b>checked</b> <b>enum</b> <span>Side</span> Buy Sell</code><code><b>struct</b> <span>Position</span> amount:<span>u64</span></code><code><b>struct</b> <span>Pair</span>&lt;<span>T</span>&gt; bid:<span>T</span> ask:<span>T</span></code><code><b>input</b> side:<span>Side</span> size:<span>u64</span></code><code><b>account</b> book <b>mut</b> <b>owned</b> :<span>Pair</span>&lt;<span>Position</span>&gt;</code><code><b>match</b> side</code><code><b>case</b> <span>Side</span>.Buy</code><code>    book.bid.amount = size</code><code><b>case</b> _</code><code>    book.ask.amount = size</code><code><b>end</b></code><code><b>accept</b></code></pre><pre hidden><code><b>program</b> fees</code><code><b>type</b> <span>Bps</span> = <span>u64</span> 0..10000</code><code><b>input</b> requested:<span>u64</span></code><code><b>account</b> config <b>mut</b> <b>owned</b> fee:<span>Bps</span></code><code><b>let</b> rate:<span>Bps</span> = <span>Bps</span>(requested)</code><code>config.fee = rate</code><code><b>accept</b></code></pre><figcaption><span id="hint">Generic pair · checked enum</span><a id="run" href="playground.html#orders">Run example →</a></figcaption>
 </figure>
 </section>
+<nav class="resources" aria-label="Explore Rootbit">
+<a href="guide.html"><small>01 / LEARN</small><strong>First program ↗</strong><span>Install the CLI, compile a fee limit and test both sides of its range.</span></a>
+<a href="https://github.com/SrMessiSOL/rootbit/blob/main/LANGUAGE.md"><small>02 / BUILD</small><strong>Language reference ↗</strong><span>Explore account layouts, PDA constraints and cross-program calls.</span></a>
+<a href="https://github.com/SrMessiSOL/rootbit/tree/main/verified"><small>03 / VERIFY</small><strong>Compiler proofs ↗</strong><span>Inspect the assumptions behind the checks on emitted sBPF.</span></a>
+</nav>
+<script>
+(()=>{
+const files=document.querySelectorAll('#files button'), examples=document.querySelectorAll('.samples pre');
+const copy=document.getElementById('copycode');
+files.forEach((button,i)=>button.onclick=()=>{
+ files.forEach((b,j)=>{b.setAttribute('aria-pressed',i===j); examples[j].hidden=i!==j});
+ document.getElementById('hint').textContent=i?'Bounded integer · fee limits':'Generic pair · checked enum';
+ document.getElementById('run').href='playground.html#'+(i?'fees':'orders');
+ copy.textContent='Copy';
+});
+copy.onclick=async()=>{
+ const pre=document.querySelector('.samples pre:not([hidden])');
+ try {await navigator.clipboard.writeText(Array.from(pre.children,c=>c.textContent).join('\n'));copy.textContent='Copied'}
+ catch {window.getSelection().selectAllChildren(pre); copy.textContent='Selected'}
+ setTimeout(()=>copy.textContent='Copy',1800);
+};
+})();
+</script>
 <div class="intro" id="full"><span class="tag">SOLANA / LITESVM · 10,000 CASES PER OPERATION</span>
 <h2>Compute benchmarks</h2>
 <p>The full suite compares eleven implementations, including Sated. Each ELF covers all 14 financial operations. Each program ran 140,000 accepted inputs in LiteSVM. The harness checked all six output words before recording compute units.</p>
 <div id="overview">
 <div><span>Rootbit wins</span><b>14 / 14</b><small>Mean · P95 · max</small></div>
 <div><span>Cases won</span><b>140,000</b><small>0 ties · 0 losses</small></div>
-<div><span>Mean compute</span><b>237.24</b><small>CU per invocation</small></div>
-<div><span>Rootbit ELF</span><b>10,248 B</b><small>+32 B vs 2.4</small></div>
+<div><span>Mean compute</span><b>232.78</b><small>CU per invocation</small></div>
+<div><span>Rootbit ELF</span><b>10,304 B</b><small>+56 B vs 2.5</small></div>
 </div>
 <aside class="community"><div><b>Community comparison · Crust</b>
-<p>Crust used fewer CU than Rootbit 2.5 on all 80,000 shared inputs. Its two programs cover eight operations. The full suite requires all 14 in one ELF.</p></div>
+<p>Crust used fewer CU than Rootbit 2.6 on all 80,000 shared inputs. Its two programs cover eight operations. The full suite requires all 14 in one ELF.</p></div>
 <a href="#community" id="inspect">Compare the eight →</a></aside>
 <div id="jump"><button data-op="All operations">Full comparison</button><button data-op="Vault coverage">Vault Coverage vs Sated →</button>
 <a class="challenge" href="https://github.com/SrMessiSOL/rootbit/issues/1">Submit a faster program ↗</a></div></div>
@@ -164,7 +185,7 @@ figure{box-shadow:0 24px 70px #0004;position:relative}
 <details open><summary>How to read these results</summary>
 <p>CU measures a successful program invocation in LiteSVM. DeFi stress uses signed transactions. The other studies skip signature verification. Each case has equal weight. P95 uses nearest rank. ELF size includes dispatch and all operations in the selected module. The overview averages module sizes.</p>
 <p>All eleven financial implementations run arithmetic, branching and state updates. The <a href="settlement.html">historical settlement study</a> covers nine implementations with PDA checks and token transfers. Rattle and Sated have no measured settlement entry.</p></details>
-<p><a href="https://github.com/SrMessiSOL/rootbit/blob/v2.5.0/compare/REPORT.md">Compute results</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/v2.5.0/compare/README.md">Method</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/v2.5.0/integrated/stress/REPORT.md">DeFi results</a></p>
+<p><a href="https://github.com/SrMessiSOL/rootbit/blob/v2.6.0/compare/REPORT.md">Compute results</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/v2.6.0/compare/README.md">Method</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/v2.6.0/integrated/stress/REPORT.md">DeFi results</a></p>
 <footer><a href="https://github.com/SrMessiSOL/rootbit/tree/main/compare">Method &amp; source ↗</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/REPORT.md">Full report ↗</a><a href="https://raw.githubusercontent.com/SrMessiSOL/rootbit/main/compare/results.csv.gz">Raw CSV.gz ↓</a><a href="settlement.html">Settlement benchmarks →</a></footer>
 </main>
 <script src="comparison.js"></script>
@@ -172,11 +193,11 @@ figure{box-shadow:0 24px 70px #0004;position:relative}
 <script src="community.js"></script>
 <script>
 const get=id=>document.getElementById(id);
-Object.assign(study.names,{crust:"Crust · split",fast:"Rootbit · fast",split:"Rootbit · split"});
+Object.assign(study.names,{crust:"Crust · split",fast:"Rootbit 2.5",split:"Rootbit · split"});
 study.community=community;
 const notes={
- community:"Eight shared operations, 10,000 accepted inputs each. Crust and Rootbit split each use two ELFs (2 + 6 operations). Rootbit 2.5, Rootbit fast and Sated each use one 14-operation ELF. Fast and split are experimental Rootbit builds with inline returns. ELF size is excluded because coverage differs.",
- stress:'Rootbit 2.5 · 40,000 paired successes per implementation. Signed LiteSVM transactions with two token transfers and PDA checks. Four paired actions across nine implementations. Liquidation is Rootbit only and excluded from the aggregate.',
+ community:"Eight shared operations, 10,000 accepted inputs each. Crust and Rootbit split each use two ELFs (2 + 6 operations). Rootbit 2.6, Rootbit 2.5 and Sated each use one 14-operation ELF. Split uses the v2.6 compiler. ELF size is excluded because coverage differs.",
+ stress:'Rootbit 2.6 · 40,000 paired successes per implementation. Signed LiteSVM transactions with two token transfers and PDA checks. Four paired actions across nine implementations. Liquidation is Rootbit only and excluded from the aggregate.',
  micro:'Rootbit uses --compact-errors to share internal failure codes and return sequences. Against handwritten sBPF it won 29 operations by mean CU and tied three. Rattle requires signed state and a wider tag.',
  detailed:'Default Rootbit settings preserve error codes. The nine other implementations use exactly the same binaries and observations as in the compact view.',
  full:'Eleven implementations, 140,000 accepted cases each. Sated uses TheTradoor’s dispatcher. Eight ports use generated formulas, including handwritten sBPF macros. Anchor, Quasar and TypeSOL add layout tags. No CPIs. See the method for differences.',
@@ -205,7 +226,7 @@ function render(){
    el.className='row '+(id==='matched'?'rootbit':id);
    el.innerHTML='<span></span><div class="track"><div class="bar"></div></div><b></b>';
    if(id===peer)el.classList.add("peer");
-   el.firstChild.textContent=study.names[id]||'Rootbit 2.5';
+   el.firstChild.textContent=study.names[id]||'Rootbit 2.6';
    el.querySelector('.bar').style.width=100*row[m]/rows.at(-1)[1][m]+'%';
    el.lastChild.textContent=fmt(row[m]);get('bars').append(el);
  }
