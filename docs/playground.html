@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rootbit 2.3 · Playground</title>
+<title>Rootbit 2.4 · Playground</title>
 <style>
 *{box-sizing:border-box}body{background:#071712;color:#e8f6ef;font:15px/1.5 system-ui;margin:0}main{max-width:1280px;margin:auto;padding:3vw}header,nav,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
 header{border-bottom:1px solid #28483c;padding:12px 0 22px}a,em{color:#8af1b3;text-decoration:none;font-style:normal}h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.04em;margin-bottom:5px}p,small,label{color:#accabe}
@@ -9,14 +9,15 @@ nav,.tools{padding:12px}button,select{color:inherit;background:#102f25;border:1p
 textarea,pre{display:block;width:100%;margin:0;padding:18px;overflow:auto;white-space:pre;border:none;background:#06120f;color:#caebdb;font:14px/1.65 monospace;tab-size:2;height:390px;resize:vertical}#fixture{height:150px}summary{cursor:pointer;padding:12px}#status{overflow-wrap:anywhere;color:#99dfba}.error{color:#ffac95!important}
 .metrics{display:flex;gap:24px;flex-wrap:wrap;margin:20px 0}b{font-size:20px}#chart{padding:15px;max-height:390px;overflow:auto}.bar{height:7px;background:#78e6a2;border-radius:6px;margin:5px 0 13px}.legend{display:flex;justify-content:space-between;gap:6px;font:13px monospace}
 @media(max-width:780px){section{grid-template-columns:1fr}textarea,pre{height:300px}.metrics{gap:16px}}
+#debugger{padding:12px}#debugger .tools{padding:0 0 12px}#cursor{width:100%;accent-color:#78e6a2}#frame{min-height:64px;overflow-wrap:anywhere;padding:12px 0;white-space:pre-wrap;font:14px monospace}#registers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:5px}#registers div{padding:8px;border:1px solid #294b40;border-radius:6px;font:13px monospace;overflow-wrap:anywhere}#registers .changed{background:#123d34;color:#90efbf}#debugNote{font-size:13px}
 </style>
-<main><header><b><em>◈</em> Rootbit <small>2.3</small></b><a href="./#full">Benchmarks ↗</a></header>
+<main><header><b><em>◈</em> Rootbit <small>2.4</small></b><a href="./#full">Benchmarks ↗</a></header>
 <h1>Solana playground</h1>
 <p>Compile in your browser. Edit the program or try a test case to see which instructions cost the most. No wallet required.</p>
 <div class="metrics"><div><small>LiteSVM CU</small><br><b id="measured">—</b></div><div><small>Local instructions</small><br><b id="cu">—</b></div><div><small>ELF bytes</small><br><b id="bytes">—</b></div><div><small>Stack bytes</small><br><b id="stack">—</b></div></div>
 <div id="status" role="status">Loading Python and Rootbit…</div>
 <small id="vmstatus" role="status"></small>
-<section><article><nav><select aria-label="Example" id="example"><option>Quote</option><option>Wide finance</option></select>
+<section><article><nav><select aria-label="Example" id="example"><option>Quote</option><option>Wide finance</option><option>Checked portfolio</option></select>
 <label><input type="checkbox" id="compact" checked> Compact errors</label><button id="build" disabled>Compile ↗</button></nav>
 <textarea id="src" aria-label="Source" spellcheck="false">program quote
 input amount:u64
@@ -28,8 +29,8 @@ accept</textarea>
 <textarea id="fixture" aria-label="Test case" spellcheck="false">{"inputs":{"amount":1000},
  "accounts":{"state":{"value":0}},
  "status":0}</textarea></details></article>
-<article><nav><select id="tab" aria-label="Output"><option value="trace">Compute profile</option><option value="assembly">Assembly</option><option value="idl">IDL</option><option value="typescript">TypeScript</option><option value="profile">Static bounds</option></select>
-<button id="save" disabled>Download ELF ↓</button></nav><div id="chart"></div><pre id="output" hidden></pre></article></section>
+<article><nav><select id="tab" aria-label="Output"><option value="trace">Compute profile</option><option value="debug">Step debugger</option><option value="assembly">Assembly</option><option value="idl">IDL</option><option value="typescript">TypeScript</option><option value="profile">Static bounds</option></select>
+<button id="save" disabled>Download ELF ↓</button></nav><div id="debugger" hidden><div class="tools"><button id="prev">← Back</button> <button id="next">Step →</button> <button id="resetStep">Reset</button> <small id="position"></small></div><input type="range" min="0" value="0" id="cursor" aria-label="Execution step"><div id="frame"></div><div id="registers"></div><p id="debugNote"></p></div><div id="chart"></div><pre id="output" hidden></pre></article></section>
 <p>LiteSVM runs an unsigned simulation in a separate browser worker. The chart counts local instructions by section. For benchmark distributions use the <a href="./#full">dashboard</a>. Clear the test case to compile only. The browser fixture supports fixed accounts without PDAs or CPIs.</p>
 <small>Python runs in a Web Worker via Pyodide from jsDelivr. The editor keeps your source in memory. Ctrl / ⌘ + Enter compiles.</small></main>
 <script src="playground.js"></script></html>

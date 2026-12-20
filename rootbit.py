@@ -32,8 +32,8 @@ def main():
         return
     commands=("verify","packages","install","new","add","remove","deps","build","check")
     cmd=sys.argv[1] if len(sys.argv)>1 and sys.argv[1] in commands else None
-    parser = argparse.ArgumentParser(description="Rootbit 2.3 direct sBPFv3 compiler. Commands: test, debug, trace, template, devnet, restore, audit-deps, verify FILE, verify-wide, packages, install NAME@VERSION, new DIR, add LIB.root, remove NAME, deps, build [FILE], check [FILE]")
-    parser.add_argument("--version", action="version",version="Rootbit 2.3.0")
+    parser = argparse.ArgumentParser(description="Rootbit 2.4 direct sBPFv3 compiler. Commands: test, debug, trace, template, devnet, restore, audit-deps, verify FILE, verify-wide, packages, install NAME@VERSION, new DIR, add LIB.root, remove NAME, deps, build [FILE], check [FILE]")
+    parser.add_argument("--version", action="version",version="Rootbit 2.4.0")
     parser.add_argument("src", type=Path, nargs="?" if cmd in ("build","check","deps","packages") else None,default=Path("src/main.root"))
     parser.add_argument("--compact-errors",action="store_true",help="merge built-in failure codes into status 1")
     parser.add_argument("--short-power",action=argparse.BooleanOptionalAction,default=None,help="exit scaled powers when the remaining factor rounds to zero")
@@ -70,6 +70,7 @@ def main():
         out = args.o or p.with_suffix("." + args.emit)
         if out.resolve() == p.resolve():
             raise ValueError("choose a different output")
+        metadata={}
         if p.suffix == ".rbb":
             blob = p.read_bytes()
         elif p.suffix == ".bits":
@@ -77,7 +78,7 @@ def main():
         else:
             text = project.source(p)
             first = next(legacy.lines(text), (0, [""]))[1][0]
-            blob = ir.encode(text) if first == "program" else legacy.assemble(text)
+            blob = ir.encode(text,metadata) if first == "program" else legacy.assemble(text)
         if blob.startswith((MAGIC,ir.MAGIC)):
             compiler = Compiler(Program(blob), not args.no_opt)
             compiler.compact_errors=args.compact_errors
@@ -116,7 +117,7 @@ def main():
             else:print(result,end="")
             return
         if args.emit in ("idl","mjs","ts","rs"):
-            abi = client.interface(compiler.p)
+            abi = client.interface(compiler.p,metadata)
             result = (client.sdk(abi) if args.emit=="mjs" else client.typed(abi,args.emit=="rs") if args.emit in ("ts","rs") else json.dumps(abi,indent=2)+"\n").encode()
         elif args.emit=="json":
             result = (json.dumps(analyze(compiler),indent=2)+"\n").encode()

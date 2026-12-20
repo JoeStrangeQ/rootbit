@@ -2,9 +2,18 @@
 <h1 align="center">Rootbit</h1>
 <p align="center"><strong>Write it. Prove it. Run it.</strong></p>
 <p align="center">A verification-first programming language for Solana</p>
-<p align="center"><a href="CHANGELOG.md">v2.3.0</a> · <a href="LANGUAGE.md">Language</a> · <a href="V15.md">Developer tools</a> · <a href="verified/README.md">Verification</a> · <a href="https://srmessisol.github.io/rootbit/">Benchmark dashboard</a></p>
+<p align="center"><a href="CHANGELOG.md">v2.4.0</a> · <a href="LANGUAGE.md">Language</a> · <a href="V15.md">Developer tools</a> · <a href="verified/README.md">Verification</a> · <a href="https://srmessisol.github.io/rootbit/">Benchmark dashboard</a></p>
 
 Rootbit compiles account declarations, checked arithmetic, program-derived addresses (PDAs) and cross-program invocations (CPIs) directly to Solana sBPF. You can inspect the binary IR, read the emitted assembly and check supported state transitions with Z3.
+
+Try **Checked portfolio** in the [playground](https://srmessisol.github.io/rootbit/playground.html). Step through a checked array write and inspect the registers, then change the index to 4 to trigger the bounds check. See the [language guide](LANGUAGE.md#checked-data-and-functions-in-24).
+
+```sh
+python3 rootbit.py test examples/v24/portfolio.root examples/v24/portfolio.json
+bash compare/differential.sh
+```
+
+The differential test needs the [benchmark toolchain and Cargo cache](compare/README.md). It checks one portfolio fixture against a reference model with and without optimizations.
 
 > [!WARNING]
 > Rootbit is experimental and unaudited. Use trusted source and disposable test accounts. See [security boundaries](SECURITY.md) and the [review packet](REVIEW.md).
@@ -61,15 +70,15 @@ See [binary architecture](BINARY.md), [editor support](editor/README.md) and the
 
 [Enter the community benchmark challenge](CHALLENGE.md) · [Interactive dashboard](https://srmessisol.github.io/rootbit/#full)
 
-The [2.3 study](compare/README.md) replays 10,000 paired inputs per operation across ten implementations. The default compiler preserves diagnostics. The optional `--compact-errors` build merges internal error codes and shares return paths.
+The [2.4 study](compare/README.md) replays 10,000 paired inputs per operation across ten implementations. The default compiler preserves diagnostics. The optional `--compact-errors` build merges internal error codes and shares return paths.
 
 | 32 operations | Mean CU | P95 | Max | Mean ELF |
 |---|---:|---:|---:|---:|
-| Rootbit 2.3 default | 44.899 | 48 | 48 | 736 B |
-| Rootbit 2.3 compact | 45.492 | 48 | 49 | 599 B |
+| Rootbit 2.4 default | 44.899 | 48 | 48 | 736 B |
+| Rootbit 2.4 compact | 45.492 | 48 | 49 | 599 B |
 | Handwritten sBPF | 46.739 | 49 | 50 | 603 B |
 
-The [14-operation comparison](compare/REPORT.md#14-financial-and-validator-calculations) uses 10,000 accepted inputs per operation across ten implementations. Rootbit averaged **238.48 CU** against **836.32 CU** for Rattle. The 10,216-byte financial ELF was smallest. See [signed DeFi measurements](integrated/STRESS.md) for the separate nine-way study and [challenge rules](CHALLENGE.md) to contribute a faster port.
+The [14-operation comparison](compare/REPORT.md#14-financial-and-validator-calculations) uses 10,000 accepted inputs per operation across ten implementations. Rootbit averaged **238.05 CU** against **833.92 CU** for Rattle. The 10,216-byte financial ELF was smallest. See [signed DeFi measurements](integrated/STRESS.md) for the separate nine-way study and [challenge rules](CHALLENGE.md) to contribute a faster port.
 
 [Open the Playground](https://srmessisol.github.io/rootbit/playground.html) to compile, profile and download an ELF in your browser. Supported examples run in a local LiteSVM worker. Measured CU appear separately from estimated instruction counts. The dashboard reports LiteSVM measurements.
 

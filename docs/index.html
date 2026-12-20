@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rootbit 2.3 · Solana compute benchmarks</title>
+<title>Rootbit 2.4 · Solana compute benchmarks</title>
 <meta name="description" content="Compare ten Solana implementations across 32 microbenchmarks and 14 financial and validator calculations.">
 <style>
 *{box-sizing:border-box}
@@ -58,10 +58,10 @@ button{font-size:13px;padding:9px 8px}.tabs{gap:5px}.filters{gap:10px}.intro{pad
 </style>
 </head>
 <body><main>
-<header><div class="brand"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M2 2h20v6H8v22H2zm22 6h6v10h-6zm-13 9h13v6H11zm10 6h6v7h-6z"/></svg>Rootbit <small>v2.3</small></div><a href="playground.html">Playground ↗</a><a href="https://github.com/SrMessiSOL/rootbit">GitHub ↗</a></header>
+<header><div class="brand"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M2 2h20v6H8v22H2zm22 6h6v10h-6zm-13 9h13v6H11zm10 6h6v7h-6z"/></svg>Rootbit <small>v2.4</small></div><a href="playground.html">Playground ↗</a><a href="https://github.com/SrMessiSOL/rootbit">GitHub ↗</a></header>
 <div class="intro"><span class="tag">SOLANA / LITESVM · 10,000 CASES PER OPERATION</span>
 <h1>Compute benchmarks</h1>
-<p>Rootbit used the fewest CU on all 140,000 inputs in the 14-operation finance study. Its ELF was 10,216 bytes. In the signed DeFi study, Rootbit led by 6.25 CU on average, while assembly had the smaller average ELF.</p>
+<p>Rootbit averaged 238.05 CU and led on all 140,000 inputs in the 14-operation finance study. Its ELF was 10,216 bytes. In the signed DeFi study, Rootbit led by 6.25 CU on average, while assembly had the smaller average ELF.</p>
 <a class="challenge" href="https://github.com/SrMessiSOL/rootbit/blob/main/CHALLENGE.md">Can you beat Rootbit? &nbsp; Enter the benchmark challenge ↗</a></div>
 <section class="panel" aria-label="Benchmark results">
 <div class="tabs" aria-label="Study" role="group">
@@ -85,7 +85,7 @@ button{font-size:13px;padding:9px 8px}.tabs{gap:5px}.filters{gap:10px}.intro{pad
 <details open><summary>How to read these results</summary>
 <p>CU measures a successful program invocation in LiteSVM. DeFi stress uses signed transactions. The other studies skip signature verification. Each case has equal weight. P95 uses nearest rank. ELF size includes dispatch and all operations in the selected module. The overview averages module sizes.</p>
 <p>All ten implementations run arithmetic, branching and state updates. The <a href="settlement.html">historical settlement study</a> covers nine implementations with PDA checks and token transfers. Rattle has no measured settlement entry.</p></details>
-<p><a href="https://github.com/SrMessiSOL/rootbit/blob/v2.3.0/compare/REPORT.md">Compute results</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/v2.3.0/compare/README.md">Method</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/v2.3.0/integrated/stress/REPORT.md">DeFi results</a></p>
+<p><a href="https://github.com/SrMessiSOL/rootbit/blob/v2.4.0/compare/REPORT.md">Compute results</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/v2.4.0/compare/README.md">Method</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/v2.4.0/integrated/stress/REPORT.md">DeFi results</a></p>
 <footer><a href="https://github.com/SrMessiSOL/rootbit/tree/main/compare">Method &amp; source ↗</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/REPORT.md">Full report ↗</a><a href="https://raw.githubusercontent.com/SrMessiSOL/rootbit/main/compare/results.csv.gz">Raw CSV.gz ↓</a><a href="settlement.html">Settlement benchmarks →</a></footer>
 </main>
 <script src="comparison.js"></script>
@@ -93,7 +93,7 @@ button{font-size:13px;padding:9px 8px}.tabs{gap:5px}.filters{gap:10px}.intro{pad
 <script>
 const get=id=>document.getElementById(id);
 const notes={
- stress:'Rootbit 2.3 · 40,000 paired successes per implementation. Signed LiteSVM transactions with two token transfers and PDA checks. Four paired actions across nine implementations. Liquidation is Rootbit only and excluded from the aggregate.',
+ stress:'Rootbit 2.4 · 40,000 paired successes per implementation. Signed LiteSVM transactions with two token transfers and PDA checks. Four paired actions across nine implementations. Liquidation is Rootbit only and excluded from the aggregate.',
  micro:'Rootbit uses --compact-errors to share internal failure codes and return sequences. Against handwritten sBPF it won 29 operations by mean CU and tied three. Rattle requires signed state and a wider tag.',
  detailed:'Default Rootbit settings preserve error codes. The nine other implementations use exactly the same binaries and observations as in the compact view.',
  full:'Ten implementations, 140,000 accepted cases each. Rootbit checks leader priority first. Eight ports use generated formulas, including handwritten sBPF macros. Anchor, Quasar and TypeSOL add layout tags. No CPIs. See the method for differences.',
@@ -121,7 +121,7 @@ function render(){
    const el=document.createElement('div');
    el.className='row '+(id==='matched'?'rootbit':id);
    el.innerHTML='<span></span><div class="track"><div class="bar"></div></div><b></b>';
-   el.firstChild.textContent=study.names[id]||'Rootbit 2.3';
+   el.firstChild.textContent=study.names[id]||'Rootbit 2.4';
    el.querySelector('.bar').style.width=100*row[m]/rows.at(-1)[1][m]+'%';
    el.lastChild.textContent=fmt(row[m]);get('bars').append(el);
  }

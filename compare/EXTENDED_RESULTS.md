@@ -1,4 +1,4 @@
-# Extended replay · v2.3
+# Extended replay · v2.4
 
 Each operation has 10,000 inputs. Lower CU is better. See [reproduction steps](EXTENDED.md).
 
@@ -8,37 +8,37 @@ Rootbit placed first on 140,000 of 140,000 paired inputs. It tied for first on 0
 
 | Implementation | Mean CU | P95 | Maximum |
 |---|---:|---:|---:|
-| Rootbit | 238.478 | 488 | 2,334 |
-| Lean-SVM | 424.234 | 937 | 4,044 |
-| Optimized Rust | 742.472 | 2,274 | 11,518 |
-| Optimized C | 751.828 | 2,269 | 11,644 |
-| Quasar | 762.388 | 2,290 | 11,536 |
-| Pinocchio | 778.193 | 2,330 | 11,600 |
-| Rattle | 836.322 | 2,285 | 11,916 |
-| TypeSOL | 848.554 | 2,522 | 11,440 |
-| sBPF assembly | 996.218 | 2,722 | 13,724 |
-| Anchor | 1,948.309 | 3,484 | 12,773 |
+| Rootbit | 238.050 | 488 | 2,703 |
+| Lean-SVM | 423.324 | 937 | 4,739 |
+| Optimized Rust | 740.304 | 2,274 | 13,587 |
+| Optimized C | 749.597 | 2,268 | 13,713 |
+| Quasar | 760.222 | 2,290 | 13,605 |
+| Pinocchio | 776.020 | 2,330 | 13,669 |
+| Rattle | 833.916 | 2,285 | 13,857 |
+| TypeSOL | 846.455 | 2,522 | 13,197 |
+| sBPF assembly | 993.252 | 2,722 | 16,232 |
+| Anchor | 1,946.127 | 3,484 | 14,842 |
 
 | Operation | Rootbit mean | Best rival | Rival mean | Wins | Ties | Losses |
 |---|---:|---|---:|---:|---:|---:|
-| Wallet allowance | 112.261 | Lean-SVM | 229.708 | 10,000 | 0 | 0 |
-| Receipt claim | 234.116 | Lean-SVM | 408.542 | 10,000 | 0 | 0 |
-| Input-fee swap | 416.309 | Lean-SVM | 820.989 | 10,000 | 0 | 0 |
-| Output-fee swap | 418.701 | Lean-SVM | 814.375 | 10,000 | 0 | 0 |
-| Add liquidity | 471.224 | Lean-SVM | 849.770 | 10,000 | 0 | 0 |
-| Remove liquidity | 251.851 | Lean-SVM | 449.972 | 10,000 | 0 | 0 |
-| Pump purchase | 465.592 | Lean-SVM | 649.889 | 10,000 | 0 | 0 |
-| Fee schedule | 471.424 | Lean-SVM | 824.411 | 10,000 | 0 | 0 |
-| Vesting | 67.770 | sBPF assembly | 73.268 | 10,000 | 0 | 0 |
+| Wallet allowance | 112.253 | Lean-SVM | 229.689 | 10,000 | 0 | 0 |
+| Receipt claim | 233.596 | Lean-SVM | 407.214 | 10,000 | 0 | 0 |
+| Input-fee swap | 416.151 | Lean-SVM | 819.150 | 10,000 | 0 | 0 |
+| Output-fee swap | 418.848 | Lean-SVM | 815.026 | 10,000 | 0 | 0 |
+| Add liquidity | 471.766 | Lean-SVM | 850.841 | 10,000 | 0 | 0 |
+| Remove liquidity | 251.651 | Lean-SVM | 449.761 | 10,000 | 0 | 0 |
+| Pump purchase | 465.661 | Lean-SVM | 650.063 | 10,000 | 0 | 0 |
+| Fee schedule | 465.533 | Lean-SVM | 813.150 | 10,000 | 0 | 0 |
+| Vesting | 67.845 | sBPF assembly | 73.360 | 10,000 | 0 | 0 |
 | Vault coverage | 68.000 | sBPF assembly | 71.000 | 10,000 | 0 | 0 |
-| Rent transition | 73.749 | Optimized C | 91.091 | 10,000 | 0 | 0 |
-| Compute budget | 95.343 | Optimized C | 103.327 | 10,000 | 0 | 0 |
+| Rent transition | 73.743 | Optimized C | 91.090 | 10,000 | 0 | 0 |
+| Compute budget | 95.303 | Optimized C | 103.276 | 10,000 | 0 | 0 |
 | Leader priority | 120.500 | Optimized C | 124.500 | 10,000 | 0 | 0 |
-| Block admission | 71.858 | sBPF assembly | 87.814 | 10,000 | 0 | 0 |
+| Block admission | 71.852 | sBPF assembly | 87.806 | 10,000 | 0 | 0 |
 
-Input SHA-256 `8beb6f126bbaf3a515ae319af1f960999f9432c462590899eccfab8c0921f176`
+Input SHA-256 `bdaaa9b194dd0ed14f7e780b890154afc9efaa3bbaaa3ed39c14150ad2f4b195`
 
-## Development sample · short power versus disabled
+## v2.3 development sample · short power versus disabled
 
 Compared with short power disabled, 848 cases got cheaper, 0 got more expensive and 139,152 stayed the same.
 
@@ -76,7 +76,7 @@ Rootbit placed first on 140,000 of 140,000 paired inputs. It tied for first on 0
 
 Input SHA-256 `631221978f2f10750ccf89c51c06c0b7908528301d3350816bd45fa11ad218e0`
 
-## Fee schedule · unseen inputs with short power
+## v2.3 Fee schedule · unseen inputs with short power
 
 Rootbit placed first on 10,000 of 10,000 paired inputs. It tied for first on 0 and trailed on 0.
 
@@ -107,22 +107,22 @@ Rootbit placed first on 40,000 of 40,000 paired inputs. It tied for first on 0 a
 
 | Implementation | Mean CU | P95 | Maximum |
 |---|---:|---:|---:|
-| Rootbit | 3,115.670 | 4,086 | 7,661 |
-| sBPF assembly | 3,121.920 | 4,092 | 7,667 |
-| Quasar | 3,360.667 | 4,329 | 7,880 |
-| Optimized C | 3,436.168 | 4,405 | 7,969 |
-| TypeSOL | 3,854.669 | 4,822 | 8,375 |
-| Optimized Rust | 5,700.712 | 10,201 | 26,699 |
-| Lean-SVM | 5,913.712 | 10,413 | 26,914 |
-| Pinocchio | 6,085.962 | 10,586 | 27,085 |
-| Anchor | 8,547.962 | 13,047 | 29,547 |
+| Rootbit | 3,116.402 | 4,086 | 7,659 |
+| sBPF assembly | 3,122.652 | 4,092 | 7,666 |
+| Quasar | 3,361.393 | 4,329 | 7,882 |
+| Optimized C | 3,436.897 | 4,405 | 7,968 |
+| TypeSOL | 3,855.396 | 4,822 | 8,374 |
+| Optimized Rust | 5,704.087 | 10,201 | 26,703 |
+| Lean-SVM | 5,917.087 | 10,413 | 26,912 |
+| Pinocchio | 6,089.337 | 10,586 | 27,086 |
+| Anchor | 8,551.337 | 13,047 | 29,546 |
 
 | Operation | Rootbit mean | Best rival | Rival mean | Wins | Ties | Losses |
 |---|---:|---|---:|---:|---:|---:|
-| Swap | 3,117.458 | sBPF assembly | 3,124.458 | 10,000 | 0 | 0 |
-| Stake | 3,118.831 | sBPF assembly | 3,125.831 | 10,000 | 0 | 0 |
-| Loan repayment | 3,116.079 | sBPF assembly | 3,122.079 | 10,000 | 0 | 0 |
-| Order fill | 3,110.312 | sBPF assembly | 3,115.312 | 10,000 | 0 | 0 |
-| Liquidation | 3,118.424 | Unpaired | — | — | — | — |
+| Swap | 3,119.278 | sBPF assembly | 3,126.278 | 10,000 | 0 | 0 |
+| Stake | 3,108.941 | sBPF assembly | 3,115.941 | 10,000 | 0 | 0 |
+| Loan repayment | 3,116.829 | sBPF assembly | 3,122.829 | 10,000 | 0 | 0 |
+| Order fill | 3,120.560 | sBPF assembly | 3,125.560 | 10,000 | 0 | 0 |
+| Liquidation | 3,127.591 | Unpaired | — | — | — | — |
 
-Input SHA-256 `3ef775b1c73d9e052ed9a06371826653d30e42d6f573ec80a524bfdfd3d23d1b`
+Input SHA-256 `4e15611d5441282216bdbcbfbd21ef852cf38b9fe0edf276685f13d0b8366da6`

@@ -1,4 +1,4 @@
-# Rootbit 2.3 language guide
+# Rootbit 2.4 language guide
 
 See [verification](verified/README.md) for invariant, ensures, old, safe and the verify command.
 Rootbit compiles trusted .root source into binary IR and direct sBPFv3 ELF. No interpreter or project runtime is deployed. See [binary architecture](BINARY.md).
@@ -19,11 +19,37 @@ accept
 
 Place program first, followed by declarations and then statements. u8, u64 and pubkey occupy 1, 8 and 32 bytes with packed little-endian integers. Structs describe flat named account or instruction layouts. A declaration such as input :Args or account state mut owned :Portfolio expands a previously declared struct. Enums assign zero-based u8 constants in order. Explicitly check allowed discriminants with require. Stored u8 values are not automatically restricted to declared variants.
 
-Arrays have fixed lengths from 1 through 64. Use constant indices or a loop index. for i in 0..4 repeats the body for 0, 1, 2 and 3. Loops are statically unrolled, at most 64 iterations and eight nested levels, with expansion and instruction limits. Use a var declared outside the loop for accumulators. Declarations in a repeated body can conflict. Dynamic indexing, recursive structs and while loops are unavailable.
+Arrays have fixed lengths from 1 through 64. Use constant indices or a loop index. for i in 0..4 repeats the body for 0, 1, 2 and 3. Loops are statically unrolled, at most 64 iterations and eight nested levels, with expansion and instruction limits. Use a var declared outside the loop for accumulators. Declarations in a repeated body can conflict. Recursive structs and while loops are unavailable. Numeric arrays also support a named runtime index as described below.
+
+### Checked data and functions in 2.4
+
+See [portfolio.root](examples/v24/portfolio.root) and its [test inputs](examples/v24/portfolio.json).
+
+```text
+error TooLarge = 200
+checked enum Side Buy Sell
+input index:u8 side:Side amount:u64
+account book mut owned amounts:u64[4] last:Side
+fn double(x)
+    require x <= 500 else TooLarge
+    let result = x * 2
+    return result
+end
+let credit:u64 = double(amount)
+book.amounts[index] = book.amounts[index] + credit
+book.last = side
+```
+
+- Declare errors before statements. A named error has the same status as its number. Compact builds merge failures into code 1.
+- Plain enums preserve the raw byte ABI. A checked enum adds entry and write checks for valid tags, including existing account data. Direct assignments between different checked domains are rejected. Arithmetic still operates on integers. Annotate locals with `let` or `var` and a type such as `u8`, `u64` or `Side`.
+- Use a named index on numeric arrays of 1 to 64 elements. Each dynamic access checks bounds and selects among statically expanded fields. Cost grows with array length. Inputs are read-only.
+- Use a multiline numeric function as the entire right side of an assignment. Arguments are evaluated once. Use straight-line local bindings, guards and a final return. Recursion and nested control flow are unsupported. Import a local module with `use math as m` and refer to its members with `m::double`.
+- Generate the IDL and clients from source to preserve names, enum information and array layouts. Lowered IR alone lacks this metadata. JavaScript and TypeScript clients reject duplicate keys. In Rust use `checked_metas` and `checked_encode` for validation. The program also checks account duplication at runtime.
+- The [playground](https://srmessisol.github.io/rootbit/playground.html) shows register values before each instruction for up to 4,096 local trace steps. LiteSVM measures execution separately.
 
 let binds an immutable number and var a mutable one. fn declarations are inline numeric expressions. Checked u64 operations reject overflow, underflow and division by zero. require accepts an optional else error number of at least 16. if, else and end form conditional blocks. Finish with accept.
 
-## Named errors (2.4 preview)
+## Named errors (2.4)
 
 Declare a source-level error before executable statements. For example, use
 `error InvalidAmount = 100` and `require amount > 0 else InvalidAmount`.

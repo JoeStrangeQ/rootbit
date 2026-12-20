@@ -1,4 +1,4 @@
-# Rootbit 2.3 verification
+# Rootbit 2.4 verification
 
 The IR verifier models bitwise AND, OR and XOR on the low 64 bits of each operand. The result is an unsigned integer. The single-account instruction checker supports those operators too.
 

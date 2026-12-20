@@ -1,0 +1,8 @@
+[
+  {
+    "inputs": {"index":2,"side":1,"amount":17},
+    "accounts": {"book":{"amounts__0":0,"amounts__1":0,"amounts__2":8,"amounts__3":0,"last":0}},
+    "status":0,
+    "expect":{"book.amounts__2":42,"book.last":1}
+  }
+]

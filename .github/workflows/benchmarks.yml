@@ -72,3 +72,4 @@ jobs:
           pip install z3-solver==4.13.4.0
           rustup toolchain install stable --profile minimal
           bash compare/rebuild.sh
+          bash compare/differential.sh

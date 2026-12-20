@@ -38,18 +38,18 @@ def render(data, final=False):
 
 
 if __name__=='__main__':
-    print('# Extended replay · v2.3\n')
+    print('# Extended replay · v2.4\n')
     print('Each operation has 10,000 inputs. Lower CU is better. See [reproduction steps](EXTENDED.md).\n')
     print('## Finance and validator calculations\n')
     render(json.loads(Path(sys.argv[1]).read_text()))
     if len(sys.argv)>3:
-        print("## Development sample · short power versus disabled\n")
+        print("## v2.3 development sample · short power versus disabled\n")
         trial=json.loads(Path(sys.argv[3]).read_text())
         changes=trial["changes"]
         print("Compared with short power disabled, {:,} cases got cheaper, {:,} got more expensive and {:,} stayed the same.\n".format(changes["faster"], changes["slower"], changes["unchanged"]))
         render(trial)
     if len(sys.argv)>4:
-        print("## Fee schedule · unseen inputs with short power\n")
+        print("## v2.3 Fee schedule · unseen inputs with short power\n")
         render(json.loads(Path(sys.argv[4]).read_text()))
     print('## Signed DeFi transactions\n')
     print('Liquidation is shown separately and excluded from the paired aggregate.\n')

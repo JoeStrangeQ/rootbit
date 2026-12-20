@@ -22,7 +22,7 @@ def fields(buf,start,layout,data):
         check(type(x)==int and 0<=x<1<<(8*size),'field out of range')
         buf[start+offset:start+offset+size]=x.to_bytes(size,'little')
 
-def simulate(c,binary,case,step=False):
+def simulate(c,binary,case,step=False,trace_limit=100000):
     p=c.p
     check(not p.pdas and not any(w[0]=='invoke' for _,w in p.body),'use LiteSVM for syscalls')
     buf=bytearray(len(p.accounts).to_bytes(8,'little'))
@@ -55,7 +55,7 @@ def simulate(c,binary,case,step=False):
         d,s=ds&15,ds>>4
         label=labels[max(x for x in labels if x<=pc)]
         counts[label]=counts.get(label,0)+1
-        if step:trace.append(dict(pc=pc,section=label,registers=r.copy(),instruction=c.insns[pc][-1]))
+        if step and len(trace)<trace_limit:trace.append(dict(pc=pc,section=label,registers=r.copy(),instruction=c.insns[pc][-1]))
         pc+=1
         rhs=r[s] if op&8 else imm&MASK
         kind=op&~8

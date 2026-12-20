@@ -1,4 +1,10 @@
 # Release history
+## 2.4.0
+
+- Add named errors, checked enums, typed locals, bounded dynamic array access, multiline functions and aliased imports.
+- Preserve source metadata in generated interfaces and add client validation. Step through local registers in the playground.
+- Run the portfolio differential test with both compiler modes and test account aliasing. Refresh the financial and signed workloads. The compact financial ELF remains byte-identical to 2.3.0.
+
 ## 2.3.0
 
 - Exit scaled powers early when the remaining positive power must be zero. Use `--no-short-power` for the control build.

@@ -79,11 +79,19 @@ def lower_errors(text):
     return '\n'.join(rows)
 
 
-def lower(text):
+def lower(text,metadata=None):
     check(len(text)<=MAX_SOURCE,'source too large')
+    from .features import Guards,functions,PREFIX
+    check(PREFIX not in text,'reserved compiler prefix '+PREFIX)
+    guards=Guards()
+    if metadata is not None:
+        metadata.clear()
+        metadata['errors']={k:int(v) for k,v in re.findall(r'(?m)^\s*error\s+(\w+)\s*=\s*(\d+)',text)}
     if re.search(r'(?m)^\s*error\s+|^\s*require\b.*\belse\s+[A-Za-z_]',text):
         text=lower_errors(text)
-    if not re.search(r'(?m)^\s*(?:enum |struct |for |done\b|init\(|create\(|transfer_checked\(|mint_to_checked\(|burn_checked\(|transfer_fee_checked\(|close\(|(?:input|account) .*\[)',text):
+    if re.search(r'(?m)^\s*fn\s+\w+\s*\([^()]*\)\s*(?:#.*)?$',text):
+        text=functions(text)
+    if not re.search(r'(?m)^\s*(?:checked\s+enum\s+|(?:let|var)\s+\w+\s*:|enum |struct |for |done\b|init\(|create\(|transfer_checked\(|mint_to_checked\(|burn_checked\(|transfer_fee_checked\(|close\(|(?:input|account) .*\[)',text):
         return text
     # Preserve quoted literals while removing comments.
     lines=[re.sub(r'"(?:[^"\\]|\\.)*"|#.*',lambda m:'' if m[0].startswith('#') else m[0],s).strip() for s in text.splitlines()]
@@ -92,6 +100,8 @@ def lower(text):
     for line in unroll(lines):
         if not line:continue
         words=line.split()
+        checked=words[:2]==['checked','enum']
+        if checked:words=words[1:]
         if words[0] in ('struct','enum'):
             check(len(words)>=3,'empty type')
             t=ident(words[1])
@@ -101,6 +111,7 @@ def lower(text):
                 vals=[ident(v) for v in words[2:]]
                 check(len(vals)==len(set(vals)) and len(vals)<=256,'bad enum')
                 enums[t]=vals
+                if checked:guards.enums[t]=len(vals)
             continue
         if words[0]=='callee' and len(words)==3:callees[words[1]]=ast.literal_eval(words[2])
         if words[0] in ('account','input'):
@@ -120,18 +131,28 @@ def lower(text):
                 m=re.fullmatch(r'(\w+):(\w+)(?:\[(\d+)\])?',word)
                 check(m,'expected field:type or field:type[count]')
                 name,kind,count=m.groups()
+                declared=kind
                 if kind in enums:kind='u8'
                 if count:
                     check(1<=int(count)<=64,'array length must be 1..64')
                     arrays[(obj+'.' if obj else '')+name]=int(count)
                 for j in range(int(count or 1)):
                     key=name+(f'__{j}' if count else '')
+                    qualified=(obj+'.' if obj else '')+key
+                    guards.field(qualified,declared if declared in guards.enums else kind)
                     names.append(key)
                     plain.append(key+':'+kind)
             fields[obj]=names
             flags[obj]=set(words[start:])
             output.append(' '.join(plain))
             continue
+        # Normalize whitespace in qualified names before checking a write.
+        line=re.sub(r'"(?:[^"\\]|\\.)*"|\s*\.\s*',lambda m:m[0] if m[0].startswith('"') else '.',line)
+        if guards.enums or guards.types:
+            # An AST may discard parentheses around a store target.
+            check(not re.match(r'\([^"=]*\)[^"=<>!]*=(?!=)',line),
+                  'use a plain assignment target')
+        guards.check_assignment(line,enums)
         def replace(m):
             if m[0].startswith('"'):return m[0]
             if m[1]:
@@ -144,8 +165,10 @@ def lower(text):
         line=re.sub(r'"(?:[^"\\]|\\.)*"|\b(\w+(?:\.\w+)?)\[(\d+)\]|\b(\w+)\.(\w+)',replace,line)
         match=re.fullmatch(r'(create|init|transfer_checked|mint_to_checked|burn_checked|transfer_fee_checked)\((.*)\)',line)
         if not match:
-            output.append(line)
+            guards.expand(line,arrays,output)
             continue
+        output.extend(guards.guards)
+        guards.guards.clear()
         op,args=match.groups()
         vals=[a.strip() for a in args.split(',')]
         check(all(re.fullmatch(r'\w+(?:\.\w+)?',v) for v in vals),'use names or literals for standard operations')
@@ -191,4 +214,7 @@ def lower(text):
             data=f'u8(26),u8(1),u64({amount}),u8({dec}),u64({vals[7]})' if fee else f'u8(12),u64({amount}),u8({dec})'
             output.extend([f'require {src}.mint == {mint}.key',f'require {dst}.mint == {mint}.key',f'require {src}.authority == {auth}.key',f'require {amount} > 0',
                 f'invoke({prog}, [{",".join(accounts)}], [{data}])' ])
+    if metadata is not None:
+        metadata.update(enums=enums,checkedEnums=sorted(guards.enums),arrays=arrays,
+                        enumFields={k:v for k,v in guards.types.items() if v in guards.enums and ('.' in k or k in fields.get('',[]))})
     return '\n'.join(output)

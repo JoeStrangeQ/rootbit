@@ -1,6 +1,6 @@
 # Rootbit 2.3 release and development samples
 
-The release uses fresh inputs (seed 250000 + 100 × opcode + batch). None of the 140,000 tuples, including opcode, occur in the v2.2 study, the development set or its Fee schedule holdout. The release and development samples use the same distributions. This is a project-maintained study.
+The release uses fresh inputs (seed 270000 + 100 × opcode + batch). None of the 140,000 tuples, including opcode, occur in the v2.2 or v2.3 study, the development set or its Fee schedule holdout. The release and development samples use the same distributions. This is a project-maintained study.
 
 ## Reproduction
 
@@ -35,7 +35,7 @@ The generator alternates upstream and full-width draws and skips invalid
 results. LiteSVM checks all six output words. The assembly port expands
 expressions mechanically. Each comparison uses the same opcode and case ID.
 
-Signed DeFi uses seed 230005, synthetic accounts, PDA validation, two SPL
+Signed DeFi uses seed 240005, synthetic accounts, PDA validation, two SPL
 Token CPIs and six rollback checks per success. The fee payer receives 10
 simulated SOL to cover all signed success and failure paths. No network
 transactions are sent. Rattle lacks this multi-account settlement path.

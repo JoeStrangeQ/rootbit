@@ -1,0 +1,14 @@
+program portfolio
+error TooLarge = 200
+checked enum Side Buy Sell
+input index:u8 side:Side amount:u64
+account book mut owned amounts:u64[4] last:Side
+fn double(x)
+    require x <= 500 else TooLarge
+    let result = x * 2
+    return result
+end
+let credit:u64 = double(amount)
+book.amounts[index] = book.amounts[index] + credit
+book.last = side
+accept

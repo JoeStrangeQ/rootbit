@@ -1,0 +1,8 @@
+program move_balance
+input amount:u64
+account source mut owned signer value:u64
+account destination mut owned value:u64
+require amount > 0
+source.value = source.value - amount
+destination.value = destination.value + amount
+accept

@@ -9,11 +9,11 @@ OPS = [ast.Add,ast.Sub,ast.Mult,ast.Div,ast.Mod,ast.BitAnd,ast.BitOr,ast.BitXor,
        ast.Eq,ast.NotEq,ast.Lt,ast.LtE,ast.Gt,ast.GtE]
 SIGNS = "+ - * / % & | ^ == != < <= > >=".split()
 
-def encode(source):
+def encode(source,metadata=None):
     from .language import expression
     from .frontend import lower
     from .wide import lower as lower_wide
-    source=lower_wide(lower(source))
+    source=lower_wide(lower(source,metadata))
     pool = {}
     def sym(s):
         i = pool.setdefault(s,len(pool))

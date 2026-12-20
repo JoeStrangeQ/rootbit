@@ -6,7 +6,7 @@ from .compiler import Compiler
 from .ir import encode
 from .language import Program, META, TOKEN_FIELDS
 
-KEYWORDS = 'program error input account callee pda require prove invariant ensures let var if else end invoke accept signer mut owned token token2022 mint2022 clockvar transfer_checked transfer_fee_checked'.split()
+KEYWORDS = 'program error checked enum struct use as return input account callee pda require prove invariant ensures let var if else end invoke accept signer mut owned token token2022 mint2022 clockvar transfer_checked transfer_fee_checked'.split()
 
 def completions(text, prefix):
     match = re.search(r'(\w+)\.\w*$', prefix)

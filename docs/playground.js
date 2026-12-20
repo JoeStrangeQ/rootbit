@@ -1,4 +1,29 @@
 const el=id=>document.getElementById(id);
+function stepTo(index){
+  const steps=result?.trace?.steps||[];
+  const i=Math.max(0,Math.min(index,steps.length-1));
+  const frame=steps[i];
+  el('cursor').max=Math.max(0,steps.length-1);
+  el('cursor').value=i;
+  el('prev').disabled=i===0;
+  el('next').disabled=i>=steps.length-1;
+  el('position').textContent=frame?(i+1)+' / '+steps.length:'';
+  el('registers').replaceChildren();
+  el('frame').textContent=frame?'PC '+frame.pc+' · '+frame.section+'\n'+frame.instruction:
+    result?.caseError||'Compile a program with a test case to inspect its trace.';
+  el('debugNote').textContent=frame?'Local registers before each instruction. Green marks changes from the previous step.'+
+    (steps.length===4096?' Trace limited to the first 4,096 instructions.':''):'';
+  if(frame)frame.registers.forEach((value,k)=>{
+    const cell=document.createElement('div');
+    cell.textContent='r'+k+' · '+value;
+    if(i && steps[i-1].registers[k]!==value)cell.className='changed';
+    el('registers').append(cell);
+  });
+}
+el('cursor').oninput=()=>stepTo(+el('cursor').value);
+el('prev').onclick=()=>stepTo(+el('cursor').value-1);
+el('next').onclick=()=>stepTo(+el('cursor').value+1);
+el('resetStep').onclick=()=>stepTo(0);
 const worker=new Worker('compiler.js');
 const examples=[{source:el('src').value,fixture:el('fixture').value}];
 let result,version=0,ready=false,vm,timer;
@@ -25,6 +50,7 @@ function status(msg,bad=false){
   el('status').className=bad?'error':'';
 }
 function clear(){
+  el('debugger').hidden=true;
   clearTimeout(timer);el('vmstatus').textContent='';el('measured').textContent='—';
   version++;result=null;el('save').disabled=true;
   for(const key of ['stack','cu','bytes'])el(key).textContent='—';
@@ -33,6 +59,8 @@ function clear(){
 }
 function show(){
   const key=el('tab').value,chart=el('chart'),out=el('output');
+  el('debugger').hidden=key!=='debug';
+  if(key==='debug'){chart.hidden=true;out.style.display='none';stepTo(0);return;}
   chart.hidden=key!=='trace';out.style.display=chart.hidden?'block':'none';
   if(!result)return;
   if(chart.hidden){
@@ -58,7 +86,7 @@ function build(){
 }
 worker.onmessage=({data})=>{
   if(data.ready){
-    examples.push(data);ready=true;el('build').disabled=false;el('example').disabled=false;build();return;
+    examples.push(data,data.portfolio);ready=true;el('build').disabled=false;el('example').disabled=false;build();return;
   }
   if(data.id!==undefined&&data.id!==version)return;
   if(data.error){status(data.error,true);return}

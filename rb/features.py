@@ -1,0 +1,185 @@
+"""Source-level extensions. All runtime checks become ordinary IR guards."""
+import ast
+import re
+from .language import ident,check
+from .codec import MAX_SOURCE
+
+HEADER=re.compile(r'fn\s+(\w+)\s*\(([^()]*)\)\s*')
+QUOTED=r'"(?:[^"\\]|\\.)*"'
+DECL={'program','struct','enum','checked','input','account','callee','pda','fn','error','invariant','ensures'}
+PREFIX='__rb24_'
+
+
+def functions(text):
+    """Expand straight-line numeric functions. Evaluate arguments exactly once."""
+    defs={}
+    lines=iter(enumerate(text.splitlines(),1))
+    output=[]
+    serial=0
+    length=0
+    started=False
+    for number,line in lines:
+        row=line.partition('#')[0].strip()
+        header=HEADER.fullmatch(row)
+        if header:
+            check(not started,f'line {number}: declare functions before statements')
+            name=ident(header[1])
+            check(name not in {'muldiv','muldiv_up','muldiv_strict','pow_scaled'},'reserved arithmetic routine')
+            args=[ident(x.strip()) for x in header[2].split(',')] if header[2].strip() else []
+            check(name not in defs and len(args)==len(set(args)),f'line {number}: duplicate function or parameter')
+            available=set(args)
+            body=[]
+            for n,raw in lines:
+                part=raw.partition('#')[0].strip()
+                if not part:continue
+                if part=='end':break
+                m=re.fullmatch(r'(?:let\s+(\w+)\s*=\s*|(require|return)\s+)(.+)',part)
+                check(m and (not body or body[-1][0]!='return'),f'line {n}: expected let, require or final return')
+                code=''
+                expr=m[3]
+                if m[2]=='require' and ' else ' in expr:
+                    expr,error=expr.rsplit(' else ',1)
+                    check(error.isdecimal() and 16<=int(error)<=2147483647,'invalid function error')
+                    code=' else '+error
+                try:
+                    tree=ast.parse(expr.strip(),mode='eval').body
+                except SyntaxError as exc:
+                    raise ValueError(f'line {n}: invalid function expression') from exc
+                for node in ast.walk(tree):
+                    check(isinstance(node,(ast.Name,ast.Constant,ast.Load,ast.BinOp,ast.operator,ast.Compare,ast.cmpop)),
+                          f'line {n}: expected scalar arithmetic')
+                    if isinstance(node,ast.Name):
+                        check(node.id in available,f'line {n}: unknown function variable {node.id}')
+                if m[1]:
+                    check(ident(m[1]) not in available,'duplicate function local')
+                    available.add(m[1])
+                body.append((m[2] or 'let',m[1],expr,code))
+            else:
+                raise ValueError(f'line {number}: missing function end')
+            check(body and body[-1][0]=='return','function requires a final return')
+            defs[name]=(args,body)
+            continue
+        if row and row.split()[0] not in DECL:started=True
+        call=re.fullmatch(r'(.+?\s*=\s*)(\w+)\s*\((.*)\)',row)
+        if not call or call[2] not in defs:
+            output.append(line)
+            continue
+        args,body=defs[call[2]]
+        try:
+            node=ast.parse(call[2]+'('+call[3]+')',mode='eval').body
+        except SyntaxError as exc:
+            raise ValueError(f'line {number}: invalid function call') from exc
+        check(isinstance(node,ast.Call) and not node.keywords and len(node.args)==len(args),'wrong function arguments')
+        serial+=1
+        names={}
+        def local(name):
+            return PREFIX+str(serial)+'_'+name
+        for param,actual in zip(args,node.args):
+            names[param]=local(param)
+            output.append(f'let {names[param]} = '+ast.unparse(actual))
+        for kind,key,expr,code in body:
+            value=re.sub(r'\b[A-Za-z_]\w*\b',lambda m:names[m[0]],expr)
+            if kind=='let':
+                names[key]=local(key)
+                output.append(f'let {names[key]} = {value}')
+            elif kind=='require':
+                output.append('require '+value+code)
+            else:
+                output.append(call[1]+value)
+            length+=len(output[-1])
+            check(length<=MAX_SOURCE and len(output)<=16384,'function expansion too large')
+    return '\n'.join(output)
+
+
+class Guards:
+    def __init__(self):
+        self.enums={}
+        self.types={}
+        self.serial=0
+        self.guards=[]
+        self.count=0
+
+    def temp(self):
+        self.serial+=1
+        return PREFIX+'tmp'+str(self.serial)
+
+    def field(self,name,kind):
+        self.types[name]=kind
+        if kind in self.enums:
+            self.guards.append(f'require {name} < {self.enums[kind]}')
+
+    def check_assignment(self,line,enums):
+        # Check direct typed transfers before names are replaced by tags.
+        target=re.fullmatch(r'(?:(?:var|let)\s+)?(\w+(?:\.\w+)?)(?:\[\w+\])?\s*(?::\s*(\w+))?\s*=(?!=)\s*(.+)',line)
+        if not target:return
+        lhs,declared,expr=target.groups()
+        kind=declared or self.types.get(lhs) or self.types.get(lhs+'__0')
+        if kind not in self.enums:return
+        src=re.sub(r'\[\w+\]$','__0',expr)
+        source=self.types.get(src)
+        if re.fullmatch(r'\w+\.\w+',expr) and expr.split('.')[0] in enums:
+            source=expr.split('.')[0]
+        check(source not in enums or source==kind,f'cannot assign {source} to {kind}')
+        if expr.isdecimal():
+            check(int(expr)<self.enums[kind],f'invalid {kind} discriminant')
+
+    def expand(self,line,arrays,output):
+        if line.split()[0] in DECL:
+            output.append(line)
+            return
+        output.extend(self.guards)
+        self.guards.clear()
+        index=r'(\w+(?:\.\w+)?)\[([A-Za-z_]\w*(?:\.\w+)?)\]'
+        def access(base,idx):
+            check(base in arrays,'unknown array '+base)
+            size=arrays[base]
+            self.count+=size
+            check(self.count<=4096,'dynamic array expansion too large')
+            check(self.types[base+'__0']!='pubkey','dynamic pubkey indexing is unsupported')
+            pos=self.temp()
+            output.extend([f'let {pos} = {idx}',f'require {pos} < {size}'])
+            return pos,size
+
+        def read(m):
+            if m[0].startswith('"'):return m[0]
+            base=m[1]
+            pos,size=access(base,m[2])
+            value=self.temp()
+            output.append(f'var {value} = {base}__0')
+            for i in range(1,size):
+                output.extend([f'if {pos} == {i}',f'{value} = {base}__{i}','end'])
+            return value
+
+        store=re.fullmatch(index+r'\s*=(?!=)\s*(.+)',line)
+        if store:
+            base,idx,expr=store.groups()
+            check('.' in base,'cannot write input array')
+            pos,size=access(base,idx)
+            expr=re.sub(QUOTED+'|'+index,read,expr)
+            value=self.temp()
+            output.append(f'let {value} = {expr}')
+            kind=self.types[base+'__0']
+            if kind in self.enums:
+                output.append(f'require {value} < {self.enums[kind]}')
+            for i in range(size):
+                output.extend([f'if {pos} == {i}',f'{base}__{i} = {value}','end'])
+            return
+        line=re.sub(QUOTED+'|'+index,read,line)
+        decl=re.fullmatch(r'(let|var)\s+(\w+)\s*:\s*(\w+)\s*=\s*(.+)',line)
+        if decl and decl[3]!='u128':
+            head,name,kind,value=decl.groups()
+            check(kind in ('u8','u64') or kind in self.enums,'unknown local type '+kind)
+            self.types[name]=kind
+            output.append(f'{head} {name} = {value}')
+            if kind!='u64':
+                output.append(f'require {name} < {self.enums.get(kind,256)}')
+            return
+        assign=re.fullmatch(r'(\w+(?:\.\w+)?)\s*=(?!=)\s*(.+)',line)
+        if assign:
+            kind=self.types.get(assign[1])
+            if kind in self.enums or kind=='u8' and '.' not in assign[1]:
+                tmp=self.temp()
+                output.extend([f'let {tmp} = {assign[2]}',
+                               f'require {tmp} < {self.enums.get(kind,256)}',f'{assign[1]} = {tmp}'])
+                return
+        output.append(line)

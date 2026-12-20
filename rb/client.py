@@ -11,7 +11,7 @@ def base58(raw):
         out = alphabet[r] + out
     return '1' * (len(raw) - len(raw.lstrip(b'\0'))) + out
 
-def interface(program):
+def interface(program,metadata=None):
     def layout(fields, base=0):
         return [dict(name=k, offset=offset-base, type=t) for k,(offset,t) in fields.items()]
     accounts = []
@@ -22,13 +22,20 @@ def interface(program):
         accounts.append(dict(name=a.name, signer='signer' in a.flags,
                              writable='mut' in a.flags, flags=sorted(a.flags),
                              address=address, size=a.size, fields=layout(a.fields,88)))
-    return dict(format='rootbit-abi-1', program=program.name, accounts=accounts,
+    extra={k:v for k,v in (metadata or {}).items() if v}
+    if 'enumFields' in extra:
+        extra['enumFields']={k:v for k,v in extra['enumFields'].items()
+                             if '.' in k or k in program.inputs}
+    return dict(**extra,format='rootbit-abi-1', program=program.name, accounts=accounts,
                 inputs=layout(program.inputs), instructionBytes=program.input_size,
                 pdas=[dict(account=k,seeds=[ast.unparse(x) for x in seeds])
                       for _,k,seeds in program.pdas])
 
 def sdk(abi):
     return 'export const abi = '+json.dumps(abi,indent=2)+';\n'+r"""
+export function errorName(code) {
+  return Object.entries(abi.errors ?? {}).find(([,value])=>value===code)?.[0];
+}
 function get(obj,name) {
   if (!Object.hasOwn(obj,name)) throw new TypeError('Missing '+name);
   return obj[name];
@@ -46,6 +53,8 @@ export function encode(args) {
       if (typeof v !== 'bigint' && !Number.isSafeInteger(v)) throw new TypeError(name);
       const n = BigInt(v);
       if (n<0n || n>(type==='u8' ? 255n : 0xffffffffffffffffn)) throw new RangeError(name);
+      const kind=abi.enumFields?.[name];
+      if(kind && n>=BigInt(abi.enums[kind].length)) throw new RangeError(kind);
       if (type==='u8') view.setUint8(offset,Number(n));
       else view.setBigUint64(offset,n,true);
     }
@@ -58,6 +67,7 @@ export function instruction(web3, programId, accounts, args) {
     pubkey:new web3.PublicKey(a.address ?? get(accounts,a.name)),
     isSigner:a.signer, isWritable:a.writable
   }));
+  if(new Set(keys.map(m=>m.pubkey.toBase58())).size!==keys.length) throw Error('Duplicate account');
   return new web3.TransactionInstruction({
     programId:new web3.PublicKey(programId), keys, data:Buffer.from(encode(args))
   });
@@ -85,9 +95,27 @@ def typed(abi,rust=False):
         for a in acc:
             key=str(list(address(a['address']))) if a['address'] else 'keys.key_'+a['name']
             out.append('Meta{key:'+key+', signer:'+str(a['signer']).lower()+', writable:'+str(a['writable']).lower()+'},')
-        out+=[']}']
+        out+=[']}',
+            "pub fn checked_metas(keys:&Accounts)->Result<Vec<Meta>, &'static str>{",
+            'let values=metas(keys);',
+            'for (i,m) in values.iter().enumerate(){ if values[..i].iter().any(|x| x.key==m.key){return Err("Duplicate account");} }',
+            'Ok(values)}']
+        out.append("pub fn checked_encode(args:&Args)->Result<Vec<u8>, &'static str>{")
+        for f in fields:
+            kind=abi.get('enumFields',{}).get(f['name'])
+            if kind and len(abi['enums'][kind])<256:
+                limit=len(abi['enums'][kind])
+                out.append(f'if args.arg_{f["name"]} >= {limit} {{return Err("{kind}");}}')
+        out+=['Ok(encode(args))}']
+        for name,code in abi.get('errors',{}).items():
+            out.append(f'pub const ERROR_{name}: u32 = {code};')
     else:
-        out=['export type Args = {']
+        out=[]
+        for key in ('errors','enums','arrays'):
+            if key in abi:out.append('export const '+key+' = '+json.dumps(abi[key])+' as const;')
+        if abi.get('errors'):
+            out.append("export function errorName(code:number){return Object.entries(errors).find(([,v])=>v===code)?.[0];}")
+        out.append('export type Args = {')
         for f in fields:
             out.append(json.dumps(f['name'])+': '+dict(u8='number',u64='bigint',pubkey='Uint8Array')[f['type']]+';')
         out+=['};','export type Accounts = {'+''.join(json.dumps(a['name'])+':string;' for a in acc if not a['address'])+'};',
@@ -99,12 +127,19 @@ def typed(abi,rust=False):
             if f['type']=='pubkey':out.append('if(!(x instanceof Uint8Array)||x.length!==32)throw RangeError("pubkey");data.set(x,'+pos+');')
             elif f['type']=='u8':out.append('if(!Number.isInteger(x)||x<0||x>255)throw RangeError("u8");view.setUint8('+pos+',x);')
             else:out.append('if(typeof x!=="bigint"||x<0n||x>0xffffffffffffffffn)throw RangeError("u64");view.setBigUint64('+pos+',x,true);')
+            kind=abi.get('enumFields',{}).get(f['name'])
+            if kind:out.append(f'if(x>={len(abi["enums"][kind])})throw RangeError("{kind}");')
             out.append('}')
-        out+=['return data;}','export function instruction(programId:string, accounts:Accounts,args:Args){return {programId,data:encode(args),keys:[']
+        out+=['return data;}','export function instruction(programId:string, accounts:Accounts,args:Args){'+
+              ('const keys=[' if len(acc)>1 else 'return {programId,data:encode(args),keys:[')]
         for a in acc:
             key=json.dumps(a['address']) if a['address'] else 'accounts['+json.dumps(a['name'])+']'
             out.append('{pubkey:'+key+',isSigner:'+json.dumps(a['signer'])+',isWritable:'+json.dumps(a['writable'])+'},')
-        out+=[']};}']
+        if len(acc)>1:
+            out+=[''' ]; if(new Set(keys.map(m=>m.pubkey)).size!==keys.length)throw Error("Duplicate account");
+return {programId,data:encode(args),keys};}''']
+        else:
+            out+=[']};}']
         out.extend(decoders(abi))
     return '\n'.join(out)+'\n'
 

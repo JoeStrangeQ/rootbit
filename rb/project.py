@@ -38,9 +38,10 @@ def lock(base):
 
 def validate(data):
     from .frontend import lower_errors
-    for line in lower_errors(data.decode()).splitlines():
+    from .features import functions
+    for line in functions(lower_errors(data.decode())).splitlines():
         s=line.strip()
-        check(not s or s.startswith(('#','fn ','struct ','enum ')),'libraries may contain declarations only')
+        check(not s or s.startswith(('#','fn ','struct ','enum ','checked enum ')),'libraries may contain declarations only')
     return hashlib.sha256(data).hexdigest()
 
 def change(base,source=None,remove=None):
@@ -67,9 +68,10 @@ def source(path):
     base=path.resolve().parent.parent
     deps=lock(base)
     output=[]
+    namespaces={}
     total=len(text)
     for line in text.splitlines():
-        m=re.fullmatch(r'\s*use\s+(\w+)\s*',line)
+        m=re.fullmatch(r'\s*use\s+(\w+)(?:\s+as\s+(\w+))?\s*',line)
         if m:
             name=m[1]
             check(name in deps,'missing package '+name)
@@ -78,5 +80,23 @@ def source(path):
             total+=len(data)
             check(total<=MAX_SOURCE,'project too large')
             line=data.decode()
+            if m[2]:
+                alias=ident(m[2])
+                check(alias not in namespaces,'duplicate namespace '+alias)
+                exports=set(re.findall(r'(?m)^\s*(?:fn|error|struct|(?:checked\s+)?enum)\s+(\w+)',line))
+                prefix=alias+'__'
+                check(prefix not in text,'reserved module prefix '+prefix)
+                namespaces[alias]=exports
+                def scope(token):
+                    value=token[0]
+                    return prefix+value if value in exports else value
+                line=re.sub(r'"(?:[^"\\]|\\.)*"|#[^\n]*|\b\w+\b',scope,line)
+        elif '::' in line:
+            def resolve(token):
+                if token[1] is None:return token[0]
+                alias,member=token.groups()
+                check(member in namespaces.get(alias,()),'unknown module member '+token[0])
+                return alias+'__'+member
+            line=re.sub(r'"(?:[^"\\]|\\.)*"|#.*|\b(\w+)::(\w+)\b',resolve,line)
         output.append(line)
     return '\n'.join(output)
