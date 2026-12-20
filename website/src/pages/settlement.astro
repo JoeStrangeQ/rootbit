@@ -1,0 +1,61 @@
+---
+import '../settlement.css'
+import Site from '../components/Site.astro'
+---
+<Site page="settlement" title="Integrated settlement" description="Historical LiteSVM results for four settlement workloads across nine implementations.">
+<div class="intro"><span class="tag">ARCHIVE / ROOTBIT 1.5</span>
+<h1>Integrated settlement</h1><a href="benchmarks.html">← All benchmarks</a>
+<p>Nine implementations ran the same 4,000 cases. Compare compute units (CU) per successful settlement.</p></div>
+<section class="panel" aria-label="Compute unit comparison">
+<div class="filters"><div class="tabs" role="group" aria-label="Workload">
+<button data-id="all" aria-pressed="true">All four</button><button data-id="swap">Swap</button><button data-id="stake">Stake</button><button data-id="repay">Repay</button><button data-id="fill">Fill</button>
+</div>
+<label>Metric <select id="metric"><option>Mean</option><option>P95</option><option>Maximum</option></select></label></div>
+<div aria-live="polite">
+<div class="stats"><div><span>Rootbit</span><b id="root"></b><small>CU</small></div><div><span>Handwritten sBPF</span><b id="asm"></b><small>CU</small></div><div><span>Difference</span><b id="delta"></b><small id="gap"></small></div></div>
+<div id="caption" class="caption"></div>
+<div id="chart" role="list"></div>
+</div>
+<noscript><a href="https://github.com/SrMessiSOL/rootbit/blob/main/integrated/random/REPORT.md">Read the static report</a></noscript>
+<p class="note">These figures apply to the tested binaries and preinitialized accounts. Independent reproduction is pending. The results do not establish a general advantage over handwritten assembly.</p>
+</section>
+<details open><summary>How the benchmark works</summary>
+<p>Each implementation ran 1,000 inputs per workload using seed 150031. Every case included a successful settlement and six rejection checks. The chart measures the successful path, including a PDA check and two direct cross-program calls. Rootbit 1.5 was compared with the other eight binaries retained from the v1.4 study.</p>
+<p>Each input has equal weight. P95 is the nearest-rank 95th percentile across the selected inputs. The difference is handwritten sBPF minus Rootbit, with the percentage relative to handwritten sBPF. Bars start at zero and scale to the largest value in the selection.</p></details>
+<footer><a href="https://github.com/SrMessiSOL/rootbit/blob/main/integrated/README.md">Method ↗</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/integrated/random/REPORT.md">Report ↗</a><a href="https://raw.githubusercontent.com/SrMessiSOL/rootbit/main/integrated/random/results.csv">Raw measurements ↓</a><a href="https://raw.githubusercontent.com/SrMessiSOL/rootbit/main/integrated/random/cases.csv">Inputs ↓</a></footer>
+
+<script is:inline src="data.js"></script>
+<script is:inline>
+const names={rootbit:'Rootbit 1.5',assembly:'Handwritten sBPF',c:'Optimized C',rust:'Optimized Rust',pinocchio:'Pinocchio',quasar:'Quasar',anchor:'Anchor',typesol:'TypeSOL',lean:'Lean-SVM'};
+const byId=id=>document.getElementById(id);
+const metric=byId('metric');
+const tabs=document.querySelectorAll('button[data-id]');
+let group='all';
+function render(){
+  const column=metric.selectedIndex;
+  const fmt=v=>v.toLocaleString('en-US',{minimumFractionDigits:column?0:2,maximumFractionDigits:2});
+  const value=k=>measurements[group][k][column];
+  const rank=Object.keys(names).sort((a,b)=>value(a)-value(b));
+  const diff=value('assembly')-value('rootbit');
+  byId('root').textContent=fmt(value('rootbit'));
+  byId('asm').textContent=fmt(value('assembly'));
+  byId('delta').textContent=fmt(diff)+' CU';
+  byId('gap').textContent=(100*diff/value('assembly')).toFixed(2)+'% of sBPF';
+  byId('caption').textContent=(group==='all'?'4,000': '1,000')+' cases · '+metric.value+' CU · lower is better';
+  byId('chart').replaceChildren(...rank.map(key=>{
+    const row=document.createElement('div');
+    row.className='row '+key;
+    row.setAttribute('role','listitem');
+    row.innerHTML='<span>'+names[key]+'</span><div aria-hidden="true" class="track"><div class="bar" style="width:'+100*value(key)/value(rank.at(-1))+'%"></div></div><b>'+fmt(value(key))+'</b>';
+    return row;
+  }));
+}
+for(const tab of tabs)tab.onclick=()=>{
+  group=tab.dataset.id;
+  for(const t of tabs)t.setAttribute('aria-pressed',String(t===tab));
+  render();
+};
+metric.onchange=render;
+render();
+</script>
+</Site>

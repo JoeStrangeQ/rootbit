@@ -17,3 +17,11 @@ Render [card.html](site/brand/card.html) at 1200 × 630 CSS pixels, device scale
 ## 2.7 homepage
 
 Use warm paper #F6F8F1 and dark ink #092F27 on the landing page. Keep mint for the compiler illustration and dark benchmark strip. Set the Solana emphasis in Georgia italic. Use the layered mark only as a technical illustration. Keep the header mark upright. Lead with the shared coverage across all entrants and label separate binary scopes and ties explicitly.
+
+## Astro site
+
+Use locally served Manrope for headings and IBM Plex Sans for body text.
+The home page pairs a paper background with an evergreen navigation bar,
+a mint circuit illustration and an italic Georgia accent. Keep detailed
+measurements on the benchmark page. Give all implementations the same
+comparison controls. Keep code examples separate from decorative graphics.

@@ -1,0 +1,57 @@
+---
+import Site from '../components/Site.astro'
+---
+<Site page="guide" title="Documentation" description="Install the Rootbit compiler, write a fee limit and verify the compiled program.">
+<div class="shell manual">
+<aside><div class="eyebrow">Documentation</div><nav><a href="#install">Install</a><a href="#types">Types</a><a href="#test">Test</a><a href="#verify">Verify</a><a href="#results">Results</a></nav>
+<a href="https://github.com/SrMessiSOL/rootbit/blob/main/LANGUAGE.md">Language reference ↗</a></aside>
+<article><div class="eyebrow">Getting started / v3.4</div>
+<h1>Build your first<br>Solana program.</h1>
+<p>Run a checked fee update in the browser or build a counter locally. Both examples work without a wallet.</p><h2 id="install">01 · Install the compiler</h2>
+<p>Use Python 3.10 or later in a virtual environment with Git installed. The verification extra includes Z3.</p>
+<pre><code id="cmd">python3 -m pip install 'rootbit-solana[verify] @ git+https://github.com/SrMessiSOL/rootbit.git@v3.4.0'</code></pre>
+<button id="copy">Copy install command</button>
+<p>Run <code>rootbit --version</code> to check the installed version.</p>
+<h2 id="types">02 · Define a rate in basis points</h2>
+<p>Choose <strong>Fee limits</strong> in the <a href="playground.html#fees">playground</a>. A rate of 25 means 0.25%. The named type accepts whole numbers from 0 through 10,000 inclusive.</p>
+<pre><code>program fees
+type Bps = u64 0..10000
+input requested:u64
+account config mut owned fee:Bps
+let rate:Bps = Bps(requested)
+config.fee = rate
+accept</code></pre>
+<p>The program checks the existing fee, converts the request and writes the result. Change <code>requested</code> to 10001. The transaction should fail with status 13 and leave the stored fee unchanged.</p>
+<h2 id="test">03 · Test the program</h2>
+<p>Download <a href="fees.root">fees.root</a> and <a href="fees.json">fees.json</a> into the same folder. Run three cases and inspect the assembly.</p>
+<pre><code>rootbit test fees.root fees.json
+rootbit --emit asm fees.root -o fees.asm
+rootbit fees.root -o fees.so</code></pre>
+<p>For a new project, run <code>rootbit template counter demo</code>. Read the <a href="https://github.com/SrMessiSOL/rootbit/blob/main/LANGUAGE.md">language reference</a> for accounts, PDAs, imports and cross-program calls.</p>
+<p>Use <code>--budget-bytes 4096</code> to reject a binary larger than 4 KiB. Optimized builds enable fast returns by default. Compare both settings in Wide finance.</p>
+<h2>Connect a TypeScript client</h2>
+<p>Run <code>rootbit --emit ts program.root -o program.ts</code> and use the <a href="https://github.com/SrMessiSOL/rootbit/tree/main/sdk">TypeScript adapters</a> to prepare instructions for web3.js or Kit. The helpers preserve signer flags and verify the expected account address and owner before decoding.</p>
+<h2>Build a custody program</h2>
+<p>Start with a vault or escrow. Each example checks account authority and uses a PDA signer for outgoing SPL transfers. Both assume initialized accounts. <a href="https://github.com/SrMessiSOL/rootbit/blob/main/examples/v30/README.md">Read the walkthrough →</a></p>
+<pre><code>rootbit template vault myvault
+cd myvault
+rootbit build -o vault.so</code></pre>
+<h2>Profile Receipt Claim</h2>
+<p>Open <a href="playground.html#claim">Receipt Claim</a> and compile the 14-operation binary. Fused mode enables live allocation, paired ratios and cost-directed dispatch. The CLI equivalent is <code>--compact-errors --fused</code>. The <a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/FUSED34.md">replay guide</a> explains the control build.</p>
+<h2>Use arrays of records</h2>
+<p>Open <a href="playground.html#quotes">Quote records</a>. Both bids use the same <code>net</code> function. The first call defaults the fee to zero and returns 30. The second subtracts 3 from 42 and returns 39. Change the second index to 2 to see the compiler report a layout error. Record indices must be integer literals.</p>
+<h2>Try a nested account</h2>
+<p>Open <a href="playground.html#orders">Order book</a>. Change <code>side</code> from 0 to 1 and run again. The match now writes to the ask amount. A value of 2 fails the checked enum guard.</p>
+<h2 id="verify">04 · Understand the proofs</h2>
+<p>Tests compare concrete outcomes. The <a href="https://github.com/SrMessiSOL/rootbit/blob/main/tests/test_v25.py">symbolic checks</a> compare acceptance and successful state between lowered IR and emitted compact sBPF for the fees and portfolio fixtures under a fixed account layout. Source lowering, invalid account layouts and arbitrary external programs are outside that proof.</p>
+<p>Rootbit is experimental and unaudited. Read the <a href="https://github.com/SrMessiSOL/rootbit/blob/main/SECURITY.md">security boundaries</a> before using it.</p>
+<h2 id="results">05 · Reproduce the measurements</h2>
+<p>Open the <a href="benchmarks.html">benchmark dashboard</a> to compare mean, P95, maximum CU and ELF bytes. The <a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/README.md">replay guide</a> covers the pinned inputs and toolchains.</p></article></div>
+<script is:inline>
+document.getElementById('copy').onclick=async function(){
+ const cmd=document.getElementById('cmd');
+ try{await navigator.clipboard.writeText(cmd.textContent);this.textContent='Copied'}
+ catch{getSelection().selectAllChildren(cmd);this.textContent='Command selected'}
+}
+</script>
+</Site>
