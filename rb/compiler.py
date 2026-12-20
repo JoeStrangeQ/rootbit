@@ -19,6 +19,7 @@ class Compiler(Assembler):
         self.short_power = optimize
         self.fast_returns = optimize
         self.specialize = optimize
+        self.live_alloc = False
         self.optimize = optimize
         self.late = optimize
         self.relative = {}
@@ -813,6 +814,9 @@ class Compiler(Assembler):
                         from .localopt import shorten_dispatch, reuse_zero
                         shorten_dispatch(self)
                         reuse_zero(self)
+                        if self.live_alloc:
+                            from .localopt import allocate
+                            allocate(self)
         elif self.fixed:
             if not self.repeat_bounds:schedule.coalesce(self)
             if self.late:

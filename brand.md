@@ -13,3 +13,7 @@ Write in direct English. Link each performance claim to its workload, implementa
 ## Social previews
 
 Render [card.html](site/brand/card.html) at 1200 × 630 CSS pixels, device scale 1, with Chromium. Save the full viewport as docs/rootbit-card.png. Keep the mark and headline separated at half size. Use absolute HTTPS metadata URLs, large image previews and descriptive alternative text. Use the evergreen icon tile for browser and Apple touch icons.
+
+## 2.7 homepage
+
+Use warm paper #F6F8F1 and dark ink #092F27 on the landing page. Keep mint for the compiler illustration and dark benchmark strip. Set the Solana emphasis in Georgia italic. Use the layered mark only as a technical illustration. Keep the header mark upright. Lead with the shared coverage across all entrants and label separate binary scopes and ties explicitly.

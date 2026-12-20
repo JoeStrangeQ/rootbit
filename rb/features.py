@@ -5,6 +5,7 @@ from .language import ident,check
 from .codec import MAX_SOURCE
 
 HEADER=re.compile(r'fn\s+(\w+)\s*\(([^()]*)\)\s*')
+GENERIC=re.compile(r'fn\s+(\w+)<(\w+)>\s*\(([^()]*)\)\s*->\s*\2')
 QUOTED=r'"(?:[^"\\]|\\.)*"'
 DECL={'type','program','struct','enum','checked','input','account','callee','pda','fn','error','invariant','ensures'}
 PREFIX='__rb24_'
@@ -21,11 +22,22 @@ def functions(text):
     for number,line in lines:
         row=line.partition('#')[0].strip()
         header=HEADER.fullmatch(row)
-        if header:
+        generic=GENERIC.fullmatch(row)
+        if header or generic:
+            if generic:
+                name,param,raw=generic.groups()
+                ident(param)
+                args=[]
+                for arg in raw.split(','):
+                    m=re.fullmatch(r'\s*(\w+)\s*:\s*(\w+)\s*',arg)
+                    check(m and m[2]==param,'expected parameter of type '+param)
+                    args.append(ident(m[1]))
+            else:
+                name=header[1]
+                args=[ident(x.strip()) for x in header[2].split(',')] if header[2].strip() else []
             check(not started,f'line {number}: declare functions before statements')
-            name=ident(header[1])
+            ident(name)
             check(name not in {'muldiv','muldiv_up','muldiv_strict','pow_scaled'},'reserved arithmetic routine')
-            args=[ident(x.strip()) for x in header[2].split(',')] if header[2].strip() else []
             check(name not in defs and len(args)==len(set(args)),f'line {number}: duplicate function or parameter')
             available=set(args)
             body=[]
@@ -57,16 +69,19 @@ def functions(text):
             else:
                 raise ValueError(f'line {number}: missing function end')
             check(body and body[-1][0]=='return','function requires a final return')
-            defs[name]=(args,body)
+            defs[name]=(args,body,bool(generic))
             continue
         if row and row.split()[0] not in DECL:started=True
-        call=re.fullmatch(r'(.+?\s*=\s*)(\w+)\s*\((.*)\)',row)
+        call=re.fullmatch(r'(.+?\s*=\s*)(\w+)(?:<(\w+)>)?\s*\((.*)\)',row)
         if not call or call[2] not in defs:
             output.append(line)
             continue
-        args,body=defs[call[2]]
+        args,body,generic=defs[call[2]]
+        kind_arg=call[3]
+        check((kind_arg in ('u8','u64')) if generic else kind_arg is None,
+              'generic function expects <u8> or <u64>' if generic else 'unexpected type argument')
         try:
-            node=ast.parse(call[2]+'('+call[3]+')',mode='eval').body
+            node=ast.parse(call[2]+'('+call[4]+')',mode='eval').body
         except SyntaxError as exc:
             raise ValueError(f'line {number}: invalid function call') from exc
         check(isinstance(node,ast.Call) and not node.keywords and len(node.args)==len(args),'wrong function arguments')
@@ -77,6 +92,8 @@ def functions(text):
         for param,actual in zip(args,node.args):
             names[param]=local(param)
             output.append(f'let {names[param]} = '+ast.unparse(actual))
+            if kind_arg=='u8':
+                output.append(f'require {names[param]} <= 255')
         for kind,key,expr,code in body:
             value=re.sub(r'\b[A-Za-z_]\w*\b',lambda m:names[m[0]],expr)
             if kind=='let':
@@ -85,6 +102,10 @@ def functions(text):
             elif kind=='require':
                 output.append('require '+value+code)
             else:
+                if kind_arg=='u8':
+                    result=PREFIX+str(serial)+'result'
+                    output.extend([f'let {result} = {value}',f'require {result} <= 255'])
+                    value=result
                 output.append(call[1]+value)
             length+=len(output[-1])
             check(length<=MAX_SOURCE and len(output)<=16384,'function expansion too large')

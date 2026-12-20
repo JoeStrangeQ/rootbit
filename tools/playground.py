@@ -12,8 +12,8 @@ with ZipFile(root/'docs/compiler.zip','w') as bundle:
     bundle.writestr(ZipInfo('finance.root'),(root/'compare/full.root').read_bytes(),compress_type=ZIP_STORED)
     bundle.writestr(ZipInfo("portfolio.root"),(root/"examples/v24/portfolio.root").read_bytes(),compress_type=ZIP_STORED)
     bundle.writestr(ZipInfo("portfolio.json"),json.dumps(json.loads((root/"examples/v24/portfolio.json").read_text())[0],indent=2),compress_type=ZIP_STORED)
-    bundle.writestr(ZipInfo("orders.root"),(root/"examples/v26/orders.root").read_bytes(),compress_type=ZIP_STORED)
-    bundle.writestr(ZipInfo("orders.json"),json.dumps(json.loads((root/"examples/v26/orders.json").read_text())[0],indent=2),compress_type=ZIP_STORED)
+    bundle.writestr(ZipInfo("orders.root"),(root/"examples/v27/orders.root").read_bytes(),compress_type=ZIP_STORED)
+    bundle.writestr(ZipInfo("orders.json"),json.dumps(json.loads((root/"examples/v27/orders.json").read_text())[0],indent=2),compress_type=ZIP_STORED)
     bundle.writestr(ZipInfo("fees.root"),(root/"examples/v25/fees.root").read_bytes(),compress_type=ZIP_STORED)
     bundle.writestr(ZipInfo("fees.json"),json.dumps(json.loads((root/"examples/v25/fees.json").read_text())[0],indent=2),compress_type=ZIP_STORED)
     case=json.loads((root/'sdk/rent.json').read_text())[0]

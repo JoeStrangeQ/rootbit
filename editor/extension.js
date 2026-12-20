@@ -1,50 +1,102 @@
 const vscode = require('vscode');
-const { execFile } = require('node:child_process');
+const { spawn } = require('node:child_process');
 
 exports.activate = function (ctx) {
-  const provider = vscode.languages.registerCompletionItemProvider('rootbit', {
-    provideCompletionItems(doc, pos) {
-      const left = doc.lineAt(pos.line).text.slice(0,pos.character);
-      const dot = left.match(/(\w+)\.\w*$/);
-      let names = new Set();
-      if(dot) {
-        names = new Set(['key','owner','size','lamports','is_signer','is_writable']);
-        for(const line of doc.getText().split('\n')) {
-          const words = line.trim().split(/\s+/);
-          if(words[0]!=='account'||words[1]!==dot[1])continue;
-          for(const m of line.matchAll(/(\w+)\s*:/g))names.add(m[1]);
-          if(words.some(w=>w==='token'||w==='token2022'))for(const k of ['balance','authority','mint','status'])names.add(k);
-          if(words.includes('clockvar')){names.add('slot');names.add('unix_timestamp');}
-        }
-      } else {
-        names = new Set('program error checked enum struct use as return input account callee pda require prove invariant ensures let var if else end invoke accept signer mut owned token token2022 mint2022 clockvar transfer_checked transfer_fee_checked muldiv muldiv_up muldiv_strict pow_scaled'.split(' '));
-        for(const line of doc.getText().split('\n')){
-          if(!/^\s*input\s/.test(line))continue;
-          for(const field of line.matchAll(/(\w+)\s*:/g))names.add(field[1]);
-        }
-        for(const m of doc.getText().matchAll(/^\s*(?:account|callee|let|var|fn|error)\s+(\w+)/gm))names.add(m[1]);
-      }
-      return [...names].map(k=>new vscode.CompletionItem(k));
-    }
-  }, '.');
-  ctx.subscriptions.push(provider);
+  if (!vscode.workspace.isTrusted) return;
+  const exe = vscode.workspace.getConfiguration('rootbit').get('compiler', 'rootbit');
+  const child = spawn(exe, ['lsp'], {shell:false, stdio:['pipe','pipe','ignore']});
   const collection = vscode.languages.createDiagnosticCollection('rootbit');
-  function check(doc) {
-    if (!vscode.workspace.isTrusted || doc.languageId !== 'rootbit' ||
-        doc.uri.scheme !== 'file' || doc.isDirty) return;
-    const exe = vscode.workspace.getConfiguration('rootbit').get('compiler', 'rootbit');
-    const version = doc.version;
-    execFile(exe, ['check', '--', doc.uri.fsPath], {timeout:15000, shell:false}, (err, out, stderr) => {
-      if (doc.isClosed || version !== doc.version) return;
-      if (!err) {collection.delete(doc.uri); return;}
-      const msg = stderr.trim().split('error: ').pop() || err.message;
-      const n = Number((msg.match(/line (\d+)/) || [0,1])[1]);
-      const range = doc.lineAt(Math.min(doc.lineCount-1,Math.max(n-1,0))).range;
-      collection.set(doc.uri,[new vscode.Diagnostic(range,msg,vscode.DiagnosticSeverity.Error)]);
-    });
+  const pending = new Map(), timers = new Map(), docs = new Map();
+  let buffer = Buffer.alloc(0), id = 0, stopped = false;
+
+  function stop(err) {
+    if (stopped) return;
+    stopped = true;
+    child.kill();
+    for (const resolve of pending.values()) resolve([]);
+    for (const timer of timers.values()) clearTimeout(timer);
+    pending.clear();
+    collection.clear();
+    if (err) vscode.window.showWarningMessage('Rootbit LSP stopped: ' + err.message);
   }
-  ctx.subscriptions.push(collection,vscode.workspace.onDidOpenTextDocument(check),
-    vscode.workspace.onDidSaveTextDocument(check),
-    vscode.workspace.onDidCloseTextDocument(d => collection.delete(d.uri)));
-  vscode.workspace.textDocuments.forEach(check);
+  function send(method, params, id) {
+    if (stopped) return;
+    const body = JSON.stringify({jsonrpc:'2.0',id,method,params});
+    child.stdin.write('Content-Length: ' + Buffer.byteLength(body) + '\r\n\r\n' + body);
+  }
+  function receive(msg) {
+    if (pending.has(msg.id)) {
+      pending.get(msg.id)(msg.result || []);
+      pending.delete(msg.id);
+    }
+    if (msg.method !== 'textDocument/publishDiagnostics') return;
+    const {uri, version, diagnostics} = msg.params;
+    const doc = docs.get(uri);
+    if (!doc || doc.version !== version) return;
+    collection.set(doc.uri, diagnostics.map(d => {
+      const range = doc.lineAt(Math.min(doc.lineCount-1, d.range.start.line)).range;
+      return new vscode.Diagnostic(range, d.message, vscode.DiagnosticSeverity.Error);
+    }));
+  }
+  child.on('error', stop);
+  child.stdin.on('error', stop);
+  child.on('close', () => stop(new Error('Check the configured rootbit executable.')));
+  child.stdout.on('data', data => {
+    buffer = Buffer.concat([buffer,data]);
+    try {
+      while (true) {
+        const i = buffer.indexOf('\r\n\r\n');
+        if (i < 0) break;
+        const size = Number(buffer.toString('ascii',0,i).match(/Content-Length:\s*(\d+)/i)[1]);
+        if (buffer.length < i+4+size) break;
+        receive(JSON.parse(buffer.toString('utf8',i+4,i+4+size)));
+        buffer = buffer.subarray(i+4+size);
+      }
+    } catch (e) { stop(e); }
+  });
+  function close(doc) {
+    const uri = doc.uri.toString();
+    clearTimeout(timers.get(uri));
+    timers.delete(uri);
+    if (docs.delete(uri)) send('textDocument/didClose',{textDocument:{uri}});
+    collection.delete(doc.uri);
+  }
+  function sync(doc) {
+    if (stopped || doc.languageId !== 'rootbit' || doc.isClosed) return;
+    const uri = doc.uri.toString();
+    clearTimeout(timers.get(uri));
+    timers.delete(uri);
+    const text = doc.getText();
+    if (text.length > 65536) { close(doc); return; }
+    const textDocument = {uri, version:doc.version};
+    if (docs.has(uri)) send('textDocument/didChange',{textDocument,contentChanges:[{text}]});
+    else send('textDocument/didOpen',{textDocument:{...textDocument,languageId:'rootbit',text}});
+    docs.set(uri,doc);
+  }
+  send('initialize',{processId:process.pid,capabilities:{},rootUri:null},0);
+  send('initialized',{});
+  ctx.subscriptions.push({dispose:()=>stop()}, collection,
+    vscode.workspace.onDidOpenTextDocument(sync),
+    vscode.workspace.onDidChangeTextDocument(({document:doc})=>{
+      if (doc.languageId !== 'rootbit' || !doc.isDirty && !docs.has(doc.uri.toString())) return;
+      const uri = doc.uri.toString();
+      clearTimeout(timers.get(uri));
+      timers.set(uri,setTimeout(()=>sync(doc),220));
+    }),
+    vscode.workspace.onDidCloseTextDocument(close),
+    vscode.languages.registerCompletionItemProvider('rootbit',{
+      async provideCompletionItems(doc, position) {
+        const uri = doc.uri.toString();
+        if (timers.has(uri)) sync(doc);
+        if (stopped || !docs.has(uri)) return [];
+        const version = doc.version;
+        const request = ++id;
+        const items = await new Promise(resolve=>{
+          pending.set(request,resolve);
+          send('textDocument/completion',{textDocument:{uri},position},request);
+        });
+        return version === doc.version ? items.map(i=>new vscode.CompletionItem(i.label)) : [];
+      }
+    }, '.'));
+  vscode.workspace.textDocuments.forEach(sync);
 };

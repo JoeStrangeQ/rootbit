@@ -1,0 +1,4 @@
+[
+  {"inputs":{"side":0,"size":42},"accounts":{"book":{"bid__amount":0,"ask__amount":9}},"status":0,"expect":{"book.bid__amount":42,"book.ask__amount":9}},
+  {"inputs":{"side":1,"size":17},"accounts":{"book":{"bid__amount":8,"ask__amount":0}},"status":0,"expect":{"book.bid__amount":8,"book.ask__amount":17}}
+]

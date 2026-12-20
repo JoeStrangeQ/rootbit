@@ -1,0 +1,16 @@
+program orders
+checked enum Side Buy Sell
+struct Position amount:u64
+struct Pair<T> bid:T ask:T
+input side:Side size:u64
+account book mut owned :Pair<Position>
+fn add<T>(x:T, y:T) -> T
+    return x + y
+end
+match exhaustive side
+case Side.Buy
+    book.bid.amount = add<u64>(book.bid.amount, size)
+case Side.Sell
+    book.ask.amount = add<u64>(book.ask.amount, size)
+end
+accept

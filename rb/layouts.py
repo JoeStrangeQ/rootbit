@@ -30,6 +30,7 @@ def expand(text):
             else:
                 yield path, kind
 
+    domains, declarations = {}, {}
     match = None
     for raw in text.splitlines():
         line = re.sub(TOKEN,lambda m:'' if m[0].startswith('#') else m[0],raw).strip()
@@ -59,18 +60,33 @@ def expand(text):
                 words.append(flat+':'+kind)
             line = ' '.join(words)
         line = re.sub(TOKEN+'|'+PATH,lambda m:paths.get(m[0],m[0]),line)
+        if words[:2]==['checked','enum'] and len(words)>3:
+            domains[words[2]]={words[2]+'.'+variant for variant in words[3:]}
+        if op in ('input','account'):
+            root = words[1]+'.' if op=='account' and len(words)>1 else ''
+            for word in words[2 if root else 1:]:
+                key,sep,kind=word.partition(':')
+                if sep:
+                    declarations[root+key]=kind
         if op=='match':
-            check(match is None and re.fullmatch(r'match\s+\w+(?:\.\w+)?',line),'expected scalar match')
-            match = line.split()[1]
+            check(match is None and re.fullmatch(r'match\s+(?:exhaustive\s+)?\w+(?:\.\w+)?',line),'expected scalar match')
+            match = line.split()[-1]
+            expected = None
+            if len(words)==3:
+                expected=domains.get(declarations.get(match))
+                check(expected,'exhaustive match needs a checked enum field')
+                check(len(expected)<=32,'too many variants')
             seen_cases = set()
             continue
         if op=='case':
             check(match and len(words)==2 and '_' not in seen_cases,'unexpected case')
             key = words[1]
+            if expected:
+                check(key in expected,'unexpected enum pattern '+key)
             check(key not in seen_cases and len(seen_cases)<32,'duplicate or excessive case')
             if seen_cases:
                 output.append('else')
-            if key!='_':
+            if key!='_' and not (expected and len(seen_cases)+1==len(expected) and seen_cases):
                 check(re.fullmatch(r'(?:0|[1-9]\d*|\w+\.\w+)',key),'expected integer or enum variant')
                 output.append(f'if {match} == {key}')
             check(key!='_' or seen_cases,'expected a pattern before default')
@@ -78,7 +94,12 @@ def expand(text):
             continue
         if match:
             if op=='end':
-                check('_' in seen_cases,'match needs case _')
+                if expected:
+                    check(seen_cases==expected,'missing cases '+', '.join(sorted(expected-seen_cases)))
+                    if len(expected)==1:
+                        output.append('end')
+                else:
+                    check('_' in seen_cases,'match needs case _')
                 output.extend(['end']*(len(seen_cases)-1))
                 match=None
                 continue

@@ -92,7 +92,7 @@ def lower(text,metadata=None):
         metadata['errors']={k:int(v) for k,v in re.findall(r'(?m)^\s*error\s+(\w+)\s*=\s*(\d+)',text)}
     if re.search(r'(?m)^\s*error\s+|^\s*require\b.*\belse\s+[A-Za-z_]',text):
         text=lower_errors(text)
-    if re.search(r'(?m)^\s*fn\s+\w+\s*\([^()]*\)\s*(?:#.*)?$',text):
+    if re.search(r'(?m)^\s*fn\s+\w+(?:<\w+>|\s*\([^()]*\)\s*(?:#.*)?$)',text):
         text=functions(text)
     if not re.search(r'(?m)^\s*(?:type\s+|checked\s+enum\s+|(?:let|var)\s+\w+\s*:|enum |struct |for |done\b|init\(|create\(|transfer_checked\(|mint_to_checked\(|burn_checked\(|transfer_fee_checked\(|close\(|(?:input|account) .*\[)',text):
         return text

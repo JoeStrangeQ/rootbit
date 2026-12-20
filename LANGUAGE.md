@@ -187,3 +187,21 @@ Optimized fixed-layout builds can inline wide arithmetic returns. Use
 passes. Use `--no-specialize` to disable bounded division, dispatch shortening
 and zero-store reuse. Both switches together with `--compact-errors` reproduce
 the previous financial ELF. `--budget-bytes 4096` rejects output over 4 KiB.
+
+## Generic functions and exhaustive matching in 2.7
+
+[Run orders](https://rootbit.org/playground.html#orders) or read [the source](examples/v27/orders.root).
+
+```rootbit
+fn add<T>(x:T, y:T) -> T
+    return x + y
+end
+match exhaustive side
+case Side.Buy
+    book.bid.amount = add<u64>(book.bid.amount, size)
+case Side.Sell
+    book.ask.amount = add<u64>(book.ask.amount, size)
+end
+```
+
+Specify one numeric type explicitly. Arguments and return values use the same type, u8 or u64. The compiler guards u8 boundaries while intermediate expressions use u64 arithmetic. Use calls as complete assignment expressions. An exhaustive match requires a checked enum input or account field, covers each declared variant exactly once and rejects a wildcard. Ordinary match retains its required fallback.

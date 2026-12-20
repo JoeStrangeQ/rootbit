@@ -1,4 +1,11 @@
 # Release history
+## 2.7.0
+
+- Add numeric generic functions and exhaustive checked enum matching. [Run orders](https://rootbit.org/playground.html#orders).
+- Enable editor diagnostics while typing and completions for nested fields and enum variants.
+- Add opt-in live register allocation and a multi-account settlement checker for classic SPL transfers.
+- [Compare all 12 implementations](compare/LIVE.md) on the shared eight operations. Crust leads seven and ties Vault at 50 CU. Rootbit leads the separate full suite.
+
 ## 2.6.0
 
 - Add generic structs with one type parameter, nested fixed layouts and scalar pattern matching. [Run the order example](https://rootbit.org/playground.html#orders).

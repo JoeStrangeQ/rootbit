@@ -33,10 +33,11 @@ def main():
     commands=("verify","packages","install","new","add","remove","deps","build","check")
     cmd=sys.argv[1] if len(sys.argv)>1 and sys.argv[1] in commands else None
     parser = argparse.ArgumentParser(description="Rootbit 2.5 direct sBPFv3 compiler. Commands: test, debug, trace, template, devnet, restore, audit-deps, verify FILE, verify-wide, packages, install NAME@VERSION, new DIR, add LIB.root, remove NAME, deps, build [FILE], check [FILE]")
-    parser.add_argument("--version", action="version",version="Rootbit 2.6.0")
+    parser.add_argument("--version", action="version",version="Rootbit 2.7.0")
     parser.add_argument("src", type=Path, nargs="?" if cmd in ("build","check","deps","packages") else None,default=Path("src/main.root"))
     parser.add_argument("--compact-errors",action="store_true",help="merge built-in failure codes into status 1")
     parser.add_argument("--fast-returns",action=argparse.BooleanOptionalAction,default=None,help="inline success exits in optimized fixed-layout arithmetic programs with wide helpers")
+    parser.add_argument("--live-alloc", action="store_true", help="reuse live registers in optimized compact builds")
     parser.add_argument("--no-specialize",action="store_true",help="disable bounded ratio and dispatch specializations")
     parser.add_argument("--short-power",action=argparse.BooleanOptionalAction,default=None,help="exit scaled powers when the remaining factor rounds to zero")
     parser.add_argument("--equivalence",action="store_true",help="prove linked scalar branches and settlement kernels before and after late optimization")
@@ -87,6 +88,7 @@ def main():
             compiler.compact_errors=args.compact_errors
             if args.fast_returns is not None:compiler.fast_returns=args.fast_returns
             if args.no_specialize:compiler.specialize=False
+            compiler.live_alloc=args.live_alloc
             if args.short_power is not None:compiler.short_power=args.short_power
             if args.cpi_spec:compiler.p.cpi_spec=json.loads(args.cpi_spec.read_text())
             elf, asm = compiler.build(verify_all=cmd=="verify")

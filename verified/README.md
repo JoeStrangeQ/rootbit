@@ -119,3 +119,7 @@ reuse and specialized division as emitted. This is translation validation
 for that program. It does not prove the optimizer correct on arbitrary
 source, the frontend lowering, or safety of deployed programs. The
 [order fixture](../tests/test_v26.py) has its own IR to ELF check.
+
+## 2.7 settlement checks
+
+The Python API `rb.verify.verify_settlement(program, legs)` takes a lowered program and ordered tuples of source, destination, authority and amount expression. The [swap example and mutation tests](../tests/test_tools27.py) cover route order, owner authority, positive amounts and net token balance changes. Results assume successful IR paths, distinct accounts, valid layouts, runtime signer checks and classic SPL transfer semantics. They do not model arbitrary callees, Token-2022 extensions, runtime rollback or equivalence to deployed CPI code.

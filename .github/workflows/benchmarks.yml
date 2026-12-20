@@ -44,6 +44,10 @@ jobs:
           python3 -m unittest discover -s tests -p test_v24.py
           python3 -m unittest discover -s tests -p test_v25.py
           python3 -m unittest discover -s tests -p test_v26.py
+          python3 -m unittest discover -s tests -p "test_*27.py"
+          python3 compare/live.py | cmp - compare/live-proof.json
+          python3 compare/community/shared.py
+          git diff --exit-code -- docs/shared.js
           python3 -m unittest discover -s tests -p test_community.py
           python3 compare/community/prove.py | cmp - compare/community/fast-proof.json
           python3 tools/playground.py

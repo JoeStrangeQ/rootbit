@@ -1,0 +1,150 @@
+{
+  "arms": [
+    {
+      "elf_sha256": "580314b2d4f610d4eefde34de839a4a9394c1f44f8272f6532416b4879b149ce",
+      "ir_paths": 8,
+      "machine_paths": 13,
+      "operation": 1,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "580314b2d4f610d4eefde34de839a4a9394c1f44f8272f6532416b4879b149ce",
+      "ir_paths": 1,
+      "machine_paths": 7,
+      "operation": 2,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "580314b2d4f610d4eefde34de839a4a9394c1f44f8272f6532416b4879b149ce",
+      "ir_paths": 4,
+      "machine_paths": 83,
+      "operation": 3,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "580314b2d4f610d4eefde34de839a4a9394c1f44f8272f6532416b4879b149ce",
+      "ir_paths": 4,
+      "machine_paths": 79,
+      "operation": 4,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "580314b2d4f610d4eefde34de839a4a9394c1f44f8272f6532416b4879b149ce",
+      "ir_paths": 12,
+      "machine_paths": 84,
+      "operation": 5,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "580314b2d4f610d4eefde34de839a4a9394c1f44f8272f6532416b4879b149ce",
+      "ir_paths": 1,
+      "machine_paths": 7,
+      "operation": 6,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "580314b2d4f610d4eefde34de839a4a9394c1f44f8272f6532416b4879b149ce",
+      "ir_paths": 32,
+      "machine_paths": 297,
+      "operation": 7,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "580314b2d4f610d4eefde34de839a4a9394c1f44f8272f6532416b4879b149ce",
+      "ir_paths": 160,
+      "machine_paths": 888,
+      "operation": 8,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "580314b2d4f610d4eefde34de839a4a9394c1f44f8272f6532416b4879b149ce",
+      "ir_paths": 4,
+      "machine_paths": 20,
+      "operation": 9,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "580314b2d4f610d4eefde34de839a4a9394c1f44f8272f6532416b4879b149ce",
+      "ir_paths": 1,
+      "machine_paths": 7,
+      "operation": 10,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "580314b2d4f610d4eefde34de839a4a9394c1f44f8272f6532416b4879b149ce",
+      "ir_paths": 6,
+      "machine_paths": 11,
+      "operation": 11,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "580314b2d4f610d4eefde34de839a4a9394c1f44f8272f6532416b4879b149ce",
+      "ir_paths": 28,
+      "machine_paths": 70,
+      "operation": 12,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "580314b2d4f610d4eefde34de839a4a9394c1f44f8272f6532416b4879b149ce",
+      "ir_paths": 16,
+      "machine_paths": 48,
+      "operation": 13,
+      "status": "proved"
+    },
+    {
+      "elf_sha256": "580314b2d4f610d4eefde34de839a4a9394c1f44f8272f6532416b4879b149ce",
+      "ir_paths": 4,
+      "machine_paths": 9,
+      "operation": 14,
+      "status": "proved"
+    }
+  ],
+  "helpers": {
+    "edges": {
+      "32 normalization paths": 32,
+      "division selection and short quotients": 4,
+      "high digit": 4,
+      "limb split": 1,
+      "low digit": 4,
+      "partial products": 2,
+      "power domain": 4,
+      "power loop step": 6,
+      "power return": 1,
+      "rejection": 1,
+      "rounding and carry": 6,
+      "success": 1
+    },
+    "elf_sha256": "580314b2d4f610d4eefde34de839a4a9394c1f44f8272f6532416b4879b149ce",
+    "model": {
+      "obligations": [
+        "four partial products reconstruct the u128 product",
+        "32-bit partial products and carry fit u64",
+        "rounding bias fits the numerator",
+        "ceil bias is the least upper quotient",
+        "strict quotient is the greatest integer below the ratio",
+        "restoring division loop preserves quotient and remainder",
+        "long division appends one radix digit",
+        "single-word quotient overflow criterion",
+        "normalization sets the high bit without losing a digit",
+        "32 or 64 restoring iterations reach zero without wrapping",
+        "normalized digit estimate and product bounds",
+        "two digit corrections suffice",
+        "carry shortcut preserves the residual",
+        "fixed-point multiplication remains in scale",
+        "all u16 exponents terminate with the specified rounded product trace",
+        "rounding carry detected by low word comparison",
+        "strict subtraction borrows exactly one word",
+        "short quotient digit stays within one word",
+        "normalization preserves the Euclidean quotient",
+        "normalized numerator fits the register pair",
+        "first digit estimate cannot overrun the correction product",
+        "corrected digit fits its radix",
+        "fixed-point helper quotient fits one word"
+      ],
+      "scope": "Integer algorithm models. Excludes instruction encoding and application contracts.",
+      "solver": "4.13.4",
+      "status": "proved"
+    },
+    "scope": "Decoded register transitions and integer lemmas. Composition uses the documented cut-point invariants and the sBPF local-call ABI."
+  }
+}

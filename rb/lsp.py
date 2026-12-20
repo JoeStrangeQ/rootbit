@@ -6,22 +6,44 @@ from .compiler import Compiler
 from .ir import encode
 from .language import Program, META, TOKEN_FIELDS
 
-KEYWORDS = 'program error checked enum struct use as return input account callee pda require prove invariant ensures let var if else end invoke accept signer mut owned token token2022 mint2022 clockvar transfer_checked transfer_fee_checked'.split()
+KEYWORDS = 'match case type fn muldiv muldiv_up muldiv_strict pow_scaled program error checked enum struct use as return input account callee pda require prove invariant ensures let var if else end invoke accept signer mut owned token token2022 mint2022 clockvar transfer_checked transfer_fee_checked'.split()
 
 def completions(text, prefix):
-    match = re.search(r'(\w+)\.\w*$', prefix)
+    match = re.search(r'(\w+(?:\.\w+)*)\.\w*$', prefix)
     if match:
-        fields = set(META)
+        parts = match[1].split('.')
+        root = parts.pop(0)
+        types, fields, members = {}, set(), {}
         for row in text.splitlines():
             words = row.split('#')[0].split()
-            if words[:2] != ['account',match[1]]:
+            if words[:1]==['checked']:words=words[1:]
+            if words[:2]==['enum',root]:return sorted(words[2:])
+            if len(words)<2:continue
+            if words[0]=='struct':
+                name,_,param=words[1].rstrip('>').partition('<')
+                types[name]=(param,words[2:])
+            if words[:2]==['account',root]:
+                fields.update(META)
+                if {'token','token2022'} & set(words):fields.update(TOKEN_FIELDS)
+                if 'clockvar' in words:fields.update(['slot','unix_timestamp'])
+                if 'mint2022' in words:fields.update(['supply','decimals'])
+                members=dict(w.split(':',1) for w in words[2:] if ':' in w)
+            if words[0]=='input':
+                for w in words[1:]:
+                    if w.startswith(root+':'):members['']=w.split(':',1)[1]
+        for key in ['']+parts:
+            if key:fields.clear()
+            if key not in members:
+                if key:return []
                 continue
-            fields.update(re.findall(r'\b(\w+)\s*:', row))
-            if {'token','token2022'} & set(words): fields.update(TOKEN_FIELDS)
-            if 'clockvar' in words: fields.update(['slot','unix_timestamp'])
-            if 'mint2022' in words: fields.update(['supply','decimals'])
-        return sorted(fields)
-    return sorted(set(KEYWORDS + re.findall(r'^\s*(?:account|callee|let|var|fn|error)\s+(\w+)',text,re.M)
+            name,_,arg=members[key].rstrip('>').partition('<')
+            param,items=types.get(name,('',[]))
+            members={}
+            for item in items:
+                field,_,kind=item.partition(':')
+                members[field]=arg if kind==param else kind
+        return sorted(fields | set(members))
+    return sorted(set(KEYWORDS + re.findall(r'^\s*(?:account|callee|let|var|fn|error|struct|enum|checked enum|type)\s+(\w+)',text,re.M)
                       +re.findall(r'\b(\w+)\s*:',text)))
 
 def diagnostics(text):
@@ -67,7 +89,7 @@ def serve(inp=None,out=None):
             else:
                 docs[uri]=doc['text'] if 'text' in doc else p['contentChanges'][-1]['text']
                 issues=diagnostics(docs[uri])
-            send(method='textDocument/publishDiagnostics',params=dict(uri=uri,diagnostics=issues))
+            send(method='textDocument/publishDiagnostics',params=dict(uri=uri,version=doc.get('version'),diagnostics=issues))
         elif method=='textDocument/completion':
             text=docs.get(uri,'')
             pos=p['position']

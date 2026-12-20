@@ -20,6 +20,7 @@ class State:
         self.p = program
         self.env, self.types, self.conditions = {}, {}, []
         self.calls = []
+        self.quantities = []
         self.trace = []
         self.checked = 0
         self.obligations = []
@@ -47,7 +48,7 @@ class State:
     def fork(self):
         from copy import copy
         other=copy(self)
-        for k in ('conditions','env','calls','trace','obligations','scopes'):
+        for k in ('conditions','env','calls','quantities','trace','obligations','scopes'):
             setattr(other,k,getattr(self,k).copy())
         return other
 
@@ -223,6 +224,7 @@ class State:
             self.conditions.append(self.env[src+'.mint']==self.env[mint+'.key'])
         for acct in (src,dst):expect(acct,'token2022' if modern else 'token')
         n=self.value(amount)
+        self.quantities.append(n)
         self.conditions.extend([self.env[src+'.mint']==self.env[dst+'.mint'],n>=fee])
         self.env[src+'.balance']=self.bounded(self.env[src+'.balance']-n)
         self.env[dst+'.balance']=self.bounded(self.env[dst+'.balance']+n-fee)
@@ -320,3 +322,39 @@ def verify(program):
                              'Custom callees match declared interfaces only. No guarantee of availability or callee internals'],
                 properties=[dict(line=i,kind=k,expression=ast.unparse(t)) for i,k,t in program.contracts],
                 accepting_paths=results)
+
+
+def verify_settlement(program, legs):
+    """Check ordered classic SPL transfers, owner authority and net token effects.
+
+    legs contains (source, destination, authority, amount expression) in CPI order.
+    Amounts must match normalized source expressions, not algebraic equivalents.
+    """
+    check(not program.functions, 'inline functions before settlement verification')
+    check(len(legs)>=2, 'settlement needs at least two legs')
+    reports=[]
+    for state in paths(program):
+        if solve(state) is None:
+            continue
+        check(len(state.calls)==len(legs),'settlement leg count mismatch')
+        deltas={name:0 for name,acct in program.accounts.items() if 'token' in acct.flags}
+        goals=[]
+        for call,(src,dst,auth,amount) in zip(state.calls,legs):
+            check(call['operation'] in ('transfer','transfer_checked') and
+                  (call['source'],call['destination'],call['authority'],call['amount'])==
+                  (src,dst,auth,amount) and src!=dst,'settlement route mismatch')
+            goals.append(state.initial[src+'.authority']==state.initial[auth+'.key'])
+        for (src,dst,_,_),quantity in zip(legs,state.quantities):
+            deltas[src]-=quantity
+            deltas[dst]+=quantity
+            goals.append(quantity>0)
+        for account,delta in deltas.items():
+            key=account+'.balance'
+            goals.append(state.env[key]==state.initial[key]+delta)
+        witness=solve(state,z.And(*goals))
+        if witness is not None:
+            raise VerificationError(dict(status='counterexample',path=state.trace,inputs=witness))
+        reports.append(dict(branches=state.trace,legs=len(legs),accounts=sorted(deltas)))
+    check(reports,'no accepting settlement paths')
+    return dict(status='proved',accepting_paths=reports,
+                scope='Ordered positive owner-authorized classic SPL transfers and net changes on successful IR paths with distinct accounts, valid layouts and runtime signer checks')

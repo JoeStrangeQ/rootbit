@@ -212,3 +212,106 @@ def reuse_zero(c):
                 if all(abs(off-x)>=8 for x in offsets):continue
             break
     if skip:compact(c,skip)
+
+
+def allocate(c):
+    """Coalesce live ranges in fixed forward-only wide arithmetic programs."""
+    import re
+    code=c.insns
+    labels=set(c.labels.values())
+    if any(isinstance(off,str) and c.labels.get(off,len(code))<=i
+           for i,(_,_,_,off,_,_) in enumerate(code)):
+        return
+    # Recolor scratch loads between an entry equality check and the dispatcher.
+    # The replacement register must be killed before any subsequent use.
+    start=next((i for i,x in enumerate(code) if x[:5]==(0x55,2,0,'error_1',1)),None)
+    # Check that the old r2 value is dead on all continuations.
+    needed=[False]*(len(code)+1)
+    for i in reversed(range(len(code))):
+        op,d,s,off,_,_=code[i]
+        if op==0x95:continue
+        if op==5 or op&~8 in JUMPS.values():
+            needed[i]=op!=5 and (d==2 or (op&8 and s==2) or needed[i+1])
+            if off in c.labels:needed[i] |= needed[c.labels[off]]
+        elif op in LOAD.values() or op in (0xbf,0xb7,0x18):
+            needed[i]=s==2 or d!=2 and needed[i+1]
+        else:
+            needed[i]=op==0x85 or 2 in (s,d) or needed[i+1]
+    if start is not None:
+        for spare in range(4,10):
+            end=start+1
+            while end<len(code) and end not in labels:
+                op,d,s,off,_,_=code[end]
+                if op in LOAD.values() and s==1:
+                    if d==spare:break
+                elif not (op&~8 in JUMPS.values() and off=='error_1' and
+                          d!=spare and (not op&8 or s!=spare)):
+                    break
+                end+=1
+            if (end>=len(code) or end in labels or needed[end] or code[end][0] not in LOAD.values()
+                    or code[end][1:3]!=(spare,1) or code[start+1][0] not in LOAD.values()
+                    or code[start+1][1]!=2):
+                continue
+            for i in range(start+1,end):
+                op,d,s,off,k,text=code[i]
+                code[i]=(op,spare if d==2 else d,spare if s==2 else s,off,k,
+                         re.sub(r'\br2\b',f'r{spare}',text))
+            break
+
+    # A checked constant survives a join only when every predecessor agrees.
+    incoming={}
+    skip=set()
+    known={}
+    for i,(op,d,s,off,k,text) in enumerate(code):
+        if i in incoming and i and code[i-1][0] in (5,0x95):
+            known=incoming[i].copy()
+        elif i in incoming:
+            known={r:v for r,v in known.items() if incoming[i].get(r)==v}
+        if op==5 or op&~8 in JUMPS.values():
+            if off in c.labels:
+                j=c.labels[off]
+                prev=incoming.get(j,known)
+                incoming[j]={r:v for r,v in known.items() if prev.get(r)==v}
+            if op==5:known={}
+            elif op==0x55:known[d]=k
+        elif op==0xb7:
+            # Keep explicit helper mode writes for symbolic call decoding.
+            if d!=5 and known.get(d)==k:skip.add(i)
+            known[d]=k
+        elif op in (0x85,0x95):known={}
+        elif op not in STORE.values() and op!=0:known.pop(d,None)
+    compact(c,skip)
+    coalesce_spills(c)
+
+
+def coalesce_spills(c):
+    """Assign single-use stack temporaries to the final argument register."""
+    code=c.insns
+    labels=set(c.labels.values())
+    skip=set()
+    live=[set() for _ in range(len(code)+1)]
+    for i in reversed(range(len(code))):
+        op,d,s,off,k,text=code[i]
+        after=live[i+1].copy() if op not in (5,0x95) else set()
+        if off in c.labels:after.update(live[c.labels[off]])
+        if op==STORE[8] and d==10:after.discard(off)
+        if op==LOAD[8] and s==10:after.add(off)
+        live[i]=after
+    for i,(op,d,s,off,k,text) in enumerate(code):
+        if (op==LOAD[8] and s==10 and i+2<len(code) and
+                code[i+1][0] in STORE.values() and code[i+1][1]==1 and
+                code[i+2][:4]==(STORE[8],10,d,off) and
+                not labels.intersection((i+1,i+2))):
+            skip.add(i+2)
+        if op!=STORE[8] or d!=10 or s!=2 or i<3 or i+2>=len(code):
+            continue
+        a,b,sub,_,move,reload=code[i-3:i+3]
+        if (a[:2]==(0xbf,2) and a[2] not in (2,3) and b[:4]==(0xad,a[2],sub[2],'error_1')
+                and sub[:2]==(0x1f,2) and sub[2] not in (2,3)
+                and move[:2]==(0xbf,2) and move[2] not in (2,3)
+                and reload[:4]==(LOAD[8],3,10,off) and off not in live[i+3]
+                and not labels.intersection(range(i-2,i+3))):
+            code[i-3]=(0xbf,3,a[2],0,0,f'mov r3, r{a[2]}')
+            code[i-1]=(0x1f,3,sub[2],0,0,f'r3 -= r{sub[2]}')
+            skip.update((i,i+2))
+    compact(c,skip)

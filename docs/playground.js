@@ -82,7 +82,7 @@ function show(){
 function build(){
   if(!ready)return;
   clear();status('Compiling…');
-  worker.postMessage({id:version,source:el('src').value,fixture:el('fixture').value,compact:el('compact').checked,fast:el('fast').checked});
+  worker.postMessage({id:version,source:el('src').value,fixture:el('fixture').value,compact:el('compact').checked,fast:el('fast').checked,live:el('live').checked});
 }
 worker.onmessage=({data})=>{
   if(data.ready){
@@ -105,7 +105,7 @@ el('example').disabled=true;
 el('example').onchange=()=>{
   const item=examples[el('example').selectedIndex];el('src').value=item.source;el('fixture').value=item.fixture;build();
 };
-el('src').oninput=el('fixture').oninput=el('compact').onchange=el('fast').onchange=clear;
+el('src').oninput=el('fixture').oninput=el('compact').onchange=el('fast').onchange=el('live').onchange=()=>{el('live').disabled=!el('compact').checked||!el('fast').checked;if(el('live').disabled)el('live').checked=false;clear()};
 el('build').onclick=build;el('tab').onchange=show;
 el('save').onclick=()=>{
   if(!result)return;
