@@ -41,7 +41,7 @@ def validate(data):
     from .features import functions
     for line in functions(lower_errors(data.decode())).splitlines():
         s=line.strip()
-        check(not s or s.startswith(('#','fn ','struct ','enum ','checked enum ')),'libraries may contain declarations only')
+        check(not s or s.startswith(('#','fn ','struct ','enum ','checked enum ','type ')),'libraries may contain declarations only')
     return hashlib.sha256(data).hexdigest()
 
 def change(base,source=None,remove=None):
@@ -83,14 +83,14 @@ def source(path):
             if m[2]:
                 alias=ident(m[2])
                 check(alias not in namespaces,'duplicate namespace '+alias)
-                exports=set(re.findall(r'(?m)^\s*(?:fn|error|struct|(?:checked\s+)?enum)\s+(\w+)',line))
+                exports=set(re.findall(r'(?m)^\s*(?:fn|error|struct|type|(?:checked\s+)?enum)\s+(\w+)',line))
                 prefix=alias+'__'
                 check(prefix not in text,'reserved module prefix '+prefix)
                 namespaces[alias]=exports
                 def scope(token):
-                    value=token[0]
-                    return prefix+value if value in exports else value
-                line=re.sub(r'"(?:[^"\\]|\\.)*"|#[^\n]*|\b\w+\b',scope,line)
+                    value=token[1]
+                    return prefix+value if value and value in exports else token[0]
+                line=re.sub(r'"(?:[^"\\]|\\.)*"|#[^\n]*|(\b\w+\b)(?!\s*:)',scope,line)
         elif '::' in line:
             def resolve(token):
                 if token[1] is None:return token[0]
