@@ -20,6 +20,7 @@ class Compiler(Assembler):
         self.fast_returns = optimize
         self.specialize = optimize
         self.live_alloc = False
+        self.paired = False
         self.optimize = optimize
         self.late = optimize
         self.relative = {}
@@ -817,6 +818,9 @@ class Compiler(Assembler):
                         if self.live_alloc:
                             from .localopt import allocate
                             allocate(self)
+                            if self.paired:
+                                from .paired import optimize as pair_ratios
+                                pair_ratios(self)
         elif self.fixed:
             if not self.repeat_bounds:schedule.coalesce(self)
             if self.late:

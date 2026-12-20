@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#061614">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rootbit">
-<meta property="og:title" content="Rootbit 2.7 · Playground">
+<meta property="og:title" content="Rootbit 2.8 · Playground">
 <meta property="og:url" content="https://rootbit.org/playground.html">
 <meta property="og:description" content="Write Solana programs, step through sBPF instructions and compare compute costs in LiteSVM. Open source and ready to try in your browser.">
 <meta property="og:image" content="https://rootbit.org/rootbit-card.png">
@@ -17,11 +17,11 @@
 <meta property="og:image:alt" content="Rootbit. Write Solana programs. Trace the cost.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Rootbitlang">
-<meta name="twitter:title" content="Rootbit 2.7 · Playground">
+<meta name="twitter:title" content="Rootbit 2.8 · Playground">
 <meta name="twitter:description" content="Compile Solana programs directly to sBPF. Try the debugger and explore reproducible compute benchmarks.">
 <meta name="twitter:image" content="https://rootbit.org/rootbit-card.png">
 <meta name="twitter:image:alt" content="Rootbit. Write Solana programs. Trace the cost.">
-<title>Rootbit 2.7 · Playground</title>
+<title>Rootbit 2.8 · Playground</title>
 <style>
 *{box-sizing:border-box}body{background:#071712;color:#e8f6ef;font:15px/1.5 system-ui;margin:0}main{max-width:1280px;margin:auto;padding:3vw}header,nav,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
 header{border-bottom:1px solid #28483c;padding:12px 0 22px}a,em{color:#8af1b3;text-decoration:none;font-style:normal}h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.04em;margin-bottom:5px}p,small,label{color:#accabe}
@@ -33,14 +33,14 @@ textarea,pre{display:block;width:100%;margin:0;padding:18px;overflow:auto;white-
 #debugger{padding:12px}#debugger .tools{padding:0 0 12px}#cursor{width:100%;accent-color:#78e6a2}#frame{min-height:64px;overflow-wrap:anywhere;padding:12px 0;white-space:pre-wrap;font:14px monospace}#registers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:5px}#registers div{padding:8px;border:1px solid #294b40;border-radius:6px;font:13px monospace;overflow-wrap:anywhere}#registers .changed{background:#123d34;color:#90efbf}#debugNote{font-size:13px}
 </style>
 <link rel="stylesheet" href="identity.css">
-<main><header><a class="wordmark" href="./"><img src="mark.svg" alt="">Rootbit <small>v2.7</small></a><a href="./#full">Benchmarks ↗</a></header>
+<main><header><a class="wordmark" href="./"><img src="mark.svg" alt="">Rootbit <small>v2.8</small></a><a href="./#full">Benchmarks ↗</a></header>
 <h1>Solana playground</h1>
 <p>Compile in your browser. Edit the program or try a test case to see which instructions cost the most. No wallet required.</p>
 <div class="metrics"><div><small>LiteSVM CU</small><br><b id="measured">—</b></div><div><small>Local instructions</small><br><b id="cu">—</b></div><div><small>ELF bytes</small><br><b id="bytes">—</b></div><div><small>Stack bytes</small><br><b id="stack">—</b></div></div>
 <div id="status" role="status">Loading Python and Rootbit…</div>
 <small id="vmstatus" role="status"></small>
-<section><article><nav><select aria-label="Example" id="example"><option>Quote</option><option>Wide finance</option><option>Checked portfolio</option><option>Fee limits</option><option>Order book</option></select>
-<label><input type="checkbox" id="compact" checked> Compact errors</label><label title="Inline success exits in eligible wide arithmetic programs. May increase ELF size."><input type="checkbox" id="fast" checked> Fast returns</label><label title="Requires compact errors and fast returns"><input type="checkbox" id="live"> Live allocation</label><button id="build" disabled>Compile ↗</button></nav>
+<section><article><nav><select aria-label="Example" id="example"><option>Quote</option><option>Wide finance</option><option>Checked portfolio</option><option>Fee limits</option><option>Order book</option><option>Receipt Claim</option></select>
+<label><input type="checkbox" id="compact" checked> Compact errors</label><label title="Inline success exits in eligible wide arithmetic programs. May increase ELF size."><input type="checkbox" id="fast" checked> Fast returns</label><label title="Requires compact errors and fast returns"><input type="checkbox" id="live"> Live allocation</label><label title="Includes live allocation"><input type="checkbox" id="paired"> Paired ratios</label><button id="build" disabled>Compile ↗</button></nav>
 <textarea id="src" aria-label="Source" spellcheck="false">program quote
 input amount:u64
 account state mut owned value:u64
@@ -55,4 +55,4 @@ accept</textarea>
 <button id="save" disabled>Download ELF ↓</button></nav><div id="debugger" hidden><div class="tools"><button id="prev">← Back</button> <button id="next">Step →</button> <button id="resetStep">Reset</button> <small id="position"></small></div><input type="range" min="0" value="0" id="cursor" aria-label="Execution step"><div id="frame"></div><div id="registers"></div><p id="debugNote"></p></div><div id="chart"></div><pre id="output" hidden></pre></article></section>
 <p>LiteSVM runs an unsigned simulation in a separate browser worker. The chart counts local instructions by section. For benchmark distributions use the <a href="./#full">dashboard</a>. Clear the test case to compile only. The browser fixture supports fixed accounts without PDAs or CPIs.</p>
 <small>Python runs in a Web Worker via Pyodide from jsDelivr. The editor keeps your source in memory. Ctrl / ⌘ + Enter compiles.</small></main>
-<script src="playground.js"></script></html>
+<script src="playground.js?v=28"></script></html>

@@ -205,3 +205,7 @@ end
 ```
 
 Specify one numeric type explicitly. Arguments and return values use the same type, u8 or u64. The compiler guards u8 boundaries while intermediate expressions use u64 arithmetic. Use calls as complete assignment expressions. An exhaustive match requires a checked enum input or account field, covers each declared variant exactly once and rejects a wildcard. Ordinary match retains its required fallback.
+
+## Paired ratios in 2.8
+
+Compile with `python3 rootbit.py --compact-errors --pair-ratios compare/full.root -o finance.so`. This enables live allocation and requires optimized compact code with fast returns. The pass only rewrites eligible terminal pairs of checked floor divisions. It can increase code size. See the [eligibility, measurements and proof scope](compare/PAIRED.md). Use `--live-alloc` alone with compact errors to retain the 2.7 finance lowering.

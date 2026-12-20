@@ -24,7 +24,7 @@ el('cursor').oninput=()=>stepTo(+el('cursor').value);
 el('prev').onclick=()=>stepTo(+el('cursor').value-1);
 el('next').onclick=()=>stepTo(+el('cursor').value+1);
 el('resetStep').onclick=()=>stepTo(0);
-const worker=new Worker('compiler.js');
+const worker=new Worker('compiler.js?v=28');
 const examples=[{source:el('src').value,fixture:el('fixture').value}];
 let result,version=0,ready=false,vm,timer;
 function measure(){
@@ -82,12 +82,14 @@ function show(){
 function build(){
   if(!ready)return;
   clear();status('Compiling…');
-  worker.postMessage({id:version,source:el('src').value,fixture:el('fixture').value,compact:el('compact').checked,fast:el('fast').checked,live:el('live').checked});
+  worker.postMessage({id:version,source:el('src').value,fixture:el('fixture').value,compact:el('compact').checked,fast:el('fast').checked,live:el('live').checked,paired:el('paired').checked});
 }
 worker.onmessage=({data})=>{
   if(data.ready){
-    examples.push(data,data.portfolio,data.fees,data.orders);ready=true;el('build').disabled=false;el('example').disabled=false;
-    if(['#fees','#portfolio','#orders'].includes(location.hash)){el('example').selectedIndex={'#fees':3,'#orders':4,'#portfolio':2}[location.hash];el('example').onchange()}else build();
+    const claim=JSON.parse(data.fixture);
+    Object.assign(claim.inputs,{op:2,a:2500000000,b:5000000000,c:3000000000,d:1000000000000});
+    examples.push(data,data.portfolio,data.fees,data.orders,{source:data.source,fixture:JSON.stringify(claim,null,2)});ready=true;el('build').disabled=false;el('example').disabled=false;
+    if(['#fees','#portfolio','#orders','#claim'].includes(location.hash)){el('example').selectedIndex={'#claim':5,'#fees':3,'#orders':4,'#portfolio':2}[location.hash];el('example').onchange()}else build();
     return;
   }
   if(data.id!==undefined&&data.id!==version)return;
@@ -103,9 +105,12 @@ worker.onmessage=({data})=>{
 worker.onerror=()=>status('Could not load the compiler. Reload to retry.',true);
 el('example').disabled=true;
 el('example').onchange=()=>{
+  if(el('example').selectedIndex===5){
+    for(const id of ['compact','fast','live','paired']){el(id).checked=true;el(id).disabled=false}
+  }
   const item=examples[el('example').selectedIndex];el('src').value=item.source;el('fixture').value=item.fixture;build();
 };
-el('src').oninput=el('fixture').oninput=el('compact').onchange=el('fast').onchange=el('live').onchange=()=>{el('live').disabled=!el('compact').checked||!el('fast').checked;if(el('live').disabled)el('live').checked=false;clear()};
+el('src').oninput=el('fixture').oninput=el('compact').onchange=el('fast').onchange=el('live').onchange=el('paired').onchange=e=>{if(e.target===el('paired')&&e.target.checked)el('live').checked=true;el('live').disabled=!el('compact').checked||!el('fast').checked;el('paired').disabled=el('live').disabled;if(el('live').disabled)el('live').checked=false;if(!el('live').checked)el('paired').checked=false;clear()};
 el('build').onclick=build;el('tab').onchange=show;
 el('save').onclick=()=>{
   if(!result)return;

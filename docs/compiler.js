@@ -2,7 +2,7 @@ const base='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
 async function boot(){
   importScripts(base+'pyodide.js');
   const py=await loadPyodide({indexURL:base});
-  const bundle=await fetch('compiler.zip');
+  const bundle=await fetch('compiler.zip?v=28');
   if(!bundle.ok) throw Error('Compiler bundle unavailable');
   py.unpackArchive(await bundle.arrayBuffer(),'zip');
   py.runPython(`
@@ -14,13 +14,14 @@ from rb.profile import analyze
 from rb.dev import simulate
 from rb.fixture import pack,writable_state
 import base64,json
-def build(source,fixture,compact,fast,live):
+def build(source,fixture,compact,fast,live,paired):
     if len(source.encode())>16384:raise ValueError("Source exceeds 16 KiB")
     metadata={}
     c=Compiler(Program(encode(source,metadata)))
     c.compact_errors=compact
     c.fast_returns=fast
-    c.live_alloc=live
+    c.live_alloc=live or paired
+    c.paired=paired
     binary,listing=c.build()
     abi=interface(c.p,metadata)
     output=dict(assembly=listing,idl=abi,typescript=typed(abi),profile=analyze(c),
@@ -43,7 +44,7 @@ def build(source,fixture,compact,fast,live):
   const build=py.globals.get("build");
   self.onmessage=({data})=>{
     try{
-      const result=build(data.source,data.fixture,data.compact,Boolean(data.fast),Boolean(data.live));
+      const result=build(data.source,data.fixture,data.compact,Boolean(data.fast),Boolean(data.live),Boolean(data.paired));
       postMessage({id:data.id,result});
     }catch(e){postMessage({id:data.id,error:String(e)})}
   };

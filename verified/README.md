@@ -123,3 +123,7 @@ source, the frontend lowering, or safety of deployed programs. The
 ## 2.7 settlement checks
 
 The Python API `rb.verify.verify_settlement(program, legs)` takes a lowered program and ordered tuples of source, destination, authority and amount expression. The [swap example and mutation tests](../tests/test_tools27.py) cover route order, owner authority, positive amounts and net token balance changes. Results assume successful IR paths, distinct accounts, valid layouts, runtime signer checks and classic SPL transfer semantics. They do not model arbitrary callees, Token-2022 extensions, runtime rollback or equivalence to deployed CPI code.
+
+## 2.8 opt-in paired ratios
+
+The 14-arm certificate above applies to its recorded binary. The [paired build](../compare/paired-proof.json) has IR to ELF checks for 13 operations. Its new Receipt Claim path has mathematical lemmas and differential coverage. The lemmas do not establish machine-code equivalence for that arm. [Reproduce the tests](../compare/PAIRED.md).

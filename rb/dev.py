@@ -10,6 +10,7 @@ MASK=2**64-1
 OPS=dict(zip(('+','-','*','/','%','&','|','^'),(operator.add,operator.sub,operator.mul,operator.floordiv,operator.mod,operator.and_,operator.or_,operator.xor)))
 CMP=dict(zip(('==','!=','>','>=','<','<='),(operator.eq,operator.ne,operator.gt,operator.ge,operator.lt,operator.le)))
 ARITH={ALU[k]:v for k,v in OPS.items()}
+ARITH.update({0x67:operator.lshift,0x77:operator.rshift})
 BRANCH={JUMPS[k]:v for k,v in CMP.items()}
 READ={v:k for k,v in LOAD.items()}
 WRITE={v:k for k,v in STORE.items()}

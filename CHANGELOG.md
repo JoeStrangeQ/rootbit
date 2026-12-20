@@ -1,4 +1,10 @@
 # Release history
+## 2.8.0
+
+- Add opt-in paired ratio lowering for eligible terminal floor divisions. [Run Receipt Claim](https://rootbit.org/playground.html#claim).
+- Replay all 12 implementations on shared cases with new seeds. Rootbit leads Claim, ties Vault and trails Crust on the other six shared operations.
+- [Document](compare/PAIRED.md) the 1,000-byte code size increase, arithmetic checks and limits of equivalence coverage.
+
 ## 2.7.0
 
 - Add numeric generic functions and exhaustive checked enum matching. [Run orders](https://rootbit.org/playground.html#orders).

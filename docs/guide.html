@@ -32,13 +32,13 @@ p{color:#bbd2ca;max-width:74ch}pre{background:#0c231d;border:1px solid var(--lin
 button{background:var(--mint);color:#07271d;border:0;cursor:pointer;padding:10px 16px;border-radius:7px;font-weight:700}a:focus-visible,button:focus-visible{outline:3px solid #ffce83}
 </style>
 <link rel="stylesheet" href="identity.css"></head><body>
-<header><a class="wordmark" href="./"><img src="mark.svg" alt="">Rootbit <small>v2.7</small></a><a href="playground.html">Open playground ↗</a></header>
+<header><a class="wordmark" href="./"><img src="mark.svg" alt="">Rootbit <small>v2.8</small></a><a href="playground.html">Open playground ↗</a></header>
 <h1>Build your first<br>Solana program.</h1>
 <p>Run a checked fee update in the browser or build a counter locally. Both examples work without a wallet.</p>
 <nav><a href="#install">Install</a><a href="#types">Types</a><a href="#test">Test</a><a href="#verify">Verify</a><a href="#results">Results</a></nav>
 <h2 id="install">01 · Install the compiler</h2>
 <p>Use Python 3.10 or later in a virtual environment with Git installed. The verification extra includes Z3.</p>
-<pre><code id="cmd">python3 -m pip install 'rootbit-solana[verify] @ git+https://github.com/SrMessiSOL/rootbit.git@v2.7.0'</code></pre>
+<pre><code id="cmd">python3 -m pip install 'rootbit-solana[verify] @ git+https://github.com/SrMessiSOL/rootbit.git@v2.8.0'</code></pre>
 <button id="copy">Copy install command</button>
 <p>Run <code>rootbit --version</code> to check the installed version.</p>
 <h2 id="types">02 · Define a rate in basis points</h2>
@@ -58,6 +58,8 @@ rootbit --emit asm fees.root -o fees.asm
 rootbit fees.root -o fees.so</code></pre>
 <p>For a new project, run <code>rootbit template counter demo</code>. Read the <a href="https://github.com/SrMessiSOL/rootbit/blob/main/LANGUAGE.md">language reference</a> for accounts, PDAs, imports and cross-program calls.</p>
 <p>Use <code>--budget-bytes 4096</code> to reject a binary larger than 4 KiB. Optimized builds enable fast returns by default. Compare both settings in Wide finance.</p>
+<h2>Profile Receipt Claim</h2>
+<p>Open <a href="playground.html#claim">Receipt Claim</a> to run the 14-operation binary. Turn off Paired ratios and compile again to compare the previous lowering on the same input. The new path trades 1,000 bytes for lower mean compute. <a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/PAIRED.md">Read the proof limitations</a>.</p>
 <h2>Try a nested account</h2>
 <p>Open <a href="playground.html#orders">Order book</a>. Change <code>side</code> from 0 to 1 and run again. The match now writes to the ask amount. A value of 2 fails the checked enum guard.</p>
 <h2 id="verify">04 · Understand the proofs</h2>
