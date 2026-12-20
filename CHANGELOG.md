@@ -1,4 +1,8 @@
 # Release history
+## 1.6.0
+
+Added unsigned 64-bit bitwise operations to the IR verifier, paired LiteSVM benchmarks for ten implementations and a signed-layout control. See the [method](compare/README.md) and [results](compare/REPORT.md).
+
 ## 1.5.0
 
 Added typed Rust and TypeScript encoders, CLI templates, a local sBPF test runner, instruction tracing, dependency restore and digest checks, a Devnet simulation client and custom CPI interface verification. Expanded the paired study to 1,000 samples per action. See [developer guide](V15.md).

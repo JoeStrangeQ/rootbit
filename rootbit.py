@@ -23,8 +23,8 @@ def main():
         except (ValueError,OSError,KeyError,TypeError,IndexError) as exc:raise SystemExit(str(exc))
     commands=("verify","packages","install","new","add","remove","deps","build","check")
     cmd=sys.argv[1] if len(sys.argv)>1 and sys.argv[1] in commands else None
-    parser = argparse.ArgumentParser(description="Rootbit 1.5 direct sBPFv3 compiler. Commands: test, debug, trace, template, devnet, restore, audit-deps, verify FILE, packages, install NAME@VERSION, new DIR, add LIB.root, remove NAME, deps, build [FILE], check [FILE]")
-    parser.add_argument("--version", action="version",version="Rootbit 1.5.0")
+    parser = argparse.ArgumentParser(description="Rootbit 1.6 direct sBPFv3 compiler. Commands: test, debug, trace, template, devnet, restore, audit-deps, verify FILE, packages, install NAME@VERSION, new DIR, add LIB.root, remove NAME, deps, build [FILE], check [FILE]")
+    parser.add_argument("--version", action="version",version="Rootbit 1.6.0")
     parser.add_argument("src", type=Path, nargs="?" if cmd in ("build","check","deps","packages") else None,default=Path("src/main.root"))
     parser.add_argument("--equivalence",action="store_true",help="prove linked settlement kernels before and after late optimization")
     parser.add_argument("--cpi-spec",type=Path,help="pin custom CPI interface for verification")

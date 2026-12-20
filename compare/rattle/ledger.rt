@@ -1,0 +1,14 @@
+pub fn run(args: [u64; 5], state: [u64; 2]) -> [u64; 2] {
+    let op = args[1];
+    let x = args[2];
+    let y = args[3];
+    let z = args[4];
+    let v = state[1];
+    if state[0] != 42 || args[0] != 1 || op >= 4 || v > 10000 { return [0; 2]; }
+    if x == 0 || y == 0 || z == 0 { return [0; 2]; }
+    if x > 10000 || y > 10000 || z > 10000 { return [0; 2]; }
+    if op == 0 { return [42, v+x]; }
+    if op == 1 { return [42, if v >= x { v - x } else { 0 }]; }
+    if op == 2 { return [42, v+v*y/10000]; }
+    [42, v^((v^x)&y)]
+}

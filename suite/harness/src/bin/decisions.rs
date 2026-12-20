@@ -1,0 +1,56 @@
+use litesvm::LiteSVM;
+use solana_account::{Account, ReadableAccount};
+use solana_address::Address;
+use solana_instruction::{AccountMeta, Instruction};
+use solana_keypair::Keypair;
+use solana_signer::Signer;
+use solana_transaction::Transaction;
+
+fn main() {
+    let pid = Address::from([42; 32]);
+    let payer = Keypair::new();
+    let key = Address::new_unique();
+    let vectors = std::fs::read_to_string("decisions.csv").unwrap();
+    println!("impl,group,operation,case,cu,bytes");
+    for imp in ["rootbit", "rattle"] {
+        let mut vm = LiteSVM::new().with_sigverify(false);
+        vm.airdrop(&payer.pubkey(), 1000000000).unwrap();
+        let bytes = std::fs::read(format!("bin/{imp}/kernels.so")).unwrap();
+        vm.add_program(pid, &bytes).unwrap();
+        for line in vectors.lines() {
+            let n: Vec<u64> = line.split(',').map(|s| s.parse().unwrap()).collect();
+            assert_eq!(n.len(), 17);
+            vm.set_account(
+                key,
+                Account {
+                    owner: pid,
+                    data: vec![0xff; 48],
+                    lamports: 10000000,
+                    rent_epoch: u64::MAX,
+                    ..Default::default()
+                },
+            )
+            .unwrap();
+            let ix = Instruction {
+                program_id: pid,
+                accounts: vec![AccountMeta::new(key, false)],
+                data: n[1..11].iter().flat_map(|a| a.to_le_bytes()).collect(),
+            };
+            let mut tx = Transaction::new_with_payer(&[ix], Some(&payer.pubkey()));
+            tx.message.recent_blockhash = vm.latest_blockhash();
+            let r = vm
+                .simulate_transaction(tx)
+                .unwrap_or_else(|e| panic!("{imp} {line} {e:?}"));
+            let state = &r.post_accounts.iter().find(|p| p.0 == key).unwrap().1;
+            let expected: Vec<_> = n[11..].iter().flat_map(|a| a.to_le_bytes()).collect();
+            assert_eq!(state.data(), expected, "{imp} {line}");
+            println!(
+                "{imp},kernels,{},{},{},{}",
+                n[1],
+                n[0],
+                r.meta.compute_units_consumed,
+                bytes.len()
+            );
+        }
+    }
+}

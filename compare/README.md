@@ -1,0 +1,40 @@
+# Replaying the Rootbit 1.6 comparisons
+
+[Dashboard](https://srmessisol.github.io/rootbit/) · [Results](REPORT.md) · [Observations](results.csv.gz) · [Input and ELF hashes](inputs.sha256)
+
+All measurements are local LiteSVM 0.18.1 simulations. Each invocation starts from its supplied state. The harness checks every output byte before logging transaction CU. Signature verification is disabled for randomized simulations, with account signer flags retained. No signing cost, network timing or throughput is measured. P95 uses nearest rank. Sizes are whole ELF files, averaged over modules for the overview. The data contains 372,000 successful simulations of 42,000 distinct test cases including a separate Rootbit control.
+
+## Three comparisons
+
+1. **Native layouts** (320,000 calls). The [32 expressions](../suite/workloads.py) share eight dispatchers per implementation. Seed 160032 samples x, y, z uniformly from 1–10,000 and v from 0–10,000. Expected values use Python integers and floor division. Each module must also reject the eight malformed cases described in the [original suite](../suite/README.md). The eight historical competitors use the exact binaries identified by the original manifest. Rootbit was rebuilt and its native-layout bytes are unchanged. Rattle was compiled from the [generated programs](rattle).
+2. **Matched accounts** (32,000 additional calls). The experimental Rattle backend requires signed state and a whole-word tag. We recompiled Rootbit with both requirements, reusing Rattle observations. Both receive 40 instruction bytes and a 16-byte account. This isolates some ABI cost. Layout validation, error codes and overflow lowering can still differ.
+3. **Financial calculations** (20,000 calls). [Rootbit](kernels.root) and the [reference Rattle program](https://github.com/Lean-Client/lean-rattle/blob/d9db05979dbe443e50ad96aaa45c0f5a1b36365a/kernels.rt) receive identical ten-word instructions and must replace all six output words. Seed 160010 generates 1,000 distinct successful inputs for each of the first ten instructions using the upstream Python oracle. This is a fresh bounded sample, different from the project's 64-sample medians. See [exact ranges](decisions.py). Rattle's 18,104-byte ELF matches its published SHA-256. It includes four additional validator calculations, u128 intermediates and a broader input domain. Rootbit uses checked u64 intermediates, limits purchase budgets to one billion, and implements constant and linear schedules only. The purchase inverse splits the numerator into base-one-million limbs to avoid overflow. These results only describe the tested inputs. They do not establish interchangeable programs or equivalent rejection behavior.
+
+The [settlement study](../integrated/random/REPORT.md) is separate. The pinned Rattle backend lacks the required multi-account CPI support. No estimated settlement scores are used.
+
+## Verification scope
+
+[prove.sh](prove.sh) adds a discriminator-preservation invariant to all eight Rootbit modules in both layouts. Z3 4.13.4 proved it on accepting IR paths for all 16 builds. Their ELFs matched the measured bytes. This property does not prove the result formula or IR-to-ELF equivalence. The [upstream proofs](https://github.com/Lean-Client/lean-rattle/tree/d9db05979dbe443e50ad96aaa45c0f5a1b36365a/proof) concern mathematical models. We did not prove the generated Rattle modules or either decision ELF. A proof count would compare different guarantees.
+
+## Reproduction
+
+Run from the repository root. Python 3.11+ can regenerate the dashboard data and report from the archived CSV without a compiler.
+
+~~~sh
+python3 compare/report.py
+git diff --exit-code -- compare/REPORT.md docs/comparison.js
+~~~
+
+For a fresh VM run, rebuild the eight external implementations using the [suite instructions](../suite/README.md). Prepare the [pinned Rattle toolchain](https://github.com/Lean-Client/lean-rattle/blob/d9db05979dbe443e50ad96aaa45c0f5a1b36365a/backend/README.md#setup) with platform-tools v1.57 in a disposable development environment. The study uses the upstream experiment's unofficial compiler snapshot. Never run that executable directly on a trusted host. Our frontend ran inside isolated Linux namespaces with no network, read-only compiler and source mounts and temporary storage. The local tooling substituted an equivalent SHA-256 file read for Python 3.10. The standard replay uses upstream Docker isolation. Compare all hashes before interpreting results.
+
+~~~sh
+python3 -m pip install '.[verify]'
+cargo +stable fetch --locked --manifest-path suite/harness/Cargo.toml
+W=$(mktemp -d)
+git clone https://github.com/Lean-Client/lean-rattle "$W/lean-rattle"
+git -C "$W/lean-rattle" checkout d9db05979dbe443e50ad96aaa45c0f5a1b36365a
+# Set RATTLE_ROOT, RATTLE_BIN and PLATFORM_TOOLS per the linked setup.
+bash compare/replay.sh "$W" "$W/lean-rattle"
+~~~
+
+The script checks the input manifests and compares each raw observation. A changed binary hash requires a separate study.

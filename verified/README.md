@@ -1,4 +1,6 @@
-# Rootbit 1.5 verification
+# Rootbit 1.6 verification
+
+The IR verifier models bitwise AND, OR and XOR on the low 64 bits of each operand. The result is an unsigned integer. This support does not extend the separate instruction equivalence checker.
 
 From the repository root inside a Python virtual environment, run
 

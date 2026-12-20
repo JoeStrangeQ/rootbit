@@ -85,6 +85,11 @@ class State:
         if isinstance(node.op,ast.Add):v=x+y
         elif isinstance(node.op,ast.Sub):v=x-y
         elif isinstance(node.op,ast.Mult):v=x*y
+        elif isinstance(node.op,(ast.BitAnd,ast.BitOr,ast.BitXor)):
+            # Bitwise operators act on the low 64 bits, including in contracts.
+            a,b=z.Int2BV(x,64),z.Int2BV(y,64)
+            bits={ast.BitAnd:a & b,ast.BitOr:a | b,ast.BitXor:a ^ b}
+            return z.BV2Int(bits[type(node.op)],is_signed=False)
         elif isinstance(node.op,(ast.Div,ast.Mod)):
             if spec:
                 check(isinstance(node.right,ast.Constant) and node.right.value>0,

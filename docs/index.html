@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rootbit 1.5 · Solana compute benchmarks</title>
-<meta name="description" content="Compare nine Solana implementations across 4,000 paired LiteSVM cases. Explore mean, P95 and maximum compute units for swap, stake, repay and fill.">
+<title>Rootbit 1.6 · Solana compute benchmarks</title>
+<meta name="description" content="Compare ten Solana implementations on 32 workloads and explore paired Rattle and Rootbit results.">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--accent:#8fffc0;--muted:#aac5bc;--rule:#26423c;--mono:ui-monospace,Consolas,monospace}
@@ -57,59 +57,68 @@ button{font-size:13px;padding:9px 8px}.tabs{gap:5px}.filters{gap:10px}.intro{pad
 </style>
 </head>
 <body><main>
-<header><div class="brand"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M2 2h20v6H8v22H2zm22 6h6v10h-6zm-13 9h13v6H11zm10 6h6v7h-6z"/></svg>Rootbit <small>v1.5</small></div><a href="https://github.com/SrMessiSOL/rootbit">View on GitHub ↗</a></header>
-<div class="intro"><span class="tag">SOLANA / LITESVM</span>
+<header><div class="brand"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M2 2h20v6H8v22H2zm22 6h6v10h-6zm-13 9h13v6H11zm10 6h6v7h-6z"/></svg>Rootbit <small>v1.6</small></div><a href="https://github.com/SrMessiSOL/rootbit">View on GitHub ↗</a></header>
+<div class="intro"><span class="tag">SOLANA / LITESVM · 1,000 CASES PER OPERATION</span>
 <h1>Compute benchmarks</h1>
-<p>Nine implementations ran the same 4,000 cases. Compare compute units (CU) per successful settlement.</p></div>
-<section class="panel" aria-label="Compute unit comparison">
-<div class="filters"><div class="tabs" role="group" aria-label="Workload">
-<button data-id="all" aria-pressed="true">All four</button><button data-id="swap">Swap</button><button data-id="stake">Stake</button><button data-id="repay">Repay</button><button data-id="fill">Fill</button>
+<p>Explore 32 operations across ten implementations. Compare Rootbit and Rattle with matching signer requirements or test ten financial calculations.</p></div>
+<section class="panel" aria-label="Benchmark results">
+<div class="tabs" aria-label="Study" role="group">
+<button data-id="micro">10 implementations</button>
+<button data-id="signed">Matched accounts</button>
+<button data-id="decisions">Financial calculations</button>
 </div>
-<label>Metric <select id="metric"><option>Mean</option><option>P95</option><option>Maximum</option></select></label></div>
-<div aria-live="polite">
-<div class="stats"><div><span>Rootbit</span><b id="root"></b><small>CU</small></div><div><span>Handwritten sBPF</span><b id="asm"></b><small>CU</small></div><div><span>Difference</span><b id="delta"></b><small id="gap"></small></div></div>
-<div id="caption" class="caption"></div>
-<div id="chart" role="list"></div>
+<div class="filters" style="margin-top:20px">
+<label>Operation <select id="operation"></select></label>
+<label>Metric <select id="metric"><option value="mean">Mean CU</option><option value="median">Median CU</option><option value="p95">P95 CU</option><option value="maximum">Max CU</option><option value="bytes">ELF bytes</option></select></label>
 </div>
-<noscript><a href="https://github.com/SrMessiSOL/rootbit/blob/main/integrated/random/REPORT.md">Read the static report</a></noscript>
-<p class="note">These figures apply to the tested binaries and preinitialized accounts. Independent reproduction is pending. The results do not establish a general advantage over handwritten assembly.</p>
+<div class="stats" aria-live="polite"><div><span>Rootbit</span><b id="rb"></b><small></small></div><div><span>Rattle</span><b id="rt"></b><small></small></div><div><span id="difference">Reduction</span><b id="delta"></b><small>vs. Rattle</small></div></div>
+<div class="caption" id="caption"></div>
+<div id="bars"></div>
+<p class="note" id="scope"></p>
 </section>
-<details open><summary>How the benchmark works</summary>
-<p>Each implementation ran 1,000 inputs per workload using seed 150031. Every case included a successful settlement and six rejection checks. The chart measures the successful path, including a PDA check and two direct cross-program calls. Rootbit 1.5 was compared with the other eight binaries retained from the v1.4 study.</p>
-<p>Each input has equal weight. P95 is the nearest-rank 95th percentile across the selected inputs. The difference is handwritten sBPF minus Rootbit, with the percentage relative to handwritten sBPF. Bars start at zero and scale to the largest value in the selection.</p></details>
-<footer><a href="https://github.com/SrMessiSOL/rootbit/blob/main/integrated/README.md">Method ↗</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/integrated/random/REPORT.md">Report ↗</a><a href="https://raw.githubusercontent.com/SrMessiSOL/rootbit/main/integrated/random/results.csv">Raw measurements ↓</a><a href="https://raw.githubusercontent.com/SrMessiSOL/rootbit/main/integrated/random/cases.csv">Inputs ↓</a></footer>
+<details open><summary>How to read these results</summary>
+<p>CU measures a successful program invocation in LiteSVM. The VM skips transaction signature verification. Each case has equal weight. P95 uses nearest rank. ELF size includes dispatch and all operations in the selected module. The overview averages module sizes.</p>
+<p>All ten implementations run arithmetic, branching and state updates. The <a href="settlement.html">integrated settlement study</a> covers nine implementations with PDA checks and token transfers. Rattle has no measured settlement entry.</p></details>
+<footer><a href="https://github.com/SrMessiSOL/rootbit/tree/main/compare">Method &amp; source ↗</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/REPORT.md">Full report ↗</a><a href="https://raw.githubusercontent.com/SrMessiSOL/rootbit/main/compare/results.csv.gz">Raw CSV.gz ↓</a><a href="settlement.html">Settlement benchmarks →</a></footer>
 </main>
-<script src="data.js"></script>
+<script src="comparison.js"></script>
 <script>
-const names={rootbit:'Rootbit 1.5',assembly:'Handwritten sBPF',c:'Optimized C',rust:'Optimized Rust',pinocchio:'Pinocchio',quasar:'Quasar',anchor:'Anchor',typesol:'TypeSOL',lean:'Lean-SVM'};
-const byId=id=>document.getElementById(id);
-const metric=byId('metric');
-const tabs=document.querySelectorAll('button[data-id]');
-let group='all';
-function render(){
-  const column=metric.selectedIndex;
-  const fmt=v=>v.toLocaleString('en-US',{minimumFractionDigits:column?0:2,maximumFractionDigits:2});
-  const value=k=>measurements[group][k][column];
-  const rank=Object.keys(names).sort((a,b)=>value(a)-value(b));
-  const diff=value('assembly')-value('rootbit');
-  byId('root').textContent=fmt(value('rootbit'));
-  byId('asm').textContent=fmt(value('assembly'));
-  byId('delta').textContent=fmt(diff)+' CU';
-  byId('gap').textContent=(100*diff/value('assembly')).toFixed(2)+'% of sBPF';
-  byId('caption').textContent=(group==='all'?'4,000': '1,000')+' cases · '+metric.value+' CU · lower is better';
-  byId('chart').replaceChildren(...rank.map(key=>{
-    const row=document.createElement('div');
-    row.className='row '+key;
-    row.setAttribute('role','listitem');
-    row.innerHTML='<span>'+names[key]+'</span><div aria-hidden="true" class="track"><div class="bar" style="width:'+100*value(key)/value(rank.at(-1))+'%"></div></div><b>'+fmt(value(key))+'</b>';
-    return row;
-  }));
-}
-for(const tab of tabs)tab.onclick=()=>{
-  group=tab.dataset.id;
-  for(const t of tabs)t.setAttribute('aria-pressed',String(t===tab));
-  render();
+const get=id=>document.getElementById(id);
+const notes={
+ micro:'Native layouts. Rattle requires a signed state account and a 64-bit tag. Select Matched accounts to apply both requirements to Rootbit.',
+ signed:'Both programs require the state account to sign and receive five 64-bit words. The wrappers perform different layout checks.',
+ decisions:'Bounded inputs, identical 80-byte instructions and 48-byte results. Rootbit uses checked u64 arithmetic and supports a narrower domain. Rattle includes wider arithmetic, exponential schedules and four additional operations in its ELF. No transfers or CPIs.'
 };
-metric.onchange=render;
-render();
+let active;
+function render(){
+ const m=get('metric').value, data=study[active][get('operation').value];
+ const rows=Object.entries(data).sort((a,b)=>a[1][m]-b[1][m]);
+ const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+ const a=(data.rootbit||data.matched)[m], b=data.rattle[m];
+ get('rb').textContent=fmt(a); get('rt').textContent=fmt(b);
+ for(const id of ['rb','rt'])get(id).nextElementSibling.textContent=get('metric').selectedOptions[0].textContent;
+ get('difference').textContent=a<=b?'Reduction':'Increase';
+ get('delta').textContent=fmt(Math.abs(100*(b-a)/b))+'%';
+ get('caption').textContent=get('metric').selectedOptions[0].textContent+' · lower is better';
+ get('bars').replaceChildren();
+ for(const [id,row] of rows){
+   const el=document.createElement('div');
+   el.className='row '+(id==='matched'?'rootbit':id);
+   el.innerHTML='<span></span><div class="track"><div class="bar"></div></div><b></b>';
+   el.firstChild.textContent=study.names[id]||'Rootbit 1.6';
+   el.querySelector('.bar').style.width=100*row[m]/rows.at(-1)[1][m]+'%';
+   el.lastChild.textContent=fmt(row[m]);get('bars').append(el);
+ }
+ get('scope').textContent=notes[active];
+}
+const buttons=document.querySelectorAll('button[data-id]');
+function select(id){
+ active=id;
+ for(const button of buttons)button.setAttribute('aria-pressed',button.dataset.id===id);
+ get('operation').replaceChildren(...Object.keys(study[id]).map(x=>new Option(x,x)));
+ render();
+}
+for(const button of buttons)button.onclick=()=>select(button.dataset.id);
+get('operation').onchange=get('metric').onchange=render;
+select('micro');
 </script></body></html>

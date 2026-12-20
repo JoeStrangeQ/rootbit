@@ -1,0 +1,71 @@
+"""Validate paired measurements and regenerate the public tables."""
+import csv
+import gzip
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+from statistics import mean, median
+
+here = Path(__file__).resolve().parent
+sys.path.insert(0, str(here.parent / "suite"))
+from workloads import GROUPS
+
+names = dict(rootbit="Rootbit 1.6", assembly="Handwritten sBPF", c="Optimized C",
+             rust="Optimized Rust", lean="Lean-SVM", pinocchio="Pinocchio",
+             anchor="Anchor", typesol="TypeSOL", quasar="Quasar", rattle="Rattle")
+decisions = ["Wallet allowance", "Receipt claim", "Input-fee swap", "Output-fee swap",
+             "Add liquidity", "Remove liquidity", "Pump purchase", "Fee schedule",
+             "Vesting", "Vault coverage"]
+micro = [(g, op) for g, ops in GROUPS.items() for op, _ in ops]
+kernels = [("kernels",str(i)) for i in range(1,11)]
+pairs = ["rootbit","rattle"]
+entries = {(g,op,k):{} for g,op in micro+kernels
+           for k in (pairs if g=="kernels" else [*names,"matched"])}
+sizes = {}
+with gzip.open(here/"results.csv.gz","rt") as f:
+    for k,g,op,case,cu,size in list(csv.reader(f))[1:]:
+        v = entries[g,op,k]
+        if int(case) in v or int(cu)<=0 or int(size)<=0 or sizes.setdefault((g,k),int(size))!=int(size):
+            raise ValueError((g,op,k,case))
+        v[int(case)] = int(cu)
+for key, data in entries.items():
+    if data.keys()!=set(range(1000)):
+        raise ValueError(key)
+
+def summary(ops, impls):
+    rows = {}
+    for k in impls:
+        a = sorted(x for g,o in ops for x in entries[g,o,k].values())
+        rows[k] = dict(mean=mean(a), median=median(a), p95=a[len(a)*95//100-1],
+                       maximum=a[-1], bytes=mean(sizes[g,k] for g,o in ops))
+    return rows
+
+def section(ops, impls, labels):
+    result = {"All operations":summary(ops,impls)}
+    for item,label in zip(ops,labels):
+        result[label] = summary([item],impls)
+    return result
+
+data = dict(names=names, micro=section(micro,names,[o for g,o in micro]),
+            signed=section(micro,["matched","rattle"],[o for g,o in micro]),
+            decisions=section(kernels,pairs,decisions))
+(here.parent/"docs"/"comparison.js").write_text("const study="+json.dumps(data,separators=(',',':'))+";\n")
+lines = ["# Rootbit 1.6 · LiteSVM results","","[Method, domains and caveats](README.md) · [Raw measurements](results.csv.gz)",
+         "", "1,000 paired successes per operation. Lower is better. ELF bytes are averaged over modules.",""]
+for key,title in [('micro','32 operations, native layouts'),('signed','32 operations, signed state and u64 tag'),('decisions','10 bounded decisions, common layout')]:
+    table = data[key]
+    rows = table["All operations"]
+    lines += ["## "+title,"","| Implementation | Mean CU | Median | P95 | Max | ELF bytes |",
+              "|---|---:|---:|---:|---:|---:|"]
+    for k,r in sorted(rows.items(),key=lambda x:x[1]["mean"]):
+        name = names.get(k,"Rootbit 1.6 (signed)")
+        lines.append(f'| {name} | {r["mean"]:.3f} | {r["median"]} | {r["p95"]} | {r["maximum"]} | {r["bytes"]:,} |')
+    rb = "matched" if key=="signed" else "rootbit"
+    wins = sum(t[rb]["mean"]<t["rattle"]["mean"] for o,t in table.items() if o!="All operations")
+    lines += ["",f'Rootbit used fewer mean CU than Rattle in {wins} of {len(table)-1} operations.',"",
+              "| Operation | Rootbit mean CU | Rattle mean CU |","|---|---:|---:|"]
+    for o,t in table.items():
+        lines.append(f'| {o} | {t[rb]["mean"]:.3f} | {t["rattle"]["mean"]:.3f} |')
+    lines.append("")
+(here/"REPORT.md").write_text("\n".join(lines))

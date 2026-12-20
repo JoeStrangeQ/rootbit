@@ -19,14 +19,19 @@ use solana_account::ReadableAccount;
 fn main() {
     let pid = Address::from([42; 32]);
     let payer = Keypair::new();
-    let key = Address::new_unique();
+    let signer = Keypair::new();
+    let key = signer.pubkey();
     println!("impl,group,operation,case,cu,bytes");
     for imp in std::env::args().skip(1) {
-        let mut vm = LiteSVM::new();
+        let fast = std::env::var_os("ROOTBIT_VECTORS").is_some();
+        let mut vm = LiteSVM::new().with_sigverify(!fast);
         vm.airdrop(&payer.pubkey(), 1000000000).unwrap();
         let mut last = String::new();
         let mut size = 0;
-        for line in include_str!("../../vectors.csv").lines() {
+        let vectors = std::env::var("ROOTBIT_VECTORS")
+            .map(|path| std::fs::read_to_string(path).unwrap())
+            .unwrap_or_else(|_| include_str!("../../vectors.csv").to_owned());
+        for line in vectors.lines() {
             let t: Vec<_> = line.split(',').collect();
             let g = t[0];
             let fresh = last != g;
@@ -54,24 +59,31 @@ fn main() {
                     7 => args[3] = 0,
                     _ => (),
                 }
+                let signed_state = imp == "rattle" || imp == "matched";
+                if signed_state {
+                    data.resize(8, 0);
+                }
                 for a in args {
                     data.extend(a.to_le_bytes());
                 }
                 let ix = Instruction {
                     program_id: pid,
                     accounts: vec![if bad == 8 {
-                        Meta::new_readonly(key, false)
+                        Meta::new_readonly(key, signed_state)
                     } else {
-                        Meta::new(key, false)
+                        Meta::new(key, signed_state)
                     }],
                     data,
                 };
-                let tx = Transaction::new_signed_with_payer(
-                    &[ix],
-                    Some(&payer.pubkey()),
-                    &[&payer],
-                    vm.latest_blockhash(),
-                );
+                let mut tx = Transaction::new_with_payer(&[ix], Some(&payer.pubkey()));
+                tx.message.recent_blockhash = vm.latest_blockhash();
+                if !fast {
+                    let signers = [&payer, &signer];
+                    tx.sign(
+                        &signers[..if signed_state { 2 } else { 1 }],
+                        vm.latest_blockhash(),
+                    );
+                }
                 let res = vm.simulate_transaction(tx);
                 if bad > 0 {
                     assert!(res.is_err(), "{imp} {g} accepted {bad}");
