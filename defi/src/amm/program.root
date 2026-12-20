@@ -1,0 +1,40 @@
+program market
+input tag:u8 op:u64 x:u64 y:u64 z:u64
+account cell signer mut owned kind:u64 a:u64 b:u64 c:u64 d:u64
+require cell.kind == 42
+require tag == 1
+let a = cell.a
+let b = cell.b
+let c = cell.c
+let d = cell.d
+require x>0
+require op<2
+require x<=1000000
+require y<=1000000
+require z<=1000000
+require a<=1000000
+require b<=1000000
+require c<=1000000
+require d<=1000000
+if op == 0
+require a>0
+require b>0
+require y>0
+let q = x*9970
+let w = b*q/(a*10000+q)
+require w>=y
+cell.a = a+x
+cell.b = b-w
+cell.c = c+x*30/10000
+else
+require a>0
+require b>0
+require y>0
+let q = x*9970
+let w = a*q/(b*10000+q)
+require w>=y
+cell.a = a-w
+cell.b = b+x
+cell.d = d+x*30/10000
+end
+accept

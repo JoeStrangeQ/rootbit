@@ -1,0 +1,9 @@
+program send
+input amount:u64
+account source mut token2022
+account mint
+account destination mut token2022
+account authority signer
+callee spl "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+transfer_checked(spl,source,mint,destination,authority,amount,6)
+accept

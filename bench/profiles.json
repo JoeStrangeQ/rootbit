@@ -1,0 +1,2006 @@
+[
+  {
+    "program": "counter",
+    "tag": 1,
+    "seed": 9,
+    "implementation": "v05",
+    "total_cu": 3107,
+    "token_cu": 0,
+    "instructions": 107,
+    "stack_bytes": 112,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 38
+      },
+      {
+        "section": "line 5 PDA",
+        "instructions": 34
+      },
+      {
+        "section": "line 8 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 9 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 12 state",
+        "instructions": 13
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "vault",
+    "tag": 1,
+    "seed": 9,
+    "implementation": "v05",
+    "total_cu": 2835,
+    "token_cu": 76,
+    "instructions": 313,
+    "stack_bytes": 376,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 103
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 34
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 17 if",
+        "instructions": 3
+      },
+      {
+        "section": "line 18 state",
+        "instructions": 9
+      },
+      {
+        "section": "line 19 invoke",
+        "instructions": 96
+      },
+      {
+        "section": "line 20 else",
+        "instructions": 1
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "vault",
+    "tag": 2,
+    "seed": 9,
+    "implementation": "v05",
+    "total_cu": 2847,
+    "token_cu": 76,
+    "instructions": 325,
+    "stack_bytes": 376,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 103
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 34
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 17 if",
+        "instructions": 3
+      },
+      {
+        "section": "line 21 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 22 state",
+        "instructions": 9
+      },
+      {
+        "section": "line 23 invoke",
+        "instructions": 106
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "escrow",
+    "tag": 1,
+    "seed": 9,
+    "implementation": "v05",
+    "total_cu": 2831,
+    "token_cu": 76,
+    "instructions": 309,
+    "stack_bytes": 376,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 103
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 34
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 if",
+        "instructions": 3
+      },
+      {
+        "section": "line 17 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 18 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 19 state",
+        "instructions": 3
+      },
+      {
+        "section": "line 20 invoke",
+        "instructions": 96
+      },
+      {
+        "section": "line 21 else",
+        "instructions": 1
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "escrow",
+    "tag": 2,
+    "seed": 9,
+    "implementation": "v05",
+    "total_cu": 2846,
+    "token_cu": 76,
+    "instructions": 324,
+    "stack_bytes": 376,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 103
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 34
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 if",
+        "instructions": 3
+      },
+      {
+        "section": "line 22 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 23 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 24 require",
+        "instructions": 6
+      },
+      {
+        "section": "line 25 state",
+        "instructions": 2
+      },
+      {
+        "section": "line 26 invoke",
+        "instructions": 106
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "counter",
+    "tag": 1,
+    "seed": 9,
+    "implementation": "rootbit",
+    "total_cu": 746,
+    "token_cu": 0,
+    "instructions": 134,
+    "stack_bytes": 168,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 38
+      },
+      {
+        "section": "line 5 PDA",
+        "instructions": 70
+      },
+      {
+        "section": "input pointer",
+        "instructions": 1
+      },
+      {
+        "section": "line 8 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 9 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 12 state",
+        "instructions": 5
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "vault",
+    "tag": 1,
+    "seed": 9,
+    "implementation": "rootbit",
+    "total_cu": 1625,
+    "token_cu": 76,
+    "instructions": 297,
+    "stack_bytes": 408,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 95
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 54
+      },
+      {
+        "section": "input pointer",
+        "instructions": 1
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 17 if",
+        "instructions": 2
+      },
+      {
+        "section": "line 18 state",
+        "instructions": 5
+      },
+      {
+        "section": "line 19 invoke",
+        "instructions": 73
+      },
+      {
+        "section": "line 20 else",
+        "instructions": 1
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "vault",
+    "tag": 2,
+    "seed": 9,
+    "implementation": "rootbit",
+    "total_cu": 1632,
+    "token_cu": 76,
+    "instructions": 304,
+    "stack_bytes": 408,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 95
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 54
+      },
+      {
+        "section": "input pointer",
+        "instructions": 1
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 17 if",
+        "instructions": 2
+      },
+      {
+        "section": "line 21 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 22 state",
+        "instructions": 5
+      },
+      {
+        "section": "line 23 invoke",
+        "instructions": 79
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "escrow",
+    "tag": 1,
+    "seed": 9,
+    "implementation": "rootbit",
+    "total_cu": 1624,
+    "token_cu": 76,
+    "instructions": 296,
+    "stack_bytes": 408,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 95
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 54
+      },
+      {
+        "section": "input pointer",
+        "instructions": 1
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 if",
+        "instructions": 2
+      },
+      {
+        "section": "line 17 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 18 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 19 state",
+        "instructions": 2
+      },
+      {
+        "section": "line 20 invoke",
+        "instructions": 73
+      },
+      {
+        "section": "line 21 else",
+        "instructions": 1
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "escrow",
+    "tag": 2,
+    "seed": 9,
+    "implementation": "rootbit",
+    "total_cu": 1634,
+    "token_cu": 76,
+    "instructions": 306,
+    "stack_bytes": 408,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 95
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 54
+      },
+      {
+        "section": "input pointer",
+        "instructions": 1
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 if",
+        "instructions": 2
+      },
+      {
+        "section": "line 22 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 23 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 24 require",
+        "instructions": 5
+      },
+      {
+        "section": "line 25 state",
+        "instructions": 2
+      },
+      {
+        "section": "line 26 invoke",
+        "instructions": 79
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "counter",
+    "tag": 1,
+    "seed": 10,
+    "implementation": "v05",
+    "total_cu": 1607,
+    "token_cu": 0,
+    "instructions": 107,
+    "stack_bytes": 112,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 38
+      },
+      {
+        "section": "line 5 PDA",
+        "instructions": 34
+      },
+      {
+        "section": "line 8 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 9 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 12 state",
+        "instructions": 13
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "vault",
+    "tag": 1,
+    "seed": 10,
+    "implementation": "v05",
+    "total_cu": 2835,
+    "token_cu": 76,
+    "instructions": 313,
+    "stack_bytes": 376,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 103
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 34
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 17 if",
+        "instructions": 3
+      },
+      {
+        "section": "line 18 state",
+        "instructions": 9
+      },
+      {
+        "section": "line 19 invoke",
+        "instructions": 96
+      },
+      {
+        "section": "line 20 else",
+        "instructions": 1
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "vault",
+    "tag": 2,
+    "seed": 10,
+    "implementation": "v05",
+    "total_cu": 2847,
+    "token_cu": 76,
+    "instructions": 325,
+    "stack_bytes": 376,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 103
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 34
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 17 if",
+        "instructions": 3
+      },
+      {
+        "section": "line 21 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 22 state",
+        "instructions": 9
+      },
+      {
+        "section": "line 23 invoke",
+        "instructions": 106
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "escrow",
+    "tag": 1,
+    "seed": 10,
+    "implementation": "v05",
+    "total_cu": 4331,
+    "token_cu": 76,
+    "instructions": 309,
+    "stack_bytes": 376,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 103
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 34
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 if",
+        "instructions": 3
+      },
+      {
+        "section": "line 17 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 18 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 19 state",
+        "instructions": 3
+      },
+      {
+        "section": "line 20 invoke",
+        "instructions": 96
+      },
+      {
+        "section": "line 21 else",
+        "instructions": 1
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "escrow",
+    "tag": 2,
+    "seed": 10,
+    "implementation": "v05",
+    "total_cu": 4346,
+    "token_cu": 76,
+    "instructions": 324,
+    "stack_bytes": 376,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 103
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 34
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 if",
+        "instructions": 3
+      },
+      {
+        "section": "line 22 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 23 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 24 require",
+        "instructions": 6
+      },
+      {
+        "section": "line 25 state",
+        "instructions": 2
+      },
+      {
+        "section": "line 26 invoke",
+        "instructions": 106
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "counter",
+    "tag": 1,
+    "seed": 10,
+    "implementation": "rootbit",
+    "total_cu": 424,
+    "token_cu": 0,
+    "instructions": 118,
+    "stack_bytes": 168,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 38
+      },
+      {
+        "section": "line 5 PDA",
+        "instructions": 54
+      },
+      {
+        "section": "input pointer",
+        "instructions": 1
+      },
+      {
+        "section": "line 8 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 9 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 12 state",
+        "instructions": 5
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "vault",
+    "tag": 1,
+    "seed": 10,
+    "implementation": "rootbit",
+    "total_cu": 1625,
+    "token_cu": 76,
+    "instructions": 297,
+    "stack_bytes": 408,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 95
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 54
+      },
+      {
+        "section": "input pointer",
+        "instructions": 1
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 17 if",
+        "instructions": 2
+      },
+      {
+        "section": "line 18 state",
+        "instructions": 5
+      },
+      {
+        "section": "line 19 invoke",
+        "instructions": 73
+      },
+      {
+        "section": "line 20 else",
+        "instructions": 1
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "vault",
+    "tag": 2,
+    "seed": 10,
+    "implementation": "rootbit",
+    "total_cu": 1632,
+    "token_cu": 76,
+    "instructions": 304,
+    "stack_bytes": 408,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 95
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 54
+      },
+      {
+        "section": "input pointer",
+        "instructions": 1
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 17 if",
+        "instructions": 2
+      },
+      {
+        "section": "line 21 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 22 state",
+        "instructions": 5
+      },
+      {
+        "section": "line 23 invoke",
+        "instructions": 79
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "escrow",
+    "tag": 1,
+    "seed": 10,
+    "implementation": "rootbit",
+    "total_cu": 1946,
+    "token_cu": 76,
+    "instructions": 312,
+    "stack_bytes": 408,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 95
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 70
+      },
+      {
+        "section": "input pointer",
+        "instructions": 1
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 if",
+        "instructions": 2
+      },
+      {
+        "section": "line 17 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 18 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 19 state",
+        "instructions": 2
+      },
+      {
+        "section": "line 20 invoke",
+        "instructions": 73
+      },
+      {
+        "section": "line 21 else",
+        "instructions": 1
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "escrow",
+    "tag": 2,
+    "seed": 10,
+    "implementation": "rootbit",
+    "total_cu": 1956,
+    "token_cu": 76,
+    "instructions": 322,
+    "stack_bytes": 408,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 95
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 70
+      },
+      {
+        "section": "input pointer",
+        "instructions": 1
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 if",
+        "instructions": 2
+      },
+      {
+        "section": "line 22 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 23 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 24 require",
+        "instructions": 5
+      },
+      {
+        "section": "line 25 state",
+        "instructions": 2
+      },
+      {
+        "section": "line 26 invoke",
+        "instructions": 79
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "counter",
+    "tag": 1,
+    "seed": 11,
+    "implementation": "v05",
+    "total_cu": 3107,
+    "token_cu": 0,
+    "instructions": 107,
+    "stack_bytes": 112,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 38
+      },
+      {
+        "section": "line 5 PDA",
+        "instructions": 34
+      },
+      {
+        "section": "line 8 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 9 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 12 state",
+        "instructions": 13
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "vault",
+    "tag": 1,
+    "seed": 11,
+    "implementation": "v05",
+    "total_cu": 2835,
+    "token_cu": 76,
+    "instructions": 313,
+    "stack_bytes": 376,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 103
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 34
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 17 if",
+        "instructions": 3
+      },
+      {
+        "section": "line 18 state",
+        "instructions": 9
+      },
+      {
+        "section": "line 19 invoke",
+        "instructions": 96
+      },
+      {
+        "section": "line 20 else",
+        "instructions": 1
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "vault",
+    "tag": 2,
+    "seed": 11,
+    "implementation": "v05",
+    "total_cu": 2847,
+    "token_cu": 76,
+    "instructions": 325,
+    "stack_bytes": 376,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 103
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 34
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 17 if",
+        "instructions": 3
+      },
+      {
+        "section": "line 21 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 22 state",
+        "instructions": 9
+      },
+      {
+        "section": "line 23 invoke",
+        "instructions": 106
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "escrow",
+    "tag": 1,
+    "seed": 11,
+    "implementation": "v05",
+    "total_cu": 5831,
+    "token_cu": 76,
+    "instructions": 309,
+    "stack_bytes": 376,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 103
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 34
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 if",
+        "instructions": 3
+      },
+      {
+        "section": "line 17 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 18 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 19 state",
+        "instructions": 3
+      },
+      {
+        "section": "line 20 invoke",
+        "instructions": 96
+      },
+      {
+        "section": "line 21 else",
+        "instructions": 1
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "escrow",
+    "tag": 2,
+    "seed": 11,
+    "implementation": "v05",
+    "total_cu": 5846,
+    "token_cu": 76,
+    "instructions": 324,
+    "stack_bytes": 376,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 103
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 34
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 if",
+        "instructions": 3
+      },
+      {
+        "section": "line 22 require",
+        "instructions": 3
+      },
+      {
+        "section": "line 23 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 24 require",
+        "instructions": 6
+      },
+      {
+        "section": "line 25 state",
+        "instructions": 2
+      },
+      {
+        "section": "line 26 invoke",
+        "instructions": 106
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "counter",
+    "tag": 1,
+    "seed": 11,
+    "implementation": "rootbit",
+    "total_cu": 746,
+    "token_cu": 0,
+    "instructions": 134,
+    "stack_bytes": 168,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 38
+      },
+      {
+        "section": "line 5 PDA",
+        "instructions": 70
+      },
+      {
+        "section": "input pointer",
+        "instructions": 1
+      },
+      {
+        "section": "line 8 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 9 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 12 state",
+        "instructions": 5
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "vault",
+    "tag": 1,
+    "seed": 11,
+    "implementation": "rootbit",
+    "total_cu": 1625,
+    "token_cu": 76,
+    "instructions": 297,
+    "stack_bytes": 408,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 95
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 54
+      },
+      {
+        "section": "input pointer",
+        "instructions": 1
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 17 if",
+        "instructions": 2
+      },
+      {
+        "section": "line 18 state",
+        "instructions": 5
+      },
+      {
+        "section": "line 19 invoke",
+        "instructions": 73
+      },
+      {
+        "section": "line 20 else",
+        "instructions": 1
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "vault",
+    "tag": 2,
+    "seed": 11,
+    "implementation": "rootbit",
+    "total_cu": 1632,
+    "token_cu": 76,
+    "instructions": 304,
+    "stack_bytes": 408,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 95
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 54
+      },
+      {
+        "section": "input pointer",
+        "instructions": 1
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 17 if",
+        "instructions": 2
+      },
+      {
+        "section": "line 21 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 22 state",
+        "instructions": 5
+      },
+      {
+        "section": "line 23 invoke",
+        "instructions": 79
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "escrow",
+    "tag": 1,
+    "seed": 11,
+    "implementation": "rootbit",
+    "total_cu": 2268,
+    "token_cu": 76,
+    "instructions": 328,
+    "stack_bytes": 408,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 95
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 86
+      },
+      {
+        "section": "input pointer",
+        "instructions": 1
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 if",
+        "instructions": 2
+      },
+      {
+        "section": "line 17 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 18 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 19 state",
+        "instructions": 2
+      },
+      {
+        "section": "line 20 invoke",
+        "instructions": 73
+      },
+      {
+        "section": "line 21 else",
+        "instructions": 1
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  },
+  {
+    "program": "escrow",
+    "tag": 2,
+    "seed": 11,
+    "implementation": "rootbit",
+    "total_cu": 2278,
+    "token_cu": 76,
+    "instructions": 338,
+    "stack_bytes": 408,
+    "sections": [
+      {
+        "section": "account checks",
+        "instructions": 95
+      },
+      {
+        "section": "line 8 PDA",
+        "instructions": 86
+      },
+      {
+        "section": "input pointer",
+        "instructions": 1
+      },
+      {
+        "section": "line 10 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 11 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 12 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 13 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 14 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 15 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 16 if",
+        "instructions": 2
+      },
+      {
+        "section": "line 22 require",
+        "instructions": 2
+      },
+      {
+        "section": "line 23 require",
+        "instructions": 12
+      },
+      {
+        "section": "line 24 require",
+        "instructions": 5
+      },
+      {
+        "section": "line 25 state",
+        "instructions": 2
+      },
+      {
+        "section": "line 26 invoke",
+        "instructions": 79
+      },
+      {
+        "section": "returns",
+        "instructions": 2
+      }
+    ]
+  }
+]

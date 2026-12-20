@@ -1,0 +1,225 @@
+impl,group,operation,case,cu,bytes
+native,arithmetic,add,0,63,848
+native,arithmetic,add,1,63,848
+native,arithmetic,add,2,63,848
+native,arithmetic,add,3,63,848
+native,arithmetic,add,4,63,848
+native,arithmetic,add,5,63,848
+native,arithmetic,add,6,63,848
+native,arithmetic,multiply,0,69,848
+native,arithmetic,multiply,1,69,848
+native,arithmetic,multiply,2,69,848
+native,arithmetic,multiply,3,69,848
+native,arithmetic,multiply,4,69,848
+native,arithmetic,multiply,5,69,848
+native,arithmetic,multiply,6,69,848
+native,arithmetic,divide,0,69,848
+native,arithmetic,divide,1,69,848
+native,arithmetic,divide,2,69,848
+native,arithmetic,divide,3,69,848
+native,arithmetic,divide,4,69,848
+native,arithmetic,divide,5,69,848
+native,arithmetic,divide,6,69,848
+native,arithmetic,remainder,0,68,848
+native,arithmetic,remainder,1,68,848
+native,arithmetic,remainder,2,68,848
+native,arithmetic,remainder,3,68,848
+native,arithmetic,remainder,4,68,848
+native,arithmetic,remainder,5,68,848
+native,arithmetic,remainder,6,68,848
+native,flags,intersection,0,62,888
+native,flags,intersection,1,62,888
+native,flags,intersection,2,62,888
+native,flags,intersection,3,62,888
+native,flags,intersection,4,62,888
+native,flags,intersection,5,62,888
+native,flags,intersection,6,62,888
+native,flags,union,0,65,888
+native,flags,union,1,65,888
+native,flags,union,2,65,888
+native,flags,union,3,65,888
+native,flags,union,4,65,888
+native,flags,union,5,65,888
+native,flags,union,6,65,888
+native,flags,toggle,0,68,888
+native,flags,toggle,1,68,888
+native,flags,toggle,2,68,888
+native,flags,toggle,3,68,888
+native,flags,toggle,4,68,888
+native,flags,toggle,5,68,888
+native,flags,toggle,6,68,888
+native,flags,select bits,0,79,888
+native,flags,select bits,1,79,888
+native,flags,select bits,2,79,888
+native,flags,select bits,3,79,888
+native,flags,select bits,4,79,888
+native,flags,select bits,5,79,888
+native,flags,select bits,6,79,888
+native,order,minimum,0,64,1016
+native,order,minimum,1,63,1016
+native,order,minimum,2,63,1016
+native,order,minimum,3,63,1016
+native,order,minimum,4,63,1016
+native,order,minimum,5,64,1016
+native,order,minimum,6,63,1016
+native,order,maximum,0,66,1016
+native,order,maximum,1,67,1016
+native,order,maximum,2,66,1016
+native,order,maximum,3,67,1016
+native,order,maximum,4,66,1016
+native,order,maximum,5,66,1016
+native,order,maximum,6,66,1016
+native,order,distance,0,72,1016
+native,order,distance,1,73,1016
+native,order,distance,2,73,1016
+native,order,distance,3,73,1016
+native,order,distance,4,73,1016
+native,order,distance,5,72,1016
+native,order,distance,6,73,1016
+native,order,cap sum,0,75,1016
+native,order,cap sum,1,71,1016
+native,order,cap sum,2,71,1016
+native,order,cap sum,3,71,1016
+native,order,cap sum,4,71,1016
+native,order,cap sum,5,71,1016
+native,order,cap sum,6,71,1016
+native,pricing,constant product out,0,75,1160
+native,pricing,constant product out,1,75,1160
+native,pricing,constant product out,2,75,1160
+native,pricing,constant product out,3,75,1160
+native,pricing,constant product out,4,75,1160
+native,pricing,constant product out,5,75,1160
+native,pricing,constant product out,6,75,1160
+native,pricing,fee in bps,0,72,1160
+native,pricing,fee in bps,1,72,1160
+native,pricing,fee in bps,2,72,1160
+native,pricing,fee in bps,3,72,1160
+native,pricing,fee in bps,4,72,1160
+native,pricing,fee in bps,5,72,1160
+native,pricing,fee in bps,6,72,1160
+native,pricing,gross up,0,81,1160
+native,pricing,gross up,1,81,1160
+native,pricing,gross up,2,81,1160
+native,pricing,gross up,3,81,1160
+native,pricing,gross up,4,81,1160
+native,pricing,gross up,5,81,1160
+native,pricing,gross up,6,81,1160
+native,pricing,price impact bps,0,80,1160
+native,pricing,price impact bps,1,80,1160
+native,pricing,price impact bps,2,80,1160
+native,pricing,price impact bps,3,80,1160
+native,pricing,price impact bps,4,80,1160
+native,pricing,price impact bps,5,80,1160
+native,pricing,price impact bps,6,80,1160
+native,ledger,credit,0,63,1016
+native,ledger,credit,1,63,1016
+native,ledger,credit,2,63,1016
+native,ledger,credit,3,63,1016
+native,ledger,credit,4,63,1016
+native,ledger,credit,5,63,1016
+native,ledger,credit,6,63,1016
+native,ledger,debit floor,0,70,1016
+native,ledger,debit floor,1,66,1016
+native,ledger,debit floor,2,66,1016
+native,ledger,debit floor,3,70,1016
+native,ledger,debit floor,4,66,1016
+native,ledger,debit floor,5,70,1016
+native,ledger,debit floor,6,70,1016
+native,ledger,interest,0,81,1016
+native,ledger,interest,1,81,1016
+native,ledger,interest,2,81,1016
+native,ledger,interest,3,81,1016
+native,ledger,interest,4,81,1016
+native,ledger,interest,5,81,1016
+native,ledger,interest,6,81,1016
+native,ledger,masked update,0,74,1016
+native,ledger,masked update,1,74,1016
+native,ledger,masked update,2,74,1016
+native,ledger,masked update,3,74,1016
+native,ledger,masked update,4,74,1016
+native,ledger,masked update,5,74,1016
+native,ledger,masked update,6,74,1016
+native,allocation,pro rata,0,69,1160
+native,allocation,pro rata,1,69,1160
+native,allocation,pro rata,2,69,1160
+native,allocation,pro rata,3,69,1160
+native,allocation,pro rata,4,69,1160
+native,allocation,pro rata,5,69,1160
+native,allocation,pro rata,6,69,1160
+native,allocation,round up shares,0,78,1160
+native,allocation,round up shares,1,78,1160
+native,allocation,round up shares,2,78,1160
+native,allocation,round up shares,3,78,1160
+native,allocation,round up shares,4,78,1160
+native,allocation,round up shares,5,78,1160
+native,allocation,round up shares,6,78,1160
+native,allocation,linear vesting,0,78,1160
+native,allocation,linear vesting,1,70,1160
+native,allocation,linear vesting,2,70,1160
+native,allocation,linear vesting,3,70,1160
+native,allocation,linear vesting,4,78,1160
+native,allocation,linear vesting,5,70,1160
+native,allocation,linear vesting,6,70,1160
+native,allocation,split remainder,0,80,1160
+native,allocation,split remainder,1,80,1160
+native,allocation,split remainder,2,80,1160
+native,allocation,split remainder,3,80,1160
+native,allocation,split remainder,4,80,1160
+native,allocation,split remainder,5,80,1160
+native,allocation,split remainder,6,80,1160
+native,statistics,mean,0,69,1352
+native,statistics,mean,1,69,1352
+native,statistics,mean,2,69,1352
+native,statistics,mean,3,69,1352
+native,statistics,mean,4,69,1352
+native,statistics,mean,5,69,1352
+native,statistics,mean,6,69,1352
+native,statistics,weighted mean,0,90,1352
+native,statistics,weighted mean,1,90,1352
+native,statistics,weighted mean,2,90,1352
+native,statistics,weighted mean,3,90,1352
+native,statistics,weighted mean,4,90,1352
+native,statistics,weighted mean,5,90,1352
+native,statistics,weighted mean,6,90,1352
+native,statistics,squared norm,0,96,1352
+native,statistics,squared norm,1,96,1352
+native,statistics,squared norm,2,96,1352
+native,statistics,squared norm,3,96,1352
+native,statistics,squared norm,4,96,1352
+native,statistics,squared norm,5,96,1352
+native,statistics,squared norm,6,96,1352
+native,statistics,moving average,0,77,1352
+native,statistics,moving average,1,77,1352
+native,statistics,moving average,2,77,1352
+native,statistics,moving average,3,77,1352
+native,statistics,moving average,4,77,1352
+native,statistics,moving average,5,77,1352
+native,statistics,moving average,6,77,1352
+native,risk,utilization,0,75,1248
+native,risk,utilization,1,75,1248
+native,risk,utilization,2,75,1248
+native,risk,utilization,3,75,1248
+native,risk,utilization,4,75,1248
+native,risk,utilization,5,75,1248
+native,risk,utilization,6,75,1248
+native,risk,health threshold,0,80,1248
+native,risk,health threshold,1,80,1248
+native,risk,health threshold,2,80,1248
+native,risk,health threshold,3,81,1248
+native,risk,health threshold,4,80,1248
+native,risk,health threshold,5,81,1248
+native,risk,health threshold,6,81,1248
+native,risk,reserve shortfall,0,72,1248
+native,risk,reserve shortfall,1,79,1248
+native,risk,reserve shortfall,2,79,1248
+native,risk,reserve shortfall,3,79,1248
+native,risk,reserve shortfall,4,79,1248
+native,risk,reserve shortfall,5,79,1248
+native,risk,reserve shortfall,6,79,1248
+native,risk,haircut,0,80,1248
+native,risk,haircut,1,80,1248
+native,risk,haircut,2,80,1248
+native,risk,haircut,3,80,1248
+native,risk,haircut,4,80,1248
+native,risk,haircut,5,77,1248
+native,risk,haircut,6,77,1248

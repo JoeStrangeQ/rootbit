@@ -1,0 +1,224 @@
+arithmetic,add,0,0,17,23,100,90,40
+arithmetic,add,0,1,99,7,3,4,106
+arithmetic,add,0,2,1,1,1,0,2
+arithmetic,add,0,3,10000,9999,9000,10000,19999
+arithmetic,add,0,4,5000,5000,10000,4000,10000
+arithmetic,add,0,5,1,10000,1,10000,10001
+arithmetic,add,0,6,10000,10000,10000,10000,20000
+arithmetic,multiply,1,0,17,23,100,90,391
+arithmetic,multiply,1,1,99,7,3,4,693
+arithmetic,multiply,1,2,1,1,1,0,1
+arithmetic,multiply,1,3,10000,9999,9000,10000,99990000
+arithmetic,multiply,1,4,5000,5000,10000,4000,25000000
+arithmetic,multiply,1,5,1,10000,1,10000,10000
+arithmetic,multiply,1,6,10000,10000,10000,10000,100000000
+arithmetic,divide,2,0,17,23,100,90,0
+arithmetic,divide,2,1,99,7,3,4,14
+arithmetic,divide,2,2,1,1,1,0,1
+arithmetic,divide,2,3,10000,9999,9000,10000,1
+arithmetic,divide,2,4,5000,5000,10000,4000,1
+arithmetic,divide,2,5,1,10000,1,10000,0
+arithmetic,divide,2,6,10000,10000,10000,10000,1
+arithmetic,remainder,3,0,17,23,100,90,17
+arithmetic,remainder,3,1,99,7,3,4,1
+arithmetic,remainder,3,2,1,1,1,0,0
+arithmetic,remainder,3,3,10000,9999,9000,10000,1
+arithmetic,remainder,3,4,5000,5000,10000,4000,0
+arithmetic,remainder,3,5,1,10000,1,10000,1
+arithmetic,remainder,3,6,10000,10000,10000,10000,0
+flags,intersection,0,0,17,23,100,90,17
+flags,intersection,0,1,99,7,3,4,3
+flags,intersection,0,2,1,1,1,0,1
+flags,intersection,0,3,10000,9999,9000,10000,9984
+flags,intersection,0,4,5000,5000,10000,4000,5000
+flags,intersection,0,5,1,10000,1,10000,0
+flags,intersection,0,6,10000,10000,10000,10000,10000
+flags,union,1,0,17,23,100,90,23
+flags,union,1,1,99,7,3,4,103
+flags,union,1,2,1,1,1,0,1
+flags,union,1,3,10000,9999,9000,10000,10015
+flags,union,1,4,5000,5000,10000,4000,5000
+flags,union,1,5,1,10000,1,10000,10001
+flags,union,1,6,10000,10000,10000,10000,10000
+flags,toggle,2,0,17,23,100,90,6
+flags,toggle,2,1,99,7,3,4,100
+flags,toggle,2,2,1,1,1,0,0
+flags,toggle,2,3,10000,9999,9000,10000,31
+flags,toggle,2,4,5000,5000,10000,4000,0
+flags,toggle,2,5,1,10000,1,10000,10001
+flags,toggle,2,6,10000,10000,10000,10000,0
+flags,select bits,3,0,17,23,100,90,19
+flags,select bits,3,1,99,7,3,4,7
+flags,select bits,3,2,1,1,1,0,1
+flags,select bits,3,3,10000,9999,9000,10000,9991
+flags,select bits,3,4,5000,5000,10000,4000,5000
+flags,select bits,3,5,1,10000,1,10000,10001
+flags,select bits,3,6,10000,10000,10000,10000,10000
+order,minimum,0,0,17,23,100,90,17
+order,minimum,0,1,99,7,3,4,7
+order,minimum,0,2,1,1,1,0,1
+order,minimum,0,3,10000,9999,9000,10000,9999
+order,minimum,0,4,5000,5000,10000,4000,5000
+order,minimum,0,5,1,10000,1,10000,1
+order,minimum,0,6,10000,10000,10000,10000,10000
+order,maximum,1,0,17,23,100,90,23
+order,maximum,1,1,99,7,3,4,99
+order,maximum,1,2,1,1,1,0,1
+order,maximum,1,3,10000,9999,9000,10000,10000
+order,maximum,1,4,5000,5000,10000,4000,5000
+order,maximum,1,5,1,10000,1,10000,10000
+order,maximum,1,6,10000,10000,10000,10000,10000
+order,distance,2,0,17,23,100,90,6
+order,distance,2,1,99,7,3,4,92
+order,distance,2,2,1,1,1,0,0
+order,distance,2,3,10000,9999,9000,10000,1
+order,distance,2,4,5000,5000,10000,4000,0
+order,distance,2,5,1,10000,1,10000,9999
+order,distance,2,6,10000,10000,10000,10000,0
+order,cap sum,3,0,17,23,100,90,40
+order,cap sum,3,1,99,7,3,4,3
+order,cap sum,3,2,1,1,1,0,1
+order,cap sum,3,3,10000,9999,9000,10000,9000
+order,cap sum,3,4,5000,5000,10000,4000,10000
+order,cap sum,3,5,1,10000,1,10000,1
+order,cap sum,3,6,10000,10000,10000,10000,10000
+pricing,constant product out,0,0,17,23,100,90,3
+pricing,constant product out,0,1,99,7,3,4,6
+pricing,constant product out,0,2,1,1,1,0,0
+pricing,constant product out,0,3,10000,9999,9000,10000,5262
+pricing,constant product out,0,4,5000,5000,10000,4000,1666
+pricing,constant product out,0,5,1,10000,1,10000,5000
+pricing,constant product out,0,6,10000,10000,10000,10000,5000
+pricing,fee in bps,1,0,17,23,100,90,0
+pricing,fee in bps,1,1,99,7,3,4,0
+pricing,fee in bps,1,2,1,1,1,0,0
+pricing,fee in bps,1,3,10000,9999,9000,10000,9999
+pricing,fee in bps,1,4,5000,5000,10000,4000,2500
+pricing,fee in bps,1,5,1,10000,1,10000,1
+pricing,fee in bps,1,6,10000,10000,10000,10000,10000
+pricing,gross up,2,0,17,23,100,90,7392
+pricing,gross up,2,1,99,7,3,4,141429
+pricing,gross up,2,2,1,1,1,0,10000
+pricing,gross up,2,3,10000,9999,9000,10000,10002
+pricing,gross up,2,4,5000,5000,10000,4000,10000
+pricing,gross up,2,5,1,10000,1,10000,1
+pricing,gross up,2,6,10000,10000,10000,10000,10000
+pricing,price impact bps,3,0,17,23,100,90,4250
+pricing,price impact bps,3,1,99,7,3,4,9339
+pricing,price impact bps,3,2,1,1,1,0,5000
+pricing,price impact bps,3,3,10000,9999,9000,10000,5000
+pricing,price impact bps,3,4,5000,5000,10000,4000,5000
+pricing,price impact bps,3,5,1,10000,1,10000,0
+pricing,price impact bps,3,6,10000,10000,10000,10000,5000
+ledger,credit,0,0,17,23,100,90,107
+ledger,credit,0,1,99,7,3,4,103
+ledger,credit,0,2,1,1,1,0,1
+ledger,credit,0,3,10000,9999,9000,10000,20000
+ledger,credit,0,4,5000,5000,10000,4000,9000
+ledger,credit,0,5,1,10000,1,10000,10001
+ledger,credit,0,6,10000,10000,10000,10000,20000
+ledger,debit floor,1,0,17,23,100,90,73
+ledger,debit floor,1,1,99,7,3,4,0
+ledger,debit floor,1,2,1,1,1,0,0
+ledger,debit floor,1,3,10000,9999,9000,10000,0
+ledger,debit floor,1,4,5000,5000,10000,4000,0
+ledger,debit floor,1,5,1,10000,1,10000,9999
+ledger,debit floor,1,6,10000,10000,10000,10000,0
+ledger,interest,2,0,17,23,100,90,90
+ledger,interest,2,1,99,7,3,4,4
+ledger,interest,2,2,1,1,1,0,0
+ledger,interest,2,3,10000,9999,9000,10000,19999
+ledger,interest,2,4,5000,5000,10000,4000,6000
+ledger,interest,2,5,1,10000,1,10000,20000
+ledger,interest,2,6,10000,10000,10000,10000,20000
+ledger,masked update,3,0,17,23,100,90,89
+ledger,masked update,3,1,99,7,3,4,3
+ledger,masked update,3,2,1,1,1,0,1
+ledger,masked update,3,3,10000,9999,9000,10000,10000
+ledger,masked update,3,4,5000,5000,10000,4000,8104
+ledger,masked update,3,5,1,10000,1,10000,0
+ledger,masked update,3,6,10000,10000,10000,10000,10000
+allocation,pro rata,0,0,17,23,100,90,3
+allocation,pro rata,0,1,99,7,3,4,231
+allocation,pro rata,0,2,1,1,1,0,1
+allocation,pro rata,0,3,10000,9999,9000,10000,11110
+allocation,pro rata,0,4,5000,5000,10000,4000,2500
+allocation,pro rata,0,5,1,10000,1,10000,10000
+allocation,pro rata,0,6,10000,10000,10000,10000,10000
+allocation,round up shares,1,0,17,23,100,90,4
+allocation,round up shares,1,1,99,7,3,4,231
+allocation,round up shares,1,2,1,1,1,0,1
+allocation,round up shares,1,3,10000,9999,9000,10000,11110
+allocation,round up shares,1,4,5000,5000,10000,4000,2500
+allocation,round up shares,1,5,1,10000,1,10000,10000
+allocation,round up shares,1,6,10000,10000,10000,10000,10000
+allocation,linear vesting,2,0,17,23,100,90,3
+allocation,linear vesting,2,1,99,7,3,4,99
+allocation,linear vesting,2,2,1,1,1,0,1
+allocation,linear vesting,2,3,10000,9999,9000,10000,10000
+allocation,linear vesting,2,4,5000,5000,10000,4000,2500
+allocation,linear vesting,2,5,1,10000,1,10000,1
+allocation,linear vesting,2,6,10000,10000,10000,10000,10000
+allocation,split remainder,3,0,17,23,100,90,17
+allocation,split remainder,3,1,99,7,3,4,1
+allocation,split remainder,3,2,1,1,1,0,0
+allocation,split remainder,3,3,10000,9999,9000,10000,1
+allocation,split remainder,3,4,5000,5000,10000,4000,0
+allocation,split remainder,3,5,1,10000,1,10000,1
+allocation,split remainder,3,6,10000,10000,10000,10000,0
+statistics,mean,0,0,17,23,100,90,46
+statistics,mean,0,1,99,7,3,4,36
+statistics,mean,0,2,1,1,1,0,1
+statistics,mean,0,3,10000,9999,9000,10000,9666
+statistics,mean,0,4,5000,5000,10000,4000,6666
+statistics,mean,0,5,1,10000,1,10000,3334
+statistics,mean,0,6,10000,10000,10000,10000,10000
+statistics,weighted mean,1,0,17,23,100,90,76
+statistics,weighted mean,1,1,99,7,3,4,70
+statistics,weighted mean,1,2,1,1,1,0,0
+statistics,weighted mean,1,3,10000,9999,9000,10000,10000
+statistics,weighted mean,1,4,5000,5000,10000,4000,4333
+statistics,weighted mean,1,5,1,10000,1,10000,1
+statistics,weighted mean,1,6,10000,10000,10000,10000,10000
+statistics,squared norm,2,0,17,23,100,90,10818
+statistics,squared norm,2,1,99,7,3,4,9859
+statistics,squared norm,2,2,1,1,1,0,3
+statistics,squared norm,2,3,10000,9999,9000,10000,280980001
+statistics,squared norm,2,4,5000,5000,10000,4000,150000000
+statistics,squared norm,2,5,1,10000,1,10000,100000002
+statistics,squared norm,2,6,10000,10000,10000,10000,300000000
+statistics,moving average,3,0,17,23,100,90,71
+statistics,moving average,3,1,99,7,3,4,27
+statistics,moving average,3,2,1,1,1,0,0
+statistics,moving average,3,3,10000,9999,9000,10000,10000
+statistics,moving average,3,4,5000,5000,10000,4000,4250
+statistics,moving average,3,5,1,10000,1,10000,7500
+statistics,moving average,3,6,10000,10000,10000,10000,10000
+risk,utilization,0,0,17,23,100,90,1382
+risk,utilization,0,1,99,7,3,4,99000
+risk,utilization,0,2,1,1,1,0,5000
+risk,utilization,0,3,10000,9999,9000,10000,5263
+risk,utilization,0,4,5000,5000,10000,4000,3333
+risk,utilization,0,5,1,10000,1,10000,0
+risk,utilization,0,6,10000,10000,10000,10000,5000
+risk,health threshold,1,0,17,23,100,90,0
+risk,health threshold,1,1,99,7,3,4,0
+risk,health threshold,1,2,1,1,1,0,0
+risk,health threshold,1,3,10000,9999,9000,10000,1
+risk,health threshold,1,4,5000,5000,10000,4000,0
+risk,health threshold,1,5,1,10000,1,10000,1
+risk,health threshold,1,6,10000,10000,10000,10000,1
+risk,reserve shortfall,2,0,17,23,100,90,0
+risk,reserve shortfall,2,1,99,7,3,4,102
+risk,reserve shortfall,2,2,1,1,1,0,2
+risk,reserve shortfall,2,3,10000,9999,9000,10000,9999
+risk,reserve shortfall,2,4,5000,5000,10000,4000,6000
+risk,reserve shortfall,2,5,1,10000,1,10000,1
+risk,reserve shortfall,2,6,10000,10000,10000,10000,10000
+risk,haircut,3,0,17,23,100,90,16
+risk,haircut,3,1,99,7,3,4,98
+risk,haircut,3,2,1,1,1,0,0
+risk,haircut,3,3,10000,9999,9000,10000,1
+risk,haircut,3,4,5000,5000,10000,4000,2500
+risk,haircut,3,5,1,10000,1,10000,0
+risk,haircut,3,6,10000,10000,10000,10000,0

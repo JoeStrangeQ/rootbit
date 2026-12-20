@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+import argparse
+from pathlib import Path
+from rb.codec import MAGIC
+from rb import ir
+from rb.compiler import Compiler
+from rb.language import Program
+from rb.profile import analyze, enforce_budget
+import json
+from rb import legacy, project, registry, client
+import sys
+
+def main():
+    if sys.argv[1:]==["lsp"]:
+        from rb.lsp import serve
+        return serve()
+    if sys.argv[1:]==["play"]:
+        from rb.play import serve
+        return serve()
+    if sys.argv[1:2] and sys.argv[1] in ("test","debug","trace","template","restore","devnet","audit-deps"):
+        from rb.dev import run
+        try:return run(sys.argv[1:])
+        except (ValueError,OSError,KeyError,TypeError,IndexError) as exc:raise SystemExit(str(exc))
+    commands=("verify","packages","install","new","add","remove","deps","build","check")
+    cmd=sys.argv[1] if len(sys.argv)>1 and sys.argv[1] in commands else None
+    parser = argparse.ArgumentParser(description="Rootbit 1.5 direct sBPFv3 compiler. Commands: test, debug, trace, template, devnet, restore, audit-deps, verify FILE, packages, install NAME@VERSION, new DIR, add LIB.root, remove NAME, deps, build [FILE], check [FILE]")
+    parser.add_argument("--version", action="version",version="Rootbit 1.5.0")
+    parser.add_argument("src", type=Path, nargs="?" if cmd in ("build","check","deps","packages") else None,default=Path("src/main.root"))
+    parser.add_argument("--equivalence",action="store_true",help="prove linked settlement kernels before and after late optimization")
+    parser.add_argument("--cpi-spec",type=Path,help="pin custom CPI interface for verification")
+    parser.add_argument("--against",type=Path,help="require an exact match with a rebuilt ELF during verify")
+    parser.add_argument("--registry",default="builtin",help="builtin, local catalog directory or HTTPS URL")
+    parser.add_argument("--sha256",help="trusted digest for an exact package")
+    parser.add_argument("--budget-cu", type=int, help="reject if modeled local instructions plus external allowance exceed this limit")
+    parser.add_argument("--external-cu", type=int, help="assumed total syscall and CPI cost, including retries")
+    parser.add_argument("--no-opt", action="store_true", help="use the 0.5 code generator")
+    parser.add_argument("-o", type=Path)
+    parser.add_argument("--emit", choices=["so","rbb","asm","bits","json","idl","mjs","ts","rs"], default="so")
+    args = parser.parse_args(sys.argv[2:] if cmd else sys.argv[1:])
+    try:
+        if args.cpi_spec and (cmd!="verify" or args.equivalence):raise ValueError("custom CPI specs require IR verify")
+        if args.equivalence and (cmd!="verify" or args.no_opt):raise ValueError("--equivalence needs optimized verify")
+        if args.against and cmd!="verify":raise ValueError("--against requires verify")
+        p = args.src
+        base=Path.cwd()
+        if cmd=="packages":
+            print(json.dumps(registry.index(args.registry),indent=2))
+            return
+        if cmd=="install":return registry.install(base,args.registry,str(p),args.sha256)
+        if cmd=="new":return project.create(p)
+        if cmd=="add":return project.change(base,source=p)
+        if cmd=="remove":return project.change(base,remove=str(p))
+        if cmd=="deps":
+            print(json.dumps(project.lock(base),indent=2))
+            return
+        if cmd=="build" and args.o is None:
+            args.o=project.local(base,'build/'+p.stem+'.'+args.emit)
+            args.o.parent.mkdir(exist_ok=True)
+        out = args.o or p.with_suffix("." + args.emit)
+        if out.resolve() == p.resolve():
+            raise ValueError("choose a different output")
+        if p.suffix == ".rbb":
+            blob = p.read_bytes()
+        elif p.suffix == ".bits":
+            blob = legacy.parse_bits(p.read_text())
+        else:
+            text = project.source(p)
+            first = next(legacy.lines(text), (0, [""]))[1][0]
+            blob = ir.encode(text) if first == "program" else legacy.assemble(text)
+        if blob.startswith((MAGIC,ir.MAGIC)):
+            compiler = Compiler(Program(blob), not args.no_opt)
+            if args.cpi_spec:compiler.p.cpi_spec=json.loads(args.cpi_spec.read_text())
+            elf, asm = compiler.build(verify_all=cmd=="verify")
+        else:
+            if args.emit in ("json","idl","mjs","ts","rs"):
+                raise ValueError("this output requires a modern Rootbit program")
+            elf = legacy.compile_program(blob)
+            asm = "\n".join(legacy.listing(elf))
+        if args.external_cu is not None and args.budget_cu is None:
+            raise ValueError("--external-cu requires --budget-cu")
+        if args.budget_cu is not None:
+            if not blob.startswith((MAGIC,ir.MAGIC)):
+                raise ValueError("budget checks require a modern Rootbit program")
+            total = enforce_budget(compiler,args.budget_cu,args.external_cu)
+            print(f"Modeled CU {total}/{args.budget_cu} including {args.external_cu or 0} assumed external CU",file=sys.stderr)
+        if cmd=="verify":
+            if not blob.startswith(ir.MAGIC) or not compiler.verification:
+                raise ValueError("verify requires binary IR and verification properties")
+            import hashlib
+            report=dict(compiler.verification,ir_sha256=hashlib.sha256(blob).hexdigest(),
+                        elf_sha256=hashlib.sha256(elf).hexdigest(),profile=analyze(compiler))
+            if args.against:
+                if args.against.read_bytes()!=elf:raise ValueError("ELF differs from verified rebuild")
+                report["identical_rebuild"]=True
+            if args.equivalence:
+                from rb.equiv import compare
+                report["equivalence"]=compare(blob,compiler,elf)
+            result=json.dumps(report,indent=2)+"\n"
+            if args.o:
+                if args.against and args.against.resolve()==args.o.resolve():
+                    raise ValueError("cannot overwrite comparison ELF")
+                args.o.write_text(result)
+            else:print(result,end="")
+            return
+        if args.emit in ("idl","mjs","ts","rs"):
+            abi = client.interface(compiler.p)
+            result = (client.sdk(abi) if args.emit=="mjs" else client.typed(abi,args.emit=="rs") if args.emit in ("ts","rs") else json.dumps(abi,indent=2)+"\n").encode()
+        elif args.emit=="json":
+            result = (json.dumps(analyze(compiler),indent=2)+"\n").encode()
+        else:
+            result = {"so":elf,"rbb":blob,"asm":asm.encode(),
+                      "bits":" ".join(format(b,"08b") for b in blob).encode()}[args.emit]
+        if cmd=="check":
+            print(f"{p} OK")
+            return
+        out.write_bytes(result)
+        print(out, len(result), "bytes")
+    except (OSError, ValueError, RecursionError, SyntaxError, IndexError, TypeError, AttributeError) as exc:
+        if cmd=="verify":
+            print(json.dumps(getattr(exc,"result",dict(status="inconclusive",reason=str(exc))),indent=2))
+            raise SystemExit(1)
+        parser.error(str(exc))
+
+if __name__ == "__main__":
+    main()

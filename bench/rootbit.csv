@@ -1,0 +1,16 @@
+implementation,program,tag,seed,bump,elf_bytes,compute_units
+rootbit,counter,1,9,254,1632,746
+rootbit,vault,1,9,255,3904,1629
+rootbit,vault,2,9,255,3904,1637
+rootbit,escrow,1,9,255,3992,1628
+rootbit,escrow,2,9,255,3992,1639
+rootbit,counter,1,10,255,1632,424
+rootbit,vault,1,10,255,3904,1629
+rootbit,vault,2,10,255,3904,1637
+rootbit,escrow,1,10,254,3992,1950
+rootbit,escrow,2,10,254,3992,1961
+rootbit,counter,1,11,254,1632,746
+rootbit,vault,1,11,255,3904,1629
+rootbit,vault,2,11,255,3904,1637
+rootbit,escrow,1,11,253,3992,2272
+rootbit,escrow,2,11,253,3992,2283

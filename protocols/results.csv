@@ -1,0 +1,6 @@
+program,cu,user_pays,user_receives,rejected
+swap,2847,100,90,8
+liquidate,3939,800,840,16
+pyth,3278,800,840,20
+fill,2833,100,10,10
+stake,2833,100,100,9

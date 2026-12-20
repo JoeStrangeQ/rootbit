@@ -1,0 +1,6 @@
+[
+ {"accounts":{"state":{"value":41}},"inputs":{"amount":1},"status":0,"expect":{"state.value":42},"max_local_cu":60},
+ {"accounts":{"state":{"value":41}},"inputs":{"amount":0},"status":13,"expect":{"state.value":41}},
+ {"accounts":{"state":{"value":41}},"inputs":{"amount":1},"unsigned":["state"],"status":3},
+ {"accounts":{"state":{"value":18446744073709551615}},"inputs":{"amount":1},"status":11}
+]

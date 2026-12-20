@@ -1,0 +1,36 @@
+program fill
+input amount:u64 limit:u64
+account user signer
+account pool mut owned kind:u64 inbound:pubkey outbound:pubkey oracle:pubkey provider:pubkey principal:u64 debt:u64 last:u64 paused:u64
+account pay mut token
+account receive mut token
+account inbound mut token
+account outbound mut token
+account feed price:u64 confidence:u64 updated:u64 active:u64
+account time clockvar
+callee spl "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+pda pool = ["market", inbound.key, outbound.key]
+require pool.paused == 0
+require amount > 0
+require pool.inbound == inbound.key
+require pool.outbound == outbound.key
+require inbound.authority == pool.key
+require outbound.authority == pool.key
+require pay.authority == user.key
+require receive.authority == user.key
+require pay.mint == inbound.mint
+require receive.mint == outbound.mint
+require pay.mint != receive.mint
+require pool.kind == 3
+require pool.debt > 0
+require amount % pool.debt == 0
+let payout = amount / pool.debt
+require payout <= pool.principal
+pool.principal = pool.principal - payout
+require payout > 0
+require payout >= limit
+require inbound.balance + amount >= amount
+require receive.balance + payout >= payout
+invoke(spl, [write(pay),write(inbound),sign(user)], [u8(3),u64(amount)])
+invoke(spl, [write(outbound),write(receive),sign(pool)], [u8(3),u64(payout)])
+accept

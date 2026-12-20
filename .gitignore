@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+target/
+*.so
+*.so.*
+*.rbb
+*.ts.c
+*.key
+*.pem
+*-keypair.json
+.env*
+node_modules/

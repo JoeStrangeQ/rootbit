@@ -1,0 +1,6 @@
+program initialize
+enum Kind Empty Portfolio
+struct Portfolio kind:Kind balances:u64[4]
+account state signer mut owned :Portfolio
+init(state, Kind.Portfolio, 10, 20, 30, 40)
+accept

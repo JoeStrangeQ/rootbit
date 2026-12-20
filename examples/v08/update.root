@@ -1,0 +1,9 @@
+program accrue
+enum Kind Empty Portfolio
+struct Portfolio kind:Kind balances:u64[4]
+account state signer mut owned :Portfolio
+require state.kind == Kind.Portfolio
+for i in 0..4
+ state.balances[i] = state.balances[i] + 2
+done
+accept

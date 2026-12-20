@@ -1,0 +1,11 @@
+{
+  "program": "6Ckm2BrnXxsSjyG5b17kQQRjoECVrts92RKXVGT8XeqS",
+  "metas": [
+    "write(ledger)",
+    "sign(user)"
+  ],
+  "payload": [
+    "u8(7)",
+    "u64(amount)"
+  ]
+}

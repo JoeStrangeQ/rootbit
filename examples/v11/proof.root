@@ -1,0 +1,7 @@
+program bounded
+input amount:u64
+account state mut signer owned quote:u64
+require amount <= 1000000
+prove amount * 997 <= 997000000
+state.quote = amount * 997
+accept

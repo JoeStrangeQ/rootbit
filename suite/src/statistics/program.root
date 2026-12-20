@@ -1,0 +1,28 @@
+program kernel
+input tag:u8 op:u64 x:u64 y:u64 z:u64
+account cell mut owned kind:u64 value:u64
+require cell.kind == 42
+require tag == 1
+require op < 4
+require x > 0
+require x <= 10000
+require y > 0
+require y <= 10000
+require z > 0
+require z <= 10000
+require cell.value <= 10000
+let v = cell.value
+if op == 0
+cell.value = (((x + y) + z) / 3)
+else
+if op == 1
+cell.value = (((x * y) + (v * z)) / (y + z))
+else
+if op == 2
+cell.value = (((x * x) + (y * y)) + (z * z))
+else
+cell.value = (((v * 3) + x) / 4)
+end
+end
+end
+accept

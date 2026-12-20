@@ -1,0 +1,11 @@
+program fee
+input amount:u64 fee:u64 decimals:u8
+account authority signer
+account mint mint2022
+account source mut token2022
+account destination mut token2022
+callee spl "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+invariant source.balance + destination.balance + fee == old(source.balance) + old(destination.balance)
+ensures destination.balance == old(destination.balance) + amount - fee
+transfer_fee_checked(spl,source,mint,destination,authority,amount,decimals,fee)
+accept

@@ -1,0 +1,7 @@
+program retire
+struct Portfolio kind:u8 balances:u64[4]
+account state signer mut owned :Portfolio
+account recipient mut
+require state.kind == 1
+close(state, recipient)
+accept

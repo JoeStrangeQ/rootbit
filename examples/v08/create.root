@@ -1,0 +1,7 @@
+program allocate
+input funding:u64
+account payer signer mut
+account fresh signer mut
+callee system "11111111111111111111111111111111"
+create(payer, fresh, system, funding, 33)
+accept

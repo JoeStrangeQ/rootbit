@@ -1,0 +1,5 @@
+group,cases,accepted,rejected,implementations
+amm,128,53,75,9
+staking,128,48,80,9
+lending,128,48,80,9
+book,128,47,81,9

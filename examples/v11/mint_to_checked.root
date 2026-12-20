@@ -1,0 +1,8 @@
+program mint_to_checked_example
+input amount:u64 decimals:u8
+account authority signer
+account mint mut mint2022
+account wallet mut token2022
+callee spl "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+mint_to_checked(spl,mint,wallet,authority,amount,decimals)
+accept

@@ -1,0 +1,13 @@
+program counter
+input tag:u64 amount:u64
+account authority signer
+account state mut owned kind:u64 authority:pubkey value:u64
+pda state = ["counter", authority.key]
+fn increment(n, delta) = n + delta
+
+require tag == 1
+require amount > 0
+require state.kind == 42
+require state.authority == authority.key
+state.value = increment(state.value, amount)
+accept

@@ -1,0 +1,65 @@
+# Rootbit 1.5 language guide
+
+See [verification](verified/README.md) for invariant, ensures, old, safe and the verify command.
+Rootbit compiles trusted .root source into binary IR and direct sBPFv3 ELF. No interpreter or project runtime is deployed. See [binary architecture](BINARY.md).
+
+~~~text
+program accrue
+enum Kind Empty Portfolio
+struct Portfolio kind:Kind balances:u64[4]
+account state signer mut owned :Portfolio
+require state.kind == Kind.Portfolio
+for i in 0..4
+    state.balances[i] = state.balances[i] + 2
+done
+accept
+~~~
+
+## Layout and control flow
+
+Place program first, followed by declarations and then statements. u8, u64 and pubkey occupy 1, 8 and 32 bytes with packed little-endian integers. Structs describe flat named account or instruction layouts. A declaration such as input :Args or account state mut owned :Portfolio expands a previously declared struct. Enums assign zero-based u8 constants in order. Explicitly check allowed discriminants with require. Stored u8 values are not automatically restricted to declared variants.
+
+Arrays have fixed lengths from 1 through 64. Use constant indices or a loop index. for i in 0..4 repeats the body for 0, 1, 2 and 3. Loops are statically unrolled, at most 64 iterations and eight nested levels, with expansion and instruction limits. Use a var declared outside the loop for accumulators. Declarations in a repeated body can conflict. Dynamic indexing, recursive structs and while loops are unavailable.
+
+let binds an immutable number and var a mutable one. fn declarations are inline numeric expressions. Checked u64 operations reject overflow, underflow and division by zero. require accepts an optional else error number of at least 16. if, else and end form conditional blocks. Finish with accept.
+
+## Solana operations
+
+Account order follows declarations. signer, mut and owned check signature, write privilege and program ownership. Supplied accounts must be distinct. A pda declaration verifies a canonical address and retains the signer seeds for CPI. A callee pins an executable address. invoke uses read, write, sign or write_sign and explicitly encoded payloads. CPI and closure must terminate the path.
+
+* [create](examples/v08/create.root) uses the System Program, two writable signers (or eligible PDA signers), supplied funding and a bounded data size up to 10,240 bytes. It sets the owner to the current program. Supply adequate rent funding.
+* [init](examples/v08/init.root) takes a signed, writable, owned state with zero kind and sets every field in order. A nonzero kind prevents repeat initialization. Use a separate instruction after creation.
+* [close](examples/v08/close.root) requires a signed, writable, owned, fixed-size layout up to 4,096 bytes. It clears the data, length and owner and moves lamports to a distinct writable recipient with checked addition.
+* [transfer_checked](examples/v08/spl.root) and [Token-2022](examples/v08/spl22.root) validate source and destination token owners, initialized state, matching mint and authority. The selected token program checks mint decimals during CPI. The Token-2022 parser accepts the base account and extended accounts with account type 2. See [security limitations](SECURITY.md).
+
+## Local packages
+
+~~~sh
+rootbit new demo
+cd demo
+printf 'fn twice(x) = x + x\n' > math.root
+rootbit add math.root
+printf 'program demo\nuse math\naccount state signer mut owned amount:u64\nstate.amount = twice(state.amount)\naccept\n' > src/main.root
+rootbit deps
+rootbit check
+rootbit build
+rootbit build --emit asm
+~~~
+
+Commit Rootbit.json, Rootbit.lock and vendor. add snapshots a local file under its SHA-256 digest. Only fn, struct and enum declarations and comments are accepted. use imports pinned declarations at that line. Re-add to update the snapshot. rootbit remove math drops its lock entry. There is no registry, network resolution, install hook or transitive dependency resolver.
+
+## New in 0.9
+
+Use rootbit packages to list the bundled modules and rootbit install fixed@0.9.0 in a project to vendor one. Add use fixed after the program declaration. See [registry instructions](registry/README.md).
+
+An account declared with mint2022 exposes supply and decimals. has_extension(account, Name) tests a named extension. extension_u8 and extension_u64 take an additional constant byte offset inside its payload. A missing payload or out-of-bounds read rejects the instruction. [Token-2022 details](token22/README.md) include scope checks and the fee-bearing transfer example.
+
+account time clockvar checks the real Solana Clock sysvar key and its layout, exposing time.slot. Two consecutive terminal classic SPL Transfer calls support atomic payment and PDA-signed delivery. The [reference protocols](protocols/README.md) show this restricted pattern.
+
+Clock accounts now expose unix_timestamp as raw u64 bits. See protocols/pyth.root for a price validation example. Treat negative signed timestamps as invalid when interpreting external data.
+
+## Compile-time budget check
+
+Run python3 rootbit.py check integrated/swap.root --budget-cu 10000 --external-cu 4000. The compiler rejects a model exceeding the requested limit before writing the output. The model adds the static worst-case instruction count to the supplied total allowance for all syscalls and nested calls. Programs with syscalls require a positive allowance. This is an assumption supplied by the developer. Actual costs depend on runtime configuration and callee behavior. Measure real workloads separately.
+
+See [the 1.1 guide](V11.md) for prove, mint_to_checked, burn_checked, interface output and editor support. New statement tags require the 1.1 decoder.

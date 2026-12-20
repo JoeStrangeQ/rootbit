@@ -1,0 +1,28 @@
+program escrow
+input tag:u64 amount:u64
+account authority signer
+account state mut owned kind:u64 authority:pubkey value:u64 custody:pubkey recipient:pubkey
+account custody mut token
+account external mut token
+callee spl "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+pda state = ["escrow", authority.key]
+
+require amount > 0
+require state.kind == 44
+require state.authority == authority.key
+require state.custody == custody.key
+require custody.authority == state.key
+require custody.mint == external.mint
+if tag == 1
+    require external.authority == authority.key
+    require state.value == 0
+    state.value = amount
+    invoke(spl, [write(external), write(custody), sign(authority)], [u8(3), u64(amount)])
+else
+    require tag == 2
+    require external.key == state.recipient
+    require state.value == amount
+    state.value = 0
+    invoke(spl, [write(custody), write(external), sign(state)], [u8(3), u64(amount)])
+end
+accept

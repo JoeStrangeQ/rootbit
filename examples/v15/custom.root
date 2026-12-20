@@ -1,0 +1,10 @@
+program custom
+input amount:u64
+account user signer
+account ledger mut value:u64
+callee service "6Ckm2BrnXxsSjyG5b17kQQRjoECVrts92RKXVGT8XeqS"
+ensures calls() == 1
+ensures signed(user) == 1
+require amount > 0
+invoke(service, [write(ledger),sign(user)], [u8(7),u64(amount)])
+accept

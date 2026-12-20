@@ -1,0 +1,2465 @@
+impl,group,operation,case,cu,bytes
+rootbit,arithmetic,add,0,43,640
+rootbit,arithmetic,add,1,43,640
+rootbit,arithmetic,add,2,43,640
+rootbit,arithmetic,add,3,43,640
+rootbit,arithmetic,add,4,43,640
+rootbit,arithmetic,add,5,43,640
+rootbit,arithmetic,add,6,43,640
+rootbit,arithmetic,multiply,0,44,640
+rootbit,arithmetic,multiply,1,44,640
+rootbit,arithmetic,multiply,2,44,640
+rootbit,arithmetic,multiply,3,44,640
+rootbit,arithmetic,multiply,4,44,640
+rootbit,arithmetic,multiply,5,44,640
+rootbit,arithmetic,multiply,6,44,640
+rootbit,arithmetic,divide,0,45,640
+rootbit,arithmetic,divide,1,45,640
+rootbit,arithmetic,divide,2,45,640
+rootbit,arithmetic,divide,3,45,640
+rootbit,arithmetic,divide,4,45,640
+rootbit,arithmetic,divide,5,45,640
+rootbit,arithmetic,divide,6,45,640
+rootbit,arithmetic,remainder,0,44,640
+rootbit,arithmetic,remainder,1,44,640
+rootbit,arithmetic,remainder,2,44,640
+rootbit,arithmetic,remainder,3,44,640
+rootbit,arithmetic,remainder,4,44,640
+rootbit,arithmetic,remainder,5,44,640
+rootbit,arithmetic,remainder,6,44,640
+rootbit,flags,intersection,0,43,680
+rootbit,flags,intersection,1,43,680
+rootbit,flags,intersection,2,43,680
+rootbit,flags,intersection,3,43,680
+rootbit,flags,intersection,4,43,680
+rootbit,flags,intersection,5,43,680
+rootbit,flags,intersection,6,43,680
+rootbit,flags,union,0,44,680
+rootbit,flags,union,1,44,680
+rootbit,flags,union,2,44,680
+rootbit,flags,union,3,44,680
+rootbit,flags,union,4,44,680
+rootbit,flags,union,5,44,680
+rootbit,flags,union,6,44,680
+rootbit,flags,toggle,0,45,680
+rootbit,flags,toggle,1,45,680
+rootbit,flags,toggle,2,45,680
+rootbit,flags,toggle,3,45,680
+rootbit,flags,toggle,4,45,680
+rootbit,flags,toggle,5,45,680
+rootbit,flags,toggle,6,45,680
+rootbit,flags,select bits,0,49,680
+rootbit,flags,select bits,1,49,680
+rootbit,flags,select bits,2,49,680
+rootbit,flags,select bits,3,49,680
+rootbit,flags,select bits,4,49,680
+rootbit,flags,select bits,5,49,680
+rootbit,flags,select bits,6,49,680
+rootbit,order,minimum,0,44,808
+rootbit,order,minimum,1,43,808
+rootbit,order,minimum,2,43,808
+rootbit,order,minimum,3,43,808
+rootbit,order,minimum,4,43,808
+rootbit,order,minimum,5,44,808
+rootbit,order,minimum,6,43,808
+rootbit,order,maximum,0,44,808
+rootbit,order,maximum,1,45,808
+rootbit,order,maximum,2,44,808
+rootbit,order,maximum,3,45,808
+rootbit,order,maximum,4,44,808
+rootbit,order,maximum,5,44,808
+rootbit,order,maximum,6,44,808
+rootbit,order,distance,0,49,808
+rootbit,order,distance,1,50,808
+rootbit,order,distance,2,50,808
+rootbit,order,distance,3,50,808
+rootbit,order,distance,4,50,808
+rootbit,order,distance,5,49,808
+rootbit,order,distance,6,50,808
+rootbit,order,cap sum,0,48,808
+rootbit,order,cap sum,1,46,808
+rootbit,order,cap sum,2,46,808
+rootbit,order,cap sum,3,46,808
+rootbit,order,cap sum,4,46,808
+rootbit,order,cap sum,5,46,808
+rootbit,order,cap sum,6,46,808
+rootbit,pricing,constant product out,0,47,736
+rootbit,pricing,constant product out,1,47,736
+rootbit,pricing,constant product out,2,47,736
+rootbit,pricing,constant product out,3,47,736
+rootbit,pricing,constant product out,4,47,736
+rootbit,pricing,constant product out,5,47,736
+rootbit,pricing,constant product out,6,47,736
+rootbit,pricing,fee in bps,0,45,736
+rootbit,pricing,fee in bps,1,45,736
+rootbit,pricing,fee in bps,2,45,736
+rootbit,pricing,fee in bps,3,45,736
+rootbit,pricing,fee in bps,4,45,736
+rootbit,pricing,fee in bps,5,45,736
+rootbit,pricing,fee in bps,6,45,736
+rootbit,pricing,gross up,0,48,736
+rootbit,pricing,gross up,1,48,736
+rootbit,pricing,gross up,2,48,736
+rootbit,pricing,gross up,3,48,736
+rootbit,pricing,gross up,4,48,736
+rootbit,pricing,gross up,5,48,736
+rootbit,pricing,gross up,6,48,736
+rootbit,pricing,price impact bps,0,48,736
+rootbit,pricing,price impact bps,1,48,736
+rootbit,pricing,price impact bps,2,48,736
+rootbit,pricing,price impact bps,3,48,736
+rootbit,pricing,price impact bps,4,48,736
+rootbit,pricing,price impact bps,5,48,736
+rootbit,pricing,price impact bps,6,48,736
+rootbit,ledger,credit,0,44,768
+rootbit,ledger,credit,1,44,768
+rootbit,ledger,credit,2,44,768
+rootbit,ledger,credit,3,44,768
+rootbit,ledger,credit,4,44,768
+rootbit,ledger,credit,5,44,768
+rootbit,ledger,credit,6,44,768
+rootbit,ledger,debit floor,0,50,768
+rootbit,ledger,debit floor,1,46,768
+rootbit,ledger,debit floor,2,46,768
+rootbit,ledger,debit floor,3,50,768
+rootbit,ledger,debit floor,4,46,768
+rootbit,ledger,debit floor,5,50,768
+rootbit,ledger,debit floor,6,50,768
+rootbit,ledger,interest,0,49,768
+rootbit,ledger,interest,1,49,768
+rootbit,ledger,interest,2,49,768
+rootbit,ledger,interest,3,49,768
+rootbit,ledger,interest,4,49,768
+rootbit,ledger,interest,5,49,768
+rootbit,ledger,interest,6,49,768
+rootbit,ledger,masked update,0,48,768
+rootbit,ledger,masked update,1,48,768
+rootbit,ledger,masked update,2,48,768
+rootbit,ledger,masked update,3,48,768
+rootbit,ledger,masked update,4,48,768
+rootbit,ledger,masked update,5,48,768
+rootbit,ledger,masked update,6,48,768
+rootbit,allocation,pro rata,0,44,784
+rootbit,allocation,pro rata,1,44,784
+rootbit,allocation,pro rata,2,44,784
+rootbit,allocation,pro rata,3,44,784
+rootbit,allocation,pro rata,4,44,784
+rootbit,allocation,pro rata,5,44,784
+rootbit,allocation,pro rata,6,44,784
+rootbit,allocation,round up shares,0,47,784
+rootbit,allocation,round up shares,1,47,784
+rootbit,allocation,round up shares,2,47,784
+rootbit,allocation,round up shares,3,47,784
+rootbit,allocation,round up shares,4,47,784
+rootbit,allocation,round up shares,5,47,784
+rootbit,allocation,round up shares,6,47,784
+rootbit,allocation,linear vesting,0,47,784
+rootbit,allocation,linear vesting,1,46,784
+rootbit,allocation,linear vesting,2,46,784
+rootbit,allocation,linear vesting,3,46,784
+rootbit,allocation,linear vesting,4,47,784
+rootbit,allocation,linear vesting,5,46,784
+rootbit,allocation,linear vesting,6,46,784
+rootbit,allocation,split remainder,0,52,784
+rootbit,allocation,split remainder,1,52,784
+rootbit,allocation,split remainder,2,52,784
+rootbit,allocation,split remainder,3,52,784
+rootbit,allocation,split remainder,4,52,784
+rootbit,allocation,split remainder,5,52,784
+rootbit,allocation,split remainder,6,52,784
+rootbit,statistics,mean,0,46,792
+rootbit,statistics,mean,1,46,792
+rootbit,statistics,mean,2,46,792
+rootbit,statistics,mean,3,46,792
+rootbit,statistics,mean,4,46,792
+rootbit,statistics,mean,5,46,792
+rootbit,statistics,mean,6,46,792
+rootbit,statistics,weighted mean,0,52,792
+rootbit,statistics,weighted mean,1,52,792
+rootbit,statistics,weighted mean,2,52,792
+rootbit,statistics,weighted mean,3,52,792
+rootbit,statistics,weighted mean,4,52,792
+rootbit,statistics,weighted mean,5,52,792
+rootbit,statistics,weighted mean,6,52,792
+rootbit,statistics,squared norm,0,53,792
+rootbit,statistics,squared norm,1,53,792
+rootbit,statistics,squared norm,2,53,792
+rootbit,statistics,squared norm,3,53,792
+rootbit,statistics,squared norm,4,53,792
+rootbit,statistics,squared norm,5,53,792
+rootbit,statistics,squared norm,6,53,792
+rootbit,statistics,moving average,0,47,792
+rootbit,statistics,moving average,1,47,792
+rootbit,statistics,moving average,2,47,792
+rootbit,statistics,moving average,3,47,792
+rootbit,statistics,moving average,4,47,792
+rootbit,statistics,moving average,5,47,792
+rootbit,statistics,moving average,6,47,792
+rootbit,risk,utilization,0,48,880
+rootbit,risk,utilization,1,48,880
+rootbit,risk,utilization,2,48,880
+rootbit,risk,utilization,3,48,880
+rootbit,risk,utilization,4,48,880
+rootbit,risk,utilization,5,48,880
+rootbit,risk,utilization,6,48,880
+rootbit,risk,health threshold,0,52,880
+rootbit,risk,health threshold,1,52,880
+rootbit,risk,health threshold,2,52,880
+rootbit,risk,health threshold,3,53,880
+rootbit,risk,health threshold,4,52,880
+rootbit,risk,health threshold,5,53,880
+rootbit,risk,health threshold,6,53,880
+rootbit,risk,reserve shortfall,0,49,880
+rootbit,risk,reserve shortfall,1,54,880
+rootbit,risk,reserve shortfall,2,54,880
+rootbit,risk,reserve shortfall,3,54,880
+rootbit,risk,reserve shortfall,4,54,880
+rootbit,risk,reserve shortfall,5,54,880
+rootbit,risk,reserve shortfall,6,54,880
+rootbit,risk,haircut,0,48,880
+rootbit,risk,haircut,1,48,880
+rootbit,risk,haircut,2,48,880
+rootbit,risk,haircut,3,48,880
+rootbit,risk,haircut,4,48,880
+rootbit,risk,haircut,5,48,880
+rootbit,risk,haircut,6,48,880
+assembly,arithmetic,add,0,44,544
+assembly,arithmetic,add,1,44,544
+assembly,arithmetic,add,2,44,544
+assembly,arithmetic,add,3,44,544
+assembly,arithmetic,add,4,44,544
+assembly,arithmetic,add,5,44,544
+assembly,arithmetic,add,6,44,544
+assembly,arithmetic,multiply,0,45,544
+assembly,arithmetic,multiply,1,45,544
+assembly,arithmetic,multiply,2,45,544
+assembly,arithmetic,multiply,3,45,544
+assembly,arithmetic,multiply,4,45,544
+assembly,arithmetic,multiply,5,45,544
+assembly,arithmetic,multiply,6,45,544
+assembly,arithmetic,divide,0,46,544
+assembly,arithmetic,divide,1,46,544
+assembly,arithmetic,divide,2,46,544
+assembly,arithmetic,divide,3,46,544
+assembly,arithmetic,divide,4,46,544
+assembly,arithmetic,divide,5,46,544
+assembly,arithmetic,divide,6,46,544
+assembly,arithmetic,remainder,0,46,544
+assembly,arithmetic,remainder,1,46,544
+assembly,arithmetic,remainder,2,46,544
+assembly,arithmetic,remainder,3,46,544
+assembly,arithmetic,remainder,4,46,544
+assembly,arithmetic,remainder,5,46,544
+assembly,arithmetic,remainder,6,46,544
+assembly,flags,intersection,0,44,568
+assembly,flags,intersection,1,44,568
+assembly,flags,intersection,2,44,568
+assembly,flags,intersection,3,44,568
+assembly,flags,intersection,4,44,568
+assembly,flags,intersection,5,44,568
+assembly,flags,intersection,6,44,568
+assembly,flags,union,0,45,568
+assembly,flags,union,1,45,568
+assembly,flags,union,2,45,568
+assembly,flags,union,3,45,568
+assembly,flags,union,4,45,568
+assembly,flags,union,5,45,568
+assembly,flags,union,6,45,568
+assembly,flags,toggle,0,46,568
+assembly,flags,toggle,1,46,568
+assembly,flags,toggle,2,46,568
+assembly,flags,toggle,3,46,568
+assembly,flags,toggle,4,46,568
+assembly,flags,toggle,5,46,568
+assembly,flags,toggle,6,46,568
+assembly,flags,select bits,0,49,568
+assembly,flags,select bits,1,49,568
+assembly,flags,select bits,2,49,568
+assembly,flags,select bits,3,49,568
+assembly,flags,select bits,4,49,568
+assembly,flags,select bits,5,49,568
+assembly,flags,select bits,6,49,568
+assembly,order,minimum,0,43,608
+assembly,order,minimum,1,45,608
+assembly,order,minimum,2,45,608
+assembly,order,minimum,3,45,608
+assembly,order,minimum,4,45,608
+assembly,order,minimum,5,43,608
+assembly,order,minimum,6,45,608
+assembly,order,maximum,0,46,608
+assembly,order,maximum,1,44,608
+assembly,order,maximum,2,46,608
+assembly,order,maximum,3,44,608
+assembly,order,maximum,4,46,608
+assembly,order,maximum,5,46,608
+assembly,order,maximum,6,46,608
+assembly,order,distance,0,48,608
+assembly,order,distance,1,47,608
+assembly,order,distance,2,47,608
+assembly,order,distance,3,47,608
+assembly,order,distance,4,47,608
+assembly,order,distance,5,48,608
+assembly,order,distance,6,47,608
+assembly,order,cap sum,0,46,608
+assembly,order,cap sum,1,48,608
+assembly,order,cap sum,2,48,608
+assembly,order,cap sum,3,48,608
+assembly,order,cap sum,4,48,608
+assembly,order,cap sum,5,48,608
+assembly,order,cap sum,6,48,608
+assembly,pricing,constant product out,0,46,608
+assembly,pricing,constant product out,1,46,608
+assembly,pricing,constant product out,2,46,608
+assembly,pricing,constant product out,3,46,608
+assembly,pricing,constant product out,4,46,608
+assembly,pricing,constant product out,5,46,608
+assembly,pricing,constant product out,6,46,608
+assembly,pricing,fee in bps,0,46,608
+assembly,pricing,fee in bps,1,46,608
+assembly,pricing,fee in bps,2,46,608
+assembly,pricing,fee in bps,3,46,608
+assembly,pricing,fee in bps,4,46,608
+assembly,pricing,fee in bps,5,46,608
+assembly,pricing,fee in bps,6,46,608
+assembly,pricing,gross up,0,49,608
+assembly,pricing,gross up,1,49,608
+assembly,pricing,gross up,2,49,608
+assembly,pricing,gross up,3,49,608
+assembly,pricing,gross up,4,49,608
+assembly,pricing,gross up,5,49,608
+assembly,pricing,gross up,6,49,608
+assembly,pricing,price impact bps,0,48,608
+assembly,pricing,price impact bps,1,48,608
+assembly,pricing,price impact bps,2,48,608
+assembly,pricing,price impact bps,3,48,608
+assembly,pricing,price impact bps,4,48,608
+assembly,pricing,price impact bps,5,48,608
+assembly,pricing,price impact bps,6,48,608
+assembly,ledger,credit,0,44,616
+assembly,ledger,credit,1,44,616
+assembly,ledger,credit,2,44,616
+assembly,ledger,credit,3,44,616
+assembly,ledger,credit,4,44,616
+assembly,ledger,credit,5,44,616
+assembly,ledger,credit,6,44,616
+assembly,ledger,debit floor,0,47,616
+assembly,ledger,debit floor,1,46,616
+assembly,ledger,debit floor,2,46,616
+assembly,ledger,debit floor,3,47,616
+assembly,ledger,debit floor,4,46,616
+assembly,ledger,debit floor,5,47,616
+assembly,ledger,debit floor,6,47,616
+assembly,ledger,interest,0,49,616
+assembly,ledger,interest,1,49,616
+assembly,ledger,interest,2,49,616
+assembly,ledger,interest,3,49,616
+assembly,ledger,interest,4,49,616
+assembly,ledger,interest,5,49,616
+assembly,ledger,interest,6,49,616
+assembly,ledger,masked update,0,48,616
+assembly,ledger,masked update,1,48,616
+assembly,ledger,masked update,2,48,616
+assembly,ledger,masked update,3,48,616
+assembly,ledger,masked update,4,48,616
+assembly,ledger,masked update,5,48,616
+assembly,ledger,masked update,6,48,616
+assembly,allocation,pro rata,0,45,592
+assembly,allocation,pro rata,1,45,592
+assembly,allocation,pro rata,2,45,592
+assembly,allocation,pro rata,3,45,592
+assembly,allocation,pro rata,4,45,592
+assembly,allocation,pro rata,5,45,592
+assembly,allocation,pro rata,6,45,592
+assembly,allocation,round up shares,0,48,592
+assembly,allocation,round up shares,1,48,592
+assembly,allocation,round up shares,2,48,592
+assembly,allocation,round up shares,3,48,592
+assembly,allocation,round up shares,4,48,592
+assembly,allocation,round up shares,5,48,592
+assembly,allocation,round up shares,6,48,592
+assembly,allocation,linear vesting,0,48,592
+assembly,allocation,linear vesting,1,45,592
+assembly,allocation,linear vesting,2,45,592
+assembly,allocation,linear vesting,3,45,592
+assembly,allocation,linear vesting,4,48,592
+assembly,allocation,linear vesting,5,45,592
+assembly,allocation,linear vesting,6,45,592
+assembly,allocation,split remainder,0,46,592
+assembly,allocation,split remainder,1,46,592
+assembly,allocation,split remainder,2,46,592
+assembly,allocation,split remainder,3,46,592
+assembly,allocation,split remainder,4,46,592
+assembly,allocation,split remainder,5,46,592
+assembly,allocation,split remainder,6,46,592
+assembly,statistics,mean,0,46,640
+assembly,statistics,mean,1,46,640
+assembly,statistics,mean,2,46,640
+assembly,statistics,mean,3,46,640
+assembly,statistics,mean,4,46,640
+assembly,statistics,mean,5,46,640
+assembly,statistics,mean,6,46,640
+assembly,statistics,weighted mean,0,49,640
+assembly,statistics,weighted mean,1,49,640
+assembly,statistics,weighted mean,2,49,640
+assembly,statistics,weighted mean,3,49,640
+assembly,statistics,weighted mean,4,49,640
+assembly,statistics,weighted mean,5,49,640
+assembly,statistics,weighted mean,6,49,640
+assembly,statistics,squared norm,0,50,640
+assembly,statistics,squared norm,1,50,640
+assembly,statistics,squared norm,2,50,640
+assembly,statistics,squared norm,3,50,640
+assembly,statistics,squared norm,4,50,640
+assembly,statistics,squared norm,5,50,640
+assembly,statistics,squared norm,6,50,640
+assembly,statistics,moving average,0,48,640
+assembly,statistics,moving average,1,48,640
+assembly,statistics,moving average,2,48,640
+assembly,statistics,moving average,3,48,640
+assembly,statistics,moving average,4,48,640
+assembly,statistics,moving average,5,48,640
+assembly,statistics,moving average,6,48,640
+assembly,risk,utilization,0,46,648
+assembly,risk,utilization,1,46,648
+assembly,risk,utilization,2,46,648
+assembly,risk,utilization,3,46,648
+assembly,risk,utilization,4,46,648
+assembly,risk,utilization,5,46,648
+assembly,risk,utilization,6,46,648
+assembly,risk,health threshold,0,49,648
+assembly,risk,health threshold,1,49,648
+assembly,risk,health threshold,2,49,648
+assembly,risk,health threshold,3,47,648
+assembly,risk,health threshold,4,49,648
+assembly,risk,health threshold,5,47,648
+assembly,risk,health threshold,6,47,648
+assembly,risk,reserve shortfall,0,48,648
+assembly,risk,reserve shortfall,1,48,648
+assembly,risk,reserve shortfall,2,48,648
+assembly,risk,reserve shortfall,3,48,648
+assembly,risk,reserve shortfall,4,48,648
+assembly,risk,reserve shortfall,5,48,648
+assembly,risk,reserve shortfall,6,48,648
+assembly,risk,haircut,0,49,648
+assembly,risk,haircut,1,49,648
+assembly,risk,haircut,2,49,648
+assembly,risk,haircut,3,49,648
+assembly,risk,haircut,4,49,648
+assembly,risk,haircut,5,49,648
+assembly,risk,haircut,6,49,648
+c,arithmetic,add,0,49,648
+c,arithmetic,add,1,49,648
+c,arithmetic,add,2,49,648
+c,arithmetic,add,3,49,648
+c,arithmetic,add,4,49,648
+c,arithmetic,add,5,49,648
+c,arithmetic,add,6,49,648
+c,arithmetic,multiply,0,49,648
+c,arithmetic,multiply,1,49,648
+c,arithmetic,multiply,2,49,648
+c,arithmetic,multiply,3,49,648
+c,arithmetic,multiply,4,49,648
+c,arithmetic,multiply,5,49,648
+c,arithmetic,multiply,6,49,648
+c,arithmetic,divide,0,52,648
+c,arithmetic,divide,1,52,648
+c,arithmetic,divide,2,52,648
+c,arithmetic,divide,3,52,648
+c,arithmetic,divide,4,52,648
+c,arithmetic,divide,5,52,648
+c,arithmetic,divide,6,52,648
+c,arithmetic,remainder,0,51,648
+c,arithmetic,remainder,1,51,648
+c,arithmetic,remainder,2,51,648
+c,arithmetic,remainder,3,51,648
+c,arithmetic,remainder,4,51,648
+c,arithmetic,remainder,5,51,648
+c,arithmetic,remainder,6,51,648
+c,flags,intersection,0,50,656
+c,flags,intersection,1,50,656
+c,flags,intersection,2,50,656
+c,flags,intersection,3,50,656
+c,flags,intersection,4,50,656
+c,flags,intersection,5,50,656
+c,flags,intersection,6,50,656
+c,flags,union,0,50,656
+c,flags,union,1,50,656
+c,flags,union,2,50,656
+c,flags,union,3,50,656
+c,flags,union,4,50,656
+c,flags,union,5,50,656
+c,flags,union,6,50,656
+c,flags,toggle,0,50,656
+c,flags,toggle,1,50,656
+c,flags,toggle,2,50,656
+c,flags,toggle,3,50,656
+c,flags,toggle,4,50,656
+c,flags,toggle,5,50,656
+c,flags,toggle,6,50,656
+c,flags,select bits,0,52,656
+c,flags,select bits,1,52,656
+c,flags,select bits,2,52,656
+c,flags,select bits,3,52,656
+c,flags,select bits,4,52,656
+c,flags,select bits,5,52,656
+c,flags,select bits,6,52,656
+c,order,minimum,0,50,680
+c,order,minimum,1,50,680
+c,order,minimum,2,50,680
+c,order,minimum,3,50,680
+c,order,minimum,4,50,680
+c,order,minimum,5,50,680
+c,order,minimum,6,50,680
+c,order,maximum,0,50,680
+c,order,maximum,1,50,680
+c,order,maximum,2,50,680
+c,order,maximum,3,50,680
+c,order,maximum,4,50,680
+c,order,maximum,5,50,680
+c,order,maximum,6,50,680
+c,order,distance,0,52,680
+c,order,distance,1,51,680
+c,order,distance,2,52,680
+c,order,distance,3,51,680
+c,order,distance,4,52,680
+c,order,distance,5,52,680
+c,order,distance,6,52,680
+c,order,cap sum,0,51,680
+c,order,cap sum,1,52,680
+c,order,cap sum,2,52,680
+c,order,cap sum,3,52,680
+c,order,cap sum,4,52,680
+c,order,cap sum,5,52,680
+c,order,cap sum,6,52,680
+c,pricing,constant product out,0,56,808
+c,pricing,constant product out,1,56,808
+c,pricing,constant product out,2,56,808
+c,pricing,constant product out,3,56,808
+c,pricing,constant product out,4,56,808
+c,pricing,constant product out,5,56,808
+c,pricing,constant product out,6,56,808
+c,pricing,fee in bps,0,53,808
+c,pricing,fee in bps,1,53,808
+c,pricing,fee in bps,2,53,808
+c,pricing,fee in bps,3,53,808
+c,pricing,fee in bps,4,53,808
+c,pricing,fee in bps,5,53,808
+c,pricing,fee in bps,6,53,808
+c,pricing,gross up,0,58,808
+c,pricing,gross up,1,58,808
+c,pricing,gross up,2,58,808
+c,pricing,gross up,3,58,808
+c,pricing,gross up,4,58,808
+c,pricing,gross up,5,58,808
+c,pricing,gross up,6,58,808
+c,pricing,price impact bps,0,56,808
+c,pricing,price impact bps,1,56,808
+c,pricing,price impact bps,2,56,808
+c,pricing,price impact bps,3,56,808
+c,pricing,price impact bps,4,56,808
+c,pricing,price impact bps,5,56,808
+c,pricing,price impact bps,6,56,808
+c,ledger,credit,0,50,736
+c,ledger,credit,1,50,736
+c,ledger,credit,2,50,736
+c,ledger,credit,3,50,736
+c,ledger,credit,4,50,736
+c,ledger,credit,5,50,736
+c,ledger,credit,6,50,736
+c,ledger,debit floor,0,56,736
+c,ledger,debit floor,1,53,736
+c,ledger,debit floor,2,53,736
+c,ledger,debit floor,3,56,736
+c,ledger,debit floor,4,53,736
+c,ledger,debit floor,5,56,736
+c,ledger,debit floor,6,56,736
+c,ledger,interest,0,55,736
+c,ledger,interest,1,55,736
+c,ledger,interest,2,55,736
+c,ledger,interest,3,55,736
+c,ledger,interest,4,55,736
+c,ledger,interest,5,55,736
+c,ledger,interest,6,55,736
+c,ledger,masked update,0,51,736
+c,ledger,masked update,1,51,736
+c,ledger,masked update,2,51,736
+c,ledger,masked update,3,51,736
+c,ledger,masked update,4,51,736
+c,ledger,masked update,5,51,736
+c,ledger,masked update,6,51,736
+c,allocation,pro rata,0,55,696
+c,allocation,pro rata,1,55,696
+c,allocation,pro rata,2,55,696
+c,allocation,pro rata,3,55,696
+c,allocation,pro rata,4,55,696
+c,allocation,pro rata,5,55,696
+c,allocation,pro rata,6,55,696
+c,allocation,round up shares,0,58,696
+c,allocation,round up shares,1,58,696
+c,allocation,round up shares,2,58,696
+c,allocation,round up shares,3,58,696
+c,allocation,round up shares,4,58,696
+c,allocation,round up shares,5,58,696
+c,allocation,round up shares,6,58,696
+c,allocation,linear vesting,0,56,696
+c,allocation,linear vesting,1,49,696
+c,allocation,linear vesting,2,49,696
+c,allocation,linear vesting,3,49,696
+c,allocation,linear vesting,4,56,696
+c,allocation,linear vesting,5,49,696
+c,allocation,linear vesting,6,49,696
+c,allocation,split remainder,0,51,696
+c,allocation,split remainder,1,51,696
+c,allocation,split remainder,2,51,696
+c,allocation,split remainder,3,51,696
+c,allocation,split remainder,4,51,696
+c,allocation,split remainder,5,51,696
+c,allocation,split remainder,6,51,696
+c,statistics,mean,0,53,792
+c,statistics,mean,1,53,792
+c,statistics,mean,2,53,792
+c,statistics,mean,3,53,792
+c,statistics,mean,4,53,792
+c,statistics,mean,5,53,792
+c,statistics,mean,6,53,792
+c,statistics,weighted mean,0,60,792
+c,statistics,weighted mean,1,60,792
+c,statistics,weighted mean,2,60,792
+c,statistics,weighted mean,3,60,792
+c,statistics,weighted mean,4,60,792
+c,statistics,weighted mean,5,60,792
+c,statistics,weighted mean,6,60,792
+c,statistics,squared norm,0,55,792
+c,statistics,squared norm,1,55,792
+c,statistics,squared norm,2,55,792
+c,statistics,squared norm,3,55,792
+c,statistics,squared norm,4,55,792
+c,statistics,squared norm,5,55,792
+c,statistics,squared norm,6,55,792
+c,statistics,moving average,0,52,792
+c,statistics,moving average,1,52,792
+c,statistics,moving average,2,52,792
+c,statistics,moving average,3,52,792
+c,statistics,moving average,4,52,792
+c,statistics,moving average,5,52,792
+c,statistics,moving average,6,52,792
+c,risk,utilization,0,56,816
+c,risk,utilization,1,56,816
+c,risk,utilization,2,56,816
+c,risk,utilization,3,56,816
+c,risk,utilization,4,56,816
+c,risk,utilization,5,56,816
+c,risk,utilization,6,56,816
+c,risk,health threshold,0,54,816
+c,risk,health threshold,1,54,816
+c,risk,health threshold,2,54,816
+c,risk,health threshold,3,52,816
+c,risk,health threshold,4,54,816
+c,risk,health threshold,5,52,816
+c,risk,health threshold,6,52,816
+c,risk,reserve shortfall,0,56,816
+c,risk,reserve shortfall,1,57,816
+c,risk,reserve shortfall,2,57,816
+c,risk,reserve shortfall,3,57,816
+c,risk,reserve shortfall,4,57,816
+c,risk,reserve shortfall,5,57,816
+c,risk,reserve shortfall,6,57,816
+c,risk,haircut,0,55,816
+c,risk,haircut,1,55,816
+c,risk,haircut,2,55,816
+c,risk,haircut,3,55,816
+c,risk,haircut,4,55,816
+c,risk,haircut,5,55,816
+c,risk,haircut,6,55,816
+rust,arithmetic,add,0,49,712
+rust,arithmetic,add,1,49,712
+rust,arithmetic,add,2,49,712
+rust,arithmetic,add,3,49,712
+rust,arithmetic,add,4,49,712
+rust,arithmetic,add,5,49,712
+rust,arithmetic,add,6,49,712
+rust,arithmetic,multiply,0,50,712
+rust,arithmetic,multiply,1,50,712
+rust,arithmetic,multiply,2,50,712
+rust,arithmetic,multiply,3,50,712
+rust,arithmetic,multiply,4,50,712
+rust,arithmetic,multiply,5,50,712
+rust,arithmetic,multiply,6,50,712
+rust,arithmetic,divide,0,52,712
+rust,arithmetic,divide,1,52,712
+rust,arithmetic,divide,2,52,712
+rust,arithmetic,divide,3,52,712
+rust,arithmetic,divide,4,52,712
+rust,arithmetic,divide,5,52,712
+rust,arithmetic,divide,6,52,712
+rust,arithmetic,remainder,0,51,712
+rust,arithmetic,remainder,1,51,712
+rust,arithmetic,remainder,2,51,712
+rust,arithmetic,remainder,3,51,712
+rust,arithmetic,remainder,4,51,712
+rust,arithmetic,remainder,5,51,712
+rust,arithmetic,remainder,6,51,712
+rust,flags,intersection,0,50,712
+rust,flags,intersection,1,50,712
+rust,flags,intersection,2,50,712
+rust,flags,intersection,3,50,712
+rust,flags,intersection,4,50,712
+rust,flags,intersection,5,50,712
+rust,flags,intersection,6,50,712
+rust,flags,union,0,52,712
+rust,flags,union,1,52,712
+rust,flags,union,2,52,712
+rust,flags,union,3,52,712
+rust,flags,union,4,52,712
+rust,flags,union,5,52,712
+rust,flags,union,6,52,712
+rust,flags,toggle,0,53,712
+rust,flags,toggle,1,53,712
+rust,flags,toggle,2,53,712
+rust,flags,toggle,3,53,712
+rust,flags,toggle,4,53,712
+rust,flags,toggle,5,53,712
+rust,flags,toggle,6,53,712
+rust,flags,select bits,0,52,712
+rust,flags,select bits,1,52,712
+rust,flags,select bits,2,52,712
+rust,flags,select bits,3,52,712
+rust,flags,select bits,4,52,712
+rust,flags,select bits,5,52,712
+rust,flags,select bits,6,52,712
+rust,order,minimum,0,50,744
+rust,order,minimum,1,52,744
+rust,order,minimum,2,52,744
+rust,order,minimum,3,52,744
+rust,order,minimum,4,52,744
+rust,order,minimum,5,50,744
+rust,order,minimum,6,52,744
+rust,order,maximum,0,50,744
+rust,order,maximum,1,50,744
+rust,order,maximum,2,50,744
+rust,order,maximum,3,50,744
+rust,order,maximum,4,50,744
+rust,order,maximum,5,50,744
+rust,order,maximum,6,50,744
+rust,order,distance,0,51,744
+rust,order,distance,1,50,744
+rust,order,distance,2,50,744
+rust,order,distance,3,50,744
+rust,order,distance,4,50,744
+rust,order,distance,5,51,744
+rust,order,distance,6,50,744
+rust,order,cap sum,0,52,744
+rust,order,cap sum,1,53,744
+rust,order,cap sum,2,53,744
+rust,order,cap sum,3,53,744
+rust,order,cap sum,4,53,744
+rust,order,cap sum,5,53,744
+rust,order,cap sum,6,53,744
+rust,pricing,constant product out,0,56,864
+rust,pricing,constant product out,1,56,864
+rust,pricing,constant product out,2,56,864
+rust,pricing,constant product out,3,56,864
+rust,pricing,constant product out,4,56,864
+rust,pricing,constant product out,5,56,864
+rust,pricing,constant product out,6,56,864
+rust,pricing,fee in bps,0,55,864
+rust,pricing,fee in bps,1,55,864
+rust,pricing,fee in bps,2,55,864
+rust,pricing,fee in bps,3,55,864
+rust,pricing,fee in bps,4,55,864
+rust,pricing,fee in bps,5,55,864
+rust,pricing,fee in bps,6,55,864
+rust,pricing,gross up,0,58,864
+rust,pricing,gross up,1,58,864
+rust,pricing,gross up,2,58,864
+rust,pricing,gross up,3,58,864
+rust,pricing,gross up,4,58,864
+rust,pricing,gross up,5,58,864
+rust,pricing,gross up,6,58,864
+rust,pricing,price impact bps,0,56,864
+rust,pricing,price impact bps,1,56,864
+rust,pricing,price impact bps,2,56,864
+rust,pricing,price impact bps,3,56,864
+rust,pricing,price impact bps,4,56,864
+rust,pricing,price impact bps,5,56,864
+rust,pricing,price impact bps,6,56,864
+rust,ledger,credit,0,49,760
+rust,ledger,credit,1,49,760
+rust,ledger,credit,2,49,760
+rust,ledger,credit,3,49,760
+rust,ledger,credit,4,49,760
+rust,ledger,credit,5,49,760
+rust,ledger,credit,6,49,760
+rust,ledger,debit floor,0,52,760
+rust,ledger,debit floor,1,49,760
+rust,ledger,debit floor,2,49,760
+rust,ledger,debit floor,3,52,760
+rust,ledger,debit floor,4,49,760
+rust,ledger,debit floor,5,52,760
+rust,ledger,debit floor,6,52,760
+rust,ledger,interest,0,56,760
+rust,ledger,interest,1,56,760
+rust,ledger,interest,2,56,760
+rust,ledger,interest,3,56,760
+rust,ledger,interest,4,56,760
+rust,ledger,interest,5,56,760
+rust,ledger,interest,6,56,760
+rust,ledger,masked update,0,52,760
+rust,ledger,masked update,1,52,760
+rust,ledger,masked update,2,52,760
+rust,ledger,masked update,3,52,760
+rust,ledger,masked update,4,52,760
+rust,ledger,masked update,5,52,760
+rust,ledger,masked update,6,52,760
+rust,allocation,pro rata,0,55,760
+rust,allocation,pro rata,1,55,760
+rust,allocation,pro rata,2,55,760
+rust,allocation,pro rata,3,55,760
+rust,allocation,pro rata,4,55,760
+rust,allocation,pro rata,5,55,760
+rust,allocation,pro rata,6,55,760
+rust,allocation,round up shares,0,57,760
+rust,allocation,round up shares,1,57,760
+rust,allocation,round up shares,2,57,760
+rust,allocation,round up shares,3,57,760
+rust,allocation,round up shares,4,57,760
+rust,allocation,round up shares,5,57,760
+rust,allocation,round up shares,6,57,760
+rust,allocation,linear vesting,0,58,760
+rust,allocation,linear vesting,1,51,760
+rust,allocation,linear vesting,2,51,760
+rust,allocation,linear vesting,3,51,760
+rust,allocation,linear vesting,4,58,760
+rust,allocation,linear vesting,5,51,760
+rust,allocation,linear vesting,6,51,760
+rust,allocation,split remainder,0,53,760
+rust,allocation,split remainder,1,53,760
+rust,allocation,split remainder,2,53,760
+rust,allocation,split remainder,3,53,760
+rust,allocation,split remainder,4,53,760
+rust,allocation,split remainder,5,53,760
+rust,allocation,split remainder,6,53,760
+rust,statistics,mean,0,53,848
+rust,statistics,mean,1,53,848
+rust,statistics,mean,2,53,848
+rust,statistics,mean,3,53,848
+rust,statistics,mean,4,53,848
+rust,statistics,mean,5,53,848
+rust,statistics,mean,6,53,848
+rust,statistics,weighted mean,0,60,848
+rust,statistics,weighted mean,1,60,848
+rust,statistics,weighted mean,2,60,848
+rust,statistics,weighted mean,3,60,848
+rust,statistics,weighted mean,4,60,848
+rust,statistics,weighted mean,5,60,848
+rust,statistics,weighted mean,6,60,848
+rust,statistics,squared norm,0,55,848
+rust,statistics,squared norm,1,55,848
+rust,statistics,squared norm,2,55,848
+rust,statistics,squared norm,3,55,848
+rust,statistics,squared norm,4,55,848
+rust,statistics,squared norm,5,55,848
+rust,statistics,squared norm,6,55,848
+rust,statistics,moving average,0,52,848
+rust,statistics,moving average,1,52,848
+rust,statistics,moving average,2,52,848
+rust,statistics,moving average,3,52,848
+rust,statistics,moving average,4,52,848
+rust,statistics,moving average,5,52,848
+rust,statistics,moving average,6,52,848
+rust,risk,utilization,0,57,848
+rust,risk,utilization,1,57,848
+rust,risk,utilization,2,57,848
+rust,risk,utilization,3,57,848
+rust,risk,utilization,4,57,848
+rust,risk,utilization,5,57,848
+rust,risk,utilization,6,57,848
+rust,risk,health threshold,0,52,848
+rust,risk,health threshold,1,52,848
+rust,risk,health threshold,2,52,848
+rust,risk,health threshold,3,54,848
+rust,risk,health threshold,4,52,848
+rust,risk,health threshold,5,54,848
+rust,risk,health threshold,6,54,848
+rust,risk,reserve shortfall,0,50,848
+rust,risk,reserve shortfall,1,53,848
+rust,risk,reserve shortfall,2,53,848
+rust,risk,reserve shortfall,3,53,848
+rust,risk,reserve shortfall,4,53,848
+rust,risk,reserve shortfall,5,53,848
+rust,risk,reserve shortfall,6,53,848
+rust,risk,haircut,0,56,848
+rust,risk,haircut,1,56,848
+rust,risk,haircut,2,56,848
+rust,risk,haircut,3,56,848
+rust,risk,haircut,4,56,848
+rust,risk,haircut,5,56,848
+rust,risk,haircut,6,56,848
+pinocchio,arithmetic,add,0,57,768
+pinocchio,arithmetic,add,1,57,768
+pinocchio,arithmetic,add,2,57,768
+pinocchio,arithmetic,add,3,57,768
+pinocchio,arithmetic,add,4,57,768
+pinocchio,arithmetic,add,5,57,768
+pinocchio,arithmetic,add,6,57,768
+pinocchio,arithmetic,multiply,0,59,768
+pinocchio,arithmetic,multiply,1,59,768
+pinocchio,arithmetic,multiply,2,59,768
+pinocchio,arithmetic,multiply,3,59,768
+pinocchio,arithmetic,multiply,4,59,768
+pinocchio,arithmetic,multiply,5,59,768
+pinocchio,arithmetic,multiply,6,59,768
+pinocchio,arithmetic,divide,0,60,768
+pinocchio,arithmetic,divide,1,60,768
+pinocchio,arithmetic,divide,2,60,768
+pinocchio,arithmetic,divide,3,60,768
+pinocchio,arithmetic,divide,4,60,768
+pinocchio,arithmetic,divide,5,60,768
+pinocchio,arithmetic,divide,6,60,768
+pinocchio,arithmetic,remainder,0,59,768
+pinocchio,arithmetic,remainder,1,59,768
+pinocchio,arithmetic,remainder,2,59,768
+pinocchio,arithmetic,remainder,3,59,768
+pinocchio,arithmetic,remainder,4,59,768
+pinocchio,arithmetic,remainder,5,59,768
+pinocchio,arithmetic,remainder,6,59,768
+pinocchio,flags,intersection,0,58,776
+pinocchio,flags,intersection,1,58,776
+pinocchio,flags,intersection,2,58,776
+pinocchio,flags,intersection,3,58,776
+pinocchio,flags,intersection,4,58,776
+pinocchio,flags,intersection,5,58,776
+pinocchio,flags,intersection,6,58,776
+pinocchio,flags,union,0,60,776
+pinocchio,flags,union,1,60,776
+pinocchio,flags,union,2,60,776
+pinocchio,flags,union,3,60,776
+pinocchio,flags,union,4,60,776
+pinocchio,flags,union,5,60,776
+pinocchio,flags,union,6,60,776
+pinocchio,flags,toggle,0,61,776
+pinocchio,flags,toggle,1,61,776
+pinocchio,flags,toggle,2,61,776
+pinocchio,flags,toggle,3,61,776
+pinocchio,flags,toggle,4,61,776
+pinocchio,flags,toggle,5,61,776
+pinocchio,flags,toggle,6,61,776
+pinocchio,flags,select bits,0,60,776
+pinocchio,flags,select bits,1,60,776
+pinocchio,flags,select bits,2,60,776
+pinocchio,flags,select bits,3,60,776
+pinocchio,flags,select bits,4,60,776
+pinocchio,flags,select bits,5,60,776
+pinocchio,flags,select bits,6,60,776
+pinocchio,order,minimum,0,59,800
+pinocchio,order,minimum,1,59,800
+pinocchio,order,minimum,2,59,800
+pinocchio,order,minimum,3,59,800
+pinocchio,order,minimum,4,59,800
+pinocchio,order,minimum,5,59,800
+pinocchio,order,minimum,6,59,800
+pinocchio,order,maximum,0,58,800
+pinocchio,order,maximum,1,58,800
+pinocchio,order,maximum,2,58,800
+pinocchio,order,maximum,3,58,800
+pinocchio,order,maximum,4,58,800
+pinocchio,order,maximum,5,58,800
+pinocchio,order,maximum,6,58,800
+pinocchio,order,distance,0,59,800
+pinocchio,order,distance,1,58,800
+pinocchio,order,distance,2,58,800
+pinocchio,order,distance,3,58,800
+pinocchio,order,distance,4,58,800
+pinocchio,order,distance,5,59,800
+pinocchio,order,distance,6,58,800
+pinocchio,order,cap sum,0,60,800
+pinocchio,order,cap sum,1,61,800
+pinocchio,order,cap sum,2,61,800
+pinocchio,order,cap sum,3,61,800
+pinocchio,order,cap sum,4,61,800
+pinocchio,order,cap sum,5,61,800
+pinocchio,order,cap sum,6,61,800
+pinocchio,pricing,constant product out,0,64,936
+pinocchio,pricing,constant product out,1,64,936
+pinocchio,pricing,constant product out,2,64,936
+pinocchio,pricing,constant product out,3,64,936
+pinocchio,pricing,constant product out,4,64,936
+pinocchio,pricing,constant product out,5,64,936
+pinocchio,pricing,constant product out,6,64,936
+pinocchio,pricing,fee in bps,0,62,936
+pinocchio,pricing,fee in bps,1,62,936
+pinocchio,pricing,fee in bps,2,62,936
+pinocchio,pricing,fee in bps,3,62,936
+pinocchio,pricing,fee in bps,4,62,936
+pinocchio,pricing,fee in bps,5,62,936
+pinocchio,pricing,fee in bps,6,62,936
+pinocchio,pricing,gross up,0,66,936
+pinocchio,pricing,gross up,1,66,936
+pinocchio,pricing,gross up,2,66,936
+pinocchio,pricing,gross up,3,66,936
+pinocchio,pricing,gross up,4,66,936
+pinocchio,pricing,gross up,5,66,936
+pinocchio,pricing,gross up,6,66,936
+pinocchio,pricing,price impact bps,0,64,936
+pinocchio,pricing,price impact bps,1,64,936
+pinocchio,pricing,price impact bps,2,64,936
+pinocchio,pricing,price impact bps,3,64,936
+pinocchio,pricing,price impact bps,4,64,936
+pinocchio,pricing,price impact bps,5,64,936
+pinocchio,pricing,price impact bps,6,64,936
+pinocchio,ledger,credit,0,57,824
+pinocchio,ledger,credit,1,57,824
+pinocchio,ledger,credit,2,57,824
+pinocchio,ledger,credit,3,57,824
+pinocchio,ledger,credit,4,57,824
+pinocchio,ledger,credit,5,57,824
+pinocchio,ledger,credit,6,57,824
+pinocchio,ledger,debit floor,0,60,824
+pinocchio,ledger,debit floor,1,57,824
+pinocchio,ledger,debit floor,2,57,824
+pinocchio,ledger,debit floor,3,60,824
+pinocchio,ledger,debit floor,4,57,824
+pinocchio,ledger,debit floor,5,60,824
+pinocchio,ledger,debit floor,6,60,824
+pinocchio,ledger,interest,0,64,824
+pinocchio,ledger,interest,1,64,824
+pinocchio,ledger,interest,2,64,824
+pinocchio,ledger,interest,3,64,824
+pinocchio,ledger,interest,4,64,824
+pinocchio,ledger,interest,5,64,824
+pinocchio,ledger,interest,6,64,824
+pinocchio,ledger,masked update,0,60,824
+pinocchio,ledger,masked update,1,60,824
+pinocchio,ledger,masked update,2,60,824
+pinocchio,ledger,masked update,3,60,824
+pinocchio,ledger,masked update,4,60,824
+pinocchio,ledger,masked update,5,60,824
+pinocchio,ledger,masked update,6,60,824
+pinocchio,allocation,pro rata,0,63,824
+pinocchio,allocation,pro rata,1,63,824
+pinocchio,allocation,pro rata,2,63,824
+pinocchio,allocation,pro rata,3,63,824
+pinocchio,allocation,pro rata,4,63,824
+pinocchio,allocation,pro rata,5,63,824
+pinocchio,allocation,pro rata,6,63,824
+pinocchio,allocation,round up shares,0,65,824
+pinocchio,allocation,round up shares,1,65,824
+pinocchio,allocation,round up shares,2,65,824
+pinocchio,allocation,round up shares,3,65,824
+pinocchio,allocation,round up shares,4,65,824
+pinocchio,allocation,round up shares,5,65,824
+pinocchio,allocation,round up shares,6,65,824
+pinocchio,allocation,linear vesting,0,66,824
+pinocchio,allocation,linear vesting,1,59,824
+pinocchio,allocation,linear vesting,2,59,824
+pinocchio,allocation,linear vesting,3,59,824
+pinocchio,allocation,linear vesting,4,66,824
+pinocchio,allocation,linear vesting,5,59,824
+pinocchio,allocation,linear vesting,6,59,824
+pinocchio,allocation,split remainder,0,61,824
+pinocchio,allocation,split remainder,1,61,824
+pinocchio,allocation,split remainder,2,61,824
+pinocchio,allocation,split remainder,3,61,824
+pinocchio,allocation,split remainder,4,61,824
+pinocchio,allocation,split remainder,5,61,824
+pinocchio,allocation,split remainder,6,61,824
+pinocchio,statistics,mean,0,61,920
+pinocchio,statistics,mean,1,61,920
+pinocchio,statistics,mean,2,61,920
+pinocchio,statistics,mean,3,61,920
+pinocchio,statistics,mean,4,61,920
+pinocchio,statistics,mean,5,61,920
+pinocchio,statistics,mean,6,61,920
+pinocchio,statistics,weighted mean,0,69,920
+pinocchio,statistics,weighted mean,1,69,920
+pinocchio,statistics,weighted mean,2,69,920
+pinocchio,statistics,weighted mean,3,69,920
+pinocchio,statistics,weighted mean,4,69,920
+pinocchio,statistics,weighted mean,5,69,920
+pinocchio,statistics,weighted mean,6,69,920
+pinocchio,statistics,squared norm,0,63,920
+pinocchio,statistics,squared norm,1,63,920
+pinocchio,statistics,squared norm,2,63,920
+pinocchio,statistics,squared norm,3,63,920
+pinocchio,statistics,squared norm,4,63,920
+pinocchio,statistics,squared norm,5,63,920
+pinocchio,statistics,squared norm,6,63,920
+pinocchio,statistics,moving average,0,60,920
+pinocchio,statistics,moving average,1,60,920
+pinocchio,statistics,moving average,2,60,920
+pinocchio,statistics,moving average,3,60,920
+pinocchio,statistics,moving average,4,60,920
+pinocchio,statistics,moving average,5,60,920
+pinocchio,statistics,moving average,6,60,920
+pinocchio,risk,utilization,0,65,912
+pinocchio,risk,utilization,1,65,912
+pinocchio,risk,utilization,2,65,912
+pinocchio,risk,utilization,3,65,912
+pinocchio,risk,utilization,4,65,912
+pinocchio,risk,utilization,5,65,912
+pinocchio,risk,utilization,6,65,912
+pinocchio,risk,health threshold,0,60,912
+pinocchio,risk,health threshold,1,60,912
+pinocchio,risk,health threshold,2,60,912
+pinocchio,risk,health threshold,3,62,912
+pinocchio,risk,health threshold,4,60,912
+pinocchio,risk,health threshold,5,62,912
+pinocchio,risk,health threshold,6,62,912
+pinocchio,risk,reserve shortfall,0,58,912
+pinocchio,risk,reserve shortfall,1,61,912
+pinocchio,risk,reserve shortfall,2,61,912
+pinocchio,risk,reserve shortfall,3,61,912
+pinocchio,risk,reserve shortfall,4,61,912
+pinocchio,risk,reserve shortfall,5,61,912
+pinocchio,risk,reserve shortfall,6,61,912
+pinocchio,risk,haircut,0,64,912
+pinocchio,risk,haircut,1,64,912
+pinocchio,risk,haircut,2,64,912
+pinocchio,risk,haircut,3,64,912
+pinocchio,risk,haircut,4,64,912
+pinocchio,risk,haircut,5,64,912
+pinocchio,risk,haircut,6,64,912
+quasar,arithmetic,add,0,63,2088
+quasar,arithmetic,add,1,63,2088
+quasar,arithmetic,add,2,63,2088
+quasar,arithmetic,add,3,63,2088
+quasar,arithmetic,add,4,63,2088
+quasar,arithmetic,add,5,63,2088
+quasar,arithmetic,add,6,63,2088
+quasar,arithmetic,multiply,0,65,2088
+quasar,arithmetic,multiply,1,65,2088
+quasar,arithmetic,multiply,2,65,2088
+quasar,arithmetic,multiply,3,65,2088
+quasar,arithmetic,multiply,4,65,2088
+quasar,arithmetic,multiply,5,65,2088
+quasar,arithmetic,multiply,6,65,2088
+quasar,arithmetic,divide,0,66,2088
+quasar,arithmetic,divide,1,66,2088
+quasar,arithmetic,divide,2,66,2088
+quasar,arithmetic,divide,3,66,2088
+quasar,arithmetic,divide,4,66,2088
+quasar,arithmetic,divide,5,66,2088
+quasar,arithmetic,divide,6,66,2088
+quasar,arithmetic,remainder,0,65,2088
+quasar,arithmetic,remainder,1,65,2088
+quasar,arithmetic,remainder,2,65,2088
+quasar,arithmetic,remainder,3,65,2088
+quasar,arithmetic,remainder,4,65,2088
+quasar,arithmetic,remainder,5,65,2088
+quasar,arithmetic,remainder,6,65,2088
+quasar,flags,intersection,0,64,2096
+quasar,flags,intersection,1,64,2096
+quasar,flags,intersection,2,64,2096
+quasar,flags,intersection,3,64,2096
+quasar,flags,intersection,4,64,2096
+quasar,flags,intersection,5,64,2096
+quasar,flags,intersection,6,64,2096
+quasar,flags,union,0,66,2096
+quasar,flags,union,1,66,2096
+quasar,flags,union,2,66,2096
+quasar,flags,union,3,66,2096
+quasar,flags,union,4,66,2096
+quasar,flags,union,5,66,2096
+quasar,flags,union,6,66,2096
+quasar,flags,toggle,0,67,2096
+quasar,flags,toggle,1,67,2096
+quasar,flags,toggle,2,67,2096
+quasar,flags,toggle,3,67,2096
+quasar,flags,toggle,4,67,2096
+quasar,flags,toggle,5,67,2096
+quasar,flags,toggle,6,67,2096
+quasar,flags,select bits,0,66,2096
+quasar,flags,select bits,1,66,2096
+quasar,flags,select bits,2,66,2096
+quasar,flags,select bits,3,66,2096
+quasar,flags,select bits,4,66,2096
+quasar,flags,select bits,5,66,2096
+quasar,flags,select bits,6,66,2096
+quasar,order,minimum,0,65,2120
+quasar,order,minimum,1,65,2120
+quasar,order,minimum,2,65,2120
+quasar,order,minimum,3,65,2120
+quasar,order,minimum,4,65,2120
+quasar,order,minimum,5,65,2120
+quasar,order,minimum,6,65,2120
+quasar,order,maximum,0,64,2120
+quasar,order,maximum,1,64,2120
+quasar,order,maximum,2,64,2120
+quasar,order,maximum,3,64,2120
+quasar,order,maximum,4,64,2120
+quasar,order,maximum,5,64,2120
+quasar,order,maximum,6,64,2120
+quasar,order,distance,0,65,2120
+quasar,order,distance,1,64,2120
+quasar,order,distance,2,64,2120
+quasar,order,distance,3,64,2120
+quasar,order,distance,4,64,2120
+quasar,order,distance,5,65,2120
+quasar,order,distance,6,64,2120
+quasar,order,cap sum,0,66,2120
+quasar,order,cap sum,1,67,2120
+quasar,order,cap sum,2,67,2120
+quasar,order,cap sum,3,67,2120
+quasar,order,cap sum,4,67,2120
+quasar,order,cap sum,5,67,2120
+quasar,order,cap sum,6,67,2120
+quasar,pricing,constant product out,0,70,2256
+quasar,pricing,constant product out,1,70,2256
+quasar,pricing,constant product out,2,70,2256
+quasar,pricing,constant product out,3,70,2256
+quasar,pricing,constant product out,4,70,2256
+quasar,pricing,constant product out,5,70,2256
+quasar,pricing,constant product out,6,70,2256
+quasar,pricing,fee in bps,0,68,2256
+quasar,pricing,fee in bps,1,68,2256
+quasar,pricing,fee in bps,2,68,2256
+quasar,pricing,fee in bps,3,68,2256
+quasar,pricing,fee in bps,4,68,2256
+quasar,pricing,fee in bps,5,68,2256
+quasar,pricing,fee in bps,6,68,2256
+quasar,pricing,gross up,0,72,2256
+quasar,pricing,gross up,1,72,2256
+quasar,pricing,gross up,2,72,2256
+quasar,pricing,gross up,3,72,2256
+quasar,pricing,gross up,4,72,2256
+quasar,pricing,gross up,5,72,2256
+quasar,pricing,gross up,6,72,2256
+quasar,pricing,price impact bps,0,70,2256
+quasar,pricing,price impact bps,1,70,2256
+quasar,pricing,price impact bps,2,70,2256
+quasar,pricing,price impact bps,3,70,2256
+quasar,pricing,price impact bps,4,70,2256
+quasar,pricing,price impact bps,5,70,2256
+quasar,pricing,price impact bps,6,70,2256
+quasar,ledger,credit,0,63,2136
+quasar,ledger,credit,1,63,2136
+quasar,ledger,credit,2,63,2136
+quasar,ledger,credit,3,63,2136
+quasar,ledger,credit,4,63,2136
+quasar,ledger,credit,5,63,2136
+quasar,ledger,credit,6,63,2136
+quasar,ledger,debit floor,0,67,2136
+quasar,ledger,debit floor,1,63,2136
+quasar,ledger,debit floor,2,63,2136
+quasar,ledger,debit floor,3,67,2136
+quasar,ledger,debit floor,4,63,2136
+quasar,ledger,debit floor,5,67,2136
+quasar,ledger,debit floor,6,67,2136
+quasar,ledger,interest,0,70,2136
+quasar,ledger,interest,1,70,2136
+quasar,ledger,interest,2,70,2136
+quasar,ledger,interest,3,70,2136
+quasar,ledger,interest,4,70,2136
+quasar,ledger,interest,5,70,2136
+quasar,ledger,interest,6,70,2136
+quasar,ledger,masked update,0,66,2136
+quasar,ledger,masked update,1,66,2136
+quasar,ledger,masked update,2,66,2136
+quasar,ledger,masked update,3,66,2136
+quasar,ledger,masked update,4,66,2136
+quasar,ledger,masked update,5,66,2136
+quasar,ledger,masked update,6,66,2136
+quasar,allocation,pro rata,0,69,2144
+quasar,allocation,pro rata,1,69,2144
+quasar,allocation,pro rata,2,69,2144
+quasar,allocation,pro rata,3,69,2144
+quasar,allocation,pro rata,4,69,2144
+quasar,allocation,pro rata,5,69,2144
+quasar,allocation,pro rata,6,69,2144
+quasar,allocation,round up shares,0,71,2144
+quasar,allocation,round up shares,1,71,2144
+quasar,allocation,round up shares,2,71,2144
+quasar,allocation,round up shares,3,71,2144
+quasar,allocation,round up shares,4,71,2144
+quasar,allocation,round up shares,5,71,2144
+quasar,allocation,round up shares,6,71,2144
+quasar,allocation,linear vesting,0,72,2144
+quasar,allocation,linear vesting,1,65,2144
+quasar,allocation,linear vesting,2,65,2144
+quasar,allocation,linear vesting,3,65,2144
+quasar,allocation,linear vesting,4,72,2144
+quasar,allocation,linear vesting,5,65,2144
+quasar,allocation,linear vesting,6,65,2144
+quasar,allocation,split remainder,0,67,2144
+quasar,allocation,split remainder,1,67,2144
+quasar,allocation,split remainder,2,67,2144
+quasar,allocation,split remainder,3,67,2144
+quasar,allocation,split remainder,4,67,2144
+quasar,allocation,split remainder,5,67,2144
+quasar,allocation,split remainder,6,67,2144
+quasar,statistics,mean,0,67,2232
+quasar,statistics,mean,1,67,2232
+quasar,statistics,mean,2,67,2232
+quasar,statistics,mean,3,67,2232
+quasar,statistics,mean,4,67,2232
+quasar,statistics,mean,5,67,2232
+quasar,statistics,mean,6,67,2232
+quasar,statistics,weighted mean,0,74,2232
+quasar,statistics,weighted mean,1,74,2232
+quasar,statistics,weighted mean,2,74,2232
+quasar,statistics,weighted mean,3,74,2232
+quasar,statistics,weighted mean,4,74,2232
+quasar,statistics,weighted mean,5,74,2232
+quasar,statistics,weighted mean,6,74,2232
+quasar,statistics,squared norm,0,69,2232
+quasar,statistics,squared norm,1,69,2232
+quasar,statistics,squared norm,2,69,2232
+quasar,statistics,squared norm,3,69,2232
+quasar,statistics,squared norm,4,69,2232
+quasar,statistics,squared norm,5,69,2232
+quasar,statistics,squared norm,6,69,2232
+quasar,statistics,moving average,0,66,2232
+quasar,statistics,moving average,1,66,2232
+quasar,statistics,moving average,2,66,2232
+quasar,statistics,moving average,3,66,2232
+quasar,statistics,moving average,4,66,2232
+quasar,statistics,moving average,5,66,2232
+quasar,statistics,moving average,6,66,2232
+quasar,risk,utilization,0,71,2232
+quasar,risk,utilization,1,71,2232
+quasar,risk,utilization,2,71,2232
+quasar,risk,utilization,3,71,2232
+quasar,risk,utilization,4,71,2232
+quasar,risk,utilization,5,71,2232
+quasar,risk,utilization,6,71,2232
+quasar,risk,health threshold,0,66,2232
+quasar,risk,health threshold,1,66,2232
+quasar,risk,health threshold,2,66,2232
+quasar,risk,health threshold,3,68,2232
+quasar,risk,health threshold,4,66,2232
+quasar,risk,health threshold,5,68,2232
+quasar,risk,health threshold,6,68,2232
+quasar,risk,reserve shortfall,0,64,2232
+quasar,risk,reserve shortfall,1,67,2232
+quasar,risk,reserve shortfall,2,67,2232
+quasar,risk,reserve shortfall,3,67,2232
+quasar,risk,reserve shortfall,4,67,2232
+quasar,risk,reserve shortfall,5,67,2232
+quasar,risk,reserve shortfall,6,67,2232
+quasar,risk,haircut,0,70,2232
+quasar,risk,haircut,1,70,2232
+quasar,risk,haircut,2,70,2232
+quasar,risk,haircut,3,70,2232
+quasar,risk,haircut,4,70,2232
+quasar,risk,haircut,5,70,2232
+quasar,risk,haircut,6,70,2232
+lean,arithmetic,add,0,64,1448
+lean,arithmetic,add,1,64,1448
+lean,arithmetic,add,2,64,1448
+lean,arithmetic,add,3,64,1448
+lean,arithmetic,add,4,64,1448
+lean,arithmetic,add,5,64,1448
+lean,arithmetic,add,6,64,1448
+lean,arithmetic,multiply,0,66,1448
+lean,arithmetic,multiply,1,66,1448
+lean,arithmetic,multiply,2,66,1448
+lean,arithmetic,multiply,3,66,1448
+lean,arithmetic,multiply,4,66,1448
+lean,arithmetic,multiply,5,66,1448
+lean,arithmetic,multiply,6,66,1448
+lean,arithmetic,divide,0,69,1448
+lean,arithmetic,divide,1,69,1448
+lean,arithmetic,divide,2,69,1448
+lean,arithmetic,divide,3,69,1448
+lean,arithmetic,divide,4,69,1448
+lean,arithmetic,divide,5,69,1448
+lean,arithmetic,divide,6,69,1448
+lean,arithmetic,remainder,0,69,1448
+lean,arithmetic,remainder,1,69,1448
+lean,arithmetic,remainder,2,69,1448
+lean,arithmetic,remainder,3,69,1448
+lean,arithmetic,remainder,4,69,1448
+lean,arithmetic,remainder,5,69,1448
+lean,arithmetic,remainder,6,69,1448
+lean,flags,intersection,0,64,1424
+lean,flags,intersection,1,64,1424
+lean,flags,intersection,2,64,1424
+lean,flags,intersection,3,64,1424
+lean,flags,intersection,4,64,1424
+lean,flags,intersection,5,64,1424
+lean,flags,intersection,6,64,1424
+lean,flags,union,0,66,1424
+lean,flags,union,1,66,1424
+lean,flags,union,2,66,1424
+lean,flags,union,3,66,1424
+lean,flags,union,4,66,1424
+lean,flags,union,5,66,1424
+lean,flags,union,6,66,1424
+lean,flags,toggle,0,67,1424
+lean,flags,toggle,1,67,1424
+lean,flags,toggle,2,67,1424
+lean,flags,toggle,3,67,1424
+lean,flags,toggle,4,67,1424
+lean,flags,toggle,5,67,1424
+lean,flags,toggle,6,67,1424
+lean,flags,select bits,0,70,1424
+lean,flags,select bits,1,70,1424
+lean,flags,select bits,2,70,1424
+lean,flags,select bits,3,70,1424
+lean,flags,select bits,4,70,1424
+lean,flags,select bits,5,70,1424
+lean,flags,select bits,6,70,1424
+lean,order,minimum,0,64,1520
+lean,order,minimum,1,64,1520
+lean,order,minimum,2,64,1520
+lean,order,minimum,3,64,1520
+lean,order,minimum,4,64,1520
+lean,order,minimum,5,64,1520
+lean,order,minimum,6,64,1520
+lean,order,maximum,0,65,1520
+lean,order,maximum,1,65,1520
+lean,order,maximum,2,65,1520
+lean,order,maximum,3,65,1520
+lean,order,maximum,4,65,1520
+lean,order,maximum,5,65,1520
+lean,order,maximum,6,65,1520
+lean,order,distance,0,68,1520
+lean,order,distance,1,68,1520
+lean,order,distance,2,68,1520
+lean,order,distance,3,68,1520
+lean,order,distance,4,68,1520
+lean,order,distance,5,68,1520
+lean,order,distance,6,68,1520
+lean,order,cap sum,0,68,1520
+lean,order,cap sum,1,68,1520
+lean,order,cap sum,2,68,1520
+lean,order,cap sum,3,68,1520
+lean,order,cap sum,4,68,1520
+lean,order,cap sum,5,68,1520
+lean,order,cap sum,6,68,1520
+lean,pricing,constant product out,0,69,1552
+lean,pricing,constant product out,1,69,1552
+lean,pricing,constant product out,2,69,1552
+lean,pricing,constant product out,3,69,1552
+lean,pricing,constant product out,4,69,1552
+lean,pricing,constant product out,5,69,1552
+lean,pricing,constant product out,6,69,1552
+lean,pricing,fee in bps,0,67,1552
+lean,pricing,fee in bps,1,67,1552
+lean,pricing,fee in bps,2,67,1552
+lean,pricing,fee in bps,3,67,1552
+lean,pricing,fee in bps,4,67,1552
+lean,pricing,fee in bps,5,67,1552
+lean,pricing,fee in bps,6,67,1552
+lean,pricing,gross up,0,72,1552
+lean,pricing,gross up,1,72,1552
+lean,pricing,gross up,2,72,1552
+lean,pricing,gross up,3,72,1552
+lean,pricing,gross up,4,72,1552
+lean,pricing,gross up,5,72,1552
+lean,pricing,gross up,6,72,1552
+lean,pricing,price impact bps,0,72,1552
+lean,pricing,price impact bps,1,72,1552
+lean,pricing,price impact bps,2,72,1552
+lean,pricing,price impact bps,3,72,1552
+lean,pricing,price impact bps,4,72,1552
+lean,pricing,price impact bps,5,72,1552
+lean,pricing,price impact bps,6,72,1552
+lean,ledger,credit,0,64,1464
+lean,ledger,credit,1,64,1464
+lean,ledger,credit,2,64,1464
+lean,ledger,credit,3,64,1464
+lean,ledger,credit,4,64,1464
+lean,ledger,credit,5,64,1464
+lean,ledger,credit,6,64,1464
+lean,ledger,debit floor,0,67,1464
+lean,ledger,debit floor,1,65,1464
+lean,ledger,debit floor,2,65,1464
+lean,ledger,debit floor,3,67,1464
+lean,ledger,debit floor,4,65,1464
+lean,ledger,debit floor,5,67,1464
+lean,ledger,debit floor,6,67,1464
+lean,ledger,interest,0,69,1464
+lean,ledger,interest,1,69,1464
+lean,ledger,interest,2,69,1464
+lean,ledger,interest,3,69,1464
+lean,ledger,interest,4,69,1464
+lean,ledger,interest,5,69,1464
+lean,ledger,interest,6,69,1464
+lean,ledger,masked update,0,69,1464
+lean,ledger,masked update,1,69,1464
+lean,ledger,masked update,2,69,1464
+lean,ledger,masked update,3,69,1464
+lean,ledger,masked update,4,69,1464
+lean,ledger,masked update,5,69,1464
+lean,ledger,masked update,6,69,1464
+lean,allocation,pro rata,0,67,1600
+lean,allocation,pro rata,1,67,1600
+lean,allocation,pro rata,2,67,1600
+lean,allocation,pro rata,3,67,1600
+lean,allocation,pro rata,4,67,1600
+lean,allocation,pro rata,5,67,1600
+lean,allocation,pro rata,6,67,1600
+lean,allocation,round up shares,0,71,1600
+lean,allocation,round up shares,1,71,1600
+lean,allocation,round up shares,2,71,1600
+lean,allocation,round up shares,3,71,1600
+lean,allocation,round up shares,4,71,1600
+lean,allocation,round up shares,5,71,1600
+lean,allocation,round up shares,6,71,1600
+lean,allocation,linear vesting,0,71,1600
+lean,allocation,linear vesting,1,66,1600
+lean,allocation,linear vesting,2,66,1600
+lean,allocation,linear vesting,3,66,1600
+lean,allocation,linear vesting,4,71,1600
+lean,allocation,linear vesting,5,66,1600
+lean,allocation,linear vesting,6,66,1600
+lean,allocation,split remainder,0,73,1600
+lean,allocation,split remainder,1,73,1600
+lean,allocation,split remainder,2,73,1600
+lean,allocation,split remainder,3,73,1600
+lean,allocation,split remainder,4,73,1600
+lean,allocation,split remainder,5,73,1600
+lean,allocation,split remainder,6,73,1600
+lean,statistics,mean,0,66,1544
+lean,statistics,mean,1,66,1544
+lean,statistics,mean,2,66,1544
+lean,statistics,mean,3,66,1544
+lean,statistics,mean,4,66,1544
+lean,statistics,mean,5,66,1544
+lean,statistics,mean,6,66,1544
+lean,statistics,weighted mean,0,73,1544
+lean,statistics,weighted mean,1,73,1544
+lean,statistics,weighted mean,2,73,1544
+lean,statistics,weighted mean,3,73,1544
+lean,statistics,weighted mean,4,73,1544
+lean,statistics,weighted mean,5,73,1544
+lean,statistics,weighted mean,6,73,1544
+lean,statistics,squared norm,0,73,1544
+lean,statistics,squared norm,1,73,1544
+lean,statistics,squared norm,2,73,1544
+lean,statistics,squared norm,3,73,1544
+lean,statistics,squared norm,4,73,1544
+lean,statistics,squared norm,5,73,1544
+lean,statistics,squared norm,6,73,1544
+lean,statistics,moving average,0,69,1544
+lean,statistics,moving average,1,69,1544
+lean,statistics,moving average,2,69,1544
+lean,statistics,moving average,3,69,1544
+lean,statistics,moving average,4,69,1544
+lean,statistics,moving average,5,69,1544
+lean,statistics,moving average,6,69,1544
+lean,risk,utilization,0,68,1544
+lean,risk,utilization,1,68,1544
+lean,risk,utilization,2,68,1544
+lean,risk,utilization,3,68,1544
+lean,risk,utilization,4,68,1544
+lean,risk,utilization,5,68,1544
+lean,risk,utilization,6,68,1544
+lean,risk,health threshold,0,69,1544
+lean,risk,health threshold,1,69,1544
+lean,risk,health threshold,2,69,1544
+lean,risk,health threshold,3,69,1544
+lean,risk,health threshold,4,69,1544
+lean,risk,health threshold,5,69,1544
+lean,risk,health threshold,6,69,1544
+lean,risk,reserve shortfall,0,68,1544
+lean,risk,reserve shortfall,1,69,1544
+lean,risk,reserve shortfall,2,69,1544
+lean,risk,reserve shortfall,3,69,1544
+lean,risk,reserve shortfall,4,69,1544
+lean,risk,reserve shortfall,5,69,1544
+lean,risk,reserve shortfall,6,69,1544
+lean,risk,haircut,0,69,1544
+lean,risk,haircut,1,69,1544
+lean,risk,haircut,2,69,1544
+lean,risk,haircut,3,69,1544
+lean,risk,haircut,4,69,1544
+lean,risk,haircut,5,69,1544
+lean,risk,haircut,6,69,1544
+typesol,arithmetic,add,0,95,2048
+typesol,arithmetic,add,1,95,2048
+typesol,arithmetic,add,2,95,2048
+typesol,arithmetic,add,3,95,2048
+typesol,arithmetic,add,4,95,2048
+typesol,arithmetic,add,5,95,2048
+typesol,arithmetic,add,6,95,2048
+typesol,arithmetic,multiply,0,94,2048
+typesol,arithmetic,multiply,1,94,2048
+typesol,arithmetic,multiply,2,94,2048
+typesol,arithmetic,multiply,3,94,2048
+typesol,arithmetic,multiply,4,94,2048
+typesol,arithmetic,multiply,5,94,2048
+typesol,arithmetic,multiply,6,94,2048
+typesol,arithmetic,divide,0,95,2048
+typesol,arithmetic,divide,1,95,2048
+typesol,arithmetic,divide,2,95,2048
+typesol,arithmetic,divide,3,95,2048
+typesol,arithmetic,divide,4,95,2048
+typesol,arithmetic,divide,5,95,2048
+typesol,arithmetic,divide,6,95,2048
+typesol,arithmetic,remainder,0,96,2048
+typesol,arithmetic,remainder,1,96,2048
+typesol,arithmetic,remainder,2,96,2048
+typesol,arithmetic,remainder,3,96,2048
+typesol,arithmetic,remainder,4,96,2048
+typesol,arithmetic,remainder,5,96,2048
+typesol,arithmetic,remainder,6,96,2048
+typesol,flags,intersection,0,96,2048
+typesol,flags,intersection,1,96,2048
+typesol,flags,intersection,2,96,2048
+typesol,flags,intersection,3,96,2048
+typesol,flags,intersection,4,96,2048
+typesol,flags,intersection,5,96,2048
+typesol,flags,intersection,6,96,2048
+typesol,flags,union,0,95,2048
+typesol,flags,union,1,95,2048
+typesol,flags,union,2,95,2048
+typesol,flags,union,3,95,2048
+typesol,flags,union,4,95,2048
+typesol,flags,union,5,95,2048
+typesol,flags,union,6,95,2048
+typesol,flags,toggle,0,94,2048
+typesol,flags,toggle,1,94,2048
+typesol,flags,toggle,2,94,2048
+typesol,flags,toggle,3,94,2048
+typesol,flags,toggle,4,94,2048
+typesol,flags,toggle,5,94,2048
+typesol,flags,toggle,6,94,2048
+typesol,flags,select bits,0,97,2048
+typesol,flags,select bits,1,97,2048
+typesol,flags,select bits,2,97,2048
+typesol,flags,select bits,3,97,2048
+typesol,flags,select bits,4,97,2048
+typesol,flags,select bits,5,97,2048
+typesol,flags,select bits,6,97,2048
+typesol,order,minimum,0,96,2064
+typesol,order,minimum,1,97,2064
+typesol,order,minimum,2,97,2064
+typesol,order,minimum,3,97,2064
+typesol,order,minimum,4,97,2064
+typesol,order,minimum,5,96,2064
+typesol,order,minimum,6,97,2064
+typesol,order,maximum,0,96,2064
+typesol,order,maximum,1,95,2064
+typesol,order,maximum,2,96,2064
+typesol,order,maximum,3,95,2064
+typesol,order,maximum,4,96,2064
+typesol,order,maximum,5,96,2064
+typesol,order,maximum,6,96,2064
+typesol,order,distance,0,96,2064
+typesol,order,distance,1,94,2064
+typesol,order,distance,2,96,2064
+typesol,order,distance,3,94,2064
+typesol,order,distance,4,96,2064
+typesol,order,distance,5,96,2064
+typesol,order,distance,6,96,2064
+typesol,order,cap sum,0,97,2064
+typesol,order,cap sum,1,98,2064
+typesol,order,cap sum,2,98,2064
+typesol,order,cap sum,3,98,2064
+typesol,order,cap sum,4,98,2064
+typesol,order,cap sum,5,98,2064
+typesol,order,cap sum,6,98,2064
+typesol,pricing,constant product out,0,102,2216
+typesol,pricing,constant product out,1,102,2216
+typesol,pricing,constant product out,2,102,2216
+typesol,pricing,constant product out,3,102,2216
+typesol,pricing,constant product out,4,102,2216
+typesol,pricing,constant product out,5,102,2216
+typesol,pricing,constant product out,6,102,2216
+typesol,pricing,fee in bps,0,98,2216
+typesol,pricing,fee in bps,1,98,2216
+typesol,pricing,fee in bps,2,98,2216
+typesol,pricing,fee in bps,3,98,2216
+typesol,pricing,fee in bps,4,98,2216
+typesol,pricing,fee in bps,5,98,2216
+typesol,pricing,fee in bps,6,98,2216
+typesol,pricing,gross up,0,102,2216
+typesol,pricing,gross up,1,102,2216
+typesol,pricing,gross up,2,102,2216
+typesol,pricing,gross up,3,102,2216
+typesol,pricing,gross up,4,102,2216
+typesol,pricing,gross up,5,102,2216
+typesol,pricing,gross up,6,102,2216
+typesol,pricing,price impact bps,0,101,2216
+typesol,pricing,price impact bps,1,101,2216
+typesol,pricing,price impact bps,2,101,2216
+typesol,pricing,price impact bps,3,101,2216
+typesol,pricing,price impact bps,4,101,2216
+typesol,pricing,price impact bps,5,101,2216
+typesol,pricing,price impact bps,6,101,2216
+typesol,ledger,credit,0,94,2128
+typesol,ledger,credit,1,94,2128
+typesol,ledger,credit,2,94,2128
+typesol,ledger,credit,3,94,2128
+typesol,ledger,credit,4,94,2128
+typesol,ledger,credit,5,94,2128
+typesol,ledger,credit,6,94,2128
+typesol,ledger,debit floor,0,100,2128
+typesol,ledger,debit floor,1,98,2128
+typesol,ledger,debit floor,2,98,2128
+typesol,ledger,debit floor,3,100,2128
+typesol,ledger,debit floor,4,98,2128
+typesol,ledger,debit floor,5,100,2128
+typesol,ledger,debit floor,6,100,2128
+typesol,ledger,interest,0,97,2128
+typesol,ledger,interest,1,97,2128
+typesol,ledger,interest,2,97,2128
+typesol,ledger,interest,3,97,2128
+typesol,ledger,interest,4,97,2128
+typesol,ledger,interest,5,97,2128
+typesol,ledger,interest,6,97,2128
+typesol,ledger,masked update,0,98,2128
+typesol,ledger,masked update,1,98,2128
+typesol,ledger,masked update,2,98,2128
+typesol,ledger,masked update,3,98,2128
+typesol,ledger,masked update,4,98,2128
+typesol,ledger,masked update,5,98,2128
+typesol,ledger,masked update,6,98,2128
+typesol,allocation,pro rata,0,101,2192
+typesol,allocation,pro rata,1,101,2192
+typesol,allocation,pro rata,2,101,2192
+typesol,allocation,pro rata,3,101,2192
+typesol,allocation,pro rata,4,101,2192
+typesol,allocation,pro rata,5,101,2192
+typesol,allocation,pro rata,6,101,2192
+typesol,allocation,round up shares,0,103,2192
+typesol,allocation,round up shares,1,103,2192
+typesol,allocation,round up shares,2,103,2192
+typesol,allocation,round up shares,3,103,2192
+typesol,allocation,round up shares,4,103,2192
+typesol,allocation,round up shares,5,103,2192
+typesol,allocation,round up shares,6,103,2192
+typesol,allocation,linear vesting,0,101,2192
+typesol,allocation,linear vesting,1,93,2192
+typesol,allocation,linear vesting,2,93,2192
+typesol,allocation,linear vesting,3,93,2192
+typesol,allocation,linear vesting,4,101,2192
+typesol,allocation,linear vesting,5,93,2192
+typesol,allocation,linear vesting,6,93,2192
+typesol,allocation,split remainder,0,97,2192
+typesol,allocation,split remainder,1,97,2192
+typesol,allocation,split remainder,2,97,2192
+typesol,allocation,split remainder,3,97,2192
+typesol,allocation,split remainder,4,97,2192
+typesol,allocation,split remainder,5,97,2192
+typesol,allocation,split remainder,6,97,2192
+typesol,statistics,mean,0,99,2168
+typesol,statistics,mean,1,99,2168
+typesol,statistics,mean,2,99,2168
+typesol,statistics,mean,3,99,2168
+typesol,statistics,mean,4,99,2168
+typesol,statistics,mean,5,99,2168
+typesol,statistics,mean,6,99,2168
+typesol,statistics,weighted mean,0,104,2168
+typesol,statistics,weighted mean,1,104,2168
+typesol,statistics,weighted mean,2,104,2168
+typesol,statistics,weighted mean,3,104,2168
+typesol,statistics,weighted mean,4,104,2168
+typesol,statistics,weighted mean,5,104,2168
+typesol,statistics,weighted mean,6,104,2168
+typesol,statistics,squared norm,0,98,2168
+typesol,statistics,squared norm,1,98,2168
+typesol,statistics,squared norm,2,98,2168
+typesol,statistics,squared norm,3,98,2168
+typesol,statistics,squared norm,4,98,2168
+typesol,statistics,squared norm,5,98,2168
+typesol,statistics,squared norm,6,98,2168
+typesol,statistics,moving average,0,97,2168
+typesol,statistics,moving average,1,97,2168
+typesol,statistics,moving average,2,97,2168
+typesol,statistics,moving average,3,97,2168
+typesol,statistics,moving average,4,97,2168
+typesol,statistics,moving average,5,97,2168
+typesol,statistics,moving average,6,97,2168
+typesol,risk,utilization,0,102,2232
+typesol,risk,utilization,1,102,2232
+typesol,risk,utilization,2,102,2232
+typesol,risk,utilization,3,102,2232
+typesol,risk,utilization,4,102,2232
+typesol,risk,utilization,5,102,2232
+typesol,risk,utilization,6,102,2232
+typesol,risk,health threshold,0,98,2232
+typesol,risk,health threshold,1,98,2232
+typesol,risk,health threshold,2,98,2232
+typesol,risk,health threshold,3,97,2232
+typesol,risk,health threshold,4,98,2232
+typesol,risk,health threshold,5,97,2232
+typesol,risk,health threshold,6,97,2232
+typesol,risk,reserve shortfall,0,99,2232
+typesol,risk,reserve shortfall,1,101,2232
+typesol,risk,reserve shortfall,2,101,2232
+typesol,risk,reserve shortfall,3,101,2232
+typesol,risk,reserve shortfall,4,101,2232
+typesol,risk,reserve shortfall,5,101,2232
+typesol,risk,reserve shortfall,6,101,2232
+typesol,risk,haircut,0,100,2232
+typesol,risk,haircut,1,100,2232
+typesol,risk,haircut,2,100,2232
+typesol,risk,haircut,3,100,2232
+typesol,risk,haircut,4,100,2232
+typesol,risk,haircut,5,100,2232
+typesol,risk,haircut,6,100,2232
+anchor,arithmetic,add,0,1027,72800
+anchor,arithmetic,add,1,1027,72800
+anchor,arithmetic,add,2,1027,72800
+anchor,arithmetic,add,3,1027,72800
+anchor,arithmetic,add,4,1027,72800
+anchor,arithmetic,add,5,1027,72800
+anchor,arithmetic,add,6,1027,72800
+anchor,arithmetic,multiply,0,1028,72800
+anchor,arithmetic,multiply,1,1028,72800
+anchor,arithmetic,multiply,2,1028,72800
+anchor,arithmetic,multiply,3,1028,72800
+anchor,arithmetic,multiply,4,1028,72800
+anchor,arithmetic,multiply,5,1028,72800
+anchor,arithmetic,multiply,6,1028,72800
+anchor,arithmetic,divide,0,1030,72800
+anchor,arithmetic,divide,1,1030,72800
+anchor,arithmetic,divide,2,1030,72800
+anchor,arithmetic,divide,3,1030,72800
+anchor,arithmetic,divide,4,1030,72800
+anchor,arithmetic,divide,5,1030,72800
+anchor,arithmetic,divide,6,1030,72800
+anchor,arithmetic,remainder,0,1029,72800
+anchor,arithmetic,remainder,1,1029,72800
+anchor,arithmetic,remainder,2,1029,72800
+anchor,arithmetic,remainder,3,1029,72800
+anchor,arithmetic,remainder,4,1029,72800
+anchor,arithmetic,remainder,5,1029,72800
+anchor,arithmetic,remainder,6,1029,72800
+anchor,flags,intersection,0,1026,72736
+anchor,flags,intersection,1,1026,72736
+anchor,flags,intersection,2,1026,72736
+anchor,flags,intersection,3,1026,72736
+anchor,flags,intersection,4,1026,72736
+anchor,flags,intersection,5,1026,72736
+anchor,flags,intersection,6,1026,72736
+anchor,flags,union,0,1027,72736
+anchor,flags,union,1,1027,72736
+anchor,flags,union,2,1027,72736
+anchor,flags,union,3,1027,72736
+anchor,flags,union,4,1027,72736
+anchor,flags,union,5,1027,72736
+anchor,flags,union,6,1027,72736
+anchor,flags,toggle,0,1029,72736
+anchor,flags,toggle,1,1029,72736
+anchor,flags,toggle,2,1029,72736
+anchor,flags,toggle,3,1029,72736
+anchor,flags,toggle,4,1029,72736
+anchor,flags,toggle,5,1029,72736
+anchor,flags,toggle,6,1029,72736
+anchor,flags,select bits,0,1028,72736
+anchor,flags,select bits,1,1028,72736
+anchor,flags,select bits,2,1028,72736
+anchor,flags,select bits,3,1028,72736
+anchor,flags,select bits,4,1028,72736
+anchor,flags,select bits,5,1028,72736
+anchor,flags,select bits,6,1028,72736
+anchor,order,minimum,0,1027,72776
+anchor,order,minimum,1,1027,72776
+anchor,order,minimum,2,1027,72776
+anchor,order,minimum,3,1027,72776
+anchor,order,minimum,4,1027,72776
+anchor,order,minimum,5,1027,72776
+anchor,order,minimum,6,1027,72776
+anchor,order,maximum,0,1026,72776
+anchor,order,maximum,1,1026,72776
+anchor,order,maximum,2,1026,72776
+anchor,order,maximum,3,1026,72776
+anchor,order,maximum,4,1026,72776
+anchor,order,maximum,5,1026,72776
+anchor,order,maximum,6,1026,72776
+anchor,order,distance,0,1027,72776
+anchor,order,distance,1,1025,72776
+anchor,order,distance,2,1025,72776
+anchor,order,distance,3,1025,72776
+anchor,order,distance,4,1025,72776
+anchor,order,distance,5,1027,72776
+anchor,order,distance,6,1025,72776
+anchor,order,cap sum,0,1028,72776
+anchor,order,cap sum,1,1029,72776
+anchor,order,cap sum,2,1029,72776
+anchor,order,cap sum,3,1029,72776
+anchor,order,cap sum,4,1029,72776
+anchor,order,cap sum,5,1029,72776
+anchor,order,cap sum,6,1029,72776
+anchor,pricing,constant product out,0,1032,72888
+anchor,pricing,constant product out,1,1032,72888
+anchor,pricing,constant product out,2,1032,72888
+anchor,pricing,constant product out,3,1032,72888
+anchor,pricing,constant product out,4,1032,72888
+anchor,pricing,constant product out,5,1032,72888
+anchor,pricing,constant product out,6,1032,72888
+anchor,pricing,fee in bps,0,1030,72888
+anchor,pricing,fee in bps,1,1030,72888
+anchor,pricing,fee in bps,2,1030,72888
+anchor,pricing,fee in bps,3,1030,72888
+anchor,pricing,fee in bps,4,1030,72888
+anchor,pricing,fee in bps,5,1030,72888
+anchor,pricing,fee in bps,6,1030,72888
+anchor,pricing,gross up,0,1034,72888
+anchor,pricing,gross up,1,1034,72888
+anchor,pricing,gross up,2,1034,72888
+anchor,pricing,gross up,3,1034,72888
+anchor,pricing,gross up,4,1034,72888
+anchor,pricing,gross up,5,1034,72888
+anchor,pricing,gross up,6,1034,72888
+anchor,pricing,price impact bps,0,1032,72888
+anchor,pricing,price impact bps,1,1032,72888
+anchor,pricing,price impact bps,2,1032,72888
+anchor,pricing,price impact bps,3,1032,72888
+anchor,pricing,price impact bps,4,1032,72888
+anchor,pricing,price impact bps,5,1032,72888
+anchor,pricing,price impact bps,6,1032,72888
+anchor,ledger,credit,0,1025,72784
+anchor,ledger,credit,1,1025,72784
+anchor,ledger,credit,2,1025,72784
+anchor,ledger,credit,3,1025,72784
+anchor,ledger,credit,4,1025,72784
+anchor,ledger,credit,5,1025,72784
+anchor,ledger,credit,6,1025,72784
+anchor,ledger,debit floor,0,1028,72784
+anchor,ledger,debit floor,1,1025,72784
+anchor,ledger,debit floor,2,1025,72784
+anchor,ledger,debit floor,3,1028,72784
+anchor,ledger,debit floor,4,1025,72784
+anchor,ledger,debit floor,5,1028,72784
+anchor,ledger,debit floor,6,1028,72784
+anchor,ledger,interest,0,1032,72784
+anchor,ledger,interest,1,1032,72784
+anchor,ledger,interest,2,1032,72784
+anchor,ledger,interest,3,1032,72784
+anchor,ledger,interest,4,1032,72784
+anchor,ledger,interest,5,1032,72784
+anchor,ledger,interest,6,1032,72784
+anchor,ledger,masked update,0,1028,72784
+anchor,ledger,masked update,1,1028,72784
+anchor,ledger,masked update,2,1028,72784
+anchor,ledger,masked update,3,1028,72784
+anchor,ledger,masked update,4,1028,72784
+anchor,ledger,masked update,5,1028,72784
+anchor,ledger,masked update,6,1028,72784
+anchor,allocation,pro rata,0,1031,72840
+anchor,allocation,pro rata,1,1031,72840
+anchor,allocation,pro rata,2,1031,72840
+anchor,allocation,pro rata,3,1031,72840
+anchor,allocation,pro rata,4,1031,72840
+anchor,allocation,pro rata,5,1031,72840
+anchor,allocation,pro rata,6,1031,72840
+anchor,allocation,round up shares,0,1034,72840
+anchor,allocation,round up shares,1,1034,72840
+anchor,allocation,round up shares,2,1034,72840
+anchor,allocation,round up shares,3,1034,72840
+anchor,allocation,round up shares,4,1034,72840
+anchor,allocation,round up shares,5,1034,72840
+anchor,allocation,round up shares,6,1034,72840
+anchor,allocation,linear vesting,0,1035,72840
+anchor,allocation,linear vesting,1,1028,72840
+anchor,allocation,linear vesting,2,1028,72840
+anchor,allocation,linear vesting,3,1028,72840
+anchor,allocation,linear vesting,4,1035,72840
+anchor,allocation,linear vesting,5,1028,72840
+anchor,allocation,linear vesting,6,1028,72840
+anchor,allocation,split remainder,0,1030,72840
+anchor,allocation,split remainder,1,1030,72840
+anchor,allocation,split remainder,2,1030,72840
+anchor,allocation,split remainder,3,1030,72840
+anchor,allocation,split remainder,4,1030,72840
+anchor,allocation,split remainder,5,1030,72840
+anchor,allocation,split remainder,6,1030,72840
+anchor,statistics,mean,0,1028,72880
+anchor,statistics,mean,1,1028,72880
+anchor,statistics,mean,2,1028,72880
+anchor,statistics,mean,3,1028,72880
+anchor,statistics,mean,4,1028,72880
+anchor,statistics,mean,5,1028,72880
+anchor,statistics,mean,6,1028,72880
+anchor,statistics,weighted mean,0,1037,72880
+anchor,statistics,weighted mean,1,1037,72880
+anchor,statistics,weighted mean,2,1037,72880
+anchor,statistics,weighted mean,3,1037,72880
+anchor,statistics,weighted mean,4,1037,72880
+anchor,statistics,weighted mean,5,1037,72880
+anchor,statistics,weighted mean,6,1037,72880
+anchor,statistics,squared norm,0,1030,72880
+anchor,statistics,squared norm,1,1030,72880
+anchor,statistics,squared norm,2,1030,72880
+anchor,statistics,squared norm,3,1030,72880
+anchor,statistics,squared norm,4,1030,72880
+anchor,statistics,squared norm,5,1030,72880
+anchor,statistics,squared norm,6,1030,72880
+anchor,statistics,moving average,0,1028,72880
+anchor,statistics,moving average,1,1028,72880
+anchor,statistics,moving average,2,1028,72880
+anchor,statistics,moving average,3,1028,72880
+anchor,statistics,moving average,4,1028,72880
+anchor,statistics,moving average,5,1028,72880
+anchor,statistics,moving average,6,1028,72880
+anchor,risk,utilization,0,1033,72872
+anchor,risk,utilization,1,1033,72872
+anchor,risk,utilization,2,1033,72872
+anchor,risk,utilization,3,1033,72872
+anchor,risk,utilization,4,1033,72872
+anchor,risk,utilization,5,1033,72872
+anchor,risk,utilization,6,1033,72872
+anchor,risk,health threshold,0,1028,72872
+anchor,risk,health threshold,1,1028,72872
+anchor,risk,health threshold,2,1028,72872
+anchor,risk,health threshold,3,1030,72872
+anchor,risk,health threshold,4,1028,72872
+anchor,risk,health threshold,5,1030,72872
+anchor,risk,health threshold,6,1030,72872
+anchor,risk,reserve shortfall,0,1026,72872
+anchor,risk,reserve shortfall,1,1029,72872
+anchor,risk,reserve shortfall,2,1029,72872
+anchor,risk,reserve shortfall,3,1029,72872
+anchor,risk,reserve shortfall,4,1029,72872
+anchor,risk,reserve shortfall,5,1029,72872
+anchor,risk,reserve shortfall,6,1029,72872
+anchor,risk,haircut,0,1032,72872
+anchor,risk,haircut,1,1032,72872
+anchor,risk,haircut,2,1032,72872
+anchor,risk,haircut,3,1032,72872
+anchor,risk,haircut,4,1032,72872
+anchor,risk,haircut,5,1032,72872
+anchor,risk,haircut,6,1032,72872
+v061,arithmetic,add,0,59,848
+v061,arithmetic,add,1,59,848
+v061,arithmetic,add,2,59,848
+v061,arithmetic,add,3,59,848
+v061,arithmetic,add,4,59,848
+v061,arithmetic,add,5,59,848
+v061,arithmetic,add,6,59,848
+v061,arithmetic,multiply,0,61,848
+v061,arithmetic,multiply,1,61,848
+v061,arithmetic,multiply,2,61,848
+v061,arithmetic,multiply,3,61,848
+v061,arithmetic,multiply,4,61,848
+v061,arithmetic,multiply,5,61,848
+v061,arithmetic,multiply,6,61,848
+v061,arithmetic,divide,0,63,848
+v061,arithmetic,divide,1,63,848
+v061,arithmetic,divide,2,63,848
+v061,arithmetic,divide,3,63,848
+v061,arithmetic,divide,4,63,848
+v061,arithmetic,divide,5,63,848
+v061,arithmetic,divide,6,63,848
+v061,arithmetic,remainder,0,62,848
+v061,arithmetic,remainder,1,62,848
+v061,arithmetic,remainder,2,62,848
+v061,arithmetic,remainder,3,62,848
+v061,arithmetic,remainder,4,62,848
+v061,arithmetic,remainder,5,62,848
+v061,arithmetic,remainder,6,62,848
+v061,flags,intersection,0,59,944
+v061,flags,intersection,1,59,944
+v061,flags,intersection,2,59,944
+v061,flags,intersection,3,59,944
+v061,flags,intersection,4,59,944
+v061,flags,intersection,5,59,944
+v061,flags,intersection,6,59,944
+v061,flags,union,0,61,944
+v061,flags,union,1,61,944
+v061,flags,union,2,61,944
+v061,flags,union,3,61,944
+v061,flags,union,4,61,944
+v061,flags,union,5,61,944
+v061,flags,union,6,61,944
+v061,flags,toggle,0,63,944
+v061,flags,toggle,1,63,944
+v061,flags,toggle,2,63,944
+v061,flags,toggle,3,63,944
+v061,flags,toggle,4,63,944
+v061,flags,toggle,5,63,944
+v061,flags,toggle,6,63,944
+v061,flags,select bits,0,74,944
+v061,flags,select bits,1,74,944
+v061,flags,select bits,2,74,944
+v061,flags,select bits,3,74,944
+v061,flags,select bits,4,74,944
+v061,flags,select bits,5,74,944
+v061,flags,select bits,6,74,944
+v061,order,minimum,0,63,1136
+v061,order,minimum,1,62,1136
+v061,order,minimum,2,62,1136
+v061,order,minimum,3,62,1136
+v061,order,minimum,4,62,1136
+v061,order,minimum,5,63,1136
+v061,order,minimum,6,62,1136
+v061,order,maximum,0,64,1136
+v061,order,maximum,1,65,1136
+v061,order,maximum,2,64,1136
+v061,order,maximum,3,65,1136
+v061,order,maximum,4,64,1136
+v061,order,maximum,5,64,1136
+v061,order,maximum,6,64,1136
+v061,order,distance,0,69,1136
+v061,order,distance,1,70,1136
+v061,order,distance,2,70,1136
+v061,order,distance,3,70,1136
+v061,order,distance,4,70,1136
+v061,order,distance,5,69,1136
+v061,order,distance,6,70,1136
+v061,order,cap sum,0,70,1136
+v061,order,cap sum,1,67,1136
+v061,order,cap sum,2,67,1136
+v061,order,cap sum,3,67,1136
+v061,order,cap sum,4,67,1136
+v061,order,cap sum,5,67,1136
+v061,order,cap sum,6,67,1136
+v061,pricing,constant product out,0,66,1024
+v061,pricing,constant product out,1,66,1024
+v061,pricing,constant product out,2,66,1024
+v061,pricing,constant product out,3,66,1024
+v061,pricing,constant product out,4,66,1024
+v061,pricing,constant product out,5,66,1024
+v061,pricing,constant product out,6,66,1024
+v061,pricing,fee in bps,0,63,1024
+v061,pricing,fee in bps,1,63,1024
+v061,pricing,fee in bps,2,63,1024
+v061,pricing,fee in bps,3,63,1024
+v061,pricing,fee in bps,4,63,1024
+v061,pricing,fee in bps,5,63,1024
+v061,pricing,fee in bps,6,63,1024
+v061,pricing,gross up,0,69,1024
+v061,pricing,gross up,1,69,1024
+v061,pricing,gross up,2,69,1024
+v061,pricing,gross up,3,69,1024
+v061,pricing,gross up,4,69,1024
+v061,pricing,gross up,5,69,1024
+v061,pricing,gross up,6,69,1024
+v061,pricing,price impact bps,0,69,1024
+v061,pricing,price impact bps,1,69,1024
+v061,pricing,price impact bps,2,69,1024
+v061,pricing,price impact bps,3,69,1024
+v061,pricing,price impact bps,4,69,1024
+v061,pricing,price impact bps,5,69,1024
+v061,pricing,price impact bps,6,69,1024
+v061,ledger,credit,0,62,1120
+v061,ledger,credit,1,62,1120
+v061,ledger,credit,2,62,1120
+v061,ledger,credit,3,62,1120
+v061,ledger,credit,4,62,1120
+v061,ledger,credit,5,62,1120
+v061,ledger,credit,6,62,1120
+v061,ledger,debit floor,0,70,1120
+v061,ledger,debit floor,1,66,1120
+v061,ledger,debit floor,2,66,1120
+v061,ledger,debit floor,3,70,1120
+v061,ledger,debit floor,4,66,1120
+v061,ledger,debit floor,5,70,1120
+v061,ledger,debit floor,6,70,1120
+v061,ledger,interest,0,78,1120
+v061,ledger,interest,1,78,1120
+v061,ledger,interest,2,78,1120
+v061,ledger,interest,3,78,1120
+v061,ledger,interest,4,78,1120
+v061,ledger,interest,5,78,1120
+v061,ledger,interest,6,78,1120
+v061,ledger,masked update,0,71,1120
+v061,ledger,masked update,1,71,1120
+v061,ledger,masked update,2,71,1120
+v061,ledger,masked update,3,71,1120
+v061,ledger,masked update,4,71,1120
+v061,ledger,masked update,5,71,1120
+v061,ledger,masked update,6,71,1120
+v061,allocation,pro rata,0,61,1072
+v061,allocation,pro rata,1,61,1072
+v061,allocation,pro rata,2,61,1072
+v061,allocation,pro rata,3,61,1072
+v061,allocation,pro rata,4,61,1072
+v061,allocation,pro rata,5,61,1072
+v061,allocation,pro rata,6,61,1072
+v061,allocation,round up shares,0,67,1072
+v061,allocation,round up shares,1,67,1072
+v061,allocation,round up shares,2,67,1072
+v061,allocation,round up shares,3,67,1072
+v061,allocation,round up shares,4,67,1072
+v061,allocation,round up shares,5,67,1072
+v061,allocation,round up shares,6,67,1072
+v061,allocation,linear vesting,0,70,1072
+v061,allocation,linear vesting,1,67,1072
+v061,allocation,linear vesting,2,67,1072
+v061,allocation,linear vesting,3,67,1072
+v061,allocation,linear vesting,4,70,1072
+v061,allocation,linear vesting,5,67,1072
+v061,allocation,linear vesting,6,67,1072
+v061,allocation,split remainder,0,70,1072
+v061,allocation,split remainder,1,70,1072
+v061,allocation,split remainder,2,70,1072
+v061,allocation,split remainder,3,70,1072
+v061,allocation,split remainder,4,70,1072
+v061,allocation,split remainder,5,70,1072
+v061,allocation,split remainder,6,70,1072
+v061,statistics,mean,0,65,1264
+v061,statistics,mean,1,65,1264
+v061,statistics,mean,2,65,1264
+v061,statistics,mean,3,65,1264
+v061,statistics,mean,4,65,1264
+v061,statistics,mean,5,65,1264
+v061,statistics,mean,6,65,1264
+v061,statistics,weighted mean,0,83,1264
+v061,statistics,weighted mean,1,83,1264
+v061,statistics,weighted mean,2,83,1264
+v061,statistics,weighted mean,3,83,1264
+v061,statistics,weighted mean,4,83,1264
+v061,statistics,weighted mean,5,83,1264
+v061,statistics,weighted mean,6,83,1264
+v061,statistics,squared norm,0,79,1264
+v061,statistics,squared norm,1,79,1264
+v061,statistics,squared norm,2,79,1264
+v061,statistics,squared norm,3,79,1264
+v061,statistics,squared norm,4,79,1264
+v061,statistics,squared norm,5,79,1264
+v061,statistics,squared norm,6,79,1264
+v061,statistics,moving average,0,74,1264
+v061,statistics,moving average,1,74,1264
+v061,statistics,moving average,2,74,1264
+v061,statistics,moving average,3,74,1264
+v061,statistics,moving average,4,74,1264
+v061,statistics,moving average,5,74,1264
+v061,statistics,moving average,6,74,1264
+v061,risk,utilization,0,68,1176
+v061,risk,utilization,1,68,1176
+v061,risk,utilization,2,68,1176
+v061,risk,utilization,3,68,1176
+v061,risk,utilization,4,68,1176
+v061,risk,utilization,5,68,1176
+v061,risk,utilization,6,68,1176
+v061,risk,health threshold,0,70,1176
+v061,risk,health threshold,1,70,1176
+v061,risk,health threshold,2,70,1176
+v061,risk,health threshold,3,71,1176
+v061,risk,health threshold,4,70,1176
+v061,risk,health threshold,5,71,1176
+v061,risk,health threshold,6,71,1176
+v061,risk,reserve shortfall,0,70,1176
+v061,risk,reserve shortfall,1,76,1176
+v061,risk,reserve shortfall,2,76,1176
+v061,risk,reserve shortfall,3,76,1176
+v061,risk,reserve shortfall,4,76,1176
+v061,risk,reserve shortfall,5,76,1176
+v061,risk,reserve shortfall,6,76,1176
+v061,risk,haircut,0,71,1176
+v061,risk,haircut,1,71,1176
+v061,risk,haircut,2,71,1176
+v061,risk,haircut,3,71,1176
+v061,risk,haircut,4,71,1176
+v061,risk,haircut,5,71,1176
+v061,risk,haircut,6,71,1176
+previous,arithmetic,add,0,62,936
+previous,arithmetic,add,1,62,936
+previous,arithmetic,add,2,62,936
+previous,arithmetic,add,3,62,936
+previous,arithmetic,add,4,62,936
+previous,arithmetic,add,5,62,936
+previous,arithmetic,add,6,62,936
+previous,arithmetic,multiply,0,67,936
+previous,arithmetic,multiply,1,67,936
+previous,arithmetic,multiply,2,67,936
+previous,arithmetic,multiply,3,67,936
+previous,arithmetic,multiply,4,67,936
+previous,arithmetic,multiply,5,67,936
+previous,arithmetic,multiply,6,67,936
+previous,arithmetic,divide,0,66,936
+previous,arithmetic,divide,1,66,936
+previous,arithmetic,divide,2,66,936
+previous,arithmetic,divide,3,66,936
+previous,arithmetic,divide,4,66,936
+previous,arithmetic,divide,5,66,936
+previous,arithmetic,divide,6,66,936
+previous,arithmetic,remainder,0,65,936
+previous,arithmetic,remainder,1,65,936
+previous,arithmetic,remainder,2,65,936
+previous,arithmetic,remainder,3,65,936
+previous,arithmetic,remainder,4,65,936
+previous,arithmetic,remainder,5,65,936
+previous,arithmetic,remainder,6,65,936
+previous,flags,intersection,0,61,960
+previous,flags,intersection,1,61,960
+previous,flags,intersection,2,61,960
+previous,flags,intersection,3,61,960
+previous,flags,intersection,4,61,960
+previous,flags,intersection,5,61,960
+previous,flags,intersection,6,61,960
+previous,flags,union,0,63,960
+previous,flags,union,1,63,960
+previous,flags,union,2,63,960
+previous,flags,union,3,63,960
+previous,flags,union,4,63,960
+previous,flags,union,5,63,960
+previous,flags,union,6,63,960
+previous,flags,toggle,0,65,960
+previous,flags,toggle,1,65,960
+previous,flags,toggle,2,65,960
+previous,flags,toggle,3,65,960
+previous,flags,toggle,4,65,960
+previous,flags,toggle,5,65,960
+previous,flags,toggle,6,65,960
+previous,flags,select bits,0,76,960
+previous,flags,select bits,1,76,960
+previous,flags,select bits,2,76,960
+previous,flags,select bits,3,76,960
+previous,flags,select bits,4,76,960
+previous,flags,select bits,5,76,960
+previous,flags,select bits,6,76,960
+previous,order,minimum,0,65,1168
+previous,order,minimum,1,64,1168
+previous,order,minimum,2,64,1168
+previous,order,minimum,3,64,1168
+previous,order,minimum,4,64,1168
+previous,order,minimum,5,65,1168
+previous,order,minimum,6,64,1168
+previous,order,maximum,0,66,1168
+previous,order,maximum,1,67,1168
+previous,order,maximum,2,66,1168
+previous,order,maximum,3,67,1168
+previous,order,maximum,4,66,1168
+previous,order,maximum,5,66,1168
+previous,order,maximum,6,66,1168
+previous,order,distance,0,71,1168
+previous,order,distance,1,72,1168
+previous,order,distance,2,72,1168
+previous,order,distance,3,72,1168
+previous,order,distance,4,72,1168
+previous,order,distance,5,71,1168
+previous,order,distance,6,72,1168
+previous,order,cap sum,0,74,1168
+previous,order,cap sum,1,70,1168
+previous,order,cap sum,2,70,1168
+previous,order,cap sum,3,70,1168
+previous,order,cap sum,4,70,1168
+previous,order,cap sum,5,70,1168
+previous,order,cap sum,6,70,1168
+previous,pricing,constant product out,0,74,1248
+previous,pricing,constant product out,1,74,1248
+previous,pricing,constant product out,2,74,1248
+previous,pricing,constant product out,3,74,1248
+previous,pricing,constant product out,4,74,1248
+previous,pricing,constant product out,5,74,1248
+previous,pricing,constant product out,6,74,1248
+previous,pricing,fee in bps,0,70,1248
+previous,pricing,fee in bps,1,70,1248
+previous,pricing,fee in bps,2,70,1248
+previous,pricing,fee in bps,3,70,1248
+previous,pricing,fee in bps,4,70,1248
+previous,pricing,fee in bps,5,70,1248
+previous,pricing,fee in bps,6,70,1248
+previous,pricing,gross up,0,78,1248
+previous,pricing,gross up,1,78,1248
+previous,pricing,gross up,2,78,1248
+previous,pricing,gross up,3,78,1248
+previous,pricing,gross up,4,78,1248
+previous,pricing,gross up,5,78,1248
+previous,pricing,gross up,6,78,1248
+previous,pricing,price impact bps,0,77,1248
+previous,pricing,price impact bps,1,77,1248
+previous,pricing,price impact bps,2,77,1248
+previous,pricing,price impact bps,3,77,1248
+previous,pricing,price impact bps,4,77,1248
+previous,pricing,price impact bps,5,77,1248
+previous,pricing,price impact bps,6,77,1248
+previous,ledger,credit,0,62,1120
+previous,ledger,credit,1,62,1120
+previous,ledger,credit,2,62,1120
+previous,ledger,credit,3,62,1120
+previous,ledger,credit,4,62,1120
+previous,ledger,credit,5,62,1120
+previous,ledger,credit,6,62,1120
+previous,ledger,debit floor,0,70,1120
+previous,ledger,debit floor,1,66,1120
+previous,ledger,debit floor,2,66,1120
+previous,ledger,debit floor,3,70,1120
+previous,ledger,debit floor,4,66,1120
+previous,ledger,debit floor,5,70,1120
+previous,ledger,debit floor,6,70,1120
+previous,ledger,interest,0,78,1120
+previous,ledger,interest,1,78,1120
+previous,ledger,interest,2,78,1120
+previous,ledger,interest,3,78,1120
+previous,ledger,interest,4,78,1120
+previous,ledger,interest,5,78,1120
+previous,ledger,interest,6,78,1120
+previous,ledger,masked update,0,71,1120
+previous,ledger,masked update,1,71,1120
+previous,ledger,masked update,2,71,1120
+previous,ledger,masked update,3,71,1120
+previous,ledger,masked update,4,71,1120
+previous,ledger,masked update,5,71,1120
+previous,ledger,masked update,6,71,1120
+previous,allocation,pro rata,0,68,1264
+previous,allocation,pro rata,1,68,1264
+previous,allocation,pro rata,2,68,1264
+previous,allocation,pro rata,3,68,1264
+previous,allocation,pro rata,4,68,1264
+previous,allocation,pro rata,5,68,1264
+previous,allocation,pro rata,6,68,1264
+previous,allocation,round up shares,0,76,1264
+previous,allocation,round up shares,1,76,1264
+previous,allocation,round up shares,2,76,1264
+previous,allocation,round up shares,3,76,1264
+previous,allocation,round up shares,4,76,1264
+previous,allocation,round up shares,5,76,1264
+previous,allocation,round up shares,6,76,1264
+previous,allocation,linear vesting,0,77,1264
+previous,allocation,linear vesting,1,69,1264
+previous,allocation,linear vesting,2,69,1264
+previous,allocation,linear vesting,3,69,1264
+previous,allocation,linear vesting,4,77,1264
+previous,allocation,linear vesting,5,69,1264
+previous,allocation,linear vesting,6,69,1264
+previous,allocation,split remainder,0,77,1264
+previous,allocation,split remainder,1,77,1264
+previous,allocation,split remainder,2,77,1264
+previous,allocation,split remainder,3,77,1264
+previous,allocation,split remainder,4,77,1264
+previous,allocation,split remainder,5,77,1264
+previous,allocation,split remainder,6,77,1264
+previous,statistics,mean,0,68,1440
+previous,statistics,mean,1,68,1440
+previous,statistics,mean,2,68,1440
+previous,statistics,mean,3,68,1440
+previous,statistics,mean,4,68,1440
+previous,statistics,mean,5,68,1440
+previous,statistics,mean,6,68,1440
+previous,statistics,weighted mean,0,88,1440
+previous,statistics,weighted mean,1,88,1440
+previous,statistics,weighted mean,2,88,1440
+previous,statistics,weighted mean,3,88,1440
+previous,statistics,weighted mean,4,88,1440
+previous,statistics,weighted mean,5,88,1440
+previous,statistics,weighted mean,6,88,1440
+previous,statistics,squared norm,0,93,1440
+previous,statistics,squared norm,1,93,1440
+previous,statistics,squared norm,2,93,1440
+previous,statistics,squared norm,3,93,1440
+previous,statistics,squared norm,4,93,1440
+previous,statistics,squared norm,5,93,1440
+previous,statistics,squared norm,6,93,1440
+previous,statistics,moving average,0,74,1440
+previous,statistics,moving average,1,74,1440
+previous,statistics,moving average,2,74,1440
+previous,statistics,moving average,3,74,1440
+previous,statistics,moving average,4,74,1440
+previous,statistics,moving average,5,74,1440
+previous,statistics,moving average,6,74,1440
+previous,risk,utilization,0,74,1352
+previous,risk,utilization,1,74,1352
+previous,risk,utilization,2,74,1352
+previous,risk,utilization,3,74,1352
+previous,risk,utilization,4,74,1352
+previous,risk,utilization,5,74,1352
+previous,risk,utilization,6,74,1352
+previous,risk,health threshold,0,78,1352
+previous,risk,health threshold,1,78,1352
+previous,risk,health threshold,2,78,1352
+previous,risk,health threshold,3,79,1352
+previous,risk,health threshold,4,78,1352
+previous,risk,health threshold,5,79,1352
+previous,risk,health threshold,6,79,1352
+previous,risk,reserve shortfall,0,71,1352
+previous,risk,reserve shortfall,1,78,1352
+previous,risk,reserve shortfall,2,78,1352
+previous,risk,reserve shortfall,3,78,1352
+previous,risk,reserve shortfall,4,78,1352
+previous,risk,reserve shortfall,5,78,1352
+previous,risk,reserve shortfall,6,78,1352
+previous,risk,haircut,0,77,1352
+previous,risk,haircut,1,77,1352
+previous,risk,haircut,2,77,1352
+previous,risk,haircut,3,77,1352
+previous,risk,haircut,4,77,1352
+previous,risk,haircut,5,74,1352
+previous,risk,haircut,6,74,1352

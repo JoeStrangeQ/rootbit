@@ -1,0 +1,17 @@
+{
+  "name": "rootbit-language",
+  "displayName": "Rootbit Language",
+  "publisher": "rootbit-local",
+  "description": "Rootbit syntax highlighting and compiler diagnostics on save.",
+  "version": "1.5.0",
+  "engines": {"vscode": "^1.85.0"},
+  "categories": ["Programming Languages"],
+  "activationEvents": ["onLanguage:rootbit"],
+  "capabilities": {"untrustedWorkspaces":{"supported":false}},
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [{"id":"rootbit","aliases":["Rootbit"],"extensions":[".root"]}],
+    "grammars": [{"language":"rootbit","scopeName":"source.rootbit","path":"./rootbit.tmLanguage.json"}],
+    "configuration":{"title":"Rootbit","properties":{"rootbit.compiler":{"type":"string","default":"rootbit","scope":"machine","description":"Path to a trusted Rootbit executable on this machine."}}}
+  }
+}

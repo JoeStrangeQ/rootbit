@@ -1,0 +1,53 @@
+# Release history
+## 1.5.0
+
+Added typed Rust and TypeScript encoders, CLI templates, a local sBPF test runner, instruction tracing, dependency restore and digest checks, a Devnet simulation client and custom CPI interface verification. Expanded the paired study to 1,000 samples per action. See [developer guide](V15.md).
+
+
+## 1.4.0
+
+Check supported loader and PDA instruction sequences, extend binary validation to checked transfers, fee transfers, mint and burn, and add a randomized nine-way benchmark with a rational arithmetic oracle. The measured settlement binaries remain unchanged from 1.3.
+
+## 1.3.0
+
+Added [translation validation](verified/README.md), checked transfers, fee-aware token conservation and mint and burn models. Scheduled shared key checks and relative account reads, eliminated redundant spills and reused CPI descriptors. Rootbit averaged 2,954.75 CU in the [integrated suite](integrated/REPORT.md).
+
+## 1.2.0
+
+Added [SMT contracts](verified/README.md), counterexamples and binary hash comparison. Optimized redundant loads, arithmetic guards and CPI setup. [Nine-way rerun](integrated/REPORT.md) averaged 2,997.75 CU for Rootbit.
+
+## 1.1.0
+
+* Add checked ABI and JavaScript client generation, stdio LSP, VS Code completions and browser playgrounds.
+* Add conservative compile-time input proofs and checked Token-2022 mint and burn operations.
+* Schedule bounded multi-account expressions and reduce register spills in the C++ subset.
+* Rerun the nine-way integrated suite.
+
+# 1.0.0
+
+* Compile paired classic SPL transfers with reusable instruction headers and metadata.
+* Propagate immutable bounds through multi-account arithmetic and reuse guarded loads.
+* Add modeled CU limits and a separate hook account resolver.
+* Run 36 independent settlement programs and replay public SOL/USD snapshots locally.
+
+# 1.0.0-rc1
+
+* Reuse CPI frame pointers and expose Clock unix_timestamp.
+* Add Pyth PriceUpdateV2 liquidation and read-only RPC inspection.
+* Add nine-way PDA custody benchmarks with client composition and a shared on-chain adapter.
+
+# 0.9.0-dev
+
+* Reuse dead registers and eliminate redundant guarded subtraction checks.
+* Add paired SPL transfers, clock checks, PDA settlement examples and liquidation fixtures.
+* Add typed extension readers, checked fees, a package catalog and Linux compiler builds.
+* Rerun nine implementations and expand differential testing to 512 inputs.
+
+# 0.8.0-dev
+
+* Added static structs, named enum constants, packed arrays and bounded source loops.
+* Added account creation, initialization, closure, and checked transfers for classic SPL Token and Token-2022.
+* Improved register use, expression scheduling and branch-local range analysis.
+* Added local content-pinned dependencies, project commands, a Python zipapp and a VS Code extension.
+* Added four signed DeFi ledger programs, atomic SPL settlement comparisons across nine toolchains, and seeded differential testing.
+* Kept the earlier binary reader and appended a close statement opcode. Earlier compilers cannot compile the new close record.

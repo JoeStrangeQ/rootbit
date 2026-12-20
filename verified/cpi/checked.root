@@ -1,0 +1,11 @@
+program checked
+input amount:u64 decimals:u8
+account authority signer
+account mint
+account source mut token
+account destination mut token
+callee spl "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+invariant source.balance + destination.balance == old(source.balance) + old(destination.balance)
+ensures destination.balance == old(destination.balance) + amount
+transfer_checked(spl,source,mint,destination,authority,amount,decimals)
+accept

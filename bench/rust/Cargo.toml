@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = ["anchor", "pinocchio", "rust"]
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+overflow-checks = true
+lto = "fat"
+panic = "abort"

@@ -1,0 +1,14 @@
+program fee_payment
+input amount:u64 fee:u64
+account source mut token2022
+account mint mint2022
+account destination mut token2022
+account authority signer
+callee spl "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+require has_extension(mint, TransferFeeConfig) == 1
+require has_extension(source, TransferFeeAmount) == 1
+require has_extension(destination, CpiGuard) == 0
+require extension_u64(destination, TransferFeeAmount, 0) == 0
+require extension_u8(mint, TransferFeeConfig, 106) == 100
+transfer_fee_checked(spl,source,mint,destination,authority,amount,6,fee)
+accept

@@ -1,0 +1,109 @@
+{
+  "status": "proved",
+  "solver": "4.13.4",
+  "program": "stake",
+  "scope": "Successful IR paths with checked integers and modeled token CPI effects",
+  "assumptions": [
+    "Distinct accounts, valid declared layouts, signer and PDA checks by the runtime and compiler",
+    "Successful standard token operations, explicit withheld fees, no hooks or other extension effects",
+    "Custom callees match declared interfaces only. No guarantee of availability or callee internals"
+  ],
+  "properties": [
+    {
+      "line": 11,
+      "kind": "invariant",
+      "expression": "c.balance + e.balance == old(c.balance) + old(e.balance)"
+    },
+    {
+      "line": 12,
+      "kind": "invariant",
+      "expression": "d.balance + f.balance == old(d.balance) + old(f.balance)"
+    },
+    {
+      "line": 13,
+      "kind": "ensures",
+      "expression": "c.balance == old(c.balance) + n"
+    },
+    {
+      "line": 14,
+      "kind": "ensures",
+      "expression": "f.balance >= old(f.balance) + minimum"
+    },
+    {
+      "line": 15,
+      "kind": "ensures",
+      "expression": "signed(a) == 1"
+    },
+    {
+      "line": 16,
+      "kind": "ensures",
+      "expression": "derived(s) == 1"
+    },
+    {
+      "line": 17,
+      "kind": "ensures",
+      "expression": "calls() == 2"
+    },
+    {
+      "line": 18,
+      "kind": "ensures",
+      "expression": "s.authority == a.key"
+    },
+    {
+      "line": 19,
+      "kind": "ensures",
+      "expression": "c.authority == s.key"
+    },
+    {
+      "line": 20,
+      "kind": "ensures",
+      "expression": "d.authority == s.key"
+    },
+    {
+      "line": 21,
+      "kind": "ensures",
+      "expression": "s.value == old(s.value) + f.balance - old(f.balance)"
+    },
+    {
+      "line": 22,
+      "kind": "invariant",
+      "expression": "(s.value - old(s.value)) * old(c.balance) <= n * old(s.value)"
+    }
+  ],
+  "accepting_paths": [
+    {
+      "proofs": [
+        {
+          "line": 46,
+          "expression": "safe(n * v / x) == 1"
+        },
+        {
+          "line": 52,
+          "expression": "safe(v + q) == 1"
+        }
+      ],
+      "branches": [],
+      "transfers": [
+        {
+          "program": "spl",
+          "operation": "transfer",
+          "source": "e",
+          "destination": "c",
+          "authority": "a",
+          "amount": "n",
+          "fee": "0"
+        },
+        {
+          "program": "spl",
+          "operation": "transfer",
+          "source": "d",
+          "destination": "f",
+          "authority": "s",
+          "amount": "q",
+          "fee": "0"
+        }
+      ],
+      "checked_ranges": 8
+    }
+  ]
+}
