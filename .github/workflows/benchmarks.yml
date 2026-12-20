@@ -2,6 +2,8 @@ name: Rootbit benchmarks
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       full:
@@ -11,7 +13,27 @@ on:
 permissions:
   contents: read
 jobs:
+  regressions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 -m pip install z3-solver==4.13.4.0
+      - name: Build local fixtures and run all regression tests
+        run: bash tools/regressions.sh
+      - name: Check the playground bundle and repository manifest
+        if: success() || failure()
+        run: python3 tools/refresh.py --check
   verify:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -38,23 +60,9 @@ jobs:
           grep ' bin/rootbit/full.so$' compare/inputs.sha256 | sed 's|bin/rootbit/full.so|/tmp/full.so|' | sha256sum -c -
           python3 rootbit.py verify-wide | cmp - verified/wide.json
           python3 compare/helpers.py /tmp/full.so | cmp - verified/helpers.json
-          python3 -m unittest discover -s tests -p test_v21.py
-          python3 -m unittest discover -s tests -p test_v22.py
-          python3 -m unittest discover -s tests -p test_v23.py
-          python3 -m unittest discover -s tests -p test_v24.py
-          python3 -m unittest discover -s tests -p test_v25.py
-          python3 -m unittest discover -s tests -p test_v26.py
-          python3 -m unittest discover -s tests -p "test_*27.py"
-          python3 -m unittest discover -s tests -p test_v28.py
-          python3 -m unittest discover -s tests -p test_v29.py
-          python3 -m unittest discover -s tests -p test_v30.py
-          python3 -m unittest discover -s tests -p test_v31.py
           python3 compare/proof31.py | cmp - compare/tuned-proof.json
-          python3 -m unittest discover -s tests -p test_v32.py
           python3 compare/proof32.py | cmp - compare/precision-proof.json
-          python3 -m unittest discover -s tests -p test_v33.py
           python3 compare/proof33.py | cmp - compare/compact33-proof.json
-          python3 -m unittest discover -s tests -p "test_v34*.py"
           python3 compare/proof34.py | cmp - compare/fused34-proof.json
           python3 compare/proof30.py | cmp - compare/global-proof.json
           python3 compare/proof29.py | cmp - compare/adaptive-proof.json
@@ -62,10 +70,7 @@ jobs:
           python3 compare/live.py | cmp - compare/live-proof.json
           python3 compare/community/shared.py
           git diff --exit-code -- docs/shared.js
-          python3 -m unittest discover -s tests -p test_community.py
           python3 compare/community/prove.py | cmp - compare/community/fast-proof.json
-          python3 tools/playground.py
-          git diff --exit-code -- docs/compiler.zip
           bash compare/prove_finance.sh /tmp/full.so | cmp - compare/finance-proof.json
       - run: |
           git clone https://github.com/Lean-Client/lean-rattle.git /tmp/reference
