@@ -26,7 +26,7 @@
 <meta name="twitter:image:alt" content="Rootbit. Write Solana programs. Trace the cost.">
 <title>Rootbit · A programming language for Solana</title>
 <meta name="description" content="Write Solana programs in Rootbit, inspect sBPF instructions in your browser and test account updates.">
-<link rel="stylesheet" href="home.css?v=34b">
+<link rel="stylesheet" href="home.css?v=34c">
 <script>
 // Preserve published links into the original dashboard.
 function legacyStudy(){
@@ -36,7 +36,7 @@ legacyStudy();
 window.addEventListener('hashchange',legacyStudy);
 </script>
 </head>
-<body>
+<body class="landing">
 <header><div class="wrap"><a class="logo" href="./"><img src="mark.svg" alt="">Rootbit</a>
 <nav aria-label="Main"><a href="guide.html">Docs</a><a href="playground.html">Playground</a><a href="benchmarks.html">Benchmarks</a><a href="https://github.com/SrMessiSOL/rootbit">GitHub ↗</a></nav></div></header>
 <main>
@@ -50,7 +50,7 @@ window.addEventListener('hashchange',legacyStudy);
 </div>
 <figure class="silicon">
 <img src="silicon.svg" width="640" height="540" alt="Rootbit mark drawn as layers of silicon">
-<figcaption><span>.root</span> <span>IR</span> <span>sBPF</span></figcaption>
+<figcaption><a href="#compiler">.root &nbsp; ⟶ &nbsp; IR &nbsp; ⟶ &nbsp; sBPF</a></figcaption>
 </figure>
 </section>
 </div></div>
@@ -73,7 +73,41 @@ config.fee = rate
 <div class="probe">
 <label for="requested">Try a fee in basis points</label>
 <div class="tryline"><input id="requested" type="number" step="1" value="25" min="0" max="10000"><button data-fee="25">25</button><button data-fee="10000">10,000</button><button data-fee="10001">10,001</button></div>
-<output for="requested" id="outcome">✓ In range · config.fee = 25</output>
+<output aria-live="polite" for="requested" id="outcome">✓ In range · config.fee = 25</output>
+</div>
+</div>
+</section>
+<section id="compiler" aria-labelledby="pipeline-heading">
+<div class="wrap pipeline">
+<div class="diagram"><img src="layers.svg" loading="lazy" width="600" height="460" alt="Rootbit source, intermediate representation and sBPF shown as three layers"></div>
+<div class="stages">
+<div class="eyebrow">Inside the compiler</div>
+<h2 id="pipeline-heading">Follow one check.</h2>
+<p>See how the fee limit above becomes a branch in the program Solana runs.</p>
+<div class="switcher" role="group" aria-label="Compilation stage">
+<button aria-pressed="true" aria-controls="source-stage">01 &nbsp; .root</button>
+<button aria-pressed="false" aria-controls="ir-stage">02 &nbsp; IR</button>
+<button aria-pressed="false" aria-controls="sbpf-stage">03 &nbsp; sBPF</button>
+</div>
+<div class="stage" id="source-stage">
+<pre><code>type Bps = u64 <mark>0..10000</mark>
+let rate:Bps = Bps(requested)</code></pre>
+<p>The type sets the bounds. Converting the input to Bps asks the compiler to enforce them.</p>
+</div>
+<div class="stage" id="ir-stage" hidden>
+<pre><code>let rate = (requested)
+require rate &gt;= 0
+<mark>require rate &lt;= 10000</mark></code></pre>
+<p>The compiler expands the conversion into two checks. This is the intermediate form before binary encoding.</p>
+</div>
+<div class="stage" id="sbpf-stage" hidden>
+<pre><code>ld64 r2, [r1+10360]
+mov r0, r2
+if r0 &lt; 0 goto error_13
+<mark>if r0 &gt; 10000 goto error_13</mark></code></pre>
+<p>Instructions 24–27 in the v3.4 example load the input and branch to error 13 if the value exceeds the limit.</p>
+</div>
+<a href="playground.html#fees">Step through fees.root →</a>
 </div>
 </div>
 </section>
@@ -82,30 +116,28 @@ config.fee = rate
 <div><div class="eyebrow">02 / Test</div><h2>Try a boundary</h2><p>Change the fee to 10,001 in the playground. Step through the program to find the instruction that rejects it.</p><a href="playground.html#fees">Open the debugger →</a></div>
 <div><div class="eyebrow">03 / Verify</div><h2>Inspect the proof</h2><p>See how Rootbit checks a compiled program against its intermediate representation and where the proof ends.</p><a href="guide.html#verify">Explore verification →</a></div>
 </div></section>
-<div class="wrap">
-<section class="learn"><div><div class="eyebrow">Language / v3.4</div><h2>Read the code.<br>Run it yourself.</h2><p>Choose a side and update an order. The compiler checks that both sides are handled before generating sBPF.</p><a href="playground.html#orders">Run the order example →</a></div><pre><code>program orders
-checked enum Side Buy Sell
-struct Position amount:u64
-struct Pair&lt;T&gt; bid:T ask:T
-input side:Side size:u64
-account book mut owned :Pair&lt;Position&gt;
-fn add&lt;T&gt;(x:T, y:T) -&gt; T
-    return x + y
-end
-match exhaustive side
-case Side.Buy
-    book.bid.amount = add&lt;u64&gt;(book.bid.amount, size)
-case Side.Sell
-    book.ask.amount = add&lt;u64&gt;(book.ask.amount, size)
-end
-accept
-</code></pre></section>
-<div class="links"><a href="guide.html">Installation guide ↗</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/LANGUAGE.md">Language reference ↗</a><a href="https://github.com/SrMessiSOL/rootbit/tree/main/verified">Verification scope ↗</a></div>
-<p>MIT license · Experimental and unaudited. Use disposable test accounts.</p>
-<footer><a href="https://github.com/SrMessiSOL/rootbit">GitHub ↗</a><a href="benchmarks.html">Benchmarks →</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/CONTRIBUTING.md">Contribute ↗</a></footer>
-</div></main>
+<section class="join"><div class="wrap">
+<div><div class="eyebrow">Open source · MIT</div>
+<h2>Build with Rootbit.</h2>
+<p>Try a typed order book, reproduce the benchmarks or help improve the compiler.</p></div>
+<div class="paths">
+<a href="playground.html#orders">Run the order book example <span>→</span></a>
+<a href="benchmarks.html">Explore benchmark results <span>→</span></a>
+<a href="https://github.com/SrMessiSOL/rootbit/blob/main/CONTRIBUTING.md">Contribute on GitHub <span>↗</span></a>
+</div>
+</div></section>
+<footer class="wrap"><strong>Rootbit</strong><span>Experimental and unaudited. Use disposable test accounts.</span>
+<a href="guide.html">Installation</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/LANGUAGE.md">Reference ↗</a><a href="https://github.com/SrMessiSOL/rootbit/tree/main/verified">Verification ↗</a></footer>
+</main>
 <script>
 const get=id=>document.getElementById(id);
+const choices=document.querySelectorAll('.switcher button');
+for (const choice of choices) choice.onclick=()=>{
+ for (const item of choices){
+  item.setAttribute('aria-pressed',String(item===choice));
+  get(item.getAttribute('aria-controls')).hidden=item!==choice;
+ }
+};
 const amount=get('requested'), outcome=get('outcome');
 function checkFee(){
  const ok=amount.validity.valid && Number.isInteger(amount.valueAsNumber);
