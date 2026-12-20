@@ -1,4 +1,11 @@
 # Release history
+## 2.2.0
+
+- Reuse register values and remove dead stack saves around local arithmetic calls in acyclic fixed-layout programs.
+- Replay all 544,000 measurements. The financial ELF falls from 12,416 to 10,208 bytes and leads on mean CU for all 14 operations.
+- Bind dispatch and helper checks to one financial ELF and IR with 68 additional arithmetic obligations.
+- Measure successful fixed-account examples in a local LiteSVM WebAssembly worker.
+
 ## 2.1.0
 
 - Schedule immediate expressions with fewer temporaries and load unpinned inputs from the fixed account layout. Prioritize leader priority in the finance program.

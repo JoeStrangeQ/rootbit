@@ -795,7 +795,9 @@ class Compiler(Assembler):
             check(not self.blocks, "missing end")
         except (ValueError, RecursionError) as exc:
             raise ValueError(f"line {line}: {exc}") from exc
-        if self.ratios:pass
+        if self.ratios:
+            from .localopt import optimize
+            if self.modern and self.late:optimize(self)
         elif self.fixed:
             if not self.repeat_bounds:schedule.coalesce(self)
             if self.late:

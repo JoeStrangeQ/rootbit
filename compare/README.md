@@ -1,4 +1,4 @@
-# Replaying the Rootbit 2.1 comparisons
+# Replaying the Rootbit 2.2 comparisons
 
 [Dashboard](https://srmessisol.github.io/rootbit/) · [Results](REPORT.md) · [Observations](results.csv.gz) · [Input and ELF hashes](inputs.sha256)
 
@@ -58,3 +58,5 @@ The script checks the input manifests and compares each raw observation. A chang
 [GitHub Actions](https://github.com/SrMessiSOL/rootbit/actions/workflows/benchmarks.yml) checks the manifest, regenerates the dashboard data, rebuilds the wide ELF, checks the proofs and tests the generated client on every push to main. To rebuild external programs select **Run workflow** and enable **full**. This invokes [rebuild.sh](rebuild.sh) on a fresh Linux runner and checks every binary hash before comparing 544,000 recorded rows. Allow additional time for compiler and Cargo downloads. The full run depends on external package hosts and the pinned unofficial Rattle snapshot. Only the upstream restricted Docker runner executes that compiler. No wallet or RPC is needed.
 
 The Anchor build remaps Cargo registry source paths to /build/cargo/registry/src. This makes embedded diagnostic strings independent of the build account. The historical Anchor hashes used the original paths.
+
+The [combined finance checks](../verified/README.md#combined-checks-in-22) bind dispatch, local helper checks and arithmetic obligations to the reported build.

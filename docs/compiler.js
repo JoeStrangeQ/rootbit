@@ -12,6 +12,7 @@ from rb.ir import encode
 from rb.client import interface,typed
 from rb.profile import analyze
 from rb.dev import simulate
+from rb.fixture import pack
 import base64,json
 def build(source,fixture,compact):
     if len(source.encode())>16384:raise ValueError("Source exceeds 16 KiB")
@@ -23,7 +24,11 @@ def build(source,fixture,compact):
         elf=base64.b64encode(binary).decode())
     if fixture.strip():
         try:
-            output['trace']=simulate(c,binary,json.loads(fixture))
+            case=json.loads(fixture)
+            output['wire']=[base64.b64encode(x).decode() for x in pack(c.p,case)]
+            trace=simulate(c,binary,case)
+            trace['state']={k:str(v) for k,v in trace['state'].items()}
+            output['trace']=trace
         except Exception as e:
             output['caseError']=str(e)
     return json.dumps(output)

@@ -3,6 +3,20 @@ import json
 import sys
 from pathlib import Path
 
+import hashlib,os
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from rb import ir,helperproof,refinement
+from rb.compiler import Compiler
+from rb.language import Program
+blob=ir.encode(Path("compare/full.root").read_text())
+c=Compiler(Program(blob))
+c.compact_errors=True
+binary=Path(os.environ["ELF"]).read_bytes()
+if c.build()[0]!=binary: raise ValueError("wrong ELF")
+digest=hashlib.sha256(binary).hexdigest()
+helpers=helperproof.prove(binary,c.labels["ratio"],c.labels["power"])
+bridges=refinement.arithmetic()
+if helpers["elf_sha256"]!=digest or len(bridges)!=68: raise ValueError("incomplete contracts")
 reports = []
 for op in range(1,15):
     item = json.loads((Path(sys.argv[1])/f'{op}.json').read_text())
@@ -11,8 +25,10 @@ for op in range(1,15):
     # The fast abstraction may time out differently on other hosts.
     del item['solver_queries']
     reports.append(item)
-if len({r['elf_sha256'] for r in reports}) != 1:
+if {r['elf_sha256'] for r in reports} != {digest}:
     raise ValueError('mixed binaries')
 print(json.dumps(dict(
-    scope='Acceptance and successful state per opcode for a valid fixed account ABI. Local ratio and power calls assumed deterministic with their specified ABI. No proof of their machine bodies.',
+    scope='Acceptance and successful state for the fixed account ABI. Compositional checks under the local-call ABI and cut-point mapping.',
+    ir_sha256=hashlib.sha256(blob).hexdigest(),elf_sha256=digest,
+    helper_edges=helpers['edges'],arithmetic=list(bridges),
     arms=reports),indent=2,sort_keys=True))

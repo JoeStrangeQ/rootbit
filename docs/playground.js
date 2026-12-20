@@ -1,12 +1,30 @@
 const el=id=>document.getElementById(id);
 const worker=new Worker('compiler.js');
 const examples=[{source:el('src').value,fixture:el('fixture').value}];
-let result,version=0,ready=false;
+let result,version=0,ready=false,vm,timer;
+function measure(){
+  if(!result.wire)return;
+  if(!vm){
+    vm=new Worker('measure.js');
+    vm.onmessage=({data})=>{
+      if(data.id!==version)return;
+      clearTimeout(timer);
+      el('measured').textContent=data.cu??'—';
+      el('vmstatus').textContent=data.error||'LiteSVM 0.18.1 · local simulation';
+      if(data.reset){vm.terminate();vm=null}
+    };
+    vm.onerror=()=>{clearTimeout(timer);el('vmstatus').textContent='Could not start LiteSVM.';vm.terminate();vm=null};
+  }
+  el('vmstatus').textContent='Simulating in LiteSVM…';
+  vm.postMessage({id:version,elf:result.elf,wire:result.wire});
+  timer=setTimeout(()=>{vm.terminate();vm=null;el('vmstatus').textContent='LiteSVM timed out. Compile to retry.'},45000);
+}
 function status(msg,bad=false){
   el('status').textContent=msg;
   el('status').className=bad?'error':'';
 }
 function clear(){
+  clearTimeout(timer);el('vmstatus').textContent='';el('measured').textContent='—';
   version++;result=null;el('save').disabled=true;
   for(const key of ['stack','cu','bytes'])el(key).textContent='—';
   el('output').textContent='';el('chart').replaceChildren();
@@ -43,7 +61,7 @@ worker.onmessage=({data})=>{
   }
   if(data.id!==undefined&&data.id!==version)return;
   if(data.error){status(data.error,true);return}
-  result=JSON.parse(data.result);
+  result=JSON.parse(data.result);measure();
   el('cu').textContent=result.trace?.local_cu??'—';
   el('bytes').textContent=result.profile.elf_bytes;
   el('stack').textContent=result.profile.stack_bytes;

@@ -6,7 +6,7 @@ cut points must be reviewed. No memory, indirect jumps or syscalls are allowed.
 import hashlib
 import struct
 import z3 as z
-from .branches import word, compare
+from .branches import word, compare, summary
 import operator
 math={"+":operator.add,"-":operator.sub,"*":operator.mul,"/":z.UDiv,"%":z.URem,"&":operator.and_}
 from .sbpf import ALU,JUMPS,elf
@@ -26,11 +26,18 @@ def prove(binary,ratio,power):
     code=list(struct.iter_unpack('<BBhi',binary[120:]))[power:]
     check(len(code)==177,'unexpected helper size')
     results={}
-    calls=z.Function('rounded_product',*[z.BitVecSort(64)]*3)
+    def calls(a,b):
+        return summary("muldiv",[a,b,word(S)])[0]
+    boundaries=set()
+    incoming=set()
+    nested=0
 
     def verify(label,src,stops,init,expected):
         # Each expected arm gives its guard, successor and live register map.
         # Guards are matched in both directions by consuming each arm once.
+        nonlocal nested
+        check(src not in boundaries,'overlapping helper entry')
+        boundaries.add(src)
         pending=[(src,init,z.BoolVal(True))]
         visits=0
         count=len(expected)
@@ -41,7 +48,7 @@ def prove(binary,ratio,power):
                 check(visits<1000 and -31<=pc<146,'invalid helper control flow')
                 op,ds,off,k=code[pc+31]
                 d,s=ds&15,ds>>4
-                if pc in stops and visits>1 or op==0x95:
+                if (pc in stops and visits>1) or op==0x95:
                     dest='exit' if op==0x95 else pc
                     if z.is_false(z.simplify(g)):break
                     for index,(test,end,live) in enumerate(expected):
@@ -49,6 +56,7 @@ def prove(binary,ratio,power):
                         if not z.is_true(z.simplify(test==g)):continue
                         for reg,v in live.items():
                             check(z.is_true(z.simplify(r[reg]==v)),f'{label}: incorrect r{reg}')
+                        if dest!='exit':incoming.add(dest)
                         expected.pop(index)
                         break
                     else:raise ValueError(f'{label}: unrecognized edge to {dest}: {g}')
@@ -58,6 +66,11 @@ def prove(binary,ratio,power):
                 if op==0x85:
                     check(s==1 and pc+k==0 and pc<0,'bad nested call')
                     check(z.is_true(z.simplify(z.And(r[4]==S,r[5]==0))),'incorrect power scaling')
+                    # Only calls on scaled inputs may specialize success.
+                    # Their range and product closure are checked in refinement.
+                    check(src==-23 and all(any(z.eq(v,init[i]) for i in (6,7))
+                                            for v in (r[2],r[3])),'unbounded nested input')
+                    nested+=1
                     product=calls(r[2],r[3])
                     r={i:v for i,v in r.items() if i>=6}
                     r[0],r[5]=product,word(0)
@@ -156,5 +169,6 @@ def prove(binary,ratio,power):
         arms.append((z.And(test,rest!=0,rest!=0),-23,{6:acc,7:calls(x,x),8:rest,9:word(S)}))
     verify('power loop step',-23,{-23,-3},{6:y,7:x,8:n,9:word(S)},arms)
     verify('power return',-3,set(),{6:y},[(yes,'exit',{0:y,5:word(0)})])
+    check(boundaries==incoming|{-31,0} and nested==3,'incomplete helper graph')
     return dict(elf_sha256=hashlib.sha256(binary).hexdigest(),edges=results,
                 model=lemmas(),scope='Decoded register transitions and integer lemmas. Composition uses the documented cut-point invariants and the sBPF local-call ABI.')
