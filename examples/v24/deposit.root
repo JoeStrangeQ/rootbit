@@ -1,0 +1,10 @@
+program deposit
+error InvalidAmount = 100
+error CapacityExceeded = 101
+input amount:u64
+account state signer mut owned total:u64
+require amount > 0 else InvalidAmount
+require amount <= 1000000 else CapacityExceeded
+require state.total <= 1000000 - amount else CapacityExceeded
+state.total = state.total + amount
+accept

@@ -23,6 +23,19 @@ Arrays have fixed lengths from 1 through 64. Use constant indices or a loop inde
 
 let binds an immutable number and var a mutable one. fn declarations are inline numeric expressions. Checked u64 operations reject overflow, underflow and division by zero. require accepts an optional else error number of at least 16. if, else and end form conditional blocks. Finish with accept.
 
+## Named errors (2.4 preview)
+
+Declare a source-level error before executable statements. For example, use
+`error InvalidAmount = 100` and `require amount > 0 else InvalidAmount`.
+Names have a separate namespace in the error suffix. Each declared name and
+decimal code must be unique after expanding libraries. Codes range from 16
+through 2147483647. Explicit numeric errors remain supported.
+
+The compiler replaces names with numbers before binary IR encoding. The
+wire format and generated ELF stay the same as for numeric guards, including
+with `--compact-errors`. Clients still receive numbers. See the
+[deposit example](examples/v24/deposit.root).
+
 ## Checked wide integers (1.7)
 
 The Python compiler accepts `u128` fields in packed inputs and accounts. A wide field occupies 16 little-endian bytes. The compiler lowers it to two u64 fields suffixed `__rb17lo` and `__rb17hi`, in that order. These names appear in generated clients, IR and local test fixtures. The prefix `__rb17` is reserved in wide programs.

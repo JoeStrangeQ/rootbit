@@ -6,7 +6,7 @@ from .compiler import Compiler
 from .ir import encode
 from .language import Program, META, TOKEN_FIELDS
 
-KEYWORDS = 'program input account callee pda require prove invariant ensures let var if else end invoke accept signer mut owned token token2022 mint2022 clockvar transfer_checked transfer_fee_checked'.split()
+KEYWORDS = 'program error input account callee pda require prove invariant ensures let var if else end invoke accept signer mut owned token token2022 mint2022 clockvar transfer_checked transfer_fee_checked'.split()
 
 def completions(text, prefix):
     match = re.search(r'(\w+)\.\w*$', prefix)
@@ -21,7 +21,7 @@ def completions(text, prefix):
             if 'clockvar' in words: fields.update(['slot','unix_timestamp'])
             if 'mint2022' in words: fields.update(['supply','decimals'])
         return sorted(fields)
-    return sorted(set(KEYWORDS + re.findall(r'^\s*(?:account|callee|let|var|fn)\s+(\w+)',text,re.M)
+    return sorted(set(KEYWORDS + re.findall(r'^\s*(?:account|callee|let|var|fn|error)\s+(\w+)',text,re.M)
                       +re.findall(r'\b(\w+)\s*:',text)))
 
 def diagnostics(text):

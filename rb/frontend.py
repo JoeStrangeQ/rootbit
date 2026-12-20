@@ -38,8 +38,51 @@ def unroll(lines):
         return out,i
     return block(0,0)[0]
 
+def lower_errors(text):
+    """Resolve source-only names before loops, layout expansion and IR encoding."""
+    names, codes = {}, {}
+    declarations = {'program','input','account','callee','pda','fn','struct','enum'}
+    body = False
+    rows = text.splitlines()
+    for i, row in enumerate(rows):
+        # Mask literals so comments and text inside quotes cannot define an error.
+        line = re.sub(r'"(?:[^"\\]|\\.)*"|#.*',
+                      lambda m: '' if m[0].startswith('#') else '"' * len(m[0]), row)
+        words = line.split()
+        if not words:
+            continue
+        where = f'line {i+1}: '
+        if words[0]=='error' and words[1:2]!=['=']:
+            check(not body, where+'declare errors before statements')
+            match = re.fullmatch(r'\s*error\s+([a-zA-Z_][a-zA-Z_0-9]{0,254})\s*=\s*([0-9]{1,10})\s*',line)
+            check(match, where+'expected error Name = decimal_code')
+            name, literal = match.groups()
+            try:
+                ident(name)
+            except ValueError as exc:
+                raise ValueError(where+str(exc)) from exc
+            code = int(literal)
+            check(16<=code<=0x7fffffff,where+'error code must be 16..2147483647')
+            check(name not in names,where+'duplicate error '+name)
+            check(code not in codes,where+f'error code {code} already names '+codes.get(code,''))
+            names[name], codes[code] = code, name
+            rows[i]=''
+            continue
+        if words[0] not in declarations:
+            body = True
+        if words[0]=='require':
+            suffix = re.search(r'\belse\s+([a-zA-Z_]\w*)\s*$',line)
+            if suffix:
+                name = suffix[1]
+                check(name in names, where+'unknown error '+name)
+                rows[i] = row[:suffix.start(1)]+str(names[name])+row[suffix.end(1):]
+    return '\n'.join(rows)
+
+
 def lower(text):
     check(len(text)<=MAX_SOURCE,'source too large')
+    if re.search(r'(?m)^\s*error\s+|^\s*require\b.*\belse\s+[A-Za-z_]',text):
+        text=lower_errors(text)
     if not re.search(r'(?m)^\s*(?:enum |struct |for |done\b|init\(|create\(|transfer_checked\(|mint_to_checked\(|burn_checked\(|transfer_fee_checked\(|close\(|(?:input|account) .*\[)',text):
         return text
     # Preserve quoted literals while removing comments.

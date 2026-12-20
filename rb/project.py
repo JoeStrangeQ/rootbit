@@ -37,7 +37,8 @@ def lock(base):
     return deps
 
 def validate(data):
-    for line in data.decode().splitlines():
+    from .frontend import lower_errors
+    for line in lower_errors(data.decode()).splitlines():
         s=line.strip()
         check(not s or s.startswith(('#','fn ','struct ','enum ')),'libraries may contain declarations only')
     return hashlib.sha256(data).hexdigest()
