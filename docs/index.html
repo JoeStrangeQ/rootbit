@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="Rootbit">
 <meta property="og:title" content="Rootbit · A programming language for Solana">
 <meta property="og:url" content="https://rootbit.org/">
-<meta property="og:description" content="Write Solana programs, step through sBPF instructions and compare compute costs in LiteSVM. Open source and ready to try in your browser.">
+<meta property="og:description" content="Write Solana programs, step through sBPF instructions and test account changes in LiteSVM. Open source and ready to try in your browser.">
 <meta property="og:image" content="https://rootbit.org/rootbit-card.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -21,69 +21,59 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Rootbitlang">
 <meta name="twitter:title" content="Rootbit · A programming language for Solana">
-<meta name="twitter:description" content="Compile Solana programs directly to sBPF. Try the debugger and explore reproducible compute benchmarks.">
+<meta name="twitter:description" content="Compile Solana programs directly to sBPF. Try the debugger and inspect account changes.">
 <meta name="twitter:image" content="https://rootbit.org/rootbit-card.png">
 <meta name="twitter:image:alt" content="Rootbit. Write Solana programs. Trace the cost.">
 <title>Rootbit · A programming language for Solana</title>
-<meta name="description" content="Write Solana programs in Rootbit, inspect sBPF instructions in your browser and compare LiteSVM benchmarks.">
-<link rel="stylesheet" href="home.css?v=33">
+<meta name="description" content="Write Solana programs in Rootbit, inspect sBPF instructions in your browser and test account updates.">
+<link rel="stylesheet" href="home.css?v=34">
+<script>
+// Preserve published links into the original dashboard.
+function legacyStudy(){
+ if(['full', 'shared', 'stress', 'community', 'micro', 'detailed', 'signed', 'decisions', 'claim', 'crust'].includes(location.hash.slice(1)))location.replace('benchmarks.html'+location.search+location.hash);
+}
+legacyStudy();
+window.addEventListener('hashchange',legacyStudy);
+</script>
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="./"><img src="mark.svg" alt="">Rootbit</a>
-<nav aria-label="Main"><a href="guide.html">Docs</a><a href="playground.html">Playground</a><a href="#full">Benchmarks</a><a href="https://github.com/SrMessiSOL/rootbit">GitHub ↗</a></nav></div></header>
+<nav aria-label="Main"><a href="guide.html">Docs</a><a href="playground.html">Playground</a><a href="benchmarks.html">Benchmarks</a><a href="https://github.com/SrMessiSOL/rootbit">GitHub ↗</a></nav></div></header>
 <main>
 <div class="launch"><div class="wrap">
 <section class="hero">
 <div>
-<a class="version" href="https://github.com/SrMessiSOL/rootbit/blob/main/CHANGELOG.md">v3.3 &nbsp; / &nbsp; Compact wide division ↗</a>
-<h1>Solana code.<br><em>Every byte</em><br>accounted for.</h1>
-<p>Rootbit is an open-source programming language for Solana. Compile directly to sBPF and trace compute units down to each instruction.</p>
-<div class="cta"><a href="guide.html">Get started →</a><a href="playground.html#orders">Try in browser</a></div>
+<a class="version" href="https://github.com/SrMessiSOL/rootbit/blob/main/CHANGELOG.md">v3.4 &nbsp; / &nbsp; Fused division and record arrays ↗</a>
+<h1>Write Solana<br>programs in<br><em>Rootbit.</em></h1>
+<p>An open-source language that compiles directly to sBPF. Check account constraints, verify arithmetic and trace compute costs instruction by instruction.</p>
+<div class="cta"><a href="guide.html">Get started →</a><a href="playground.html#fees">Open playground ↗</a></div>
 </div>
-<figure class="plate"><img src="silicon.svg" width="640" height="540" alt="Rootbit mark built from translucent layers"><figcaption>01 &nbsp;.root <span>→</span> 02 &nbsp;binary IR <span>→</span> 03 &nbsp;sBPF</figcaption></figure>
+<div class="workbench">
+<img src="silicon.svg" width="640" height="540" alt="" class="watermark">
+<div class="sample">
+<div class="file"><img src="mark.svg" width="24" height="20" alt="">fees.root <button id="copySource">Copy code</button></div>
+<pre><code id="feeCode"><b>program</b> fees
+<b>type</b> <i>Bps</i> = <i>u64</i> <strong>0..10000</strong>
+<b>input</b> requested:<i>u64</i>
+<b>account</b> config mut owned fee:<i>Bps</i>
+<b>let</b> rate:<i>Bps</i> = <i>Bps</i>(requested)
+config.fee = rate
+<b>accept</b></code></pre>
+<div class="probe">
+<label for="requested">Try a fee in basis points</label>
+<div class="tryline"><input id="requested" type="number" step="1" value="25" min="0" max="10000"><button data-fee="25">25</button><button data-fee="10000">10,000</button><button data-fee="10001">10,001</button></div>
+<output for="requested" id="outcome">✓ In range · config.fee = 25</output>
+</div>
+</div></div>
 </section>
 </div></div>
-<section class="run"><div class="wrap">
-<div class="summary"><div><div class="eyebrow">LiteSVM / Release 3.3</div><h2>Performance at a glance</h2></div>
-<a id="inspect" href="#full">Compare 12 implementations ↓</a></div>
-<div class="numbers">
-<div><span>Mean compute</span><strong>161.53 <small>CU</small></strong><span>Down from 163.06 in v3.2</span></div>
-<div><span>Program size</span><strong>9,272 <small>bytes</small></strong><span>Smallest of the 12 full ELFs</span></div>
-<div><span>Inputs per implementation</span><strong>140,000</strong><span>10,000 per operation</span></div>
-</div>
+<section class="start"><div class="wrap">
+<div><div class="eyebrow">01 / Define</div><h2>Type your inputs</h2><p>Give a fee a range of 0 to 10,000 basis points. The compiler generates a check for every conversion.</p><a href="guide.html#types">Learn about types →</a></div>
+<div><div class="eyebrow">02 / Test</div><h2>Try a boundary</h2><p>Change the fee to 10,001 in the playground. Step through the program to find the instruction that rejects it.</p><a href="playground.html#fees">Open the debugger →</a></div>
+<div><div class="eyebrow">03 / Verify</div><h2>Inspect the proof</h2><p>See how Rootbit checks a compiled program against its intermediate representation and where the proof ends.</p><a href="guide.html#verify">Explore verification →</a></div>
 </div></section>
 <div class="wrap">
-<section class="duel" id="crust" aria-labelledby="duelTitle">
-<div class="eyebrow">Head to head / Mean compute units</div>
-<h2 id="duelTitle">Rootbit vs. Crust</h2>
-<p>Crust now runs all 14 operations in one ELF. It averages 154.38 CU. Rootbit leads six operations and ties Vault Coverage. It wins four of the original eight against this build, and one against the older split build. Each row shows the winner and CU saved. The line shows the percentage saved. Select a row to compare all twelve.</p>
-<div id="matches"></div>
-<div class="key"><span>● Rootbit leads</span><span>● Crust leads</span><span>● Equal</span><a href="https://github.com/SrMessiSOL/rootbit/pull/5">Crust submission ↗</a></div>
-</section>
-<section class="panel" aria-label="Benchmark results">
-<div class="sectionhead"><div><div class="eyebrow">Benchmark explorer / LiteSVM</div><h2>Compare performance</h2></div>
-<a class="challenge" href="https://github.com/SrMessiSOL/rootbit/issues/1">Submit a faster program ↗</a></div>
-<aside class="claimnote"><div><strong>Receipt Claim</strong> · Rootbit used fewer CU on all 10,000 inputs against the full Crust program.</div><a href="#claim">Inspect Receipt Claim →</a></aside>
-<div class="tabs" aria-label="Study" role="group">
-<button data-id="full">Full 14 · Crust included</button><button data-id="shared">Legacy Crust · 8 ops</button><button data-id="stress">Signed DeFi</button><button data-id="community">Split builds</button><button data-id="micro">Compact errors</button><button data-id="detailed">Default errors</button><button data-id="signed">Matched accounts</button><button data-id="decisions">Bounded finance</button>
-</div>
-<div class="charthead"><b id="workload"></b><span id="coverage"></span></div>
-<div class="filters">
-<label>Operation <select id="operation"></select></label>
-<label id="baselineLabel">Compare with <select id="baseline"><option value="assembly">sBPF assembly</option><option value="rattle">Rattle</option></select></label>
-<label>Metric <select id="metric"><option value="mean">Mean CU</option><option value="median">Median CU</option><option value="p95">P95 CU</option><option value="maximum">Max CU</option><option value="bytes">ELF bytes</option></select></label>
-</div>
-<div class="stats" aria-live="polite"><div><span>Rootbit</span><b id="rb"></b><small></small></div><div><span id="peer">Rattle</span><b id="rt"></b><small></small></div><div><span id="difference">Reduction</span><b id="delta"></b><small id="versus">vs. Rattle</small></div></div>
-<div class="caption" id="caption"></div>
-<div id="bars"></div>
-<a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/COMPACT33.md">v3.3 measurements and replay ↗</a><p id="scope" class="note"></p>
-<p id="receipt" hidden><a href="https://github.com/SrMessiSOL/rootbit/tree/main/compare/community">Archived v2.6 comparison ↗</a> · <a href="https://github.com/Solizardking/Crust/tree/98afa78de1ab010acda1f068feac1ae990b8c611">Crust source ↗</a></p>
-</section>
-<details><summary>How to read these results</summary>
-<p>CU measures a successful program invocation in LiteSVM. DeFi stress uses signed transactions. The other studies skip signature verification. Each case has equal weight. P95 uses nearest rank. ELF size includes dispatch and all operations in the selected module. The overview averages module sizes.</p>
-<p>All twelve financial implementations run arithmetic, branching and state updates. The <a href="settlement.html">historical settlement study</a> covers nine implementations with PDA checks and token transfers. Rattle and Sated have no measured settlement entry.</p></details>
-<p><a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/COMPACT33_RESULTS.md">Compute results</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/v2.6.0/compare/README.md">Method</a> · <a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/signed33.json">DeFi results</a></p>
-<section class="learn"><div><div class="eyebrow">Language / v3.3</div><h2>Read the code.<br>Run it yourself.</h2><p>Choose a side and update an order. The compiler checks that both sides are handled before generating sBPF.</p><a href="playground.html#orders">Run the order example →</a></div><pre><code>program orders
+<section class="learn"><div><div class="eyebrow">Language / v3.4</div><h2>Read the code.<br>Run it yourself.</h2><p>Choose a side and update an order. The compiler checks that both sides are handled before generating sBPF.</p><a href="playground.html#orders">Run the order example →</a></div><pre><code>program orders
 checked enum Side Buy Sell
 struct Position amount:u64
 struct Pair&lt;T&gt; bid:T ask:T
@@ -102,108 +92,23 @@ accept
 </code></pre></section>
 <div class="links"><a href="guide.html">Installation guide ↗</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/LANGUAGE.md">Language reference ↗</a><a href="https://github.com/SrMessiSOL/rootbit/tree/main/verified">Verification scope ↗</a></div>
 <p>MIT license · Experimental and unaudited. Use disposable test accounts.</p>
-<footer><a href="https://github.com/SrMessiSOL/rootbit/tree/main/compare">Method &amp; source ↗</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/compact33-finance.json">Full report ↗</a><a href="https://raw.githubusercontent.com/SrMessiSOL/rootbit/main/compare/compact33.csv.gz">Raw CSV.gz ↓</a><a href="settlement.html">Settlement benchmarks →</a></footer>
+<footer><a href="https://github.com/SrMessiSOL/rootbit">GitHub ↗</a><a href="benchmarks.html">Benchmarks →</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/CONTRIBUTING.md">Contribute ↗</a></footer>
 </div></main>
-<script src="comparison.js"></script>
-<script src="compact33.js"></script>
-<script src="signed33.js"></script>
-<script src="community.js"></script>
 <script>
 const get=id=>document.getElementById(id);
-Object.assign(study.names,{crust:"Crust",fast:"Rootbit 2.5",split:"Rootbit · split"});
-study.community=community;
-
-const notes={
- shared:"Rootbit 3.3 uses --compact-errors --compact-wide. All 12 implementations ran the same eight operations. This historical Crust build uses two binaries covering two and six operations. The other programs include 14 operations in one binary. Each result pools 80,000 accepted inputs. Select an operation to see its 10,000 cases. Binary sizes are excluded here.",
- community:"Eight shared operations, 10,000 accepted inputs each. Crust and Rootbit split each use two ELFs (2 + 6 operations). Rootbit 2.6, Rootbit 2.5 and Sated each use one 14-operation ELF. Split uses the v2.6 compiler. ELF size is excluded because coverage differs.",
- stress:'Rootbit 3.3 · 40,000 paired successes per implementation. Signed LiteSVM transactions with two token transfers and PDA checks. Four paired actions across nine implementations. Crust and Sated lack the required settlement programs. Liquidation is Rootbit only and excluded from the aggregate.',
- micro:'Rootbit uses --compact-errors to share internal failure codes and return sequences. Against handwritten sBPF it won 29 operations by mean CU and tied three. Rattle requires signed state and a wider tag.',
- detailed:'Default Rootbit settings preserve error codes. The nine other implementations use exactly the same binaries and observations as in the compact view.',
- full:'Rootbit 3.3 uses --compact-errors --compact-wide. Twelve implementations including the full Crust ELF, 140,000 accepted cases each. Output checks cover all 14 selectors. IR equivalence covers nine. Sated uses TheTradoor’s dispatcher. Eight ports use generated formulas, including handwritten sBPF macros. Anchor, Quasar and TypeSOL add layout tags. No CPIs. See the method for differences.',
- signed:'Both programs require the state account to sign and receive five 64-bit words. The wrappers perform different layout checks.',
- decisions:'Bounded inputs, identical 80-byte instructions and 48-byte results. This Rootbit benchmark retains checked u64 arithmetic and supports a narrower domain. Rattle includes wider arithmetic, exponential schedules and four additional operations in its ELF. No transfers or CPIs.'
+const amount=get('requested'), outcome=get('outcome');
+function checkFee(){
+ const ok=amount.validity.valid && Number.isInteger(amount.valueAsNumber);
+ outcome.textContent=ok?'✓ In range · config.fee = '+amount.valueAsNumber:'× Expected an integer from 0 to 10,000';
+ outcome.classList.toggle('invalid',!ok);
+ for(const btn of document.querySelectorAll('[data-fee]'))btn.setAttribute('aria-pressed',String(btn.dataset.fee===amount.value));
+}
+amount.addEventListener('input',checkFee);
+for(const btn of document.querySelectorAll('[data-fee]'))btn.onclick=()=>{amount.value=btn.dataset.fee;checkFee()};
+checkFee();
+get('copySource').onclick=async function(){
+ try{await navigator.clipboard.writeText(get('feeCode').textContent);this.textContent='Copied ✓'}
+ catch{window.getSelection().selectAllChildren(get('feeCode'));this.textContent='Code selected'}
+ setTimeout(()=>this.textContent='Copy code',1800);
 };
-let active;
-function render(){
- const m=get('metric').value, data=study[active][get('operation').value];
- const rows=Object.entries(data).sort((a,b)=>a[1][m]-b[1][m]);
- const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
- const peer=active==='stress'?'assembly':['micro','detailed','full','shared','community'].includes(active)?get('baseline').value:'rattle';
- get('baselineLabel').hidden=!['micro','detailed','full','shared','community'].includes(active);
- get('peer').textContent=study.names[peer];
- get('versus').textContent='vs. '+study.names[peer];
- const a=(data.rootbit||data.matched)[m], b=data[peer]?.[m];
- for(const id of ['rt','delta'])get(id).parentElement.style.display=b===undefined?'none':'';
- get('rb').textContent=fmt(a); get('rt').textContent=b===undefined?'':fmt(b);
- for(const id of ['rb','rt'])get(id).nextElementSibling.textContent=get('metric').selectedOptions[0].textContent;
- get('difference').textContent=a===b?'Tie':a<b?'Reduction':'Increase';
- get('delta').textContent=b===undefined?'':fmt(Math.abs(100*(b-a)/b))+'%';
- get('caption').textContent=get('metric').selectedOptions[0].textContent+' · lower is better';
- get('bars').replaceChildren();
- for(const [id,row] of rows){
-   const rank=rows.findIndex(([,other])=>other[m]===row[m])+1;
-   const el=document.createElement('div');
-   el.dataset.rank=String(rank).padStart(2,'0');
-   el.className='row '+(id==='matched'?'rootbit':id);
-   el.innerHTML='<span></span><div class="track"><div class="bar"></div></div><b></b>';
-   if(id===peer)el.classList.add("peer");
-   el.firstChild.textContent=study.names[id]||'Rootbit 2.6';
-   el.querySelector('.bar').style.width=100*row[m]/rows.at(-1)[1][m]+'%';
-   el.lastChild.textContent=fmt(row[m]);get('bars').append(el);
- }
- get('scope').textContent=notes[active];
- get('workload').textContent=document.querySelector('[data-id="'+active+'"]').textContent;
- get('coverage').textContent=rows.length+' entries · '+get('operation').value;
-
-}
-const buttons=document.querySelectorAll('button[data-id]');
-function select(id){
- active=id;
- study.names.rootbit=['shared','full','stress'].includes(id)?'Rootbit 3.3':'Rootbit 2.6';
- get('rb').previousElementSibling.textContent=study.names.rootbit;
- const partial=['community','shared'].includes(id);
- get('receipt').hidden=!partial;
- const size=get('metric').querySelector('[value=bytes]');
- size.disabled=partial;
- if(partial && get('metric').value==='bytes')get('metric').value='mean';
- const options=Object.keys(study[id]['All operations']||{}).filter(k=>k!=='rootbit'&&k!=='matched');
- get('baseline').replaceChildren(...options.map(k=>new Option(study.names[k],k)));
- get('baseline').value=partial||id==='full'?'crust':'assembly';
- for(const button of buttons)button.setAttribute('aria-pressed',button.dataset.id===id);
- get('operation').replaceChildren(...Object.keys(study[id]).map(x=>new Option(x,x)));
- render();
-}
-for(const button of buttons)button.onclick=()=>{history.replaceState(null,'','#'+button.dataset.id);select(button.dataset.id)};
-get('baseline').onchange=get('operation').onchange=get('metric').onchange=render;
-for(const [index,[name,row]] of Object.entries(study.full).slice(1).entries()){
- const a=row.rootbit.mean,b=row.crust.mean;
- const item=document.createElement('button');
- item.className='match '+(a===b?'even':a<b?'ours':'theirs');
- item.innerHTML='<small></small><span></span><b></b><i></i>';
- item.children[0].textContent=String(index+1).padStart(2,'0');
- item.children[1].textContent=name;
- item.children[2].textContent=a===b?'Tie':(a<b?'Rootbit':'Crust')+' · '+Math.abs(a-b).toFixed(2);
- item.children[3].style.width=(100*Math.abs(a-b)/Math.max(a,b))+'%';
- item.title='Rootbit '+a.toFixed(2)+' CU / Crust '+b.toFixed(2)+' CU';
- item.setAttribute('aria-label',name+' · '+item.title);
- item.onclick=()=>{
-   history.replaceState(null,'','#full');
-   select('full');get('operation').value=name;get('metric').value='mean';render();
-   document.querySelector('.panel').scrollIntoView();get('operation').focus({preventScroll:true});
- };
- get('matches').append(item);
-}
-function openStudy(){
- if(location.hash==='#claim'){
-   select('full');get('operation').value='Receipt claim';get('metric').value='mean';render();
-   document.querySelector('.panel').scrollIntoView();return;
- }
- const id=[...buttons].find(b=>b.dataset.id===location.hash.slice(1))?.dataset.id;
- select(id||'full');
- if(id)document.querySelector('.panel').scrollIntoView();
-}
-
-window.addEventListener('hashchange',openStudy);
-for(const link of document.querySelectorAll('a[href^="#"]'))link.onclick=()=>{if(link.hash===location.hash)openStudy()};
-openStudy();
 </script></body></html>

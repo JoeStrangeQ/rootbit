@@ -31,14 +31,14 @@ h1{font-size:clamp(38px,7vw,68px);line-height:1.02;letter-spacing:-.055em;margin
 p{color:#bbd2ca;max-width:74ch}pre{background:#0c231d;border:1px solid var(--line);border-radius:14px;overflow:auto;padding:20px;line-height:1.65}code{color:var(--mint)}
 button{background:var(--mint);color:#07271d;border:0;cursor:pointer;padding:10px 16px;border-radius:7px;font-weight:700}a:focus-visible,button:focus-visible{outline:3px solid #ffce83}
 </style>
-<link rel="stylesheet" href="identity.css"></head><body>
-<header><a class="wordmark" href="./"><img src="mark.svg" alt="">Rootbit <small>v3.3</small></a><a href="playground.html">Open playground ↗</a></header>
+<link rel="stylesheet" href="identity.css"><style>header{flex-wrap:wrap;gap:12px}header .wordmark{margin-right:auto}</style></head><body>
+<header><a class="wordmark" href="./"><img src="mark.svg" alt="">Rootbit <small>v3.4</small></a><a href="playground.html">Playground ↗</a><a href="benchmarks.html">Benchmarks ↗</a></header>
 <h1>Build your first<br>Solana program.</h1>
 <p>Run a checked fee update in the browser or build a counter locally. Both examples work without a wallet.</p>
 <nav><a href="#install">Install</a><a href="#types">Types</a><a href="#test">Test</a><a href="#verify">Verify</a><a href="#results">Results</a></nav>
 <h2 id="install">01 · Install the compiler</h2>
 <p>Use Python 3.10 or later in a virtual environment with Git installed. The verification extra includes Z3.</p>
-<pre><code id="cmd">python3 -m pip install 'rootbit-solana[verify] @ git+https://github.com/SrMessiSOL/rootbit.git@v3.3.0'</code></pre>
+<pre><code id="cmd">python3 -m pip install 'rootbit-solana[verify] @ git+https://github.com/SrMessiSOL/rootbit.git@v3.4.0'</code></pre>
 <button id="copy">Copy install command</button>
 <p>Run <code>rootbit --version</code> to check the installed version.</p>
 <h2 id="types">02 · Define a rate in basis points</h2>
@@ -66,14 +66,16 @@ rootbit fees.root -o fees.so</code></pre>
 cd myvault
 rootbit build -o vault.so</code></pre>
 <h2>Profile Receipt Claim</h2>
-<p>Open <a href="playground.html#claim">Receipt Claim</a> and compile the 14-operation binary. Compact wide mode enables live allocation, paired ratios and cost-directed dispatch. The CLI equivalent is <code>--compact-errors --compact-wide</code>. The <a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/COMPACT33.md">replay guide</a> explains the control build.</p>
+<p>Open <a href="playground.html#claim">Receipt Claim</a> and compile the 14-operation binary. Fused mode enables live allocation, paired ratios and cost-directed dispatch. The CLI equivalent is <code>--compact-errors --fused</code>. The <a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/FUSED34.md">replay guide</a> explains the control build.</p>
+<h2>Use arrays of records</h2>
+<p>Open <a href="playground.html#quotes">Quote records</a>. Both bids use the same <code>net</code> function. The first call defaults the fee to zero and returns 30. The second subtracts 3 from 42 and returns 39. Change the second index to 2 to see the compiler report a layout error. Record indices must be integer literals.</p>
 <h2>Try a nested account</h2>
 <p>Open <a href="playground.html#orders">Order book</a>. Change <code>side</code> from 0 to 1 and run again. The match now writes to the ask amount. A value of 2 fails the checked enum guard.</p>
 <h2 id="verify">04 · Understand the proofs</h2>
 <p>Tests compare concrete outcomes. The <a href="https://github.com/SrMessiSOL/rootbit/blob/main/tests/test_v25.py">symbolic checks</a> compare acceptance and successful state between lowered IR and emitted compact sBPF for the fees and portfolio fixtures under a fixed account layout. Source lowering, invalid account layouts and arbitrary external programs are outside that proof.</p>
 <p>Rootbit is experimental and unaudited. Read the <a href="https://github.com/SrMessiSOL/rootbit/blob/main/SECURITY.md">security boundaries</a> before using it.</p>
 <h2 id="results">05 · Reproduce the measurements</h2>
-<p>Open the <a href="./#full">benchmark dashboard</a> to compare mean, P95, maximum CU and ELF bytes. The <a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/README.md">replay guide</a> covers the pinned inputs and toolchains.</p>
+<p>Open the <a href="benchmarks.html">benchmark dashboard</a> to compare mean, P95, maximum CU and ELF bytes. The <a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/README.md">replay guide</a> covers the pinned inputs and toolchains.</p>
 <script>
 document.getElementById('copy').onclick=async function(){
  const cmd=document.getElementById('cmd');

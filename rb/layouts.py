@@ -4,7 +4,7 @@ from .language import check, ident
 from .codec import MAX_SOURCE
 
 TOKEN = r'"(?:[^"\\]|\\.)*"|#.*'
-PATH = r'\b\w+(?:\.\w+)+\b'
+PATH = r'\b\w+(?:\[\d+\])?(?:\.\w+(?:\[\d+\](?=\.))?)+\b'
 
 
 def expand(text):
@@ -25,14 +25,20 @@ def expand(text):
             if param:
                 kind = re.sub(r'\b'+param+r'\b',lambda _:arg,kind)
             path = prefix+key
-            if kind.split('<')[0] in types:
+            array=re.fullmatch(r'(\w+(?:<\w+>)?)\[(\d+)\]',kind)
+            if array and array[1].split('<')[0] in types:
+                check(len(array[2])<=2 and 1<=int(array[2])<=64,
+                      f'line {number}: {path} record count must be 1..64')
+                for i in range(int(array[2])):
+                    yield from fields(array[1],f'{path}[{i}].',stack+(name,))
+            elif kind.split('<')[0] in types:
                 yield from fields(kind,path+'.',stack+(name,))
             else:
                 yield path, kind
 
     domains, declarations = {}, {}
     match = None
-    for raw in text.splitlines():
+    for number,raw in enumerate(text.splitlines(),1):
         line = re.sub(TOKEN,lambda m:'' if m[0].startswith('#') else m[0],raw).strip()
         if not line:
             continue
@@ -55,11 +61,17 @@ def expand(text):
             root = words[1]+'.' if op=='account' else ''
             words.pop()
             for path,kind in fields(line.split()[-1][1:]):
-                flat = path.replace('.','__')
+                flat = path.replace('.','__').replace('[','__').replace(']','')
                 paths[root+path] = root+flat
                 words.append(flat+':'+kind)
             line = ' '.join(words)
-        line = re.sub(TOKEN+'|'+PATH,lambda m:paths.get(m[0],m[0]),line)
+        def resolve(m):
+            key=m[0]
+            if key.startswith(('"','#')):return key
+            if '[' in key and key not in paths:
+                raise ValueError(f'line {number}: unknown record field or index {key}')
+            return paths.get(key,key)
+        line = re.sub(TOKEN+'|'+PATH,resolve,line)
         if words[:2]==['checked','enum'] and len(words)>3:
             domains[words[2]]={words[2]+'.'+variant for variant in words[3:]}
         if op in ('input','account'):

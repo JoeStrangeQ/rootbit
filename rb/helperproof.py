@@ -47,6 +47,8 @@ def prove(binary,ratio,power):
     short=scaled or width in (32,35)
     check((scaled or width in (31,32,34,35)) and elf(binary[120:])==binary,'unexpected arithmetic layout')
     code=list(struct.iter_unpack('<BBhi',binary[120:]))[power:]
+    fused=len(code)==121+width
+    if fused:code=quotient_cuts(code,width)
     if len(code)==151+width:
         code=compact_cuts(code,width)
     check(len(code)==146+width,'unexpected helper size')
@@ -64,7 +66,7 @@ def prove(binary,ratio,power):
         nonlocal nested
         check(src not in boundaries,'overlapping helper entry')
         boundaries[src]=init.copy()
-        if src>=0:
+        if src>=0 and not (fused and src in (0,59)):
             link(src,init,expected)
         pending=[(src,init.copy(),z.BoolVal(True))]
         visits=0
@@ -132,8 +134,17 @@ def prove(binary,ratio,power):
     p=a0*b0
     t=a1*b0+div(p,B)
     u=a0*b1+mod(t,B)
-    verify('partial products',0,{28,144},{2:a,3:b,4:d,5:mode},[
-        (d==0,144,{}),(d!=0,28,{0:mod(p,B)+u*B,2:a1*b1+div(t,B)+div(u,B),4:d,5:mode,9:word(B)})])
+    if fused:
+        cross=a0*b1+t
+        arms=[(d==0,144,{})]
+        for cond,carry in [(ge(cross,t),0),(lt(cross,t),B)]:
+            arms.append((z.And(d!=0,cond),28,{0:a*b,2:a1*b1+carry+div(cross,B),
+                                              4:d,5:mode,9:word(B)}))
+        verify('cross products with carry',0,{28,144},{2:a,3:b,4:d,5:mode},arms)
+        product_bounds()
+    else:
+        verify('partial products',0,{28,144},{2:a,3:b,4:d,5:mode},[
+            (d==0,144,{}),(d!=0,28,{0:mod(p,B)+u*B,2:a1*b1+div(t,B)+div(u,B),4:d,5:mode,9:word(B)})])
     def state(h,l):return {2:h,0:l,4:d,9:word(B)}
     new=lo+(d-1)
     verify('rounding and carry',28,{40,144},{**state(hi,lo),5:mode},[
@@ -158,8 +169,16 @@ def prove(binary,ratio,power):
         else:
             h,l=(hi*m+div(lo,word((1<<64)//m)),lo*m) if m>1 else (hi,lo)
             norm.append((g,94,{0:l,2:h,4:x,6:word(m),9:word(B)}))
-    extend(16,d,1,yes)
-    verify('32 normalization paths',59,{94},state(hi,lo),norm)
+    if fused:
+        m=div(word(-1),d)
+        top=div(lo,B)*m+div(mod(lo,B)*m,B)
+        norm=[(m==1,94,{**state(hi,lo),6:m}),
+              (m!=1,94,{**state(hi*m+div(top,B),lo*m),4:d*m,6:m})]
+        verify('quotient normalization',59,{94},state(hi,lo),norm)
+        quotient_bounds()
+    else:
+        extend(16,d,1,yes)
+        verify('32 normalization paths',59,{94},state(hi,lo),norm)
     H,L,R,T,A=z.BitVecs('H L R T A',64)
     verify('limb split',94,{102},state(hi,lo),[(yes,102,{
         3:div(d,B),4:mod(d,B),1:div(d,B)*B,2:hi,6:div(lo,B),0:mod(lo,B),9:word(B)})])
@@ -276,3 +295,64 @@ def compact_cuts(code,width):
         if 101<=i<146:check(op not in (149,133),'early digit exit')
         result.append((op,ds,o,k))
     return result
+
+
+def quotient_cuts(code,width):
+    """Use common logical addresses for digit proofs after the shorter scale block."""
+    raw=code[width:]
+    # r9 starts at B. Split both limbs before reusing it for the step.
+    # Rename this value to logical r1 and represent <<32 as *B.
+    check(width==29 and raw[73:77]==[(191,6,0,0),(63,150,0,0),(159,144,0,0),
+                                      (47,57,0,0)],'divisor register allocation')
+    def logical(i):
+        return i+5*(i>=23)+19*(i>=70)+(i>=77)
+    out=[]
+    for i,(op,ds,off,k) in enumerate(code,-width):
+        if i in (23,70):
+            n=5 if i==23 else 19
+            out.extend([(5,0,n-1,0)]+[(0,0,0,0)]*(n-1))
+        if i==76:
+            out.extend([(191,49,0,0),(47,145,0,0)])
+            continue
+        if op==5 or op&~8 in jumps:
+            dest=i+1+off
+            check(not 73<=dest<=76 and not (i<77<=dest<117),'invalid split edge')
+            off=logical(dest)-logical(i)-1
+        if 77<=i<117:
+            check(ds&15 not in (1,9),'digit clobber')
+            if op==103:
+                check(k==32 and ds in (6,7),'unexpected digit shift')
+                op,ds,k=47,ds+144,0
+            elif ds>>4==9:ds-=128
+            else:check(ds>>4!=1,'unexpected base read')
+        out.append((op,ds,off,k))
+    return out
+
+
+def product_bounds():
+    # a=xB+y, b=uB+v. Split y*v and the cross sum into radix digits.
+    M=B*B
+    x,y,u,v,h,l,q,r=z.Reals('x y u v h l q r')
+    for carry in (0,1):
+        s=z.SolverFor('QF_NRA')
+        for a in (x,y,u,v,h,l,q,r):s.add(a>=0,a<=B-1)
+        t=x*v+h
+        s.add(y*v==h*B+l, y*u+t==carry*M+q*B+r)
+        high=x*u+carry*B+q
+        s.add(z.Or(t>=M,high>=M,r*B+l>=M,(x*B+y)*(u*B+v)!=high*M+r*B+l,
+                   q*B+r>=t if carry else q*B+r<t))
+        check(s.check()==z.unsat,'upper product carry')
+
+
+def quotient_bounds():
+    # Integer Euclidean division encoded over the reals with unit gaps.
+    M=B*B
+    d,m,r,h,x,y,u,v,t,w=z.Reals('divisor multiplier residue high upper lower carry rem top digit')
+    s=z.SolverFor('QF_NRA')
+    s.add(d>=B,d<=M-1,h>=0,h<=d-1,m>=1,z.Or(m==1,m>=2),
+          m*d+r==M-1,r>=0,r<=d-1)
+    for a in (x,y,v,w):s.add(a>=0,a<=B-1)
+    s.add(u>=0,t>=0,y*m==u*B+v,x*m+u==t*B+w)
+    s.add(z.Or(m>=B,m*d>=M,m*d<M//2,y*m>=M,x*m+u>=M,h*m+t>=d*m,
+               (h*M+x*B+y)*m!=(h*m+t)*M+w*B+v,w*B+v>=M))
+    check(s.check()==z.unsat,'quotient scaling bounds')

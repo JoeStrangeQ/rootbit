@@ -5,8 +5,11 @@ reverse={v:k for k,v in {**JUMPS,**ALU}.items()}
 
 
 def optimize(c):
-    for n in range(11 if getattr(c,"compact_wide",False) else 6 if getattr(c,"tuned",False) else 3):
+    for n in range(13 if getattr(c,"fused",False) else 11 if getattr(c,"compact_wide",False) else 6 if getattr(c,"tuned",False) else 3):
         sweep(c,n)
+    if getattr(c,"fused",False):
+        from .compact import fuse_floor_pair
+        fuse_floor_pair(c)
 
 
 def sweep(c,n):
@@ -117,6 +120,11 @@ def sweep(c,n):
             value=('wide',k,code[i+1][4]) if preserve else ('def',i)
             if state.get(d)==value:erase.update((i,i+1))
             state[d]=value
+        if (getattr(c,"fused",False) and op==85 and o in c.failures.values()
+                and i not in frozen):
+            # Successful fallthrough fixes the checked value. In particular
+            # adjacent floor divisions can share the zero rounding mode.
+            state[d]=('imm',k)
         for j in successors[i]:
             if j in incoming:
                 incoming[j]={r:v for r,v in state.items() if incoming[j].get(r)==v}
@@ -168,11 +176,17 @@ def sweep(c,n):
         else:used.update(range(10))
     if getattr(c,"tuned",False):
         from .tuned import coalesce,promote,consume
-        if n==(10 if getattr(c,"compact_wide",False) else 5):
+        if n==(12 if getattr(c,"fused",False) else 10 if getattr(c,"compact_wide",False) else 5):
             from .tuned import selective
             selective(c,live,successors,frozen)
             return
-        if 5<=n<10 and getattr(c,"compact_wide",False):
+        if n==9 and getattr(c,"fused",False):
+            from .compact import guarded
+            guarded(c,live,frozen,erase)
+        elif 7<=n<12 and getattr(c,"fused",False):
+            from .compact import regions
+            regions(c,live,successors,frozen,erase)
+        elif 5<=n<10 and getattr(c,"compact_wide",False):
             from .compact import reuse
             reuse(c,live,frozen,erase)
         elif n==4 and getattr(c,"precision",False):

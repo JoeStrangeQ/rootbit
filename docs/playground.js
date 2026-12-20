@@ -24,7 +24,7 @@ el('cursor').oninput=()=>stepTo(+el('cursor').value);
 el('prev').onclick=()=>stepTo(+el('cursor').value-1);
 el('next').onclick=()=>stepTo(+el('cursor').value+1);
 el('resetStep').onclick=()=>stepTo(0);
-const worker=new Worker('compiler.js?v=33');
+const worker=new Worker('compiler.js?v=34');
 const examples=[{source:el('src').value,fixture:el('fixture').value}];
 let result,version=0,ready=false,vm,timer;
 function measure(){
@@ -88,8 +88,8 @@ worker.onmessage=({data})=>{
   if(data.ready){
     const claim=JSON.parse(data.fixture);
     Object.assign(claim.inputs,{op:2,a:2500000000,b:5000000000,c:3000000000,d:1000000000000});
-    examples.push(data,data.portfolio,data.fees,data.orders,{source:data.source,fixture:JSON.stringify(claim,null,2)});ready=true;el('build').disabled=false;el('example').disabled=false;
-    if(['#fees','#portfolio','#orders','#claim'].includes(location.hash)){el('example').selectedIndex={'#claim':5,'#fees':3,'#orders':4,'#portfolio':2}[location.hash];el('example').onchange()}else build();
+    examples.push(data,data.portfolio,data.fees,data.orders,{source:data.source,fixture:JSON.stringify(claim,null,2)},data.quotes);ready=true;el('build').disabled=false;el('example').disabled=false;
+    if(['#fees','#portfolio','#orders','#claim','#quotes'].includes(location.hash)){el('example').selectedIndex={'#quotes':6,'#claim':5,'#fees':3,'#orders':4,'#portfolio':2}[location.hash];el('example').onchange()}else build();
     return;
   }
   if(data.id!==undefined&&data.id!==version)return;

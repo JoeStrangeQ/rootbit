@@ -32,8 +32,8 @@ def main():
         return
     commands=("verify","packages","install","new","add","remove","deps","build","check")
     cmd=sys.argv[1] if len(sys.argv)>1 and sys.argv[1] in commands else None
-    parser = argparse.ArgumentParser(description="Rootbit 3.3 direct sBPFv3 compiler. Commands: test, debug, trace, template, devnet, restore, audit-deps, verify FILE, verify-wide, packages, install NAME@VERSION, new DIR, add LIB.root, remove NAME, deps, build [FILE], check [FILE]")
-    parser.add_argument("--version", action="version",version="Rootbit 3.3.0")
+    parser = argparse.ArgumentParser(description="Rootbit 3.4 direct sBPFv3 compiler. Commands: test, debug, trace, template, devnet, restore, audit-deps, verify FILE, verify-wide, packages, install NAME@VERSION, new DIR, add LIB.root, remove NAME, deps, build [FILE], check [FILE]")
+    parser.add_argument("--version", action="version",version="Rootbit 3.4.0")
     parser.add_argument("src", type=Path, nargs="?" if cmd in ("build","check","deps","packages") else None,default=Path("src/main.root"))
     parser.add_argument("--compact-errors",action="store_true",help="merge built-in failure codes into status 1")
     parser.add_argument("--fast-returns",action=argparse.BooleanOptionalAction,default=None,help="inline success exits in optimized fixed-layout arithmetic programs with wide helpers")
@@ -44,6 +44,7 @@ def main():
     parser.add_argument("--tuned",action="store_true",help="enable global allocation, selective loads and narrow arithmetic")
     parser.add_argument("--precision",action="store_true",help="specialize exact wide arithmetic on bounded operands")
     parser.add_argument("--compact-wide",action="store_true",help="optimize wide divisions and register lifetimes")
+    parser.add_argument("--fused",action="store_true",help="use quotient scaling and fused register allocation")
     parser.add_argument("--no-specialize",action="store_true",help="disable bounded ratio and dispatch specializations")
     parser.add_argument("--short-power",action=argparse.BooleanOptionalAction,default=None,help="exit scaled powers when the remaining factor rounds to zero")
     parser.add_argument("--equivalence",action="store_true",help="prove linked scalar branches and settlement kernels before and after late optimization")
@@ -94,6 +95,8 @@ def main():
             compiler.compact_errors=args.compact_errors
             if args.fast_returns is not None:compiler.fast_returns=args.fast_returns
             if args.no_specialize:compiler.specialize=False
+            compiler.fused=args.fused
+            args.compact_wide |= args.fused
             compiler.compact_wide=args.compact_wide
             args.precision |= args.compact_wide
             compiler.precision=args.precision

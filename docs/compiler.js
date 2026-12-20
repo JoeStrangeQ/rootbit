@@ -2,7 +2,7 @@ const base='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
 async function boot(){
   importScripts(base+'pyodide.js');
   const py=await loadPyodide({indexURL:base});
-  const bundle=await fetch('compiler.zip?v=33');
+  const bundle=await fetch('compiler.zip?v=34');
   if(!bundle.ok) throw Error('Compiler bundle unavailable');
   py.unpackArchive(await bundle.arrayBuffer(),'zip');
   py.runPython(`
@@ -27,6 +27,7 @@ def build(source,fixture,compact,fast,live,paired):
     c.tuned=paired
     c.precision=paired
     c.compact_wide=paired
+    c.fused=paired
     binary,listing=c.build()
     abi=interface(c.p,metadata)
     output=dict(assembly=listing,idl=abi,typescript=typed(abi),profile=analyze(c),
@@ -53,6 +54,6 @@ def build(source,fixture,compact,fast,live,paired):
       postMessage({id:data.id,result});
     }catch(e){postMessage({id:data.id,error:String(e)})}
   };
-  postMessage({ready:true,orders:{source:py.FS.readFile('orders.root',{encoding:'utf8'}),fixture:py.FS.readFile('orders.json',{encoding:'utf8'})},fees:{source:py.FS.readFile('fees.root',{encoding:'utf8'}),fixture:py.FS.readFile('fees.json',{encoding:'utf8'})},portfolio:{source:py.FS.readFile('portfolio.root',{encoding:'utf8'}),fixture:py.FS.readFile('portfolio.json',{encoding:'utf8'})},source:py.FS.readFile('finance.root',{encoding:'utf8'}),fixture:py.FS.readFile('case.json',{encoding:'utf8'})});
+  postMessage({ready:true,quotes:{source:py.FS.readFile('quotes.root',{encoding:'utf8'}),fixture:py.FS.readFile('quotes.json',{encoding:'utf8'})},orders:{source:py.FS.readFile('orders.root',{encoding:'utf8'}),fixture:py.FS.readFile('orders.json',{encoding:'utf8'})},fees:{source:py.FS.readFile('fees.root',{encoding:'utf8'}),fixture:py.FS.readFile('fees.json',{encoding:'utf8'})},portfolio:{source:py.FS.readFile('portfolio.root',{encoding:'utf8'}),fixture:py.FS.readFile('portfolio.json',{encoding:'utf8'})},source:py.FS.readFile('finance.root',{encoding:'utf8'}),fixture:py.FS.readFile('case.json',{encoding:'utf8'})});
 }
 boot().catch(e=>postMessage({error:String(e)}));

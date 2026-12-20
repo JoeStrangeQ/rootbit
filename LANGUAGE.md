@@ -1,4 +1,4 @@
-# Rootbit 2.4 language guide
+# Rootbit 3.4 language guide
 
 See [verification](verified/README.md) for invariant, ensures, old, safe and the verify command.
 Rootbit compiles trusted .root source into binary IR and direct sBPFv3 ELF. No interpreter or project runtime is deployed. See [binary architecture](BINARY.md).
@@ -222,3 +222,24 @@ These line-oriented calls lower to ordinary declarations and invocations before 
 | `solana.token_transfer(spl, source, destination, authority, amount)` | Classic transfer CPI with writable token accounts, signing authority and u64 amount |
 
 Use the pinned callee declaration with this CPI. The program must separately enforce mint, ownership and authorization rules. See the [two projects](examples/v30/README.md).
+
+## Record arrays and default arguments in 3.4
+
+The [quotes example](examples/v34/quotes.root) uses a packed array of records and a reusable fee function.
+
+~~~text
+struct Quote amount:u64 fee:u64
+struct Book bids:Quote[2]
+input :Book
+account out mut owned first:u64 second:u64
+fn net(amount, fee=0)
+    require amount >= fee
+    return amount-fee
+end
+out.first = net(bids[0].amount)
+out.second = net(bids[1].amount,bids[1].fee)
+~~~
+
+Declare the element struct before the layout that embeds it. Record arrays hold 1 to 64 elements. Use a literal zero-based index. Each record expands in field order before the next begins. Here the 32-byte input has four u64 fields. The generated client sees `bids__0__amount`, `bids__0__fee`, `bids__1__amount` and `bids__1__fee`. Invalid indexed paths report the source line and the offending field.
+
+Non-generic multiline functions accept trailing decimal u64 defaults. Calls supply positional arguments in order and can omit any suffix with defaults. Explicit and omitted defaults generate identical IR. Diagnostics identify invalid defaults and give the function name, expected argument range and actual count for arity errors. Function diagnostics count lines after layout expansion.

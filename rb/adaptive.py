@@ -339,14 +339,16 @@ def switch(c,start,head):
         return price+sum(weights[lo:hi]),m
     tuned=getattr(c,'tuned',False)
     reloc={}
+    peeled_min=False
     def body(j):
         a.mark(names[j])
-        if j==lower:a.branch('<',reg,1,ERR)
+        if j==lower and not peeled_min:a.branch('<',reg,1,ERR)
         for off in sorted(needs[j]):a.store(1,off,2)
         for i in range(j,bodies[j]):
             reloc[i]=len(a.insns)
             a.insns.append(code[i])
     def tree(lo,hi):
+        nonlocal peeled_min
         if hi-lo==1:
             j=groups[lo][2]
             if tuned and j!=-1 and sum(g[2]==j for g in groups)==1 and code[bodies[j]-1][0]==149:
@@ -356,7 +358,12 @@ def switch(c,start,head):
         m=plan(lo,hi)[1]
         limit=groups[m-1][1]
         if m==lo+1:
-            a.branch('<=',reg,limit,names[groups[lo][2]])
+            if (getattr(c,'fused',False) and lo==0 and limit==1 and lower==groups[0][2]
+                    and sum(row[2]==lower for row in groups)==1):
+                peeled_min=True
+                a.branch('==',reg,1,names[lower])
+                a.branch('==',reg,0,ERR)
+            else:a.branch('<=',reg,limit,names[groups[lo][2]])
             tree(m,hi)
         elif m==hi-1:
             a.branch('>',reg,limit,names[groups[m][2]])

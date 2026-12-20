@@ -19,3 +19,5 @@ with ZipFile(root/'docs/compiler.zip','w') as bundle:
     case=json.loads((root/'sdk/rent.json').read_text())[0]
     case.pop('expect',None)
     bundle.writestr(ZipInfo('case.json'),json.dumps(case,indent=2),compress_type=ZIP_STORED)
+    bundle.writestr(ZipInfo("quotes.root"),(root/"examples/v34/quotes.root").read_bytes(),compress_type=ZIP_STORED)
+    bundle.writestr(ZipInfo("quotes.json"),json.dumps(json.loads((root/"examples/v34/quotes.json").read_text())[0],indent=2),compress_type=ZIP_STORED)

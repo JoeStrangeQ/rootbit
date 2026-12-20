@@ -1,0 +1,12 @@
+program quotes
+struct Quote amount:u64 fee:u64
+struct Book bids:Quote[2]
+input :Book
+account out mut owned first:u64 second:u64
+fn net(amount, fee=0)
+    require amount >= fee
+    return amount-fee
+end
+out.first = net(bids[0].amount)
+out.second = net(bids[1].amount,bids[1].fee)
+accept

@@ -6,7 +6,8 @@ sys.path.insert(0,str(Path(sys.argv[1])/'vectors'))
 from generate import candidate, row
 from oracle import oracle, U64, U24, MIN_RAISE, HARD_MAX, FEE_MIN, FEE_MAX
 
-v33 = sys.argv[2:] == ["--v33"]
+v34 = sys.argv[2:] == ["--v34"]
+v33 = v34 or sys.argv[2:] == ["--v33"]
 precision = v33 or sys.argv[2:] == ["--v32"]
 tuned = precision or sys.argv[2:] == ["--v31"]
 global_alloc = tuned or sys.argv[2:] == ["--v30"]
@@ -45,7 +46,7 @@ for op in ([8] if holdout else range(1,15)):
     seen=set()
     for batch in range(10 if extended else 1):
         if extended:
-            rng.seed((550000 if v33 else 510000 if precision else 470000 if tuned else 430000 if global_alloc else 390000 if adaptive else 350000 if fresh else 240000 if holdout else 230000 if sys.argv[2:] else 310000) + 100*op + batch)
+            rng.seed((590000 if v34 else 550000 if v33 else 510000 if precision else 470000 if tuned else 430000 if global_alloc else 390000 if adaptive else 350000 if fresh else 240000 if holdout else 230000 if sys.argv[2:] else 310000) + 100*op + batch)
         while len(seen)<1000*(batch+1):
             args=wide(op) if len(seen)%2 else candidate(op,rng)
             out=oracle(args)

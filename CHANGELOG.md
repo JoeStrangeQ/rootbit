@@ -1,4 +1,11 @@
 # Release history
+## 3.4.0
+
+- Add arrays of records with literal indexing, default u64 arguments on multiline non-generic functions and field, index and arity diagnostics. [Runnable example](examples/v34/quotes.root)
+- Add `--compact-errors --fused` with carry-aware products, quotient scaling, paired floor scheduling and allocation across branches.
+- Extend linked equivalence to Leader Priority. Ten selectors have linked proofs and all fourteen have output checks under the owned-account model.
+- Move the [benchmarks](https://rootbit.org/benchmarks.html) off the homepage. [Replay instructions](compare/FUSED34.md)
+
 ## 3.3.0
 
 - Add `--compact-errors --compact-wide` to reuse registers and preserve the input pointer across wide arithmetic calls. Already normalized divisors skip the scaling ladder.

@@ -1,0 +1,2006 @@
+{
+  "changes": {},
+  "inputs_sha256": "752b1a0d867e3ffc42b9d6ab9bf968eef3eea649866037396a0f11d02bc9f1e4",
+  "prior_field": {
+    "aggregate": {
+      "metrics": {
+        "rootbit": {
+          "mean": 147.562671,
+          "p95": 391,
+          "maximum": 806
+        },
+        "assembly": {
+          "mean": 993.6946,
+          "p95": 2722,
+          "maximum": 17538
+        },
+        "c": {
+          "mean": 749.876393,
+          "p95": 2269,
+          "maximum": 14733
+        },
+        "rust": {
+          "mean": 740.58415,
+          "p95": 2273,
+          "maximum": 14601
+        },
+        "pinocchio": {
+          "mean": 776.296493,
+          "p95": 2330,
+          "maximum": 14687
+        },
+        "quasar": {
+          "mean": 760.500364,
+          "p95": 2289,
+          "maximum": 14619
+        },
+        "anchor": {
+          "mean": 1946.409114,
+          "p95": 3484,
+          "maximum": 15860
+        },
+        "typesol": {
+          "mean": 846.923657,
+          "p95": 2522,
+          "maximum": 14215
+        },
+        "lean": {
+          "mean": 423.4501,
+          "p95": 937,
+          "maximum": 5091
+        },
+        "rattle": {
+          "mean": 833.991971,
+          "p95": 2285,
+          "maximum": 14873
+        },
+        "sated": {
+          "mean": 750.786514,
+          "p95": 2293,
+          "maximum": 15182
+        }
+      },
+      "cases": 140000,
+      "wins": 140000,
+      "ties": 0,
+      "losses": 0,
+      "worst_delta": -4
+    },
+    "operations": {
+      "1": {
+        "metrics": {
+          "rootbit": {
+            "mean": 56.4156,
+            "p95": 59,
+            "maximum": 59
+          },
+          "assembly": {
+            "mean": 415.0395,
+            "p95": 729,
+            "maximum": 756
+          },
+          "c": {
+            "mean": 250.3725,
+            "p95": 263,
+            "maximum": 263
+          },
+          "rust": {
+            "mean": 255.0376,
+            "p95": 268,
+            "maximum": 268
+          },
+          "pinocchio": {
+            "mean": 292.0376,
+            "p95": 305,
+            "maximum": 305
+          },
+          "quasar": {
+            "mean": 277.5424,
+            "p95": 291,
+            "maximum": 291
+          },
+          "anchor": {
+            "mean": 1461.3327,
+            "p95": 1474,
+            "maximum": 1474
+          },
+          "typesol": {
+            "mean": 307.8375,
+            "p95": 321,
+            "maximum": 321
+          },
+          "lean": {
+            "mean": 229.6954,
+            "p95": 284,
+            "maximum": 284
+          },
+          "rattle": {
+            "mean": 281.5471,
+            "p95": 295,
+            "maximum": 295
+          },
+          "sated": {
+            "mean": 262.3231,
+            "p95": 275,
+            "maximum": 275
+          }
+        },
+        "cases": 10000,
+        "wins": 10000,
+        "ties": 0,
+        "losses": 0,
+        "worst_delta": -53
+      },
+      "2": {
+        "metrics": {
+          "rootbit": {
+            "mean": 122.2976,
+            "p95": 182,
+            "maximum": 198
+          },
+          "assembly": {
+            "mean": 1171.6209,
+            "p95": 1363,
+            "maximum": 1398
+          },
+          "c": {
+            "mean": 966.1526,
+            "p95": 1218,
+            "maximum": 1539
+          },
+          "rust": {
+            "mean": 964.1526,
+            "p95": 1216,
+            "maximum": 1537
+          },
+          "pinocchio": {
+            "mean": 1002.1526,
+            "p95": 1254,
+            "maximum": 1575
+          },
+          "quasar": {
+            "mean": 988.1526,
+            "p95": 1240,
+            "maximum": 1561
+          },
+          "anchor": {
+            "mean": 2171.1526,
+            "p95": 2423,
+            "maximum": 2744
+          },
+          "typesol": {
+            "mean": 1058.1526,
+            "p95": 1310,
+            "maximum": 1631
+          },
+          "lean": {
+            "mean": 407.4782,
+            "p95": 463,
+            "maximum": 467
+          },
+          "rattle": {
+            "mean": 990.1526,
+            "p95": 1242,
+            "maximum": 1563
+          },
+          "sated": {
+            "mean": 969.1526,
+            "p95": 1221,
+            "maximum": 1542
+          }
+        },
+        "cases": 10000,
+        "wins": 10000,
+        "ties": 0,
+        "losses": 0,
+        "worst_delta": -221
+      },
+      "3": {
+        "metrics": {
+          "rootbit": {
+            "mean": 215.692,
+            "p95": 226,
+            "maximum": 235
+          },
+          "assembly": {
+            "mean": 2077.4658,
+            "p95": 2750,
+            "maximum": 2793
+          },
+          "c": {
+            "mean": 1219.5728,
+            "p95": 1309,
+            "maximum": 1509
+          },
+          "rust": {
+            "mean": 1211.5728,
+            "p95": 1301,
+            "maximum": 1501
+          },
+          "pinocchio": {
+            "mean": 1247.5728,
+            "p95": 1337,
+            "maximum": 1537
+          },
+          "quasar": {
+            "mean": 1228.5728,
+            "p95": 1318,
+            "maximum": 1518
+          },
+          "anchor": {
+            "mean": 2417.8704,
+            "p95": 2507,
+            "maximum": 2707
+          },
+          "typesol": {
+            "mean": 1385.3823,
+            "p95": 1475,
+            "maximum": 1674
+          },
+          "lean": {
+            "mean": 821.3834,
+            "p95": 949,
+            "maximum": 954
+          },
+          "rattle": {
+            "mean": 1239.3113,
+            "p95": 1329,
+            "maximum": 1528
+          },
+          "sated": {
+            "mean": 1212.2115,
+            "p95": 1302,
+            "maximum": 1501
+          }
+        },
+        "cases": 10000,
+        "wins": 10000,
+        "ties": 0,
+        "losses": 0,
+        "worst_delta": -275
+      },
+      "4": {
+        "metrics": {
+          "rootbit": {
+            "mean": 221.5348,
+            "p95": 232,
+            "maximum": 240
+          },
+          "assembly": {
+            "mean": 2051.0719,
+            "p95": 2742,
+            "maximum": 2786
+          },
+          "c": {
+            "mean": 1220.1398,
+            "p95": 1309,
+            "maximum": 1510
+          },
+          "rust": {
+            "mean": 1213.1398,
+            "p95": 1302,
+            "maximum": 1503
+          },
+          "pinocchio": {
+            "mean": 1251.4471,
+            "p95": 1340,
+            "maximum": 1541
+          },
+          "quasar": {
+            "mean": 1232.1398,
+            "p95": 1321,
+            "maximum": 1522
+          },
+          "anchor": {
+            "mean": 2421.4471,
+            "p95": 2510,
+            "maximum": 2711
+          },
+          "typesol": {
+            "mean": 1392.963,
+            "p95": 1482,
+            "maximum": 1682
+          },
+          "lean": {
+            "mean": 814.2644,
+            "p95": 946,
+            "maximum": 951
+          },
+          "rattle": {
+            "mean": 1243.177,
+            "p95": 1332,
+            "maximum": 1532
+          },
+          "sated": {
+            "mean": 1217.4471,
+            "p95": 1306,
+            "maximum": 1507
+          }
+        },
+        "cases": 10000,
+        "wins": 10000,
+        "ties": 0,
+        "losses": 0,
+        "worst_delta": -263
+      },
+      "5": {
+        "metrics": {
+          "rootbit": {
+            "mean": 385.3618,
+            "p95": 410,
+            "maximum": 432
+          },
+          "assembly": {
+            "mean": 2561.8567,
+            "p95": 2693,
+            "maximum": 2758
+          },
+          "c": {
+            "mean": 2073.3927,
+            "p95": 2615,
+            "maximum": 3046
+          },
+          "rust": {
+            "mean": 2078.3154,
+            "p95": 2619,
+            "maximum": 3050
+          },
+          "pinocchio": {
+            "mean": 2134.396,
+            "p95": 2675,
+            "maximum": 3107
+          },
+          "quasar": {
+            "mean": 2094.3154,
+            "p95": 2635,
+            "maximum": 3066
+          },
+          "anchor": {
+            "mean": 3288.8155,
+            "p95": 3829,
+            "maximum": 4261
+          },
+          "typesol": {
+            "mean": 2323.7364,
+            "p95": 2871,
+            "maximum": 3302
+          },
+          "lean": {
+            "mean": 849.8745,
+            "p95": 894,
+            "maximum": 903
+          },
+          "rattle": {
+            "mean": 2089.4462,
+            "p95": 2631,
+            "maximum": 3062
+          },
+          "sated": {
+            "mean": 2096.9197,
+            "p95": 2639,
+            "maximum": 3070
+          }
+        },
+        "cases": 10000,
+        "wins": 10000,
+        "ties": 0,
+        "losses": 0,
+        "worst_delta": -237
+      },
+      "6": {
+        "metrics": {
+          "rootbit": {
+            "mean": 201.3487,
+            "p95": 215,
+            "maximum": 230
+          },
+          "assembly": {
+            "mean": 1327.631,
+            "p95": 1368,
+            "maximum": 1403
+          },
+          "c": {
+            "mean": 1095.9961,
+            "p95": 1431,
+            "maximum": 1570
+          },
+          "rust": {
+            "mean": 1099.9961,
+            "p95": 1435,
+            "maximum": 1574
+          },
+          "pinocchio": {
+            "mean": 1137.9961,
+            "p95": 1473,
+            "maximum": 1612
+          },
+          "quasar": {
+            "mean": 1115.9961,
+            "p95": 1451,
+            "maximum": 1590
+          },
+          "anchor": {
+            "mean": 2306.9961,
+            "p95": 2642,
+            "maximum": 2781
+          },
+          "typesol": {
+            "mean": 1192.9961,
+            "p95": 1528,
+            "maximum": 1667
+          },
+          "lean": {
+            "mean": 450.1167,
+            "p95": 466,
+            "maximum": 473
+          },
+          "rattle": {
+            "mean": 1101.9961,
+            "p95": 1437,
+            "maximum": 1576
+          },
+          "sated": {
+            "mean": 1093.9961,
+            "p95": 1429,
+            "maximum": 1568
+          }
+        },
+        "cases": 10000,
+        "wins": 10000,
+        "ties": 0,
+        "losses": 0,
+        "worst_delta": -212
+      },
+      "7": {
+        "metrics": {
+          "rootbit": {
+            "mean": 327.0302,
+            "p95": 332,
+            "maximum": 333
+          },
+          "assembly": {
+            "mean": 1522.4832,
+            "p95": 1539,
+            "maximum": 1562
+          },
+          "c": {
+            "mean": 1075.6989,
+            "p95": 1083,
+            "maximum": 1084
+          },
+          "rust": {
+            "mean": 1000.9341,
+            "p95": 1010,
+            "maximum": 1011
+          },
+          "pinocchio": {
+            "mean": 1032.4875,
+            "p95": 1042,
+            "maximum": 1043
+          },
+          "quasar": {
+            "mean": 1018.1841,
+            "p95": 1028,
+            "maximum": 1029
+          },
+          "anchor": {
+            "mean": 2204.4875,
+            "p95": 2214,
+            "maximum": 2215
+          },
+          "typesol": {
+            "mean": 1305.4826,
+            "p95": 1321,
+            "maximum": 1322
+          },
+          "lean": {
+            "mean": 649.997,
+            "p95": 658,
+            "maximum": 661
+          },
+          "rattle": {
+            "mean": 1926.3921,
+            "p95": 1934,
+            "maximum": 1934
+          },
+          "sated": {
+            "mean": 994.4535,
+            "p95": 1000,
+            "maximum": 1000
+          }
+        },
+        "cases": 10000,
+        "wins": 10000,
+        "ties": 0,
+        "losses": 0,
+        "worst_delta": -304
+      },
+      "8": {
+        "metrics": {
+          "rootbit": {
+            "mean": 169.136,
+            "p95": 428,
+            "maximum": 806
+          },
+          "assembly": {
+            "mean": 2109.7247,
+            "p95": 8504,
+            "maximum": 17538
+          },
+          "c": {
+            "mean": 1937.4751,
+            "p95": 7308,
+            "maximum": 14733
+          },
+          "rust": {
+            "mean": 1909.21,
+            "p95": 7219,
+            "maximum": 14601
+          },
+          "pinocchio": {
+            "mean": 1946.7011,
+            "p95": 7273,
+            "maximum": 14687
+          },
+          "quasar": {
+            "mean": 1928.5549,
+            "p95": 7237,
+            "maximum": 14619
+          },
+          "anchor": {
+            "mean": 3120.4263,
+            "p95": 8451,
+            "maximum": 15860
+          },
+          "typesol": {
+            "mean": 1929.2379,
+            "p95": 7372,
+            "maximum": 14215
+          },
+          "lean": {
+            "mean": 813.8551,
+            "p95": 2648,
+            "maximum": 5091
+          },
+          "rattle": {
+            "mean": 2056.3562,
+            "p95": 7833,
+            "maximum": 14873
+          },
+          "sated": {
+            "mean": 2072.7379,
+            "p95": 7739,
+            "maximum": 15182
+          }
+        },
+        "cases": 10000,
+        "wins": 10000,
+        "ties": 0,
+        "losses": 0,
+        "worst_delta": -64
+      },
+      "9": {
+        "metrics": {
+          "rootbit": {
+            "mean": 51.29,
+            "p95": 56,
+            "maximum": 56
+          },
+          "assembly": {
+            "mean": 73.3908,
+            "p95": 85,
+            "maximum": 85
+          },
+          "c": {
+            "mean": 126.5767,
+            "p95": 150,
+            "maximum": 150
+          },
+          "rust": {
+            "mean": 125.9897,
+            "p95": 148,
+            "maximum": 148
+          },
+          "pinocchio": {
+            "mean": 158.5874,
+            "p95": 180,
+            "maximum": 180
+          },
+          "quasar": {
+            "mean": 145.9897,
+            "p95": 168,
+            "maximum": 168
+          },
+          "anchor": {
+            "mean": 1327.87,
+            "p95": 1349,
+            "maximum": 1349
+          },
+          "typesol": {
+            "mean": 177.0368,
+            "p95": 198,
+            "maximum": 198
+          },
+          "lean": {
+            "mean": 117.6116,
+            "p95": 127,
+            "maximum": 127
+          },
+          "rattle": {
+            "mean": 143.6022,
+            "p95": 169,
+            "maximum": 169
+          },
+          "sated": {
+            "mean": 125.1456,
+            "p95": 148,
+            "maximum": 148
+          }
+        },
+        "cases": 10000,
+        "wins": 10000,
+        "ties": 0,
+        "losses": 0,
+        "worst_delta": -10
+      },
+      "10": {
+        "metrics": {
+          "rootbit": {
+            "mean": 50,
+            "p95": 50,
+            "maximum": 50
+          },
+          "assembly": {
+            "mean": 71,
+            "p95": 71,
+            "maximum": 71
+          },
+          "c": {
+            "mean": 114,
+            "p95": 114,
+            "maximum": 114
+          },
+          "rust": {
+            "mean": 97,
+            "p95": 97,
+            "maximum": 97
+          },
+          "pinocchio": {
+            "mean": 120,
+            "p95": 120,
+            "maximum": 120
+          },
+          "quasar": {
+            "mean": 119,
+            "p95": 119,
+            "maximum": 119
+          },
+          "anchor": {
+            "mean": 1297,
+            "p95": 1297,
+            "maximum": 1297
+          },
+          "typesol": {
+            "mean": 150,
+            "p95": 150,
+            "maximum": 150
+          },
+          "lean": {
+            "mean": 123,
+            "p95": 123,
+            "maximum": 123
+          },
+          "rattle": {
+            "mean": 142,
+            "p95": 142,
+            "maximum": 142
+          },
+          "sated": {
+            "mean": 54,
+            "p95": 54,
+            "maximum": 54
+          }
+        },
+        "cases": 10000,
+        "wins": 10000,
+        "ties": 0,
+        "losses": 0,
+        "worst_delta": -4
+      },
+      "11": {
+        "metrics": {
+          "rootbit": {
+            "mean": 59.7439,
+            "p95": 60,
+            "maximum": 62
+          },
+          "assembly": {
+            "mean": 107.3119,
+            "p95": 113,
+            "maximum": 115
+          },
+          "c": {
+            "mean": 91.075,
+            "p95": 97,
+            "maximum": 99
+          },
+          "rust": {
+            "mean": 93.0332,
+            "p95": 100,
+            "maximum": 101
+          },
+          "pinocchio": {
+            "mean": 123.6836,
+            "p95": 127,
+            "maximum": 129
+          },
+          "quasar": {
+            "mean": 110.5693,
+            "p95": 118,
+            "maximum": 121
+          },
+          "anchor": {
+            "mean": 1296.0337,
+            "p95": 1301,
+            "maximum": 1304
+          },
+          "typesol": {
+            "mean": 144.0387,
+            "p95": 150,
+            "maximum": 151
+          },
+          "lean": {
+            "mean": 163.4869,
+            "p95": 167,
+            "maximum": 167
+          },
+          "rattle": {
+            "mean": 105.706,
+            "p95": 110,
+            "maximum": 112
+          },
+          "sated": {
+            "mean": 88.4869,
+            "p95": 92,
+            "maximum": 92
+          }
+        },
+        "cases": 10000,
+        "wins": 10000,
+        "ties": 0,
+        "losses": 0,
+        "worst_delta": -28
+      },
+      "12": {
+        "metrics": {
+          "rootbit": {
+            "mean": 66.1689,
+            "p95": 72,
+            "maximum": 73
+          },
+          "assembly": {
+            "mean": 119.3124,
+            "p95": 135,
+            "maximum": 137
+          },
+          "c": {
+            "mean": 103.2664,
+            "p95": 112,
+            "maximum": 114
+          },
+          "rust": {
+            "mean": 104.8814,
+            "p95": 113,
+            "maximum": 114
+          },
+          "pinocchio": {
+            "mean": 139.1314,
+            "p95": 148,
+            "maximum": 149
+          },
+          "quasar": {
+            "mean": 127.0353,
+            "p95": 136,
+            "maximum": 137
+          },
+          "anchor": {
+            "mean": 1311.874,
+            "p95": 1324,
+            "maximum": 1325
+          },
+          "typesol": {
+            "mean": 157.5164,
+            "p95": 168,
+            "maximum": 169
+          },
+          "lean": {
+            "mean": 141.1099,
+            "p95": 155,
+            "maximum": 155
+          },
+          "rattle": {
+            "mean": 118.762,
+            "p95": 125,
+            "maximum": 126
+          },
+          "sated": {
+            "mean": 104.5836,
+            "p95": 111,
+            "maximum": 112
+          }
+        },
+        "cases": 10000,
+        "wins": 10000,
+        "ties": 0,
+        "losses": 0,
+        "worst_delta": -28
+      },
+      "13": {
+        "metrics": {
+          "rootbit": {
+            "mean": 87,
+            "p95": 88,
+            "maximum": 88
+          },
+          "assembly": {
+            "mean": 216,
+            "p95": 218,
+            "maximum": 218
+          },
+          "c": {
+            "mean": 124.5,
+            "p95": 126,
+            "maximum": 126
+          },
+          "rust": {
+            "mean": 125,
+            "p95": 126,
+            "maximum": 126
+          },
+          "pinocchio": {
+            "mean": 164,
+            "p95": 165,
+            "maximum": 165
+          },
+          "quasar": {
+            "mean": 150.5,
+            "p95": 152,
+            "maximum": 152
+          },
+          "anchor": {
+            "mean": 1333,
+            "p95": 1334,
+            "maximum": 1334
+          },
+          "typesol": {
+            "mean": 180.5,
+            "p95": 182,
+            "maximum": 182
+          },
+          "lean": {
+            "mean": 221.4706,
+            "p95": 226,
+            "maximum": 226
+          },
+          "rattle": {
+            "mean": 138,
+            "p95": 139,
+            "maximum": 139
+          },
+          "sated": {
+            "mean": 134,
+            "p95": 135,
+            "maximum": 135
+          }
+        },
+        "cases": 10000,
+        "wins": 10000,
+        "ties": 0,
+        "losses": 0,
+        "worst_delta": -37
+      },
+      "14": {
+        "metrics": {
+          "rootbit": {
+            "mean": 52.8579,
+            "p95": 55,
+            "maximum": 55
+          },
+          "assembly": {
+            "mean": 87.8156,
+            "p95": 91,
+            "maximum": 91
+          },
+          "c": {
+            "mean": 100.0509,
+            "p95": 102,
+            "maximum": 102
+          },
+          "rust": {
+            "mean": 89.9154,
+            "p95": 92,
+            "maximum": 92
+          },
+          "pinocchio": {
+            "mean": 117.9577,
+            "p95": 119,
+            "maximum": 119
+          },
+          "quasar": {
+            "mean": 110.4527,
+            "p95": 113,
+            "maximum": 114
+          },
+          "anchor": {
+            "mean": 1291.4217,
+            "p95": 1293,
+            "maximum": 1293
+          },
+          "typesol": {
+            "mean": 152.0509,
+            "p95": 154,
+            "maximum": 154
+          },
+          "lean": {
+            "mean": 124.9577,
+            "p95": 126,
+            "maximum": 126
+          },
+          "rattle": {
+            "mean": 99.4388,
+            "p95": 102,
+            "maximum": 102
+          },
+          "sated": {
+            "mean": 85.5536,
+            "p95": 87,
+            "maximum": 87
+          }
+        },
+        "cases": 10000,
+        "wins": 10000,
+        "ties": 0,
+        "losses": 0,
+        "worst_delta": -29
+      }
+    }
+  },
+  "aggregate": {
+    "metrics": {
+      "rootbit": {
+        "mean": 147.562671,
+        "p95": 391,
+        "maximum": 806
+      },
+      "assembly": {
+        "mean": 993.6946,
+        "p95": 2722,
+        "maximum": 17538
+      },
+      "c": {
+        "mean": 749.876393,
+        "p95": 2269,
+        "maximum": 14733
+      },
+      "rust": {
+        "mean": 740.58415,
+        "p95": 2273,
+        "maximum": 14601
+      },
+      "pinocchio": {
+        "mean": 776.296493,
+        "p95": 2330,
+        "maximum": 14687
+      },
+      "quasar": {
+        "mean": 760.500364,
+        "p95": 2289,
+        "maximum": 14619
+      },
+      "anchor": {
+        "mean": 1946.409114,
+        "p95": 3484,
+        "maximum": 15860
+      },
+      "typesol": {
+        "mean": 846.923657,
+        "p95": 2522,
+        "maximum": 14215
+      },
+      "lean": {
+        "mean": 423.4501,
+        "p95": 937,
+        "maximum": 5091
+      },
+      "rattle": {
+        "mean": 833.991971,
+        "p95": 2285,
+        "maximum": 14873
+      },
+      "sated": {
+        "mean": 750.786514,
+        "p95": 2293,
+        "maximum": 15182
+      },
+      "crust": {
+        "mean": 154.334429,
+        "p95": 400,
+        "maximum": 870
+      }
+    },
+    "cases": 140000,
+    "wins": 84991,
+    "ties": 26886,
+    "losses": 28123,
+    "worst_delta": 125
+  },
+  "operations": {
+    "1": {
+      "metrics": {
+        "rootbit": {
+          "mean": 56.4156,
+          "p95": 59,
+          "maximum": 59
+        },
+        "assembly": {
+          "mean": 415.0395,
+          "p95": 729,
+          "maximum": 756
+        },
+        "c": {
+          "mean": 250.3725,
+          "p95": 263,
+          "maximum": 263
+        },
+        "rust": {
+          "mean": 255.0376,
+          "p95": 268,
+          "maximum": 268
+        },
+        "pinocchio": {
+          "mean": 292.0376,
+          "p95": 305,
+          "maximum": 305
+        },
+        "quasar": {
+          "mean": 277.5424,
+          "p95": 291,
+          "maximum": 291
+        },
+        "anchor": {
+          "mean": 1461.3327,
+          "p95": 1474,
+          "maximum": 1474
+        },
+        "typesol": {
+          "mean": 307.8375,
+          "p95": 321,
+          "maximum": 321
+        },
+        "lean": {
+          "mean": 229.6954,
+          "p95": 284,
+          "maximum": 284
+        },
+        "rattle": {
+          "mean": 281.5471,
+          "p95": 295,
+          "maximum": 295
+        },
+        "sated": {
+          "mean": 262.3231,
+          "p95": 275,
+          "maximum": 275
+        },
+        "crust": {
+          "mean": 57.1205,
+          "p95": 59,
+          "maximum": 59
+        }
+      },
+      "cases": 10000,
+      "wins": 7049,
+      "ties": 2951,
+      "losses": 0,
+      "worst_delta": 0
+    },
+    "2": {
+      "metrics": {
+        "rootbit": {
+          "mean": 122.2976,
+          "p95": 182,
+          "maximum": 198
+        },
+        "assembly": {
+          "mean": 1171.6209,
+          "p95": 1363,
+          "maximum": 1398
+        },
+        "c": {
+          "mean": 966.1526,
+          "p95": 1218,
+          "maximum": 1539
+        },
+        "rust": {
+          "mean": 964.1526,
+          "p95": 1216,
+          "maximum": 1537
+        },
+        "pinocchio": {
+          "mean": 1002.1526,
+          "p95": 1254,
+          "maximum": 1575
+        },
+        "quasar": {
+          "mean": 988.1526,
+          "p95": 1240,
+          "maximum": 1561
+        },
+        "anchor": {
+          "mean": 2171.1526,
+          "p95": 2423,
+          "maximum": 2744
+        },
+        "typesol": {
+          "mean": 1058.1526,
+          "p95": 1310,
+          "maximum": 1631
+        },
+        "lean": {
+          "mean": 407.4782,
+          "p95": 463,
+          "maximum": 467
+        },
+        "rattle": {
+          "mean": 990.1526,
+          "p95": 1242,
+          "maximum": 1563
+        },
+        "sated": {
+          "mean": 969.1526,
+          "p95": 1221,
+          "maximum": 1542
+        },
+        "crust": {
+          "mean": 142.2784,
+          "p95": 215,
+          "maximum": 242
+        }
+      },
+      "cases": 10000,
+      "wins": 10000,
+      "ties": 0,
+      "losses": 0,
+      "worst_delta": -3
+    },
+    "3": {
+      "metrics": {
+        "rootbit": {
+          "mean": 215.692,
+          "p95": 226,
+          "maximum": 235
+        },
+        "assembly": {
+          "mean": 2077.4658,
+          "p95": 2750,
+          "maximum": 2793
+        },
+        "c": {
+          "mean": 1219.5728,
+          "p95": 1309,
+          "maximum": 1509
+        },
+        "rust": {
+          "mean": 1211.5728,
+          "p95": 1301,
+          "maximum": 1501
+        },
+        "pinocchio": {
+          "mean": 1247.5728,
+          "p95": 1337,
+          "maximum": 1537
+        },
+        "quasar": {
+          "mean": 1228.5728,
+          "p95": 1318,
+          "maximum": 1518
+        },
+        "anchor": {
+          "mean": 2417.8704,
+          "p95": 2507,
+          "maximum": 2707
+        },
+        "typesol": {
+          "mean": 1385.3823,
+          "p95": 1475,
+          "maximum": 1674
+        },
+        "lean": {
+          "mean": 821.3834,
+          "p95": 949,
+          "maximum": 954
+        },
+        "rattle": {
+          "mean": 1239.3113,
+          "p95": 1329,
+          "maximum": 1528
+        },
+        "sated": {
+          "mean": 1212.2115,
+          "p95": 1302,
+          "maximum": 1501
+        },
+        "crust": {
+          "mean": 218.8732,
+          "p95": 240,
+          "maximum": 253
+        }
+      },
+      "cases": 10000,
+      "wins": 5922,
+      "ties": 0,
+      "losses": 4078,
+      "worst_delta": 11
+    },
+    "4": {
+      "metrics": {
+        "rootbit": {
+          "mean": 221.5348,
+          "p95": 232,
+          "maximum": 240
+        },
+        "assembly": {
+          "mean": 2051.0719,
+          "p95": 2742,
+          "maximum": 2786
+        },
+        "c": {
+          "mean": 1220.1398,
+          "p95": 1309,
+          "maximum": 1510
+        },
+        "rust": {
+          "mean": 1213.1398,
+          "p95": 1302,
+          "maximum": 1503
+        },
+        "pinocchio": {
+          "mean": 1251.4471,
+          "p95": 1340,
+          "maximum": 1541
+        },
+        "quasar": {
+          "mean": 1232.1398,
+          "p95": 1321,
+          "maximum": 1522
+        },
+        "anchor": {
+          "mean": 2421.4471,
+          "p95": 2510,
+          "maximum": 2711
+        },
+        "typesol": {
+          "mean": 1392.963,
+          "p95": 1482,
+          "maximum": 1682
+        },
+        "lean": {
+          "mean": 814.2644,
+          "p95": 946,
+          "maximum": 951
+        },
+        "rattle": {
+          "mean": 1243.177,
+          "p95": 1332,
+          "maximum": 1532
+        },
+        "sated": {
+          "mean": 1217.4471,
+          "p95": 1306,
+          "maximum": 1507
+        },
+        "crust": {
+          "mean": 214.5537,
+          "p95": 236,
+          "maximum": 249
+        }
+      },
+      "cases": 10000,
+      "wins": 2964,
+      "ties": 333,
+      "losses": 6703,
+      "worst_delta": 21
+    },
+    "5": {
+      "metrics": {
+        "rootbit": {
+          "mean": 385.3618,
+          "p95": 410,
+          "maximum": 432
+        },
+        "assembly": {
+          "mean": 2561.8567,
+          "p95": 2693,
+          "maximum": 2758
+        },
+        "c": {
+          "mean": 2073.3927,
+          "p95": 2615,
+          "maximum": 3046
+        },
+        "rust": {
+          "mean": 2078.3154,
+          "p95": 2619,
+          "maximum": 3050
+        },
+        "pinocchio": {
+          "mean": 2134.396,
+          "p95": 2675,
+          "maximum": 3107
+        },
+        "quasar": {
+          "mean": 2094.3154,
+          "p95": 2635,
+          "maximum": 3066
+        },
+        "anchor": {
+          "mean": 3288.8155,
+          "p95": 3829,
+          "maximum": 4261
+        },
+        "typesol": {
+          "mean": 2323.7364,
+          "p95": 2871,
+          "maximum": 3302
+        },
+        "lean": {
+          "mean": 849.8745,
+          "p95": 894,
+          "maximum": 903
+        },
+        "rattle": {
+          "mean": 2089.4462,
+          "p95": 2631,
+          "maximum": 3062
+        },
+        "sated": {
+          "mean": 2096.9197,
+          "p95": 2639,
+          "maximum": 3070
+        },
+        "crust": {
+          "mean": 371.2524,
+          "p95": 416,
+          "maximum": 449
+        }
+      },
+      "cases": 10000,
+      "wins": 2232,
+      "ties": 204,
+      "losses": 7564,
+      "worst_delta": 58
+    },
+    "6": {
+      "metrics": {
+        "rootbit": {
+          "mean": 201.3487,
+          "p95": 215,
+          "maximum": 230
+        },
+        "assembly": {
+          "mean": 1327.631,
+          "p95": 1368,
+          "maximum": 1403
+        },
+        "c": {
+          "mean": 1095.9961,
+          "p95": 1431,
+          "maximum": 1570
+        },
+        "rust": {
+          "mean": 1099.9961,
+          "p95": 1435,
+          "maximum": 1574
+        },
+        "pinocchio": {
+          "mean": 1137.9961,
+          "p95": 1473,
+          "maximum": 1612
+        },
+        "quasar": {
+          "mean": 1115.9961,
+          "p95": 1451,
+          "maximum": 1590
+        },
+        "anchor": {
+          "mean": 2306.9961,
+          "p95": 2642,
+          "maximum": 2781
+        },
+        "typesol": {
+          "mean": 1192.9961,
+          "p95": 1528,
+          "maximum": 1667
+        },
+        "lean": {
+          "mean": 450.1167,
+          "p95": 466,
+          "maximum": 473
+        },
+        "rattle": {
+          "mean": 1101.9961,
+          "p95": 1437,
+          "maximum": 1576
+        },
+        "sated": {
+          "mean": 1093.9961,
+          "p95": 1429,
+          "maximum": 1568
+        },
+        "crust": {
+          "mean": 205.9241,
+          "p95": 228,
+          "maximum": 265
+        }
+      },
+      "cases": 10000,
+      "wins": 5995,
+      "ties": 77,
+      "losses": 3928,
+      "worst_delta": 125
+    },
+    "7": {
+      "metrics": {
+        "rootbit": {
+          "mean": 327.0302,
+          "p95": 332,
+          "maximum": 333
+        },
+        "assembly": {
+          "mean": 1522.4832,
+          "p95": 1539,
+          "maximum": 1562
+        },
+        "c": {
+          "mean": 1075.6989,
+          "p95": 1083,
+          "maximum": 1084
+        },
+        "rust": {
+          "mean": 1000.9341,
+          "p95": 1010,
+          "maximum": 1011
+        },
+        "pinocchio": {
+          "mean": 1032.4875,
+          "p95": 1042,
+          "maximum": 1043
+        },
+        "quasar": {
+          "mean": 1018.1841,
+          "p95": 1028,
+          "maximum": 1029
+        },
+        "anchor": {
+          "mean": 2204.4875,
+          "p95": 2214,
+          "maximum": 2215
+        },
+        "typesol": {
+          "mean": 1305.4826,
+          "p95": 1321,
+          "maximum": 1322
+        },
+        "lean": {
+          "mean": 649.997,
+          "p95": 658,
+          "maximum": 661
+        },
+        "rattle": {
+          "mean": 1926.3921,
+          "p95": 1934,
+          "maximum": 1934
+        },
+        "sated": {
+          "mean": 994.4535,
+          "p95": 1000,
+          "maximum": 1000
+        },
+        "crust": {
+          "mean": 396.9271,
+          "p95": 410,
+          "maximum": 422
+        }
+      },
+      "cases": 10000,
+      "wins": 10000,
+      "ties": 0,
+      "losses": 0,
+      "worst_delta": -56
+    },
+    "8": {
+      "metrics": {
+        "rootbit": {
+          "mean": 169.136,
+          "p95": 428,
+          "maximum": 806
+        },
+        "assembly": {
+          "mean": 2109.7247,
+          "p95": 8504,
+          "maximum": 17538
+        },
+        "c": {
+          "mean": 1937.4751,
+          "p95": 7308,
+          "maximum": 14733
+        },
+        "rust": {
+          "mean": 1909.21,
+          "p95": 7219,
+          "maximum": 14601
+        },
+        "pinocchio": {
+          "mean": 1946.7011,
+          "p95": 7273,
+          "maximum": 14687
+        },
+        "quasar": {
+          "mean": 1928.5549,
+          "p95": 7237,
+          "maximum": 14619
+        },
+        "anchor": {
+          "mean": 3120.4263,
+          "p95": 8451,
+          "maximum": 15860
+        },
+        "typesol": {
+          "mean": 1929.2379,
+          "p95": 7372,
+          "maximum": 14215
+        },
+        "lean": {
+          "mean": 813.8551,
+          "p95": 2648,
+          "maximum": 5091
+        },
+        "rattle": {
+          "mean": 2056.3562,
+          "p95": 7833,
+          "maximum": 14873
+        },
+        "sated": {
+          "mean": 2072.7379,
+          "p95": 7739,
+          "maximum": 15182
+        },
+        "crust": {
+          "mean": 181.8184,
+          "p95": 474,
+          "maximum": 870
+        }
+      },
+      "cases": 10000,
+      "wins": 6646,
+      "ties": 1,
+      "losses": 3353,
+      "worst_delta": 7
+    },
+    "9": {
+      "metrics": {
+        "rootbit": {
+          "mean": 51.29,
+          "p95": 56,
+          "maximum": 56
+        },
+        "assembly": {
+          "mean": 73.3908,
+          "p95": 85,
+          "maximum": 85
+        },
+        "c": {
+          "mean": 126.5767,
+          "p95": 150,
+          "maximum": 150
+        },
+        "rust": {
+          "mean": 125.9897,
+          "p95": 148,
+          "maximum": 148
+        },
+        "pinocchio": {
+          "mean": 158.5874,
+          "p95": 180,
+          "maximum": 180
+        },
+        "quasar": {
+          "mean": 145.9897,
+          "p95": 168,
+          "maximum": 168
+        },
+        "anchor": {
+          "mean": 1327.87,
+          "p95": 1349,
+          "maximum": 1349
+        },
+        "typesol": {
+          "mean": 177.0368,
+          "p95": 198,
+          "maximum": 198
+        },
+        "lean": {
+          "mean": 117.6116,
+          "p95": 127,
+          "maximum": 127
+        },
+        "rattle": {
+          "mean": 143.6022,
+          "p95": 169,
+          "maximum": 169
+        },
+        "sated": {
+          "mean": 125.1456,
+          "p95": 148,
+          "maximum": 148
+        },
+        "crust": {
+          "mean": 52.4784,
+          "p95": 57,
+          "maximum": 57
+        }
+      },
+      "cases": 10000,
+      "wins": 7174,
+      "ties": 2826,
+      "losses": 0,
+      "worst_delta": 0
+    },
+    "10": {
+      "metrics": {
+        "rootbit": {
+          "mean": 50,
+          "p95": 50,
+          "maximum": 50
+        },
+        "assembly": {
+          "mean": 71,
+          "p95": 71,
+          "maximum": 71
+        },
+        "c": {
+          "mean": 114,
+          "p95": 114,
+          "maximum": 114
+        },
+        "rust": {
+          "mean": 97,
+          "p95": 97,
+          "maximum": 97
+        },
+        "pinocchio": {
+          "mean": 120,
+          "p95": 120,
+          "maximum": 120
+        },
+        "quasar": {
+          "mean": 119,
+          "p95": 119,
+          "maximum": 119
+        },
+        "anchor": {
+          "mean": 1297,
+          "p95": 1297,
+          "maximum": 1297
+        },
+        "typesol": {
+          "mean": 150,
+          "p95": 150,
+          "maximum": 150
+        },
+        "lean": {
+          "mean": 123,
+          "p95": 123,
+          "maximum": 123
+        },
+        "rattle": {
+          "mean": 142,
+          "p95": 142,
+          "maximum": 142
+        },
+        "sated": {
+          "mean": 54,
+          "p95": 54,
+          "maximum": 54
+        },
+        "crust": {
+          "mean": 50,
+          "p95": 50,
+          "maximum": 50
+        }
+      },
+      "cases": 10000,
+      "wins": 0,
+      "ties": 10000,
+      "losses": 0,
+      "worst_delta": 0
+    },
+    "11": {
+      "metrics": {
+        "rootbit": {
+          "mean": 59.7439,
+          "p95": 60,
+          "maximum": 62
+        },
+        "assembly": {
+          "mean": 107.3119,
+          "p95": 113,
+          "maximum": 115
+        },
+        "c": {
+          "mean": 91.075,
+          "p95": 97,
+          "maximum": 99
+        },
+        "rust": {
+          "mean": 93.0332,
+          "p95": 100,
+          "maximum": 101
+        },
+        "pinocchio": {
+          "mean": 123.6836,
+          "p95": 127,
+          "maximum": 129
+        },
+        "quasar": {
+          "mean": 110.5693,
+          "p95": 118,
+          "maximum": 121
+        },
+        "anchor": {
+          "mean": 1296.0337,
+          "p95": 1301,
+          "maximum": 1304
+        },
+        "typesol": {
+          "mean": 144.0387,
+          "p95": 150,
+          "maximum": 151
+        },
+        "lean": {
+          "mean": 163.4869,
+          "p95": 167,
+          "maximum": 167
+        },
+        "rattle": {
+          "mean": 105.706,
+          "p95": 110,
+          "maximum": 112
+        },
+        "sated": {
+          "mean": 88.4869,
+          "p95": 92,
+          "maximum": 92
+        },
+        "crust": {
+          "mean": 60.6279,
+          "p95": 65,
+          "maximum": 66
+        }
+      },
+      "cases": 10000,
+      "wins": 2029,
+      "ties": 7971,
+      "losses": 0,
+      "worst_delta": 0
+    },
+    "12": {
+      "metrics": {
+        "rootbit": {
+          "mean": 66.1689,
+          "p95": 72,
+          "maximum": 73
+        },
+        "assembly": {
+          "mean": 119.3124,
+          "p95": 135,
+          "maximum": 137
+        },
+        "c": {
+          "mean": 103.2664,
+          "p95": 112,
+          "maximum": 114
+        },
+        "rust": {
+          "mean": 104.8814,
+          "p95": 113,
+          "maximum": 114
+        },
+        "pinocchio": {
+          "mean": 139.1314,
+          "p95": 148,
+          "maximum": 149
+        },
+        "quasar": {
+          "mean": 127.0353,
+          "p95": 136,
+          "maximum": 137
+        },
+        "anchor": {
+          "mean": 1311.874,
+          "p95": 1324,
+          "maximum": 1325
+        },
+        "typesol": {
+          "mean": 157.5164,
+          "p95": 168,
+          "maximum": 169
+        },
+        "lean": {
+          "mean": 141.1099,
+          "p95": 155,
+          "maximum": 155
+        },
+        "rattle": {
+          "mean": 118.762,
+          "p95": 125,
+          "maximum": 126
+        },
+        "sated": {
+          "mean": 104.5836,
+          "p95": 111,
+          "maximum": 112
+        },
+        "crust": {
+          "mean": 66.4201,
+          "p95": 70,
+          "maximum": 71
+        }
+      },
+      "cases": 10000,
+      "wins": 4980,
+      "ties": 2523,
+      "losses": 2497,
+      "worst_delta": 2
+    },
+    "13": {
+      "metrics": {
+        "rootbit": {
+          "mean": 87,
+          "p95": 88,
+          "maximum": 88
+        },
+        "assembly": {
+          "mean": 216,
+          "p95": 218,
+          "maximum": 218
+        },
+        "c": {
+          "mean": 124.5,
+          "p95": 126,
+          "maximum": 126
+        },
+        "rust": {
+          "mean": 125,
+          "p95": 126,
+          "maximum": 126
+        },
+        "pinocchio": {
+          "mean": 164,
+          "p95": 165,
+          "maximum": 165
+        },
+        "quasar": {
+          "mean": 150.5,
+          "p95": 152,
+          "maximum": 152
+        },
+        "anchor": {
+          "mean": 1333,
+          "p95": 1334,
+          "maximum": 1334
+        },
+        "typesol": {
+          "mean": 180.5,
+          "p95": 182,
+          "maximum": 182
+        },
+        "lean": {
+          "mean": 221.4706,
+          "p95": 226,
+          "maximum": 226
+        },
+        "rattle": {
+          "mean": 138,
+          "p95": 139,
+          "maximum": 139
+        },
+        "sated": {
+          "mean": 134,
+          "p95": 135,
+          "maximum": 135
+        },
+        "crust": {
+          "mean": 88,
+          "p95": 89,
+          "maximum": 89
+        }
+      },
+      "cases": 10000,
+      "wins": 10000,
+      "ties": 0,
+      "losses": 0,
+      "worst_delta": -1
+    },
+    "14": {
+      "metrics": {
+        "rootbit": {
+          "mean": 52.8579,
+          "p95": 55,
+          "maximum": 55
+        },
+        "assembly": {
+          "mean": 87.8156,
+          "p95": 91,
+          "maximum": 91
+        },
+        "c": {
+          "mean": 100.0509,
+          "p95": 102,
+          "maximum": 102
+        },
+        "rust": {
+          "mean": 89.9154,
+          "p95": 92,
+          "maximum": 92
+        },
+        "pinocchio": {
+          "mean": 117.9577,
+          "p95": 119,
+          "maximum": 119
+        },
+        "quasar": {
+          "mean": 110.4527,
+          "p95": 113,
+          "maximum": 114
+        },
+        "anchor": {
+          "mean": 1291.4217,
+          "p95": 1293,
+          "maximum": 1293
+        },
+        "typesol": {
+          "mean": 152.0509,
+          "p95": 154,
+          "maximum": 154
+        },
+        "lean": {
+          "mean": 124.9577,
+          "p95": 126,
+          "maximum": 126
+        },
+        "rattle": {
+          "mean": 99.4388,
+          "p95": 102,
+          "maximum": 102
+        },
+        "sated": {
+          "mean": 85.5536,
+          "p95": 87,
+          "maximum": 87
+        },
+        "crust": {
+          "mean": 54.4078,
+          "p95": 56,
+          "maximum": 56
+        }
+      },
+      "cases": 10000,
+      "wins": 10000,
+      "ties": 0,
+      "losses": 0,
+      "worst_delta": -1
+    }
+  },
+  "crust_revision": "af4cd41c8e0a80fd7117f6406f98e1b9d31c183f"
+}

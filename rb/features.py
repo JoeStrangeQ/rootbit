@@ -24,6 +24,7 @@ def functions(text):
         header=HEADER.fullmatch(row)
         generic=GENERIC.fullmatch(row)
         if header or generic:
+            defaults=[]
             if generic:
                 name,param,raw=generic.groups()
                 ident(param)
@@ -34,7 +35,17 @@ def functions(text):
                     args.append(ident(m[1]))
             else:
                 name=header[1]
-                args=[ident(x.strip()) for x in header[2].split(',')] if header[2].strip() else []
+                args=[]
+                for item in header[2].split(',') if header[2].strip() else ():
+                    param,eq,default=item.partition('=')
+                    args.append(ident(param.strip()))
+                    if eq:
+                        literal=default.strip()
+                        check(re.fullmatch(r'[0-9]{1,20}',literal) and int(literal)<2**64,
+                              f'line {number}: {name}.{args[-1]} expects a u64 literal default')
+                        defaults.append(ast.Constant(int(literal)))
+                    else:
+                        check(not defaults,f'line {number}: required parameter after default in {name}')
             check(not started,f'line {number}: declare functions before statements')
             ident(name)
             check(name not in {'muldiv','muldiv_up','muldiv_strict','pow_scaled'},'reserved arithmetic routine')
@@ -69,14 +80,14 @@ def functions(text):
             else:
                 raise ValueError(f'line {number}: missing function end')
             check(body and body[-1][0]=='return','function requires a final return')
-            defs[name]=(args,body,bool(generic))
+            defs[name]=(args,body,bool(generic),defaults)
             continue
         if row and row.split()[0] not in DECL:started=True
         call=re.fullmatch(r'(.+?\s*=\s*)(\w+)(?:<(\w+)>)?\s*\((.*)\)',row)
         if not call or call[2] not in defs:
             output.append(line)
             continue
-        args,body,generic=defs[call[2]]
+        args,body,generic,defaults=defs[call[2]]
         kind_arg=call[3]
         check((kind_arg in ('u8','u64')) if generic else kind_arg is None,
               'generic function expects <u8> or <u64>' if generic else 'unexpected type argument')
@@ -84,7 +95,11 @@ def functions(text):
             node=ast.parse(call[2]+'('+call[4]+')',mode='eval').body
         except SyntaxError as exc:
             raise ValueError(f'line {number}: invalid function call') from exc
-        check(isinstance(node,ast.Call) and not node.keywords and len(node.args)==len(args),'wrong function arguments')
+        check(isinstance(node,ast.Call) and not node.keywords,f'line {number}: expected positional arguments for {call[2]}')
+        missing=len(args)-len(node.args)
+        check(0<=missing<=len(defaults),
+              f'line {number}: wrong function arguments for {call[2]}, expected {len(args)-len(defaults)}..{len(args)}, got {len(node.args)}')
+        if missing:node.args.extend(defaults[-missing:])
         serial+=1
         names={}
         def local(name):

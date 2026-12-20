@@ -82,7 +82,7 @@ def summary(name,args):
     return acc,valid
 
 
-def reference(program, env, widths, normalize, specialize=False, intervals=False, align_add=False, carry=False):
+def reference(program, env, widths, normalize, specialize=False, intervals=False, align_add=False, carry=False, guarded_math=False):
     """Successful IR paths. Overflow and failed requirements remove a path."""
     active = [(env.copy(), z.BoolVal(True))]
     stack = []
@@ -162,8 +162,19 @@ def reference(program, env, widths, normalize, specialize=False, intervals=False
                 if op=='+' and align_add and isinstance(n.right,ast.BinOp) and isinstance(n.right.op,ast.Mult):
                     guard=z.And(guard,z.UGE(result,a))
                     return result
-                if op=='+':guard=z.And(guard,z.UGE(result,b) if specialize else z.BVAddNoOverflow(a,b,False))
-                if op=='-':guard=z.And(guard,z.UGE(a,b))
+                def assumes(g,test):
+                    return z.eq(g,test) or (z.is_and(g) and any(assumes(t,test) for t in g.children()))
+                if op=='+':
+                    # In the non-carry arm x <= MAX-y already implies x+y fits.
+                    known=guarded_math and assumes(guard,z.Not(z.UGT(a,word(MASK)-b)))
+                    if not known:guard=z.And(guard,z.UGE(result,b) if specialize else z.BVAddNoOverflow(a,b,False))
+                if op=='-':
+                    # A strict inequality establishes both subtractions in
+                    # x-y-1, including the overflow arm of modular additions.
+                    known=guarded_math and (assumes(guard,z.UGT(a,b)) or (
+                        z.is_bv_value(b) and b.as_long()==1 and a.decl().kind()==z.Z3_OP_BSUB
+                        and assumes(guard,z.UGT(a.arg(0),a.arg(1)))))
+                    if not known:guard=z.And(guard,z.UGE(a,b))
                 if op=='*' and specialize:
                     if cap(a)*cap(b)<=MASK:return result
                     if intervals and z.is_bv_value(a) and not z.is_bv_value(b):a,b=b,a
@@ -256,6 +267,7 @@ def execute(code, memory, fields, targets=None, intervals=False):
                 if not z.is_false(known):
                     pending.append((pc+off,regs.copy(),mem.copy(),z.And(guard,cond)))
                 guard=z.And(guard,z.Not(cond))
+                if op==85 and d==5 and imm==0:regs[d]=word(0)
                 continue
             if op in writes:
                 if d==1:check(z.eq(z.simplify(regs[1]),pointer),'invalid output base')
@@ -328,7 +340,7 @@ def canonical_words(expr):
     return visit(expr)
 
 
-def validate(p,binary,*,operation=None,targets=None,intervals=False,incremental=False,split_zero=None,outputs_only=False,signed_factors=False):
+def validate(p,binary,*,operation=None,targets=None,intervals=False,incremental=False,split_zero=None,outputs_only=False,signed_factors=False,guarded_math=False):
     check(binary==elf(binary[120:]) and len(binary)%8==0,'unsupported ELF')
     code=list(struct.iter_unpack('<BBhi',binary[120:]))
     a,=p.accounts.values()
@@ -371,7 +383,7 @@ def validate(p,binary,*,operation=None,targets=None,intervals=False,incremental=
                 pending.extend(node.children())
         check(count>0,'no candidate success')
         return dict(operation=operation,candidate_paths=count)
-    paths=reference(p,env,widths,any(op & ~8 == ALU["%"] for op,*_ in code),operation is not None,intervals,incremental,signed_factors)
+    paths=reference(p,env,widths,any(op & ~8 == ALU["%"] for op,*_ in code),operation is not None,intervals,incremental,signed_factors and not guarded_math,guarded_math)
     actual=list(execute(code,mem,fields,targets,intervals))
     accepted=z.Or(*(g for _,g in paths))
     success=z.Or(*(g for _,g in actual))
