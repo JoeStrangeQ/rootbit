@@ -299,6 +299,7 @@ def switch(c,start,head):
         else:groups.append((x,x,j))
     if len(groups)>24:return False
     weights=[(hi-lo+1)*(1+48/(bodies[j]-j)) for lo,hi,j in groups]
+    lower=None
     global_alloc=getattr(c,'global_alloc',False)
     if global_alloc:
         # A preceding lower bound dominates the entire tree when no edge
@@ -308,6 +309,18 @@ def switch(c,start,head):
                 and not any(start-2<v<=start for v in c.labels.values())
                 and groups[0][1]==0):
             del groups[0],weights[0]
+            if getattr(c,'tuned',False):
+                lower=groups[0][2]
+            # A previously peeled selector can never reach this switch.
+            # Require a single incoming edge and no physical fallthrough.
+            if getattr(c,'tuned',False) and start>=3 and code[start-3][0]==149:
+                inbound=[r for r in code[:start-2] if isinstance(r[3],str)
+                         and c.labels.get(r[3])==start-2]
+                if len(inbound)==1 and inbound[0][:3]==(0x55,reg,0):
+                    for idx,(lo,hi,_) in enumerate(groups):
+                        if lo==hi==inbound[0][4] and 0<idx<len(groups)-1:
+                            del groups[idx],weights[idx]
+                            break
         # Only the far right subtree needs to distinguish out-of-range inputs.
         groups.append((high+1,high+1,-1))
         names[-1]=ERR
@@ -321,9 +334,21 @@ def switch(c,start,head):
             choices.append((price,m))
         price,m=min(choices)
         return price+sum(weights[lo:hi]),m
+    tuned=getattr(c,'tuned',False)
+    reloc={}
+    def body(j):
+        a.mark(names[j])
+        if j==lower:a.branch('<',reg,1,ERR)
+        for off in sorted(needs[j]):a.store(1,off,2)
+        for i in range(j,bodies[j]):
+            reloc[i]=len(a.insns)
+            a.insns.append(code[i])
     def tree(lo,hi):
         if hi-lo==1:
-            a.jump(names[groups[lo][2]])
+            j=groups[lo][2]
+            if tuned and j!=-1 and sum(g[2]==j for g in groups)==1 and code[bodies[j]-1][0]==149:
+                body(j)
+            else:a.jump(names[j])
             return
         m=plan(lo,hi)[1]
         limit=groups[m-1][1]
@@ -342,13 +367,8 @@ def switch(c,start,head):
     a.const(2,0)
     if not global_alloc:a.branch('>',reg,high,ERR)
     tree(0,len(groups))
-    reloc={}
-    for j,end in bodies.items():
-        a.mark(names[j])
-        for off in sorted(needs[j]):a.store(1,off,2)
-        for i in range(j,end):
-            reloc[i]=len(a.insns)
-            a.insns.append(code[i])
+    for j in bodies:
+        if j not in reloc:body(j)
     reloc[len(code)]=len(a.insns)
     for key,t in c.labels.items():
         if t in reloc:a.labels[key]=reloc[t]
@@ -359,6 +379,10 @@ def switch(c,start,head):
     c.unique=a.unique
     c.sections=sorted([(k,v if v<=start else start+reloc[v]) for k,v in old_sections
                        if v<=start or v in reloc],key=lambda x:x[1])
+    if lower is not None:
+        empty=Assembler()
+        empty.unique=c.unique
+        splice(c,start-2,1,empty)
     return True
 
 

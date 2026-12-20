@@ -1,0 +1,13 @@
+{
+  "name": "rootbit-solana-client",
+  "version": "3.1.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist", "README.md", "finance.ts", "index.ts", "finance.json"],
+  "scripts": {
+    "build": "tsc --strict --declaration --target ES2020 --module commonjs --outDir dist index.ts finance.ts",
+    "test": "node integration.cjs ./dist/index.js ./dist/finance.js"
+  },
+  "devDependencies": {"typescript": "5.8.3"}
+}

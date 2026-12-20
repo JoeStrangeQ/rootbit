@@ -1,4 +1,10 @@
 # Release history
+## 3.1.0
+
+- Add optional selective input loads, dispatch specialization, interval propagation and register reuse via `--compact-errors --tuned`.
+- Skip identity multiplication during scaled powers. Verify the linked helper and add arithmetic checks for Compute Budget and Leader Priority.
+- Ship [TypeScript adapters](sdk/README.md) and include the [full Crust submission](compare/TUNED.md) in the benchmark explorer.
+
 ## 3.0.0
 
 - Add global register and frame reuse with specialized sBPF immediate instructions and range dispatch via `--compact-errors --global-alloc`.

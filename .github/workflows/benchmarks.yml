@@ -48,6 +48,8 @@ jobs:
           python3 -m unittest discover -s tests -p test_v28.py
           python3 -m unittest discover -s tests -p test_v29.py
           python3 -m unittest discover -s tests -p test_v30.py
+          python3 -m unittest discover -s tests -p test_v31.py
+          python3 compare/proof31.py | cmp - compare/tuned-proof.json
           python3 compare/proof30.py | cmp - compare/global-proof.json
           python3 compare/proof29.py | cmp - compare/adaptive-proof.json
           python3 compare/proof28.py | cmp - compare/paired-proof.json
@@ -64,8 +66,9 @@ jobs:
           git -C /tmp/reference checkout d9db05979dbe443e50ad96aaa45c0f5a1b36365a
           python3 compare/full.py /tmp/reference > /tmp/full.csv
           grep ' full.csv$' compare/inputs.sha256 | sed 's|full.csv|/tmp/full.csv|' | sha256sum -c -
-          npx --yes --package typescript@5.8.3 tsc --strict --target ES2020 --module commonjs --outDir /tmp sdk/finance.ts
+          npx --yes --package typescript@5.8.3 tsc --strict --target ES2020 --module commonjs --outDir /tmp sdk/finance.ts sdk/index.ts
           node sdk/check.cjs /tmp/finance.js /tmp/full.csv
+          node sdk/integration.cjs /tmp/index.js /tmp/finance.js
   replay:
     if: github.event_name == 'workflow_dispatch' && inputs.full
     runs-on: ubuntu-24.04

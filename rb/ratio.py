@@ -71,6 +71,12 @@ def power(c):
     c.mov(2,8)
     c.alu('&',2,1)
     c.branch('==',2,0,square)
+    if getattr(c,'tuned',False):
+        multiply=c.label()
+        c.branch('!=',6,9,multiply,reg=True)
+        c.mov(6,7)
+        c.jump(square)
+        c.mark(multiply)
     c.mov(2,6)
     c.mov(3,7)
     c.mov(4,9)

@@ -41,7 +41,9 @@ def prove(binary,ratio,power):
     contracts()
     width=ratio-power
     loop=8-width
-    check(width in (31,32) and elf(binary[120:])==binary,'unexpected arithmetic layout')
+    identity=width in (34,35)
+    short=width in (32,35)
+    check(width in (31,32,34,35) and elf(binary[120:])==binary,'unexpected arithmetic layout')
     code=list(struct.iter_unpack('<BBhi',binary[120:]))[power:]
     check(len(code)==146+width,'unexpected helper size')
     results={}
@@ -60,7 +62,7 @@ def prove(binary,ratio,power):
         boundaries[src]=init.copy()
         if src>=0:
             link(src,init,expected)
-        pending=[(src,init,z.BoolVal(True))]
+        pending=[(src,init.copy(),z.BoolVal(True))]
         visits=0
         count=len(expected)
         while pending:
@@ -188,14 +190,23 @@ def prove(binary,ratio,power):
     n,x,y=z.BitVecs('remaining factor accumulator',64)
     rest=div(n,2)
     arms=[]
-    for test,acc in [((n&1)==0,y),((n&1)!=0,calls(y,x))]:
+    cases=[((n&1)==0,y),((n&1)!=0,calls(y,x))]
+    if identity:
+        # The accumulator equal to the fixed-point scale is an exact identity.
+        f,q,r=z.Reals("factor quotient residue")
+        lemma=z.Solver()
+        lemma.add(f>=0,f<=S,q>=0,r>=0,r<S,S*f==q*S+r,
+                  z.Or(q<=f-1,q>=f+1,S*f>=2**128))
+        check(lemma.check()==z.unsat,'scale identity failed')
+        cases[1:]=[(z.And((n&1)!=0,y==S),x),(z.And((n&1)!=0,y!=S),calls(y,x))]
+    for test,acc in cases:
         arms.append((z.And(test,rest==0),-3,{6:acc}))
         square=calls(x,x)
-        repeat=square!=0 if width==32 else rest!=0
+        repeat=square!=0 if short else rest!=0
         arms.append((z.And(test,rest!=0,repeat),loop,{6:acc,7:square,8:rest,9:word(S)}))
-        if width==32:
+        if short:
             arms.append((z.And(test,rest!=0,z.Not(repeat)),'exit',{0:square,5:word(0)}))
-    if width==32:
+    if short:
         # On the short edge the factor is zero and at least one exponent
         # bit remains set. Unroll the reference suffix for any accumulator.
         suffix=y
@@ -206,7 +217,7 @@ def prove(binary,ratio,power):
         check(solver.check()==z.unsat,'invalid zero-factor exit')
     verify('power loop step',loop,{loop,-3},{6:y,7:x,8:n,9:word(S)},arms)
     verify('power return',-3,set(),{6:y},[(yes,'exit',{0:y,5:word(0)})])
-    check(set(boundaries)==incoming|{-width,0} and nested==3,'incomplete helper graph')
+    check(set(boundaries)==incoming|{-width,0} and nested==(4 if identity else 3),'incomplete helper graph')
     for dest,outgoing in edges:
         link_edge(outgoing,boundaries[dest])
     return dict(elf_sha256=hashlib.sha256(binary).hexdigest(),edges=results,

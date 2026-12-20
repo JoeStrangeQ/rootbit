@@ -5,11 +5,11 @@ reverse={v:k for k,v in {**JUMPS,**ALU}.items()}
 
 
 def optimize(c):
-    for _ in range(3):
-        sweep(c)
+    for n in range(6 if getattr(c,"tuned",False) else 3):
+        sweep(c,n)
 
 
-def sweep(c):
+def sweep(c,n):
     code=c.insns
     if any((op in STORE.values() and d==10 or op in LOAD.values() and s==10)
            and (op not in (123,121) or off%8) for op,d,s,off,_,_ in code):
@@ -46,6 +46,23 @@ def sweep(c):
                 else:a.store(d,o,alias)
                 code[i]=a.insns[0]
                 s=alias
+        if getattr(c,'tuned',False) and i not in frozen:
+            if op==24:
+                value=k+(code[i+1][4]<<32)
+                if (1<<64)-(1<<31)<=value<1<<64:
+                    a=Assembler()
+                    a.const(d,value-(1<<64))
+                    code[i]=a.insns[0]
+                    erase.add(i+1)
+            # Use an equivalent live register directly in a comparison or ALU source.
+            if op&8 and (op&~8 in JUMPS.values() or op&~8 in ALU.values()) and s in (2,3) and s in state:
+                src=next((r for r in (0,4,5,6,7,8,9) if state.get(r)==state[s]),None)
+                if src is not None:
+                    a=Assembler()
+                    if op&7==7:a.alu(reverse[op&~8],d,src,reg=True)
+                    else:a.branch(reverse[op&~8],d,src,o,reg=True)
+                    code[i]=a.insns[0]
+                    s=src
         if i in frozen:state={}
         elif op==133:
             state={key:v for key,v in state.items() if key<0 or key>=6}
@@ -93,13 +110,19 @@ def sweep(c):
             if j in incoming:
                 incoming[j]={r:v for r,v in state.items() if incoming[j].get(r)==v}
             else:incoming[j]=state.copy()
+    if getattr(c,"tuned",False):
+        from .tuned import ranges
+        ranges(c,successors,frozen,erase)
     live={len(code):set()}
     for i in reversed(range(len(code))):
         op,d,s,o,k,t=code[i]
         used=set().union(*(live[j] for j in successors[i]))
         live[i]=used
         if i in frozen:
-            used.update(range(10))
+            if i-1 not in frozen and op==191 and (d,s)==(2,0):
+                used.clear()
+                used.update((0,1,6,8,9))
+            else:used.update(range(10))
             continue
         if i in erase or op in (0,5):continue
         if op==149:used.add(0)
@@ -125,9 +148,21 @@ def sweep(c):
             if op in LOAD.values():used.add(o if s==10 else s)
             if op==191:used.add(s)
         elif op&7==7:
+            if getattr(c,"tuned",False) and d not in used and op&~8 in (7,23,39,55,151,87) and (op&~8 not in (55,151) or (not op&8 and k>0)):
+                erase.add(i)
+                continue
             used.add(d)
             if op&8:used.add(s)
         else:used.update(range(10))
+    if getattr(c,"tuned",False):
+        from .tuned import coalesce,promote,consume
+        if n==5:
+            from .tuned import selective
+            selective(c,live,successors,frozen)
+            return
+        if n in (2,4):consume(c,live,frozen,erase)
+        elif n==1:promote(c,live,frozen,erase,successors)
+        else:coalesce(c,live,successors,frozen,erase)
     new=[]
     reloc=[]
     for i,row in enumerate(code):

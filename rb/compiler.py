@@ -23,6 +23,7 @@ class Compiler(Assembler):
         self.paired = False
         self.adaptive = False
         self.global_alloc = False
+        self.tuned = False
         self.optimize = optimize
         self.late = optimize
         self.relative = {}
