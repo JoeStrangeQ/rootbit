@@ -7,10 +7,13 @@ def certify(code):
     starts=[i-1 for i,(op,ds,off,k) in enumerate(code) if op==119 and k==42]
     check(len(starts)==1 and starts[0]>=0,'ambiguous ratio block')
     start,=starts
-    block=code[start:start+150]
-    check(len(block)==150,'short ratio block')
+    scaled = code[start+46:start+47] == [(183,2,0,-1)]
+    size = 128 if scaled else 150
+    block=code[start:start+size]
+    check(len(block)==size,'short ratio block')
 
     def expect(i,*rows):
+        if scaled and i>=72:i-=22
         check(block[i:i+len(rows)]==list(rows),'pair control at '+str(i))
 
     def same(actual,want):
@@ -19,7 +22,7 @@ def certify(code):
     def run(lo,hi,r):
         # No memory effects except the low product in the local frame.
         for i in range(lo,hi):
-            op,ds,off,k=block[i]
+            op,ds,off,k=block[i-22 if scaled and i>=72 else i]
             d,s=ds&15,ds>>4
             if i==88:
                 expect(i,(123,42,-8,0))
@@ -60,12 +63,25 @@ def certify(code):
     expect(41,(123,113,112,0),*done)
 
     # Resolve the normalization path for each possible leading bit.
-    expect(46,(53,2,25,1<<21))
-    for top in range(42,64):
+    if scaled:
+        # Wide arm has 2**42 <= d < 2**64 and 0 <= a <= d.
+        # The same integer scale preserves both ratios and normalizes d.
+        den,paid,m,rem=z.Reals('pair_d pair_a pair_m pair_rem')
+        proof=z.SolverFor('QF_NRA')
+        proof.add(den>=2**42,den<=2**64-1,paid>=0,paid<=den,m>=1,
+                  den*m+rem==2**64-1,rem>=0,rem<=den-1,
+                  z.Or(den*m<2**63,den*m>=2**64,paid*m>den*m,paid*m<0))
+        check(proof.check()==z.unsat,'invalid pair normalization bounds')
+        expect(46,(183,2,0,-1),(63,2,0,0),(47,32,0,0),(47,41,0,0))
+    else:
+        expect(46,(53,2,25,1<<21))
+    for top in ([63] if scaled else range(42,64)):
         r=wide.copy()
         run(44,46,r)
         same(r[2],z.LShR(d,42))
-        if top<63:
+        if scaled:
+            run(46,50,r)
+        elif top<63:
             pos=top
             for j,n in enumerate((16,8,4,2,1)):
                 i=47+5*j
@@ -76,10 +92,11 @@ def certify(code):
                     run(i+3,i+5,r)
                     pos+=n
         run(72,79,r)
-        D=d<<(63-top)
+        scale=z.UDiv(z.BitVecVal(-1,64),d) if scaled else 1<<(63-top)
+        D=d*scale if scaled else d<<(63-top)
         mask=(1<<32)-1
         for k,v in {0:D-(D&mask),3:z.LShR(D,32),4:D&mask,5:mask,
-                    6:x,7:d-y,9:a<<(63-top)}.items():same(r[k],v)
+                    6:x,7:d-y,9:a*scale if scaled else a<<(63-top)}.items():same(r[k],v)
     expect(79,(133,16,0,6),(123,33,104,0),(191,118,0,0),
            (133,16,0,3),(123,33,112,0),*done)
 

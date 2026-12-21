@@ -2,11 +2,11 @@
 <h1 align="center">Rootbit</h1>
 <p align="center"><strong>Write it. Prove it. Run it.</strong></p>
 <p align="center">A verification-first programming language for Solana</p>
-<p align="center"><a href="CHANGELOG.md">v3.4.0</a> · <a href="LANGUAGE.md">Language</a> · <a href="V15.md">Developer tools</a> · <a href="verified/README.md">Verification</a> · <a href="https://rootbit.org/">Benchmark dashboard</a></p>
+<p align="center"><a href="CHANGELOG.md">v3.5.0</a> · <a href="LANGUAGE.md">Language</a> · <a href="V15.md">Developer tools</a> · <a href="verified/README.md">Verification</a> · <a href="https://rootbit.org/">Benchmark dashboard</a></p>
 
 Rootbit compiles account declarations, checked arithmetic, program-derived addresses (PDAs) and cross-program invocations (CPIs) directly to Solana sBPF. You can inspect the binary IR, read the emitted assembly and check supported state transitions with Z3.
 
-[Install Rootbit and try checked fee limits](https://rootbit.org/guide.html) or try **Checked portfolio** in the [playground](https://rootbit.org/playground.html). Step through a checked array write and inspect the registers, then change the index to 4 to trigger the bounds check. See the [language guide](LANGUAGE.md#checked-data-and-functions-in-24).
+[Install Rootbit and try checked fee limits](https://rootbit.org/docs/) or try **Checked portfolio** in the [playground](https://rootbit.org/playground/). Step through a checked array write and inspect the registers, then change the index to 4 to trigger the bounds check. See the [language guide](LANGUAGE.md#checked-data-and-functions-in-24).
 
 ```sh
 python3 rootbit.py test examples/v24/portfolio.root examples/v24/portfolio.json
@@ -68,9 +68,9 @@ See [binary architecture](BINARY.md), [editor support](editor/README.md) and the
 
 ## Compute benchmarks
 
-[Enter the community benchmark challenge](CHALLENGE.md) · [Interactive dashboard](https://rootbit.org/benchmarks.html#full)
+[Enter the community benchmark challenge](CHALLENGE.md) · [Interactive dashboard](https://rootbit.org/benchmarks/#full)
 
-**Rootbit 3.4** · [Crust now covers all 14 operations](https://rootbit.org/benchmarks.html#crust) in one ELF. Rootbit leads eleven by mean CU, ties Vault and trails on two. On the original eight selectors Rootbit leads seven against the full Crust binary and two against the historical split binaries.
+**Rootbit 3.5** · [Full suite](https://rootbit.org/benchmarks/) and [verification](https://rootbit.org/verification/). The opt-in range build averages 139.963 CU over 140,000 accepted inputs. Its 8,392-byte ELF has linked acceptance and output proofs for all 14 finance operations under the [documented assumptions](compare/RANGE35.md).
 
 **Same-input control** · [Quotient scaling and register reuse](compare/FUSED34.md) reduce the 14-operation mean from 161.498 to 147.563 CU and save 432 ELF bytes. See the [TypeScript adapters](sdk/README.md). The [signed settlement replay](compare/signed34.json) measures four actions across nine programs and a separate Rootbit liquidation. Micro studies retain the 2.6 baseline.
 
@@ -82,9 +82,9 @@ The [32-operation study](compare/README.md) replays 10,000 paired inputs per ope
 | Rootbit 2.6 compact | 45.492 | 48 | 49 | 599 B |
 | Handwritten sBPF | 46.739 | 49 | 50 | 603 B |
 
-The [14-operation comparison](compare/fused34-finance.json) uses 10,000 accepted inputs per operation across twelve implementations. Rootbit still leads the previous ten rivals on all 140,000 inputs. Crust averages 154.334 CU and leads on 28,123 paired cases. Rootbit has the smallest full ELF at 8,840 bytes. These are synthetic workloads. See the [challenge](CHALLENGE.md) to contribute a port.
+The historical v3.4 [14-operation comparison](compare/fused34-finance.json) uses 10,000 accepted inputs per operation across twelve implementations. Rootbit still leads the previous ten rivals on all 140,000 inputs. Crust averages 154.334 CU and leads on 28,123 paired cases. Rootbit has the smallest full ELF at 8,840 bytes. These are synthetic workloads. See the [challenge](CHALLENGE.md) to contribute a port.
 
-[Open the Playground](https://rootbit.org/playground.html) to compile, profile and download an ELF in your browser. Supported examples run in a local LiteSVM worker. Measured CU appear separately from estimated instruction counts. The dashboard reports LiteSVM measurements.
+[Open the Playground](https://rootbit.org/playground/) to compile, profile and download an ELF in your browser. Supported examples run in a local LiteSVM worker. Measured CU appear separately from estimated instruction counts. The dashboard reports LiteSVM measurements.
 
 [TypeScript and IDL](sdk/README.md) · [Verification boundaries](verified/README.md#linked-arithmetic-in-21) · [Public CI](https://github.com/SrMessiSOL/rootbit/actions/workflows/benchmarks.yml)
 

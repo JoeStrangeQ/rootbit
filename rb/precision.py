@@ -25,7 +25,9 @@ def scaled(c):
     c.alu('/',0,B)
     c.alu('*',2,3,reg=True)
     c.alu('+',0,2,reg=True)
-    c.const(5,0)
+    # Only the accumulator calls this leaf when squaring is inlined.
+    # It consumes r0 alone and both power exits explicitly clear r5.
+    if not getattr(c,'range_opt',False):c.const(5,0)
     c.emit(0x95,text='exit')
 
 

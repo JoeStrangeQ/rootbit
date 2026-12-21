@@ -90,21 +90,39 @@ def power(c):
     c.mark(square)
     c.alu('/',8,2)
     c.branch('==',8,0,finish)
-    c.mov(2,7)
-    c.mov(3,7)
-    if getattr(c,'precision',False):
-        call(c,'scaled')
+    inline = getattr(c,'range_opt',False) and getattr(c,'precision',False)
+    if inline:
+        # x = h*B + l, x <= B². Reuse h*l for both cross terms.
+        B=10**9
+        c.mov(2,7)
+        c.alu('%',2,B)
+        c.alu('/',7,B)
+        c.mov(0,2)
+        c.alu('*',0,2,reg=True)
+        c.alu('/',0,B)
+        c.alu('*',2,7,reg=True)
+        c.alu('+',0,2,reg=True)
+        c.alu('+',0,2,reg=True)
+        c.alu('/',0,B)
+        c.alu('*',7,7,reg=True)
+        c.alu('+',0,7,reg=True)
     else:
-        c.mov(4,9)
-        c.const(5,0)
-        call(c,'ratio')
-        c.branch('!=',5,0,'bad_ratio')
+        c.mov(2,7)
+        c.mov(3,7)
+        if getattr(c,'precision',False):
+            call(c,'scaled')
+        else:
+            c.mov(4,9)
+            c.const(5,0)
+            call(c,'ratio')
+            c.branch('!=',5,0,'bad_ratio')
     c.mov(7,0)
     c.repeat_bounds[len(c.insns)]=15
     if c.short_power:
-        # A positive exponent remains. The last square returned (r0,r5)
-        # equal to (0,0) on fallthrough, already the final result and status.
+        # A positive exponent remains. A zero square is final.
+        # Clear status only on exit when the square is inlined.
         c.branch('!=',7,0,loop)
+        if inline:c.const(5,0)
         c.emit(0x95,text='exit')
     else:
         c.branch('!=',8,0,loop)
@@ -117,7 +135,10 @@ def power(c):
 def ratio(c):
     # r2:r0 = a*b using four base-2^32 partial products.
     def op(symbol,dst,src):c.alu(symbol,dst,src,reg=True)
-    c.branch('==',4,0,'bad_ratio')
+    # The unsigned high >= denominator check rejects zero before the
+    # first variable division, even when rounding wrapped the low limb.
+    reuse = getattr(c,'fused',False) and getattr(c,'range_opt',False)
+    if not reuse:c.branch('==',4,0,'bad_ratio')
     c.const(9,B)
     if getattr(c,'fused',False):
         c.mov(0,2)
@@ -264,29 +285,34 @@ def ratio(c):
         if fused:c.emit(103,r,imm=32,text=f'r{r} <<= 32')
         else:op('*',r,9)
     # Knuth D. r2 is the current remainder; r3:r4 is the divisor.
+    # Once the estimate is available, the old numerator can hold the
+    # remainder. The final correction only needs to update the quotient.
+    rem = 2 if reuse else 7
     for digit in (6,0):
-        c.mov(5,2)
-        op('/',5,3)
-        c.mov(7,2)
-        op('%',7,3)
-        limb(7)
-        op('+',7,digit)
-        c.mov(8,5)
+        q = 7 if reuse and digit==6 else 5
+        c.mov(q,2)
+        op('/',q,3)
+        if not reuse:c.mov(7,2)
+        op('%',rem,3)
+        limb(rem)
+        op('+',rem,digit)
+        c.mov(8,q)
         op('*',8,4)
         exact=c.label()
         for correction in range(2):
-            c.branch('>=',7,8,exact,reg=True)
-            c.alu('-',5,1)
+            c.branch('>=',rem,8,exact,reg=True)
+            c.alu('-',q,1)
+            if reuse and digit==0 and correction==1:break
             op('-',8,4)
-            op('+',7,step)
-            if not correction:c.branch('<',7,step,exact,reg=True)
+            op('+',rem,step)
+            if not correction:c.branch('<',rem,step,exact,reg=True)
         c.mark(exact)
         if digit==6:
-            c.mov(2,7)
+            if not reuse:c.mov(2,7)
             op('-',2,8)
-            c.mov(6,5)
-            limb(6)
-    c.mov(0,6)
+            if not reuse:c.mov(6,5)
+            limb(7 if reuse else 6)
+    c.mov(0,7 if reuse else 6)
     op('+',0,5)
     if not fused and getattr(c,'compact_wide',False):c.load(1,10,-8)
     c.mark(done)

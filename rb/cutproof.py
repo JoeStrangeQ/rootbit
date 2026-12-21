@@ -139,7 +139,8 @@ def bv(pre,goal):
 
 
 def digit(init,arms,first):
-    h,l,r,t,a=(init[k] for k in (3,4,2,6 if first else 0,0 if first else 6))
+    upper = 7 if 7 in init or 7 in arms[0][2] else 6
+    h,l,r,t,a=(init[k] for k in (3,4,2,6 if first else 0,0 if first else upper))
     # Verify the polynomial branch partition is precisely the one decoded.
     # With bounded operands, unsigned carry is equivalent to sum >= M.
     x=z.URem(r,h)*B+t
@@ -181,7 +182,7 @@ def digit(init,arms,first):
         c.pre.append(z.Or(q-count<=B-1,q-count>=B))
         c.prove(bounds(q-count,B))
         if first:
-            c.prove(c.term(out[2])==residual,c.exact(out[6])==(q-count)*B,
+            c.prove(c.term(out[2])==residual,c.exact(out[upper])==(q-count)*B,
                     c.term(out[0])==A,c.term(out[3])==H,c.term(out[4])==L)
         else:
             c.prove(c.exact(out[0])==A+q-count)

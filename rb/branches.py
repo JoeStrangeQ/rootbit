@@ -82,7 +82,7 @@ def summary(name,args):
     return acc,valid
 
 
-def reference(program, env, widths, normalize, specialize=False, intervals=False, align_add=False, carry=False, guarded_math=False):
+def reference(program, env, widths, normalize, specialize=False, intervals=False, align_add=False, carry=False, guarded_math=False, tracking=False):
     """Successful IR paths. Overflow and failed requirements remove a path."""
     active = [(env.copy(), z.BoolVal(True))]
     stack = []
@@ -99,7 +99,11 @@ def reference(program, env, widths, normalize, specialize=False, intervals=False
             continue
         out, other = [], []
         for values, guard in active:
-            limits={}
+            limits=values.get(None,{}).copy() if tracking else {}
+            if tracking:
+                from .proof35 import tighten, bounded_ratio
+                values[None]=limits
+                tighten(guard,limits)
             def cap(x):
                 if z.is_bv_value(x):return x.as_long()
                 hi=limits.get(x,MASK)
@@ -129,12 +133,26 @@ def reference(program, env, widths, normalize, specialize=False, intervals=False
                     return compare[symbols[type(n.ops[0])]](value(n.left),value(n.comparators[0]))
                 if specialize and isinstance(n,ast.Call):
                     args=[value(a) for a in n.args]
+                    if tracking:
+                        fast=bounded_ratio(n.func.id,args,cap,limits)
+                        if fast is not None:return fast
                     if (n.func.id=="muldiv" and isinstance(n.args[0],ast.Name) and z.is_bv_value(args[2]) and
                             0<args[2].as_long()<1<<31 and cap(args[1])<=args[2].as_long()):
                         x,y,d=args
                         prove_bounded(d.as_long())
                         return z.UDiv(x,d)*y + z.UDiv(z.URem(x,d)*y,d)
-                    result,ok=summary(n.func.id,args)
+                    if tracking and n.func.id=='pow_scaled':
+                        from .proof35 import power
+                        result,ok=power(*args)
+                    else:result,ok=summary(n.func.id,args)
+                    if tracking and n.func.id=='pow_scaled':
+                        limits[result]=10**18
+                    if tracking and n.func.id=='muldiv':
+                        den=args[2]
+                        if den.decl().kind()==z.Z3_OP_BSUB and z.is_bv_value(den.arg(0)):
+                            minimum=den.arg(0).as_long()-cap(den.arg(1))
+                            if minimum>0:
+                                limits[result]=min(MASK,cap(args[0])*cap(args[1])//minimum)
                     guard=z.And(guard,ok)
                     return result
                 check(isinstance(n,ast.BinOp),'unsupported scalar expression')
@@ -145,6 +163,7 @@ def reference(program, env, widths, normalize, specialize=False, intervals=False
                 a,b = value(n.left),value(n.right)
                 op = symbols[type(n.op)]
                 result = math[op](a,b)
+                if tracking and op=='-':limits[result]=cap(a)
                 if intervals:
                     x,y=cap(a),cap(b)
                     if op in ('+','*'):
@@ -167,7 +186,7 @@ def reference(program, env, widths, normalize, specialize=False, intervals=False
                 if op=='+':
                     # In the non-carry arm x <= MAX-y already implies x+y fits.
                     known=guarded_math and assumes(guard,z.Not(z.UGT(a,word(MASK)-b)))
-                    if not known:guard=z.And(guard,z.UGE(result,b) if specialize else z.BVAddNoOverflow(a,b,False))
+                    if not known:guard=z.And(guard,z.UGE(result,b))
                 if op=='-':
                     # A strict inequality establishes both subtractions in
                     # x-y-1, including the overflow arm of modular additions.
@@ -202,7 +221,7 @@ def reference(program, env, widths, normalize, specialize=False, intervals=False
         active=out
     return active
 
-def execute(code, memory, fields, targets=None, intervals=False):
+def execute(code, memory, fields, targets=None, intervals=False, *, statuses=False):
     reads={v:k for k,v in LOAD.items()}
     writes={v:k for k,v in STORE.items()}
     jumps={v:k for k,v in JUMPS.items()}
@@ -245,13 +264,19 @@ def execute(code, memory, fields, targets=None, intervals=False):
                 else:
                     check(target=='power','unknown helper')
                     name,args='pow_scaled',[regs[2],regs[3]]
-                result,ok=summary(name,args)
+                if name=='pow_scaled' and targets.get('abstract_power'):
+                    from .proof35 import power
+                    result,ok=power(*args)
+                else:result,ok=summary(name,args)
                 for i in range(2 if targets.get("preserves_base") else 1,5):
                     regs[i]=z.FreshConst(z.BitVecSort(64))
                 regs[0],regs[5]=result,z.If(ok,word(0),word(1))
                 continue
             if op==0x95:
-                yield mem,z.And(guard,regs[0]==0)
+                if statuses:
+                    yield regs[0],guard
+                else:
+                    yield mem,z.And(guard,regs[0]==0)
                 break
             if op==5 or base in jumps:
                 check(off>=0 and pc+off<len(code),'invalid jump')
@@ -340,7 +365,7 @@ def canonical_words(expr):
     return visit(expr)
 
 
-def validate(p,binary,*,operation=None,targets=None,intervals=False,incremental=False,split_zero=None,outputs_only=False,signed_factors=False,guarded_math=False):
+def _fixed_abi(p,binary,operation=None):
     check(binary==elf(binary[120:]) and len(binary)%8==0,'unsupported ELF')
     code=list(struct.iter_unpack('<BBhi',binary[120:]))
     a,=p.accounts.values()
@@ -364,6 +389,52 @@ def validate(p,binary,*,operation=None,targets=None,intervals=False,incremental=
             if key=="op" and operation is not None:
                 env[key]=mem[loc]=word(operation)
             if label:fields[loc]=key
+    return code,mem,env,widths,fields
+
+
+def prove_status(p, binary, specification):
+    """Prove exact exit codes and coverage for a fixed ABI without helper calls."""
+    code,mem,env,_,fields = _fixed_abi(p,binary)
+    expected = specification(env)
+    check(z.is_bv(expected) and expected.size()==64, 'expected a u64 error specification')
+    paths = list(execute(code,mem,fields,statuses=True))
+    solver = z.Solver()
+    solver.set(timeout=15000)
+    # A trap or a missing path must not make an assertion vacuously true.
+    missing = z.Not(z.Or(*[guard for _,guard in paths]))
+    wrong = [z.And(guard,status!=expected) for status,guard in paths]
+    goal = z.simplify(z.Or(missing,*wrong))
+    # First prove a stronger claim with unconstrained quotients. Only an
+    # unsat result transfers. Confirm potential witnesses on the exact goal.
+    quotients = []
+    seen = set()
+    pending = [goal]
+    while pending:
+        term = pending.pop()
+        if term in seen:
+            continue
+        seen.add(term)
+        if term.decl().kind() in (z.Z3_OP_BUDIV, z.Z3_OP_BUDIV_I):
+            quotients.append((term,z.FreshConst(term.sort())))
+        else:
+            pending.extend(term.children())
+    if quotients:
+        solver.add(z.substitute(goal,*quotients))
+    verdict = solver.check() if quotients else z.unknown
+    if verdict != z.unsat:
+        solver.reset()
+        solver.set(timeout=15000)
+        solver.add(goal)
+        verdict = solver.check()
+    if verdict==z.sat:
+        raise ValueError('status counterexample: '+str(solver.model()))
+    check(verdict==z.unsat, 'status proof inconclusive')
+    return dict(status='proved', exits=len(paths), elf_sha256=hashlib.sha256(binary).hexdigest(),
+                scope='All scalar inputs on a valid fixed one-account ABI, exact exit code only')
+
+
+def validate(p,binary,*,operation=None,targets=None,intervals=False,incremental=False,split_zero=None,outputs_only=False,signed_factors=False,guarded_math=False):
+    code,mem,env,widths,fields=_fixed_abi(p,binary,operation)
     if outputs_only:
         # The interpreter validates every read and write address. For each
         # potential success, reject dependence on the old account contents.

@@ -1,4 +1,4 @@
-# Rootbit 3.4 language guide
+# Rootbit 3.5 language guide
 
 See [verification](verified/README.md) for invariant, ensures, old, safe and the verify command.
 Rootbit compiles trusted .root source into binary IR and direct sBPFv3 ELF. No interpreter or project runtime is deployed. See [binary architecture](BINARY.md).
@@ -43,7 +43,7 @@ book.last = side
 - Declare errors before statements. A named error has the same status as its number. Compact builds merge failures into code 1.
 - Plain enums preserve the raw byte ABI. A checked enum adds entry and write checks for valid tags, including existing account data. Direct assignments between different checked domains are rejected. Arithmetic still operates on integers. Annotate locals with `let` or `var` and a type such as `u8`, `u64` or `Side`.
 - Use a named index on numeric arrays of 1 to 64 elements. Each dynamic access checks bounds and selects among statically expanded fields. Cost grows with array length. Inputs are read-only.
-- Use a multiline numeric function as the entire right side of an assignment. Arguments are evaluated once. Use straight-line local bindings, guards and a final return. Recursion and nested control flow are unsupported. Import a local module with `use math as m` and refer to its members with `m::double`.
+- Call non-generic multiline numeric functions in assignments, including conversions like `Bps(add_bps(x, y))`, arithmetic expressions, `require` guards and `if` conditions. Short-circuit expressions are unsupported. Keep generic calls as the entire right side of an assignment. Arguments are evaluated once. Use straight-line local bindings, guards and a final return. Recursion and nested control flow are unsupported. Import a local module with `use math as m` and refer to its members with `m::double`.
 - Generate the IDL and clients from source to preserve names, enum information and array layouts. Lowered IR alone lacks this metadata. JavaScript and TypeScript clients reject duplicate keys. In Rust use `checked_metas` and `checked_encode` for validation. The program also checks account duplication at runtime.
 - The [playground](https://rootbit.org/playground.html) shows register values before each instruction for up to 4,096 local trace steps. LiteSVM measures execution separately.
 
@@ -242,4 +242,12 @@ out.second = net(bids[1].amount,bids[1].fee)
 
 Declare the element struct before the layout that embeds it. Record arrays hold 1 to 64 elements. Use a literal zero-based index. Each record expands in field order before the next begins. Here the 32-byte input has four u64 fields. The generated client sees `bids__0__amount`, `bids__0__fee`, `bids__1__amount` and `bids__1__fee`. Invalid indexed paths report the source line and the offending field.
 
+Scalar arithmetic operands, comparison operands and positional arguments containing multiline calls evaluate from left to right. A function runs its guards after evaluating its arguments. The first failure determines the status when using detailed errors. For example, if `valid(0)` rejects with status 6000, `x / y + valid(x)` fails with division status 11 at `x = y = 0`, while `valid(x) + x / y` fails with 6000. An unselected `if` branch runs neither its arithmetic nor its guards.
+
 Non-generic multiline functions accept trailing decimal u64 defaults. Calls supply positional arguments in order and can omit any suffix with defaults. Explicit and omitted defaults generate identical IR. Diagnostics identify invalid defaults and give the function name, expected argument range and actual count for arity errors. Function diagnostics count lines after layout expansion.
+
+## Finance verification in 3.5
+
+Compile the full example with `python3 rootbit.py --compact-errors --range-opt compare/full.root -o full.so`. The range profile is opt-in. It implies the fused arithmetic profile. Compact errors merge built-in failures, while explicit user error codes remain distinct.
+
+Run `python3 compare/proof34.py --range-opt` from the source checkout with the verification dependencies installed. The command checks all fourteen selectors against the compiled ELF and prints one JSON report. Read the [assumptions and replay instructions](compare/RANGE35.md) before interpreting the results.

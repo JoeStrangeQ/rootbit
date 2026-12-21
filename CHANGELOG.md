@@ -1,4 +1,11 @@
 # Release history
+## 3.5.0
+
+- Add the opt-in `--range-opt --compact-errors` profile with live-range promotion, in-place wide division and inline fixed-point squaring.
+- Validate IR acceptance and output fields for all 14 selectors of the [financial benchmark](compare/RANGE35.md) under the fixed account and arithmetic model. Add explicit error-order checks.
+- Add accepted and rejected replay evidence, independent seed checks and the [verification guide](https://rootbit.org/verification/).
+- Support nested multiline function calls and share the compiler version with the CLI and editor.
+
 ## 3.4.0
 
 - Add arrays of records with literal indexing, default u64 arguments on multiline non-generic functions and field, index and arity diagnostics. [Runnable example](examples/v34/quotes.root)

@@ -83,47 +83,85 @@ def functions(text):
             defs[name]=(args,body,bool(generic),defaults)
             continue
         if row and row.split()[0] not in DECL:started=True
-        call=re.fullmatch(r'(.+?\s*=\s*)(\w+)(?:<(\w+)>)?\s*\((.*)\)',row)
-        if not call or call[2] not in defs:
+        if not defs or not started or '(' not in row:
             output.append(line)
             continue
-        args,body,generic,defaults=defs[call[2]]
-        kind_arg=call[3]
-        check((kind_arg in ('u8','u64')) if generic else kind_arg is None,
-              'generic function expects <u8> or <u64>' if generic else 'unexpected type argument')
+        statement=re.fullmatch(r'((?:require|if)\s+|.+?\s*(?<![=<>!])=(?!=)\s*)(.+)',row)
+        if not statement:
+            output.append(line)
+            continue
+        prefix,expr=statement.groups()
+        expr,sep,error=expr.partition(' else ') if prefix.strip()=='require' else (expr,'','')
+        typed=re.fullmatch(r'(\w+)<(\w+)>\s*(\(.*\))',expr)
+        if typed and typed[1] in defs:expr=typed[1]+typed[3]
+        else:typed=None
         try:
-            node=ast.parse(call[2]+'('+call[4]+')',mode='eval').body
-        except SyntaxError as exc:
-            raise ValueError(f'line {number}: invalid function call') from exc
-        check(isinstance(node,ast.Call) and not node.keywords,f'line {number}: expected positional arguments for {call[2]}')
-        missing=len(args)-len(node.args)
-        check(0<=missing<=len(defaults),
-              f'line {number}: wrong function arguments for {call[2]}, expected {len(args)-len(defaults)}..{len(args)}, got {len(node.args)}')
-        if missing:node.args.extend(defaults[-missing:])
-        serial+=1
-        names={}
-        def local(name):
-            return PREFIX+str(serial)+'_'+name
-        for param,actual in zip(args,node.args):
-            names[param]=local(param)
-            output.append(f'let {names[param]} = '+ast.unparse(actual))
-            if kind_arg=='u8':
-                output.append(f'require {names[param]} <= 255')
-        for kind,key,expr,code in body:
-            value=re.sub(r'\b[A-Za-z_]\w*\b',lambda m:names[m[0]],expr)
-            if kind=='let':
-                names[key]=local(key)
-                output.append(f'let {names[key]} = {value}')
-            elif kind=='require':
-                output.append('require '+value+code)
-            else:
+            tree=ast.parse(expr,mode='eval').body
+        except SyntaxError:
+            output.append(line)
+            continue
+        def named(node):
+            return isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id in defs
+        if not any(map(named,ast.walk(tree))):
+            output.append(line)
+            continue
+        check(not any(isinstance(t,(ast.BoolOp,ast.IfExp,ast.Lambda,ast.comprehension))
+                      for t in ast.walk(tree)),f'line {number}: conditional function expansion unsupported')
+        def emit(node,prefix=None,kind_arg=None):
+            nonlocal serial,length
+            name=node.func.id
+            args,body,generic,defaults=defs[name]
+            check((kind_arg in ('u8','u64')) if generic else kind_arg is None,
+                  'generic function expects <u8> or <u64>' if generic else 'unexpected type argument')
+            check(isinstance(node,ast.Call) and not node.keywords,f'line {number}: expected positional arguments for {name}')
+            missing=len(args)-len(node.args)
+            check(0<=missing<=len(defaults),
+                  f'line {number}: wrong function arguments for {name}, expected {len(args)-len(defaults)}..{len(args)}, got {len(node.args)}')
+            if missing:node.args.extend(defaults[-missing:])
+            serial+=1
+            names={}
+            def local(name):
+                return PREFIX+str(serial)+'_'+name
+            for param,actual in zip(args,node.args):
+                names[param]=local(param)
+                output.append(f'let {names[param]} = '+ast.unparse(actual))
                 if kind_arg=='u8':
-                    result=PREFIX+str(serial)+'result'
-                    output.extend([f'let {result} = {value}',f'require {result} <= 255'])
-                    value=result
-                output.append(call[1]+value)
-            length+=len(output[-1])
-            check(length<=MAX_SOURCE and len(output)<=16384,'function expansion too large')
+                    output.append(f'require {names[param]} <= 255')
+            for kind,key,expr,code in body:
+                value=re.sub(r'\b[A-Za-z_]\w*\b',lambda m:names[m[0]],expr)
+                if kind=='let':
+                    names[key]=local(key)
+                    output.append(f'let {names[key]} = {value}')
+                elif kind=='require':
+                    output.append('require '+value+code)
+                else:
+                    if kind_arg=='u8':
+                        result=PREFIX+str(serial)+'result'
+                        output.extend([f'let {result} = {value}',f'require {result} <= 255'])
+                        value=result
+                    result=PREFIX+str(serial)+'ret'
+                    output.append((prefix or 'let '+result+' = ')+value)
+                length+=len(output[-1])
+                check(length<=MAX_SOURCE and len(output)<=16384,'function expansion too large')
+            return ast.Name(id=result,ctx=ast.Load())
+        from .evaluation import OrderedCalls
+        def bind(value):
+            nonlocal serial, length
+            serial += 1
+            key = PREFIX + str(serial) + 'operand'
+            output.append(f'let {key} = ' + ast.unparse(value))
+            length += len(output[-1])
+            check(length <= MAX_SOURCE and len(output) <= 16384, 'function expansion too large')
+            return ast.Name(id=key, ctx=ast.Load())
+
+        direct = named(tree) and prefix.strip().endswith('=')
+        def expand(node):
+            if not named(node):
+                return node
+            return emit(node, prefix if direct and node is tree else None,
+                        typed[2] if node is tree and typed else None)
+        lowered = OrderedCalls(tree, named, expand, bind).visit(tree)
+        if not direct:output.append(prefix+ast.unparse(lowered)+sep+error)
     return '\n'.join(output)
 
 

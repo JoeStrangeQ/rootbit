@@ -1,0 +1,18 @@
+{
+  "cases_per_operation": 10000,
+  "operations": 14,
+  "python": "3.12.14",
+  "schema": "rootbit-paired-v1",
+  "scope": "accepted only",
+  "sha256": {
+    "crust": "b7cb6b158144b1ee0d9aa1c3425e6343d69e56125fb53b55f61df22e529cd3d1",
+    "generate": "c2fa6af27d947bc524e0a18ccce7afd583048028a0a0a4462b40ca1e7c32c78d",
+    "generator": "b0dd9440444d308b0e7ae0c21b2b0257f45d717677e1c964e6951e5444bbf354",
+    "harness": "6cced0121e00c08811b9a428ed719daccbda5869b7c5c892c3f134bd88eea35b",
+    "oracle": "524bca2514b6cd04b568a89129eb250cd6cb11e49e300b89b37034830302b261",
+    "protocol": "fb43f42e748a46b6c12667862c537a63dd6839adf9dcb4c6b00a406be31bce9b",
+    "reader": "fe5fbaaa22b687256bfda48de1624fe0a0f4ade59d795fa6b5894f2ebc068db9",
+    "rootbit": "d1e20ccedc37100b888cd8b567b6b022b22f544f9a7afd63a4cc52106335b88f",
+    "runner": "79056cfc8999bfb71052e91e19fe512e117dd9d1219431201dca3c8bd81bd1cc"
+  }
+}
