@@ -28,12 +28,13 @@ class State:
         for name, (_,kind) in program.inputs.items():
             self.declare(name,kind)
         for name, acc in program.accounts.items():
-            check(not acc.flags.intersection({'clockvar'}),
-                  'unsupported verification account layout')
             for field, (_,kind) in acc.fields.items():
                 self.declare(name+'.'+field,kind)
             for field in ('key','owner'):
                 self.declare(name+'.'+field,'pubkey')
+            if 'clockvar' in acc.flags:
+                clock_key = int.from_bytes(address('SysvarC1ock11111111111111111111111111111111'), 'little')
+                self.conditions.append(self.env[name+'.key'] == clock_key)
         self.initial = self.env.copy()
         keys = [self.env[k+'.key'] for k in program.accounts]
         if len(keys)>1:

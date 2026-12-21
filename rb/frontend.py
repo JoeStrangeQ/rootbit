@@ -41,7 +41,7 @@ def unroll(lines):
 def lower_errors(text):
     """Resolve source-only names before loops, layout expansion and IR encoding."""
     names, codes = {}, {}
-    declarations = {'type','program','input','account','callee','pda','fn','struct','enum'}
+    declarations = {'type','program','input','account','callee','pda','fn','struct','enum','checked','invariant','ensures'}
     body = False
     rows = text.splitlines()
     for i, row in enumerate(rows):

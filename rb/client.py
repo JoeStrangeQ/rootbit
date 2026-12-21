@@ -82,14 +82,14 @@ def typed(abi,rust=False):
     acc=abi['accounts']
     if rust:
         from .language import address
-        out=['pub type Key=[u8;32];','pub struct Args {']
+        out=['pub type Key=[u8;32];','#[allow(non_snake_case)]','pub struct Args {']
         for f in fields:
             out.append('pub arg_'+f['name']+': '+('Key' if f['type']=='pubkey' else f['type'])+',')
         out+=['}','pub fn encode(args:&Args)->Vec<u8>{','let mut data=Vec::new();']
         for f in fields:
             arg='args.arg_'+f['name']
             out.append('data.extend_from_slice(&'+arg+('' if f['type']=='pubkey' else '.to_le_bytes()')+');')
-        out+=['data','}','pub struct Accounts {']
+        out+=['data','}','#[allow(non_snake_case)]','pub struct Accounts {']
         for a in acc:
             if not a['address']:out.append('pub key_'+a['name']+': Key,')
         out+=['}','pub struct Meta { pub key:Key,pub signer:bool,pub writable:bool }',
@@ -114,6 +114,7 @@ def typed(abi,rust=False):
                 out.append(f'if args.arg_{f["name"]} >= {limit} {{return Err("{kind}");}}')
         out+=['Ok(encode(args))}']
         for name,code in abi.get('errors',{}).items():
+            out.append('#[allow(non_upper_case_globals)]')
             out.append(f'pub const ERROR_{name}: u32 = {code};')
     else:
         out=[]
