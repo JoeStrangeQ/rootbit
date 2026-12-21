@@ -1,4 +1,10 @@
 ---
+import layers from '../../../docs/layers.svg?raw'
+const stages = [
+  ['.root', 'Declare inputs, account constraints and state changes.'],
+  ['IR', 'Inspect the intermediate representation before code generation.'],
+  ['sBPF', 'Trace the instructions that run on Solana.']
+]
 import Example from '../components/Example.astro'
 import Site from '../components/Site.astro'
 ---
@@ -18,9 +24,14 @@ window.addEventListener('hashchange',legacyStudy);
 <p>An open-source language that compiles directly to sBPF. Check account constraints, prove arithmetic properties and trace the cost of each instruction.</p>
 <div class="actions"><a href="/docs/">Get started <span>→</span></a><a href="/playground/">Open playground <span>↗</span></a></div>
 </div>
-<a class="art" href="#compiler" aria-label="Explore the compiler">
-<img src="/layers.svg" width="600" height="460" alt="Rootbit source, IR and sBPF on three circuit layers"/>
-</a>
+<div class="art">
+<a href="#compiler" aria-label="Explore the compiler example" set:html={layers}/>
+<fieldset class="pipeline" aria-label="Compiler stages">
+{stages.map(([name,description],i)=>
+<label><input type="radio" name="stage" value={i} checked={i===0} aria-describedby={'step'+i}/>{name}</label>)}
+{stages.map(([,description],i)=><p id={'step'+i}>{description}</p>)}
+</fieldset>
+</div>
 </div>
 <div class="rail"><div class="shell">
 {[['01','Language guide','Types and accounts','/docs/#types'],['02','Verification','Explore the proof model','/verification/'],['03','Benchmarks','Compare 12 implementations','/benchmarks/']].map(([number,label,detail,href])=>
