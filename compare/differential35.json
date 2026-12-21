@@ -1,0 +1,14 @@
+{
+  "elf": [
+    "7b198405c3c1a942cf13b98aea610078d03e902a01a61b26f2497389bd729d4a",
+    "d1e20ccedc37100b888cd8b567b6b022b22f544f9a7afd63a4cc52106335b88f"
+  ],
+  "scope": "Fixed valid ABI, matching simplified success guards and outputs under shared arithmetic summaries. Vault checks exact compact status.",
+  "vault_exits": 7,
+  "matched": {
+    "3": 4,
+    "4": 4,
+    "7": 15,
+    "8": 25
+  }
+}

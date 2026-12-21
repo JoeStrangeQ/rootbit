@@ -41,12 +41,17 @@ def prove(binary,ratio,power):
     contracts()
     width=ratio-power
     loop=8-width
-    scaled=width==29
-    if scaled:scaled_proof(binary,power)
+    inline=width==39
+    scaled=inline or width==29
+    if scaled:scaled_proof(binary,power,inline)
     identity=scaled or width in (34,35)
     short=scaled or width in (32,35)
     check((scaled or width in (31,32,34,35)) and elf(binary[120:])==binary,'unexpected arithmetic layout')
     code=list(struct.iter_unpack('<BBhi',binary[120:]))[power:]
+    inplace=len(code)==114+width
+    upper=7 if inplace else 6
+    if inplace:
+        code=restore_digit_addresses(code,width)
     fused=len(code)==121+width
     if fused:code=quotient_cuts(code,width)
     if len(code)==151+width:
@@ -76,6 +81,22 @@ def prove(binary,ratio,power):
             while True:
                 visits+=1
                 check(visits<1000 and -width<=pc<146,'invalid helper control flow')
+                if inline and pc==loop+12:
+                    # Same product lemma as the leaf, specialized to h=k,
+                    # l=m. Exact template excludes intervening writes/jumps.
+                    b=10**9
+                    square=[(191,114,0,0),(151,2,0,b),(55,7,0,b),
+                            (191,32,0,0),(47,32,0,0),(55,0,0,b),
+                            (47,114,0,0),(15,32,0,0),(15,32,0,0),
+                            (55,0,0,b),(47,119,0,0),(15,112,0,0)]
+                    check(code[pc+width:pc+width+12]==square,'unexpected square')
+                    check(src==loop and z.eq(r[7],init[7]),'unbounded square')
+                    r[0]=calls(r[7],r[7])
+                    r.pop(2,None)
+                    del r[7]
+                    pc+=12
+                    nested+=1
+                    continue
                 op,ds,off,k=code[pc+width]
                 d,s=ds&15,ds>>4
                 if (pc in stops and visits>1) or op==0x95:
@@ -96,7 +117,7 @@ def prove(binary,ratio,power):
                 pc+=1
                 base=op&~8
                 if op==0x85:
-                    check(s==1 and pc+k==(-width-18 if scaled else 0) and pc<0,'bad nested call')
+                    check(s==1 and pc+k==(-width-(17 if inline else 18) if scaled else 0) and pc<0,'bad nested call')
                     check(scaled or z.is_true(z.simplify(z.And(r[4]==S,r[5]==0))),'incorrect power scaling')
                     # Only calls on scaled inputs may specialize success.
                     # Their range and product closure are checked in refinement.
@@ -105,7 +126,8 @@ def prove(binary,ratio,power):
                     nested+=1
                     product=calls(r[2],r[3])
                     r={i:v for i,v in r.items() if i>=6}
-                    r[0],r[5]=product,word(0)
+                    r[0]=product
+                    if not inline:r[5]=word(0)
                     continue
                 if op==5:
                     pc+=off
@@ -136,9 +158,9 @@ def prove(binary,ratio,power):
     u=a0*b1+mod(t,B)
     if fused:
         cross=a0*b1+t
-        arms=[(d==0,144,{})]
+        arms=[] if inplace else [(d==0,144,{})]
         for cond,carry in [(ge(cross,t),0),(lt(cross,t),B)]:
-            arms.append((z.And(d!=0,cond),28,{0:a*b,2:a1*b1+carry+div(cross,B),
+            arms.append((cond if inplace else z.And(d!=0,cond),28,{0:a*b,2:a1*b1+carry+div(cross,B),
                                               4:d,5:mode,9:word(B)}))
         verify('cross products with carry',0,{28,144},{2:a,3:b,4:d,5:mode},arms)
         product_bounds()
@@ -196,11 +218,11 @@ def prove(binary,ratio,power):
                         (z.And(borrow,z.Not(carry),z.Not(again)),1),
                         (z.And(borrow,z.Not(carry),again),2)]:
             if first:
-                live={1:step,2:left+step*n-(right-L*n),3:H,4:L,6:(q-n)*B,9:word(B),0:A}
+                live={1:step,2:left+step*n-(right-L*n),3:H,4:L,upper:(q-n)*B,9:word(B),0:A}
             else:live={0:A+(q-n)}
             arms.append((guard,123 if first else 142,live))
         verify('high digit' if first else 'low digit',102 if first else 123,
-               {123 if first else 142},{0:A if first else T,1:step,2:R,3:H,4:L,6:T if first else A,9:word(B)},arms)
+               {123 if first else 142},{0:A if first else T,1:step,2:R,3:H,4:L,(6 if first else upper):T if first else A,9:word(B)},arms)
     verify('success',142,set(),{0:A},[(yes,'exit',{0:A,5:word(0)})])
     verify('rejection',144,set(),{},[(yes,'exit',{5:word(1)})])
 
@@ -247,14 +269,15 @@ def prove(binary,ratio,power):
                 model=lemmas(),scope='Decoded register transitions and integer lemmas. Composition uses the documented cut-point invariants and the sBPF local-call ABI.')
 
 
-def scaled_proof(binary,power):
+def scaled_proof(binary,power,inline=False):
     b=10**9
-    ops=list(struct.iter_unpack('<BBhi',binary[120:]))[power-18:power]
+    ops=list(struct.iter_unpack('<BBhi',binary[120:]))[power-(17 if inline else 18):power]
     # This schedule computes lm/B first, then hm+kl+floor(lm/B).
     expected=[(191,36,0,0),(191,53,0,0),(151,4,0,b),(151,5,0,b),
               (55,2,0,b),(55,3,0,b),(191,64,0,0),(47,80,0,0),(55,0,0,b),
               (47,52,0,0),(47,37,0,0),(15,64,0,0),(15,80,0,0),(55,0,0,b),
               (47,50,0,0),(15,32,0,0),(183,5,0,0),(149,0,0,0)]
+    if inline:del expected[-2]
     check(ops==expected,'unrecognized scaled product')
     h,k,l,m,u,r,t,w=z.Reals('h k l m u r t w')
     s=z.SolverFor('QF_NRA')
@@ -297,12 +320,31 @@ def compact_cuts(code,width):
     return result
 
 
+def restore_digit_addresses(code,width):
+    """Restore logical PCs only. Execute the actual in-place remainder operations."""
+    # A padded jump only skips unused addresses. The register updates and
+    # both correction paths are still checked against the original cut rules.
+    omitted={0,79,94,96,100,113,114}
+    pcs=[i for i in range(-width,121) if i not in omitted]
+    out=[]
+    for index,(op,ds,off,k) in enumerate(code):
+        pc=pcs[index]
+        while len(out)<pc+width:
+            out.append((5,0,0,0))
+        if op==5 or op&~8 in jumps:
+            dest=index+1+off
+            check(0<=dest<len(pcs),'invalid digit branch')
+            off=pcs[dest]-pc-1
+        out.append((op,ds,off,k))
+    return out
+
+
 def quotient_cuts(code,width):
     """Use common logical addresses for digit proofs after the shorter scale block."""
     raw=code[width:]
     # r9 starts at B. Split both limbs before reusing it for the step.
     # Rename this value to logical r1 and represent <<32 as *B.
-    check(width==29 and raw[73:77]==[(191,6,0,0),(63,150,0,0),(159,144,0,0),
+    check(width in (29,39) and raw[73:77]==[(191,6,0,0),(63,150,0,0),(159,144,0,0),
                                       (47,57,0,0)],'divisor register allocation')
     def logical(i):
         return i+5*(i>=23)+19*(i>=70)+(i>=77)
@@ -321,7 +363,7 @@ def quotient_cuts(code,width):
         if 77<=i<117:
             check(ds&15 not in (1,9),'digit clobber')
             if op==103:
-                check(k==32 and ds in (6,7),'unexpected digit shift')
+                check(k==32 and ds in (2,6,7),'unexpected digit shift')
                 op,ds,k=47,ds+144,0
             elif ds>>4==9:ds-=128
             else:check(ds>>4!=1,'unexpected base read')

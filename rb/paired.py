@@ -42,7 +42,7 @@ def match(code, pc):
         return first,second
 
 
-def emit_pair(c, first, second):
+def emit_pair(c, first, second, scale=False):
     # Entry: r0=d>0, r9=a<=d, r6=x, r8=y<=d, r1=account base.
     def op(symbol,d,s):
         c.alu(symbol,d,s,reg=True)
@@ -97,17 +97,25 @@ def emit_pair(c, first, second):
     c.mov(7,0)
     op('-',7,8)
     # r2 still contains the top 22 bits of d.
-    ready=c.label()
-    c.branch('>=',2,1<<21,ready)
-    for bits in (16,8,4,2,1):
-        skip=c.label()
-        c.mov(2,0)
-        shift(2,bits-64)
-        c.branch('!=',2,0,skip)
-        shift(0,bits)
-        shift(9,bits)
-        c.mark(skip)
-    c.mark(ready)
+    if scale:
+        # q = floor(MAX/d). For a <= d, both a*q and d*q fit a word.
+        # If q >= 1 then (q+1)*d > MAX, so q*d has bit 63 set.
+        c.const(2,-1)
+        op('/',2,0)
+        op('*',0,2)
+        op('*',9,2)
+    else:
+        ready=c.label()
+        c.branch('>=',2,1<<21,ready)
+        for bits in (16,8,4,2,1):
+            skip=c.label()
+            c.mov(2,0)
+            shift(2,bits-64)
+            c.branch('!=',2,0,skip)
+            shift(0,bits)
+            shift(9,bits)
+            c.mark(skip)
+        c.mark(ready)
     c.const(5,-1)
     shift(5,-32)
     c.mov(3,0)
@@ -189,7 +197,7 @@ def optimize(c):
         start,end=pc+3,pc+28
         part=Assembler()
         part.unique=c.unique
-        emit_pair(part,*outputs)
+        emit_pair(part,*outputs,scale=getattr(c,'range_opt',False))
         c.unique=part.unique
         diff=len(part.insns)-(end-start)
         c.insns[start:end]=part.insns

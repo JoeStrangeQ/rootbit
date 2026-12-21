@@ -1,0 +1,252 @@
+{
+  "seed": 2134776683299483839,
+  "sha256": {
+    "runner": "4f126b7afa9189d9e8491d727059144dd13230d47b21b119828015c22b15e3b0",
+    "source": "6cced0121e00c08811b9a428ed719daccbda5869b7c5c892c3f134bd88eea35b",
+    "generator": "b0dd9440444d308b0e7ae0c21b2b0257f45d717677e1c964e6951e5444bbf354",
+    "protocol": "fe5fbaaa22b687256bfda48de1624fe0a0f4ade59d795fa6b5894f2ebc068db9",
+    "generate": "c2fa6af27d947bc524e0a18ccce7afd583048028a0a0a4462b40ca1e7c32c78d",
+    "oracle": "524bca2514b6cd04b568a89129eb250cd6cb11e49e300b89b37034830302b261",
+    "rootbit": "7b198405c3c1a942cf13b98aea610078d03e902a01a61b26f2497389bd729d4a",
+    "crust": "b7cb6b158144b1ee0d9aa1c3425e6343d69e56125fb53b55f61df22e529cd3d1",
+    "inputs": "b6bf76b6643f80149765eef9ecab6e69f40b797edd34a685556ba3deeae73d92"
+  },
+  "python": "3.10.12",
+  "bytes": {
+    "rootbit": 8840,
+    "crust": 10184
+  },
+  "results_sha256": {
+    "rootbit": "e07f2c60ed654f3573c632b2f6025c264aba8014a7a827015575ca3aee54203c",
+    "crust": "f3265ec7587e5e06fd8a8e2cd9046134f5e9bce075ab4bcce5fbafac4aad311c"
+  },
+  "cases": 140000,
+  "mismatches": 0,
+  "aggregate": {
+    "rootbit": {
+      "mean": 147.5807142857143,
+      "p95": 391,
+      "maximum": 720
+    },
+    "crust": {
+      "mean": 154.35865,
+      "p95": 400,
+      "maximum": 757
+    },
+    "wins": 84987,
+    "ties": 26808,
+    "losses": 28205
+  },
+  "operations": {
+    "1": {
+      "rootbit": {
+        "mean": 56.4139,
+        "p95": 59,
+        "maximum": 59
+      },
+      "crust": {
+        "mean": 57.1237,
+        "p95": 59,
+        "maximum": 59
+      },
+      "wins": 7098,
+      "ties": 2902,
+      "losses": 0
+    },
+    "2": {
+      "rootbit": {
+        "mean": 122.2174,
+        "p95": 182,
+        "maximum": 195
+      },
+      "crust": {
+        "mean": 142.2004,
+        "p95": 215,
+        "maximum": 247
+      },
+      "wins": 10000,
+      "ties": 0,
+      "losses": 0
+    },
+    "3": {
+      "rootbit": {
+        "mean": 215.5448,
+        "p95": 226,
+        "maximum": 235
+      },
+      "crust": {
+        "mean": 218.6334,
+        "p95": 240,
+        "maximum": 253
+      },
+      "wins": 5879,
+      "ties": 0,
+      "losses": 4121
+    },
+    "4": {
+      "rootbit": {
+        "mean": 221.4115,
+        "p95": 232,
+        "maximum": 238
+      },
+      "crust": {
+        "mean": 214.413,
+        "p95": 235,
+        "maximum": 246
+      },
+      "wins": 2971,
+      "ties": 343,
+      "losses": 6686
+    },
+    "5": {
+      "rootbit": {
+        "mean": 385.69,
+        "p95": 410,
+        "maximum": 437
+      },
+      "crust": {
+        "mean": 371.6044,
+        "p95": 416,
+        "maximum": 455
+      },
+      "wins": 2165,
+      "ties": 227,
+      "losses": 7608
+    },
+    "6": {
+      "rootbit": {
+        "mean": 201.3835,
+        "p95": 215,
+        "maximum": 227
+      },
+      "crust": {
+        "mean": 205.9583,
+        "p95": 230,
+        "maximum": 264
+      },
+      "wins": 6003,
+      "ties": 84,
+      "losses": 3913
+    },
+    "7": {
+      "rootbit": {
+        "mean": 327.0081,
+        "p95": 332,
+        "maximum": 333
+      },
+      "crust": {
+        "mean": 396.9829,
+        "p95": 410,
+        "maximum": 415
+      },
+      "wins": 10000,
+      "ties": 0,
+      "losses": 0
+    },
+    "8": {
+      "rootbit": {
+        "mean": 169.4353,
+        "p95": 428,
+        "maximum": 720
+      },
+      "crust": {
+        "mean": 182.1946,
+        "p95": 474,
+        "maximum": 757
+      },
+      "wins": 6624,
+      "ties": 0,
+      "losses": 3376
+    },
+    "9": {
+      "rootbit": {
+        "mean": 51.2898,
+        "p95": 56,
+        "maximum": 56
+      },
+      "crust": {
+        "mean": 52.48,
+        "p95": 57,
+        "maximum": 57
+      },
+      "wins": 7175,
+      "ties": 2825,
+      "losses": 0
+    },
+    "10": {
+      "rootbit": {
+        "mean": 50,
+        "p95": 50,
+        "maximum": 50
+      },
+      "crust": {
+        "mean": 50,
+        "p95": 50,
+        "maximum": 50
+      },
+      "wins": 0,
+      "ties": 10000,
+      "losses": 0
+    },
+    "11": {
+      "rootbit": {
+        "mean": 59.7509,
+        "p95": 60,
+        "maximum": 62
+      },
+      "crust": {
+        "mean": 60.6343,
+        "p95": 65,
+        "maximum": 66
+      },
+      "wins": 2028,
+      "ties": 7972,
+      "losses": 0
+    },
+    "12": {
+      "rootbit": {
+        "mean": 66.1232,
+        "p95": 72,
+        "maximum": 73
+      },
+      "crust": {
+        "mean": 66.3861,
+        "p95": 70,
+        "maximum": 71
+      },
+      "wins": 5044,
+      "ties": 2455,
+      "losses": 2501
+    },
+    "13": {
+      "rootbit": {
+        "mean": 87,
+        "p95": 88,
+        "maximum": 88
+      },
+      "crust": {
+        "mean": 88,
+        "p95": 89,
+        "maximum": 89
+      },
+      "wins": 10000,
+      "ties": 0,
+      "losses": 0
+    },
+    "14": {
+      "rootbit": {
+        "mean": 52.8616,
+        "p95": 55,
+        "maximum": 55
+      },
+      "crust": {
+        "mean": 54.41,
+        "p95": 56,
+        "maximum": 56
+      },
+      "wins": 10000,
+      "ties": 0,
+      "losses": 0
+    }
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "aggregate": {
+    "crust": {
+      "maximum": 819,
+      "mean": 154.54727857142856,
+      "p95": 400
+    },
+    "losses": 8534,
+    "rootbit": {
+      "maximum": 616,
+      "mean": 139.96325,
+      "p95": 359
+    },
+    "ties": 29171,
+    "wins": 102295
+  },
+  "cases": 140000,
+  "commitment": "16c376bf97ed00a63766dada44e382de2f67076956602d974d54b4b8e2daa050",
+  "inputs": "12f6deb263de36b2832c680dd93c91c6ef630eb840701dd64e9e162fc0191c0a",
+  "operations": {
+    "1": {
+      "crust": {
+        "maximum": 59,
+        "mean": 57.1364,
+        "p95": 59
+      },
+      "losses": 0,
+      "rootbit": {
+        "maximum": 59,
+        "mean": 56.4309,
+        "p95": 59
+      },
+      "ties": 2945,
+      "wins": 7055
+    },
+    "10": {
+      "crust": {
+        "maximum": 50,
+        "mean": 50,
+        "p95": 50
+      },
+      "losses": 0,
+      "rootbit": {
+        "maximum": 50,
+        "mean": 50,
+        "p95": 50
+      },
+      "ties": 10000,
+      "wins": 0
+    },
+    "11": {
+      "crust": {
+        "maximum": 66,
+        "mean": 60.6256,
+        "p95": 65
+      },
+      "losses": 0,
+      "rootbit": {
+        "maximum": 62,
+        "mean": 59.7437,
+        "p95": 60
+      },
+      "ties": 7985,
+      "wins": 2015
+    },
+    "12": {
+      "crust": {
+        "maximum": 71,
+        "mean": 66.4127,
+        "p95": 70
+      },
+      "losses": 2511,
+      "rootbit": {
+        "maximum": 73,
+        "mean": 66.1633,
+        "p95": 72
+      },
+      "ties": 2481,
+      "wins": 5008
+    },
+    "13": {
+      "crust": {
+        "maximum": 89,
+        "mean": 88,
+        "p95": 89
+      },
+      "losses": 0,
+      "rootbit": {
+        "maximum": 88,
+        "mean": 87,
+        "p95": 88
+      },
+      "ties": 0,
+      "wins": 10000
+    },
+    "14": {
+      "crust": {
+        "maximum": 56,
+        "mean": 54.4019,
+        "p95": 56
+      },
+      "losses": 0,
+      "rootbit": {
+        "maximum": 55,
+        "mean": 52.8494,
+        "p95": 55
+      },
+      "ties": 0,
+      "wins": 10000
+    },
+    "2": {
+      "crust": {
+        "maximum": 241,
+        "mean": 142.2075,
+        "p95": 215
+      },
+      "losses": 0,
+      "rootbit": {
+        "maximum": 182,
+        "mean": 119.2097,
+        "p95": 169
+      },
+      "ties": 0,
+      "wins": 10000
+    },
+    "3": {
+      "crust": {
+        "maximum": 253,
+        "mean": 218.7219,
+        "p95": 240
+      },
+      "losses": 0,
+      "rootbit": {
+        "maximum": 218,
+        "mean": 200.6353,
+        "p95": 211
+      },
+      "ties": 0,
+      "wins": 10000
+    },
+    "4": {
+      "crust": {
+        "maximum": 250,
+        "mean": 214.2944,
+        "p95": 236
+      },
+      "losses": 500,
+      "rootbit": {
+        "maximum": 219,
+        "mean": 202.3796,
+        "p95": 213
+      },
+      "ties": 2801,
+      "wins": 6699
+    },
+    "5": {
+      "crust": {
+        "maximum": 456,
+        "mean": 371.3898,
+        "p95": 416
+      },
+      "losses": 2801,
+      "rootbit": {
+        "maximum": 409,
+        "mean": 360.148,
+        "p95": 384
+      },
+      "ties": 134,
+      "wins": 7065
+    },
+    "6": {
+      "crust": {
+        "maximum": 256,
+        "mean": 206.1627,
+        "p95": 230
+      },
+      "losses": 318,
+      "rootbit": {
+        "maximum": 219,
+        "mean": 190.3507,
+        "p95": 204
+      },
+      "ties": 6,
+      "wins": 9676
+    },
+    "7": {
+      "crust": {
+        "maximum": 416,
+        "mean": 396.8952,
+        "p95": 410
+      },
+      "losses": 0,
+      "rootbit": {
+        "maximum": 315,
+        "mean": 309.0382,
+        "p95": 314
+      },
+      "ties": 0,
+      "wins": 10000
+    },
+    "8": {
+      "crust": {
+        "maximum": 819,
+        "mean": 184.913,
+        "p95": 474
+      },
+      "losses": 2404,
+      "rootbit": {
+        "maximum": 616,
+        "mean": 154.2274,
+        "p95": 358
+      },
+      "ties": 7,
+      "wins": 7589
+    },
+    "9": {
+      "crust": {
+        "maximum": 57,
+        "mean": 52.5008,
+        "p95": 57
+      },
+      "losses": 0,
+      "rootbit": {
+        "maximum": 56,
+        "mean": 51.3093,
+        "p95": 56
+      },
+      "ties": 2812,
+      "wins": 7188
+    }
+  },
+  "raw": {
+    "crust": "a774311d4641e0ae05218616c930145332b06c46be6fd4c4f8b32ecd2d88ad7f",
+    "rootbit": "73031dbd5e6e939e7edc514c0b6c6fad546c146a3b949501f405e206a0cc4c38"
+  },
+  "seed": "350035"
+}

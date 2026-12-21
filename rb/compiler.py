@@ -292,11 +292,24 @@ class Compiler(Assembler):
         self.compare_keys((self.base(a), 8), (FP, found), self.error(10))
         self.frame = temp
 
+    def reduce_remainder(self, node):
+        """A bounded unsigned input below a positive literal is its own remainder."""
+        if (self.modern and isinstance(node, ast.BinOp) and isinstance(node.op, ast.Mod)
+                and isinstance(node.left, ast.Name) and node.left.id in self.p.inputs
+                and isinstance(node.right, ast.Constant) and type(node.right.value) is int
+                and 0 < node.right.value < 2**64):
+            interval = self.facts.get(node.left.id)
+            if interval and interval[1] < node.right.value:
+                return node.left
+        return node
+
     def value(self, node, env=None, depth=0):
         """Evaluate an unsigned expression into r2. Temporaries are stack-local."""
         self.visits += 1
         check(depth < 64 and self.visits < 50000, "expression expansion limit")
         env = env or {}
+        if not env:
+            node = self.reduce_remainder(node)
         if not env and schedule.schedulable(self,node):
             schedule.schedule(self,node,[2,3,4],OPS)
             return
@@ -614,6 +627,7 @@ class Compiler(Assembler):
                 self.store(base, off+word, 2)
         else:
             if self.fixed and self.late and kind=="u64":
+                expr = self.reduce_remainder(expr)
                 r=terminal.guarded_sub(self,expr)
                 if r is None:r=terminal.emit(self,expr,OPS)
                 if r is not None:

@@ -7,6 +7,9 @@ reverse={v:k for k,v in {**JUMPS,**ALU}.items()}
 def optimize(c):
     for n in range(13 if getattr(c,"fused",False) else 11 if getattr(c,"compact_wide",False) else 6 if getattr(c,"tuned",False) else 3):
         sweep(c,n)
+    if getattr(c,"range_opt",False):
+        for n in (13,14,15,16,17,18,19,20,21,22,23):
+            sweep(c,n)
     if getattr(c,"fused",False):
         from .compact import fuse_floor_pair
         fuse_floor_pair(c)
@@ -24,7 +27,7 @@ def sweep(c,n):
     frozen=set()
     for i,(op,d,s,o,k,t) in enumerate(code):
         if op==119 and k==42:
-            frozen.update(range(i-1,i+149))
+            frozen.update(range(i-1,i+(127 if getattr(c,"range_opt",False) else 149)))
     successors=[]
     for i,(op,d,s,o,k,t) in enumerate(code):
         edges=[] if op in (5,149) else [i+1]
@@ -84,12 +87,18 @@ def sweep(c,n):
         elif op in LOAD.values() or op in (183,191):
             value=('def',i)
             if op==121 and s==10:value=state.get(o,value)
+            elif (n >= 13 and c.fixed and op==121 and s==1 and o>=c.fixed
+                  and state.get(1)==('base',)):
+                # The fixed ABI puts immutable instruction data after the output.
+                value=('input',o)
             elif op==191:value=state.get(s,value)
             elif op==183:value=('imm',k)
             if state.get(d)==value:erase.add(i)
             elif op==121 and s==10:
                 a=Assembler()
                 if value[0]=='imm':a.const(d,value[1])
+                elif value[0]=='input' and state.get(1)==('base',):
+                    a.load(d,1,value[1])
                 else:
                     src=next((r for r in range(10) if state.get(r)==value),None)
                     if src is not None:a.mov(d,src)
@@ -180,7 +189,16 @@ def sweep(c,n):
             from .tuned import selective
             selective(c,live,successors,frozen)
             return
-        if n==9 and getattr(c,"fused",False):
+        if n==13:
+            from .ranges35 import promote as color
+            color(c,live,successors,frozen,erase)
+        elif n == 21 and not erase:
+            from .ranges35 import simplify
+            erase.update(simplify(c,frozen))
+        elif n in (17,19) and not erase:
+            from .ranges35 import retarget
+            erase.update(retarget(c,live,frozen))
+        elif n==9 and getattr(c,"fused",False):
             from .compact import guarded
             guarded(c,live,frozen,erase)
         elif 7<=n<12 and getattr(c,"fused",False):

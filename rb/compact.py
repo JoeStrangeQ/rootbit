@@ -113,18 +113,34 @@ def fuse_floor_pair(c):
     register. Both failures are the same compact error and neither call writes
     account memory. The first success supplies the second floor mode.
     """
+    if getattr(c, 'range_opt', False):
+        _floor_pair(c, True)
+    _floor_pair(c, False)
+
+
+def _floor_pair(c, reload_input):
     from .adaptive import pattern
     from .ratio import call
     from .sbpf import Assembler
-    for pc in range(len(c.insns)-22,-1,-1):
-        rows=c.insns[pc:pc+22]
-        if rows[0][:3]!=(123,10,5) or rows[5][5]!='local ratio':continue
-        saved,temp,left,right=(rows[j][3] for j in (0,7,18,19))
-        if not all(type(x)==int for x in (saved,temp,left,right)) or saved==temp:continue
+    # Rematerialization removes the initial spill and reloads the minimum
+    # from immutable input bytes. Require an exact match including that load.
+    width = 21 if reload_input else 22
+    for pc in range(len(c.insns)-width,-1,-1):
+        rows=c.insns[pc:pc+width]
+        if reload_input:
+            if rows[14][:3] != (121,5,1) or rows[4][5] != 'local ratio':
+                continue
+            saved,temp,left,right=(rows[j][3] for j in (14,6,17,18))
+            if not all(type(x)==int for x in (saved,temp,left,right)) or saved<c.fixed:
+                continue
+        else:
+            if rows[0][:3]!=(123,10,5) or rows[5][5]!='local ratio':continue
+            saved,temp,left,right=(rows[j][3] for j in (0,7,18,19))
+            if not all(type(x)==int for x in (saved,temp,left,right)) or saved==temp:continue
         old,new=Assembler(),Assembler()
         new.unique=c.unique
         for a in (old,new):
-            a.store(10,saved,5)
+            if not reload_input:a.store(10,saved,5)
             for source in (0,8):
                 a.mov(2,9)
                 a.mov(3,source)
@@ -140,7 +156,7 @@ def fuse_floor_pair(c):
             if a is old:
                 a.mov(9,0)
                 a.load(0,10,temp)
-            a.load(5,10,saved)
+            a.load(5,1 if reload_input else 10,saved)
             if a is old:a.branch('<',0,7,'error_1',reg=True)
             a.branch('<',9 if a is old else 0,5,'error_1',reg=True)
             a.store(1,left,0 if a is old else 7)
