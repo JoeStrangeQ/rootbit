@@ -12,8 +12,12 @@ for (const page of pages) {
   await copyFile('dist/'+page+'.html',dest+'index.html')
   if (page === 'index') continue
   // Keep old links usable, including selected examples and chart fragments.
+  const html = await readFile(dest+'index.html','utf8')
+  const metadata = html.match(/<title>[^<]+<\/title>|<meta (?:name="(?:description|twitter:[^"]+)"|property="og:[^"]+")[^>]*>/g)
+  if (!metadata?.some(tag => tag.includes('twitter:image"'))) throw Error('Missing card for '+page)
   await writeFile('../docs/'+page+'.html', `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Rootbit</title>
+<html lang="en"><head><meta charset="utf-8">
+${metadata.join('\n')}
 <link rel="canonical" href="https://rootbit.org${route}">
 <script>location.replace('${route}'+location.search+location.hash)</script>
 <noscript><meta http-equiv="refresh" content="0;url=${route}"></noscript></head>

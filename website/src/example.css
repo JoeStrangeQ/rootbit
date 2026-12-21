@@ -31,7 +31,7 @@
  .probe output{font-size:12px;min-height:2.8em}
 }
 #compiler{background:#f5f7ef;border-block:1px solid #cbdcd2}
-.pipeline,.join .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%;padding-block:clamp(60px,7vw,104px)}
+.compiler-walkthrough,.join .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%;padding-block:clamp(60px,7vw,104px)}
 .diagram img{display:block;width:100%;height:auto}
 .stages,.diagram,.paths{min-width:0}
 .stages h2,.join h2{margin:16px 0;font-size:clamp(36px,4.25vw,60px)}
@@ -40,7 +40,7 @@
 .switcher button{flex:1;cursor:pointer;background:none;color:#35594b;border:1px solid #b7cec1;font:600 14px var(--mono);border-radius:6px;padding:13px 2px}
 .switcher button[aria-pressed=true]{background:#0a392e;color:#a5ffd0;border-color:#0a392e}
 .switcher button:hover{border-color:#127e55}
-.stage pre{display:flex;align-items:center;min-height:160px;background:#0a211d;color:#e2f1ec;padding:20px 24px;margin:12px 0 16px;font:15px/1.8 var(--mono);border-radius:10px}
+.stage pre{display:flex;white-space:pre-wrap;overflow-wrap:anywhere;align-items:center;min-height:160px;background:#0a211d;color:#e2f1ec;padding:20px 24px;margin:12px 0 16px;font:15px/1.8 var(--mono);border-radius:10px}
 .stage mark{color:#91ffbd;background:#17513c}
 .stage p{min-height:5em;font-size:16px}
 .stages a,.paths a{color:#006748;font-weight:650;text-underline-offset:5px}
@@ -50,12 +50,12 @@
 .paths a{display:flex;justify-content:space-between;gap:12px;padding:20px 0;border-bottom:1px solid #35584f;color:white;text-decoration:none}
 .paths a:hover{color:var(--mint)}
 @media(max-width:960px){
- .pipeline,.join .wrap{gap:4%}
+ .compiler-walkthrough,.join .wrap{gap:4%}
  .stage pre{font-size:13px;padding:16px}
  .switcher button{font-size:12px}
 }
 @media(max-width:740px){
- .pipeline,.join .wrap{grid-template-columns:100%;gap:28px;padding-block:44px}
+ .compiler-walkthrough,.join .wrap{grid-template-columns:100%;gap:28px;padding-block:44px}
  .diagram img{max-width:360px;margin:auto}
  .stage pre{font-size:clamp(11px,3.3vw,15px);padding:12px;min-height:138px}
  .stage p{font-size:15px;margin-bottom:14px}

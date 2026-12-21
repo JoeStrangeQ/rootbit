@@ -12,7 +12,7 @@ Write in direct English. Link each performance claim to its workload, implementa
 
 ## Social previews
 
-Render [card.html](site/brand/card.html) at 1200 × 630 CSS pixels, device scale 1, with Chromium. Save the full viewport as docs/rootbit-card.png. Keep the mark and headline separated at half size. Use absolute HTTPS metadata URLs, large image previews and descriptive alternative text. Use the evergreen icon tile for browser and Apple touch icons.
+Render [card.html](site/brand/card.html) in Chromium at 1200 × 600 CSS pixels and device scale 1. Open each fragment in a fresh tab (index, docs, playground, benchmarks, verification, settlement). Wait for fonts and images before capturing the viewport as docs/cards/<section>-v1.png. Bump the image version in Site.astro when replacing artwork. Keep old URLs available for existing shares. Keep the mark and headline separated at half size. Use absolute HTTPS metadata URLs, large image previews and descriptive alternative text. Use the evergreen icon tile for browser and Apple touch icons.
 
 ## 2.7 homepage
 

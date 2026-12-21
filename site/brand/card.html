@@ -1,27 +1,38 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>Rootbit · social preview</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Rootbit social cards</title>
 <style>
+@font-face{font-family:Manrope;src:url(../../docs/manrope.woff2)}
 *{box-sizing:border-box}
-body{position:relative;margin:0;width:1200px;height:630px;overflow:hidden;color:#f3fcf7;font-family:Arial,sans-serif;background:radial-gradient(ellipse at 93% 43%,#124539,#071b18 50%,#051210 85%)}
-.grid{position:absolute;inset:0;background:radial-gradient(#68e4aa55 1px,transparent 1.6px) 0 0/22px 22px;mask-image:linear-gradient(90deg,transparent 35%,#000)}
-header,footer{position:absolute;left:72px;display:flex;align-items:center;gap:17px}
-header{top:64px;font-weight:700;font-size:43px;letter-spacing:-2px}
-header img{width:57px}
-h1{position:absolute;top:193px;left:70px;margin:0;font-size:81px;letter-spacing:-4.8px;line-height:1.08}
-span{color:#8fffc0}
-footer{bottom:65px;font:23px monospace;letter-spacing:-.5px;color:#b1cec5}
-footer i{height:1px;width:48px;background:#639e88}
-#stack{position:absolute;top:129px;right:36px;width:437px;height:388px;transform:rotate(-10deg)}
-#stack img{position:absolute;width:380px;left:0;top:0}
+body{margin:0;width:1200px;height:600px;overflow:hidden;background:#061d19;color:#f5faf4;font:750 40px Manrope;letter-spacing:-2px}
+main{height:100%;position:relative;padding:62px 74px;background:radial-gradient(ellipse 590px 530px at 78% 55%,color-mix(in srgb,var(--ink) 22%,transparent),transparent)}
+main:before{content:'';position:absolute;inset:0;background:radial-gradient(#ccffdc55 1px,transparent 1.5px) 0 0/24px 24px;mask-image:linear-gradient(90deg,transparent 39%,black)}
+header,footer{display:flex;align-items:center;gap:16px}
+header img{width:53px}
+h1{margin:78px 0 0;font-size:78px;line-height:1.08;letter-spacing:-4px;font-weight:800}
+span{color:var(--ink)}
+footer{position:absolute;bottom:67px;letter-spacing:0;font:22px monospace;color:#c1ded5}
+footer:before{content:'';width:42px;height:2px;background:var(--ink)}
+figure{position:absolute;margin:0;top:50%;left:77%;transform:translate(-50%,-50%) rotate(-12deg);width:365px;height:310px}
+svg{position:absolute;inset:0;overflow:visible;stroke:var(--ink);stroke-width:20;stroke-linecap:round;stroke-linejoin:round;fill:none}
 </style>
-<div class="grid"></div><header><img src="../../docs/mark.svg" alt="">Rootbit</header>
-<h1>Write Solana<br>programs.<br><span>Trace the cost.</span></h1>
-<footer>rootbit.org<i></i>Open source · Native sBPF</footer>
-<div id="stack"></div>
+<main><header><img src="../../docs/mark.svg" alt="">Rootbit</header>
+<h1></h1><footer></footer><figure></figure></main>
 <script>
-for(let n=18;n>=0;n--){
- const img=document.createElement('img');img.src='../../docs/mark.svg';
- img.style.transform='translate('+n*3+'px,'+n*6+'px)';
- if(n)img.style.filter='brightness('+(0.12+(18-n)*0.023+(n%3===0?.18:0))+')';
- document.getElementById('stack').append(img)
+const cards={
+ index:['Build for','Solana.','#91ffc6','', ''],
+ docs:['Your first','program.','#b8dcff','docs','M170 63Q106 25 30 48V231Q103 210 170 246Q237 210 310 231V48Q234 25 170 63V244 M78 104L123 110M78 152L123 158M214 110L259 104M214 158L259 152'],
+ playground:['Run it.','Trace it.','#a7ffcf','playground','M90 36V250L281 143Z'],
+ benchmarks:['Compare','compute.','#ffda91','benchmarks','M38 248H92V165H38Z M143 248H197V107H143Z M248 248H302V41H248Z'],
+ verification:['Check the','proofs.','#c8bdff','verification','M170 20L292 62V132Q286 210 170 264Q54 210 48 132V62Z M109 139L151 181L232 98'],
+ settlement:['Settlement','replays.','#91ebe8','settlement','M40 91H296L236 31 M296 191H40L100 251']
+}
+const [a,b,ink,route,path]=cards[location.hash.slice(1)||'index']
+document.body.style.setProperty('--ink',ink)
+document.querySelector('h1').innerHTML=a+'<br><span>'+b+'</span>'
+document.querySelector('footer').textContent='rootbit.org'+(route?'/'+route:'')
+for(let i=14;i>=0;i--){
+ const layer=document.createElement('div')
+ layer.innerHTML=path?'<svg viewBox="0 0 340 285"><path d="'+path+'"/></svg>':'<img style="position:absolute;width:100%" src="../../docs/mark.svg" alt="">'
+ layer.style.cssText='position:absolute;inset:0;transform:translate('+i*2+'px,'+i*4+'px);filter:brightness('+(i?0.21+(14-i)*.016+(i%3===0?.22:0):1)+')'
+ document.querySelector('figure').append(layer)
 }
 </script></html>

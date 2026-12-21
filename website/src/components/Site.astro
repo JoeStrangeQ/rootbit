@@ -2,6 +2,15 @@
 import '../site.css'
 const {title, description, page} = Astro.props
 const canonical = new URL(page==='index' ? '/' : '/'+(page==='guide'?'docs':page)+'/', Astro.site)
+const card = new URL('/cards/'+(page==='guide'?'docs':page)+'-v1.png', Astro.site)
+const alt = {
+  index: 'Rootbit. Build for Solana. The Rootbit logo.',
+  guide: 'Rootbit docs. Your first program. An open book.',
+  playground: 'Rootbit playground. Run it. Trace it. A play button.',
+  benchmarks: 'Rootbit benchmarks. Compare compute. A bar chart.',
+  verification: 'Rootbit verification. Check the proofs. A shield with a check mark.',
+  settlement: 'Rootbit settlement replays. Two opposing arrows.'
+}[page]
 const links = [['docs','Docs'],['verification','Verification'],['playground','Playground'],['benchmarks','Benchmarks']]
 const repo = 'https://github.com/SrMessiSOL/rootbit'
 ---
@@ -25,13 +34,17 @@ const repo = 'https://github.com/SrMessiSOL/rootbit'
 <meta property="og:url" content={canonical}/>
 <meta property="og:title" content={title+' · Rootbit'}/>
 <meta property="og:description" content={description}/>
-<meta property="og:image" content="https://rootbit.org/rootbit-card.png"/>
+<meta property="og:image" content={card.href}/>
+<meta property="og:image:type" content="image/png"/>
 <meta property="og:image:width" content="1200"/>
-<meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="Rootbit. Write Solana programs. Trace the cost."/>
+<meta property="og:image:height" content="600"/>
+<meta property="og:image:alt" content={alt}/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:site" content="@Rootbitlang"/>
-<meta name="twitter:image" content="https://rootbit.org/rootbit-card.png"/>
+<meta name="twitter:title" content={title+' · Rootbit'}/>
+<meta name="twitter:description" content={description}/>
+<meta name="twitter:image:alt" content={alt}/>
+<meta name="twitter:image" content={card.href}/>
 <slot name="head"/>
 </head>
 <body class={page}>
