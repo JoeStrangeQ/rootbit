@@ -66,22 +66,77 @@ window.addEventListener('hashchange',legacyStudy);
 @media(max-width:1000px){.studio{padding:0}.launch .actions a{padding:11px;gap:6px;font-size:14px}.studio pre,.studio textarea{font-size:12px;padding:16px 12px}}
 @media(max-width:800px){.launch .lead{grid-template-columns:100%;gap:36px;padding-block:38px 46px}.launch h1{font-size:clamp(54px,12vw,80px)}.launch p{max-width:50ch}.studio:before{inset:-18px -3%}.studio .file,.studio .runbar{padding:12px}.studio output{font-size:12px}.studio pre,.studio textarea{font-size:clamp(11px,3vw,15px)}}
 </style>
-<style is:inline>.index .launch{background:#061614;color:#f6f8f1;position:relative;overflow:hidden;isolation:isolate}
-.vista{width:min(76vw,1310px);position:absolute;bottom:0;right:0;z-index:-1}
-.index .launch .lead{display:block;padding-block:clamp(70px,7.3vw,123px) clamp(82px,9vw,150px)}
-.launch .release{color:#8fffc0;font-size:14px}
-.launch .release span{color:#c0d6cb;border-color:#456456}
-.launch .lead h1{font:800 clamp(88px,9.7vw,152px)/1.07 Manrope,sans-serif;letter-spacing:-.08em;margin:18px 0 23px -0.055em}
-.launch .lead p{color:#dbece1;font:400 clamp(22px,2vw,32px)/1.33 Plex,sans-serif;max-width:23ch;letter-spacing:-.023em}
-.launch .actions{margin-top:36px}
-.launch .actions a{border-radius:6px;color:#061614;background:#8fffc0;border:1px solid #8fffc0;padding:15px 23px;font-size:17px;gap:23px}
-.launch .actions a+a{background:#061614;color:#f6f8f1;border-color:#739487}
-.launch .actions a:hover{background:#f6f8f1;color:#061614}
-.index .rail{background:#f6f8f1;border-bottom:1px solid #cad8ce}
-.index .rail a{color:#061614;border-color:#cad8ce;padding-block:36px}
-.index .rail span,.index .rail b,.index .rail a:hover strong{color:#006748}
-.index .rail small{color:#475f56}
-.rail span svg{width:38px;height:38px}
+<style is:inline>.casebox{margin:24px 0;font:600 15px Plex,sans-serif}
+.casebox input,.casebox button{border:1px solid #93b0a1;padding:10px;border-radius:6px;color:var(--ink);background:transparent;font:15px var(--mono)}
+.casebox input{width:8em;min-width:0;flex:1;background:white}
+.casebox button[aria-pressed=true],.casebox button:hover{background:var(--ink);color:var(--mint)}
+.casebox output{font:14px var(--mono);color:var(--accent)}
+#try .file #editRoot{margin-left:0}
+#try .file button{min-height:36px}
+#try .studio #handoff{color:var(--mint);border:0;border-top:1px solid #25463d;padding:15px 20px;border-radius:0;text-align:left;width:100%;font:600 15px Plex,sans-serif}
+#try .studio output{font-size:14px}
+#try .studio .sample{box-shadow:0 16px 36px #06161418}
+@media(max-width:500px){.casebox .tryline{display:grid;grid-template-columns:repeat(3,1fr)}.casebox input{width:100%;grid-column:1/-1}#try .file{gap:6px;font-size:12px}#try .studio output{font-size:12px}}
+.index{--paper:#fcf8ef;--ink:#003c2c;--line:#d5d9c9}
+.index .top,.index #navigation{background:var(--paper);color:var(--ink)}
+.index .top{border-color:var(--line)}
+.index .top a,.index .top button,.index #searchOpen kbd{color:var(--ink)}
+.index .top button,.index #searchOpen kbd{background:transparent;border-color:#b9c4b7}
+.index .top a:hover{color:#00704c}
+.index .top .brandlink img{filter:brightness(0) saturate(100%) invert(18%) sepia(28%) saturate(1327%) hue-rotate(111deg)}
+.index .launch{background:var(--paper);color:var(--ink)}
+.index .launch .lead{grid-template-columns:44% 56%;gap:0;padding-block:clamp(40px,4vw,66px)}
+.launch .lead h1{font:800 clamp(82px,9.8vw,144px)/1.05 Manrope,sans-serif;letter-spacing:-.067em;margin:22px 0 24px -.05em}
+.launch .lead p{font:450 clamp(21px,1.98vw,30px)/1.32 Plex,sans-serif;color:var(--ink);letter-spacing:-.025em;max-width:24ch}
+.launch .release{font-size:13px}
+.launch .actions{margin-top:34px}
+.launch .actions a{border-radius:6px;padding:14px 22px;gap:24px}
+.launch .actions a+a{border-color:#81988a}
+.launch .actions a:hover{background:var(--mint);color:var(--ink)}
+.stack .signal,.stack .rim-light,.stack .pulse,.stack .via{opacity:0;pointer-events:none}
+.stack .signal{stroke-dasharray:16 60;stroke-linecap:round}
+.stack .pulse{fill:#8fffc0;stroke:#00563d;stroke-width:1.5px}
+.stack .via{stroke:#00bc77;stroke-dasharray:14 110;stroke-width:3;stroke-linecap:round}
+.stack .plate:hover .rim-light,.stack .plate:focus-visible .rim-light{stroke-width:4}
+.stack figcaption.flow{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:-12px}
+.flow button{border:1px solid #b6c5b9;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;background:var(--paper);color:var(--ink)}
+.flow button:hover{background:#deffeb}
+.flow button svg{width:16px;height:16px}
+.flow [hidden]{display:none}
+.flow .steps{display:flex;align-items:center;gap:10px}
+.flow .steps a{font:600 14px var(--mono);text-decoration:none;border-radius:5px;padding:7px 9px}
+.flow .steps a:hover{text-decoration:underline}
+.flow .steps i{height:1px;width:24px;background:#89a99c}
+.flow .steps a.active{background:#003c2c;color:#a6ffd3}
+@media(max-width:800px){.stack figcaption.flow{margin-top:0;gap:8px}.flow .steps{gap:4px}.flow .steps i{width:14px}.flow .steps a{font-size:13px;padding:8px 6px}}
+.stack{position:relative;margin:0;min-width:0}
+.stack svg{width:100%;height:auto;display:block}
+.stack svg text{font-size:20px;font-weight:600;letter-spacing:0}
+.stack .plate{cursor:pointer;transition:filter .18s}
+.stack .plate:hover,.stack .plate:focus-visible{filter:drop-shadow(0 5px 5px #00644666) brightness(1.08)}
+.stack .plate:focus-visible{outline:2px dashed #006748}
+.stack figcaption{font:14px/1.5 var(--mono);display:flex;align-items:center;justify-content:center;gap:12px;margin-top:-14px}
+.stack figcaption span{color:var(--muted)}
+.stack figcaption a{color:var(--ink)}
+.index .rail{background:#062e24}
+.index .rail a{padding-block:28px}
+.rail span svg{width:36px;height:36px}
+@media(max-width:1060px){.launch .actions a{font-size:15px;gap:10px;padding:12px}.rail span svg{width:26px}.stack figcaption{font-size:12px}}
+@media(max-width:800px){.index .launch .lead{grid-template-columns:100%;padding:38px 0 28px;gap:20px}.launch .lead h1{font-size:clamp(68px,20vw,104px);margin:16px 0}.launch .lead p{font-size:21px}.launch .actions{margin-top:24px}.launch .release{font-size:12px}.stack{width:100%;max-width:520px;margin:auto}.stack svg text{font-size:25px}.stack figcaption{font-size:11px;gap:6px}.index .rail a{padding-block:18px}.index .workbench{grid-template-columns:100%;gap:25px}}
+@media(max-width:365px){.launch .actions a{font-size:13px;padding:10px}.stack figcaption{font-size:10px}}
+.stack .callout:hover text,.stack .callout:focus-visible text{fill:#007349;text-decoration:underline}
+.stack .plate:hover,.stack .plate:focus-visible{filter:drop-shadow(0 5px 5px #00644644) brightness(1.04)}
+.stack figcaption{color:#406956;min-height:24px}
+.stack figcaption span{font:13px/1.4 var(--mono);color:#44675a}
+.launch .release{font:14px var(--mono)}
+.launch .release b{background:#00704c}
+.launch .actions a{font-size:17px}
+.launch .actions svg{width:19px;height:19px}
+.index .rail strong{letter-spacing:-.035em}
+.index .rail small{margin-top:4px}
+@media(max-width:1040px){.launch .actions a{font-size:15px}.launch .release{font-size:12px}}
+@media(max-width:800px){.stack figcaption{margin-top:0}.stack figcaption span{font-size:12px}.launch .actions a{padding:13px 16px}.index .launch .lead{gap:22px}.launch .lead p{font-size:21px}}
+@media(max-width:365px){.launch .actions a{padding:11px;font-size:13px}}
 .index .workbench{padding-top:55px}
 .index .workbench h2{font-size:clamp(36px,3.9vw,56px)}
 .index .studio{padding:0}
@@ -90,27 +145,118 @@ window.addEventListener('hashchange',legacyStudy);
 .index .sample i,.index .sample strong{color:#f6f8f1}
 .index .sample strong{text-decoration:underline;text-decoration-color:#8fffc0;text-underline-offset:4px}
 .index .note{color:#475f56;font-size:14px;margin-top:18px;display:block}
-@media(min-width:1730px){.vista{right:calc(50% - 865px);mask-image:linear-gradient(to left,transparent,#000 18%)}}
-@media(max-width:1100px){.launch .actions a{font-size:15px;padding:13px;gap:10px}.rail span svg{width:28px}.launch .lead p{max-width:21ch}}
-@media(max-width:800px){.index .launch .lead{padding:44px 0 calc(60vw + 38px)}.vista{width:125%;right:0%}.launch .lead h1{font-size:clamp(72px,19vw,106px);margin:14px 0}.launch .lead p{font-size:clamp(20px,5vw,25px);max-width:25ch}.launch .actions{margin-top:24px}.launch .actions a{font-size:14px;padding:12px;gap:7px}.index .rail a{padding-block:18px}.launch .release{font-size:12px}.index .workbench{grid-template-columns:100%;gap:25px}}
-@media(max-width:360px){.launch .actions a{font-size:13px;padding:10px;gap:4px}}
-.vista{height:auto;mask-image:linear-gradient(transparent,#000 12%,#000 90%,transparent)}
-#motion{position:absolute;right:3%;bottom:12px;background:#061614;color:#cef8db;border:1px solid #456456;border-radius:5px;font:13px Plex,sans-serif;padding:6px 11px}
-@media(prefers-reduced-motion:reduce){#motion{display:none}}
 </style>
-<div class="launch"><img class="vista" id="lake" src="/stillwater.svg" alt=""><div class="shell lead">
+<div class="launch"><div class="shell lead">
 <div>
-<a class="release" href="/releases/"><b></b> Rootbit v3.5 preview <span>Release notes ↗</span></a>
+<a class="release" href="/releases/"><b></b> Rootbit v3.5 preview <span>Release notes →</span></a>
 <h1>Rootbit</h1><p>A verification-first programming language for Solana.</p>
-<div class="actions"><a href="/docs/">Get started <span>→</span></a><a href="/playground/">Playground <span>↗</span></a></div>
+<div class="actions"><a href="/docs/">Get started <span>→</span></a><a href="/playground/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 4L8 10 2 16M10 16H18"/></svg> Playground</a></div>
 
 </div>
-</div><button id="motion" hidden>Pause motion</button></div><div class="rail"><div class="shell">
+<figure class="stack" aria-label="Compiler stages"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 530" fill="none" stroke="#063e30" stroke-linejoin="round" aria-label="Explore the compilation pipeline">
+<defs>
+<pattern id="iso" width="48" height="24" patternUnits="userSpaceOnUse"><path d="M0 0L48 24M0 24L48 0" stroke="#7da895" stroke-width=".55"/><circle cx="24" cy="12" r="1" fill="#709f8d" stroke="none"/></pattern>
+<radialGradient id="fade"><stop offset=".52" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<mask id="mesh"><rect width="700" height="530" fill="url(#fade)"/></mask>
+<linearGradient id="glass" x2=".67" y2="1"><stop stop-color="#ddffed"/><stop offset=".45" stop-color="#92ffca"/><stop offset=".72" stop-color="#73efb1"/><stop offset="1" stop-color="#a8ffcf"/></linearGradient>
+<linearGradient id="board" x2=".2" y2="1"><stop stop-color="#006751"/><stop offset="1" stop-color="#052e24"/></linearGradient>
+<linearGradient id="ivory" x2=".3" y2="1"><stop stop-color="#91b9a6"/><stop offset=".8" stop-color="#fffef5"/></linearGradient>
+<filter id="blur" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="10"/></filter>
+<path id="die" d="M-207 -4L-8 -104Q0 -108 8 -104L207 -4Q215 0 207 4L8 104Q0 108 -8 104L-207 4Q-215 0 -207 -4Z"/>
+<g id="pins" stroke="none"><path d="M0 0h4v11h-4Z"/><path d="M10 0h4v11h-4Z"/><path d="M20 0h4v11h-4Z"/><path d="M30 0h4v11h-4Z"/><path d="M40 0h4v11h-4Z"/><path d="M50 0h4v11h-4Z"/><path d="M60 0h4v11h-4Z"/><path d="M70 0h4v11h-4Z"/><path d="M80 0h4v11h-4Z"/><path d="M90 0h4v11h-4Z"/><path d="M100 0h4v11h-4Z"/><path d="M110 0h4v11h-4Z"/><path d="M120 0h4v11h-4Z"/><path d="M130 0h4v11h-4Z"/><path d="M140 0h4v11h-4Z"/><path d="M150 0h4v11h-4Z"/><path d="M160 0h4v11h-4Z"/><path d="M170 0h4v11h-4Z"/></g>
+<g id="wires" stroke="currentColor" stroke-width="1.15"><path d="M-95 48v-16l17 -8v-15"/><circle cx="-78" cy="9" r="2"/><path d="M-83 54v-16l17 -8v-15"/><circle cx="-66" cy="15" r="2"/><path d="M-71 60v-16l17 -8v-15"/><circle cx="-54" cy="21" r="2"/><path d="M-59 66v-16l17 -8v-15"/><circle cx="-42" cy="27" r="2"/><path d="M-47 72v-16l17 -8v-15"/><circle cx="-30" cy="33" r="2"/><path d="M-35 78v-16l17 -8v-15"/><circle cx="-18" cy="39" r="2"/><path d="M-23 84v-16l17 -8v-15"/><circle cx="-6" cy="45" r="2"/><path d="M-11 90v-16l17 -8v-15"/><circle cx="6" cy="51" r="2"/></g>
+<g id="litWires" stroke="currentColor" stroke-width="2.6"><path d="M-95 48v-16l17 -8v-15"/><path d="M-83 54v-16l17 -8v-15"/><path d="M-71 60v-16l17 -8v-15"/><path d="M-59 66v-16l17 -8v-15"/><path d="M-47 72v-16l17 -8v-15"/><path d="M-35 78v-16l17 -8v-15"/><path d="M-23 84v-16l17 -8v-15"/><path d="M-11 90v-16l17 -8v-15"/></g>
+</defs>
+<rect width="700" height="530" mask="url(#mesh)" fill="url(#iso)" stroke="none" opacity=".65"/>
+<path stroke="#477a67" stroke-dasharray="3 5" d="M139 130V364M561 130V364M350 36V457"/>
+<use href="#die" transform="translate(350 388)" opacity=".2" fill="#00452f" filter="url(#blur)"/>
+<a href="#compiler" data-level="2" class="plate" aria-label="sBPF instructions">
+<g transform="translate(350 345)">
+<use href="#die" y="22" fill="#084233" opacity=".23" filter="url(#blur)"/>
+<path d="M-211 0V18Q-211 20 -207 22L-8 122Q0 126 8 122L207 22Q211 20 211 18V0Z" fill="#05271f" stroke-width="1.6"/>
+<path d="M0 124V95L211 0V18L207 22L8 122Z" fill="#011e17"/>
+<use href="#pins" transform="matrix(1 .5 0 1 -196 14)" fill="#82ffbe"/>
+<g transform="matrix(1 -.5 0 1 0 115)" fill="#b2ffdb" stroke="none"><circle cx="170" r="3"/><circle cx="181" r="3"/><circle cx="192" r="3"/></g>
+<use href="#die" fill="url(#board)" stroke-width="1.8"/>
+<use href="#die" transform="scale(.955)" stroke="#d7ffed" opacity=".85"/>
+<g color="#70f5ad" opacity=".9">
+<use href="#wires" x="-10" y="0"/><use href="#wires" transform="translate(10 0) scale(-1 1)"/>
+<use href="#wires" transform="translate(-10 0) scale(1 -1)"/><use href="#wires" transform="translate(10 0) scale(-1 -1)"/>
+</g>
+<g class="signal" color="#eaffee">
+<use href="#litWires" x="-10" y="0"/><use href="#litWires" transform="translate(10 0) scale(-1 1)"/>
+<use href="#litWires" transform="translate(-10 0) scale(1 -1)"/><use href="#litWires" transform="translate(10 0) scale(-1 -1)"/>
+</g>
+<use href="#die" transform="scale(.44)" fill="#14624e"/>
+<use class="rim-light" href="#die" stroke="#8fffc0" stroke-width="3"/></g></a>
+<a href="#compiler" data-level="1" class="plate" aria-label="Intermediate representation">
+<g transform="translate(350 241)">
+<path class="via" d="M-209 19v84M209 19v84M0 124v72"/>
+<use href="#die" y="22" fill="#084233" opacity=".23" filter="url(#blur)"/>
+<path d="M-211 0V18Q-211 20 -207 22L-8 122Q0 126 8 122L207 22Q211 20 211 18V0Z" fill="#b9cfc2" stroke-width="1.6"/>
+<path d="M0 124V95L211 0V18L207 22L8 122Z" fill="#8aa998"/>
+<use href="#pins" transform="matrix(1 .5 0 1 -196 14)" fill="#456e59"/>
+<g transform="matrix(1 -.5 0 1 0 115)" fill="#b2ffdb" stroke="none"><circle cx="170" r="3"/><circle cx="181" r="3"/><circle cx="192" r="3"/></g>
+<use href="#die" fill="url(#ivory)" stroke-width="1.8"/>
+<use href="#die" transform="scale(.955)" stroke="#549378" opacity=".85"/>
+<g color="#246c57" opacity=".9">
+<use href="#wires" x="-10" y="0"/><use href="#wires" transform="translate(10 0) scale(-1 1)"/>
+<use href="#wires" transform="translate(-10 0) scale(1 -1)"/><use href="#wires" transform="translate(10 0) scale(-1 -1)"/>
+</g>
+<g class="signal" color="#00875a">
+<use href="#litWires" x="-10" y="0"/><use href="#litWires" transform="translate(10 0) scale(-1 1)"/>
+<use href="#litWires" transform="translate(-10 0) scale(1 -1)"/><use href="#litWires" transform="translate(10 0) scale(-1 -1)"/>
+</g>
+<use href="#die" transform="scale(.44)" fill="#f6f8f1"/>
+<use class="rim-light" href="#die" stroke="#00b079" stroke-width="3"/></g></a>
+<a href="#compiler" data-level="0" class="plate" aria-label="Rootbit source">
+<g transform="translate(350 137)">
+<path class="via" d="M-209 19v84M209 19v84M0 124v72"/>
+<use href="#die" y="22" fill="#084233" opacity=".23" filter="url(#blur)"/>
+<path d="M-211 0V18Q-211 20 -207 22L-8 122Q0 126 8 122L207 22Q211 20 211 18V0Z" fill="#0c9669" stroke-width="1.6"/>
+<path d="M0 124V95L211 0V18L207 22L8 122Z" fill="#006249"/>
+<use href="#pins" transform="matrix(1 .5 0 1 -196 14)" fill="#b8ffde"/>
+<g transform="matrix(1 -.5 0 1 0 115)" fill="#b2ffdb" stroke="none"><circle cx="170" r="3"/><circle cx="181" r="3"/><circle cx="192" r="3"/></g>
+<use href="#die" fill="url(#glass)" stroke-width="1.8"/>
+<use href="#die" transform="scale(.955)" stroke="#d7ffed" opacity=".85"/>
+<g color="#139362" opacity=".48">
+<use href="#wires" x="-10" y="0"/><use href="#wires" transform="translate(10 0) scale(-1 1)"/>
+<use href="#wires" transform="translate(-10 0) scale(1 -1)"/><use href="#wires" transform="translate(10 0) scale(-1 -1)"/>
+</g>
+<g class="signal" color="#00875a">
+<use href="#litWires" x="-10" y="0"/><use href="#litWires" transform="translate(10 0) scale(-1 1)"/>
+<use href="#litWires" transform="translate(-10 0) scale(1 -1)"/><use href="#litWires" transform="translate(10 0) scale(-1 -1)"/>
+</g>
+<use href="#die" transform="scale(.71)" fill="url(#glass)" stroke="#26916e" stroke-width="1.3"/>
+<use href="#die" transform="scale(.68)" stroke="#f1fff5"/>
+<g transform="matrix(1.03 .515 -1.03 .515 -14 -65)" fill="#003c2c" stroke="none">  <path d="M0 57h20l10 19L57 17h64l13 25-24 32H98l30 36h-25L73 74H59l9-17h34l11-16-5-8H68L31 112Z"/>
+  <path d="M125 0h15v15h-15z"/></g>
+<use class="rim-light" href="#die" stroke="#00b079" stroke-width="3"/></g></a>
+<a href="#compiler" class="callout" data-level="0"><path d="M500 108l49 -49h101" stroke-width="1.4"/><circle cx="500" cy="108" r="5" fill="#003c2c" stroke="#fcf8ef" stroke-width="1.4"/><circle class="pulse" cx="500" cy="108" r="7"/><rect x="557" y="19" width="95" height="50" fill="transparent" stroke="none"/><text x="565" y="49" fill="#003c2c" stroke="none" font-family="monospace">.root</text></a>
+<a href="#compiler" class="callout" data-level="1"><path d="M177 225l-37 -37H38" stroke-width="1.4"/><circle cx="177" cy="225" r="5" fill="#003c2c" stroke="#fcf8ef" stroke-width="1.4"/><circle class="pulse" cx="177" cy="225" r="7"/><rect x="35" y="147" width="95" height="50" fill="transparent" stroke="none"/><text x="43" y="177" fill="#003c2c" stroke="none" font-family="monospace">IR</text></a>
+<a href="#compiler" class="callout" data-level="2"><path d="M507 391l49 49h100" stroke-width="1.4"/><circle cx="507" cy="391" r="5" fill="#003c2c" stroke="#fcf8ef" stroke-width="1.4"/><circle class="pulse" cx="507" cy="391" r="7"/><rect x="563" y="400" width="95" height="50" fill="transparent" stroke="none"/><text x="571" y="430" fill="#003c2c" stroke="none" font-family="monospace">sBPF</text></a>
+</svg>
+<figcaption class="flow">
+<button id="flowToggle" type="button" aria-label="Play animation" hidden><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path id="playIcon" d="M4 2L14 8L4 14Z"/><path id="pauseIcon" d="M3 2H6V14H3ZM10 2H13V14H10Z"/></svg></button>
+<span class="steps"><a href="#compiler" data-level="0">.root</a><i></i><a href="#compiler" data-level="1">IR</a><i></i><a href="#compiler" data-level="2">sBPF</a></span>
+<button id="flowReplay" type="button" title="Replay from start" aria-label="Replay from start" hidden><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7a6 6 0 1 1 1 5M2 2v5h5"/></svg></button>
+</figcaption>
+</figure></div></div><div class="rail"><div class="shell">
 <a href="/docs/#types"><span><svg aria-hidden="true" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6L15 9V33L3 30ZM15 9L29 5V29L15 33M34 10V33L19 36"/></svg></span><div><strong>Learn the language</strong><small>Types and accounts</small></div><b>↗</b></a><a href="/verification/#claim"><span><svg aria-hidden="true" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M19 3L33 8V18Q33 29 19 35Q5 29 5 18V8ZM12 18L17 23 26 13"/></svg></span><div><strong>Verification</strong><small>Try Receipt Claim</small></div><b>↗</b></a><a href="/benchmarks/"><span><svg aria-hidden="true" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 33H35M6 28V19H11V28ZM16 28V12H21V28ZM26 28V4H31V28Z"/></svg></span><div><strong>Benchmarks</strong><small>Compare 12 implementations</small></div><b>↗</b></a>
 </div></div>
-<section class="workbench wrap"><div><div class="eyebrow">01 / Getting started</div><h2>Write it. Prove it.<br>Run it.</h2><p>Start with a fee limit. Rootbit compiles directly to sBPF and lets you inspect the instructions Solana runs.</p><a href="/docs/">Read the language guide →</a><small class="note">Open source · MIT · Experimental and unaudited</small></div><div class="studio">
+<section class="workbench wrap" id="try" aria-labelledby="demo-title"><div>
+<div class="eyebrow">01 / Interactive example</div>
+<h2 id="demo-title">One more<br>basis point.</h2>
+<p>A fee of 10,000 basis points is 100%. Try 10,001 to see the program reject it. Then edit the range and run the same input again.</p>
+<div class="casebox">
+<label for="requested">Fee in basis points</label>
+<div class="tryline"><input type="number" id="requested" min="0" max="1000000" step="1" required value="25"><button data-fee="25">25</button><button data-fee="10000">10,000</button><button data-fee="10001">10,001</button></div>
+<output id="outcome" for="requested" aria-live="polite">0.25%</output>
+</div>
+<a href="/docs/#types">How bounded types work →</a>
+</div><div class="studio">
 <div class="sample">
-<div class="file"><img src="/mark.svg" width="24" height="20" alt="">fees.root <button id="editRoot">Edit code</button></div>
+<div class="file"><img src="/mark.svg" width="24" height="20" alt="">fees.root <button id="copySource">Copy</button><button id="editRoot">Edit code</button></div>
 <pre id="highlight"><code><b>program</b> fees
 <b>type</b> <i>Bps</i> = <i>u64</i> <strong>0..10000</strong>
 <b>input</b> requested:<i>u64</i>
@@ -119,8 +265,8 @@ window.addEventListener('hashchange',legacyStudy);
 config.fee = rate
 <b>accept</b></code></pre>
 <textarea id="rootSource" aria-label="Rootbit source code" rows="7" spellcheck="false" wrap="off" hidden></textarea>
-<div class="runbar"><button id="compile">▶ Compile</button><output id="buildStatus" aria-live="polite">Build sBPF in your browser</output></div>
-<details id="listing" hidden><summary>Inspect sBPF</summary><pre tabindex="0" id="assembly"></pre></details>
+<div class="runbar"><button id="compile">▶ Run</button><output id="buildStatus" aria-live="polite">Compile and simulate locally</output></div>
+<button id="handoff">Open this case in the debugger →</button><details id="listing" hidden><summary>Inspect sBPF</summary><pre tabindex="0" id="assembly"></pre></details>
 </div>
 </div></section>
 <Example/>
@@ -198,9 +344,12 @@ let worker,ready=false,timer;
 function resetBuild(){
  listing.hidden=true;
  listing.open=false;
- statusLine.textContent='Build sBPF in your browser';
+ statusLine.textContent='Compile and simulate locally';
 }
 source.oninput=resetBuild;
+source.onkeydown=e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();compile.click()}
+};
 get('editRoot').onclick=function(){
  if(!source.hidden && source.value!==original.textContent && !confirm('Discard edits and restore fees.root?'))return;
  source.hidden=!source.hidden;
@@ -211,7 +360,7 @@ get('editRoot').onclick=function(){
 };
 function finishBuild(message){
  clearTimeout(timer);
- compile.disabled=source.readOnly=get('editRoot').disabled=false;
+ busy(false);
  statusLine.textContent=message;
 }
 function unavailable(){
@@ -222,11 +371,12 @@ function unavailable(){
 }
 function build(){
  statusLine.textContent='Compiling…';
- worker.postMessage({id:1,source:source.value,fixture:'',compact:false});
+ worker.postMessage({id:1,source:source.value,fixture:fixture(),compact:false});
 }
 compile.onclick=()=>{
  resetBuild();
- compile.disabled=source.readOnly=get('editRoot').disabled=true;
+ if(!amount.reportValidity())return;
+ busy(true);
  timer=setTimeout(unavailable,90000);
  if(ready)return build();
  statusLine.textContent='Loading Python and Rootbit…';
@@ -241,18 +391,65 @@ compile.onclick=()=>{
     const result=JSON.parse(data.result);
     get('assembly').textContent=typeof result.assembly==='string'?result.assembly:JSON.stringify(result.assembly,null,2);
     listing.hidden=false;
-    finishBuild('Compiled · '+result.profile.elf_bytes+' bytes (ELF)');
+    const trace=result.trace;
+    if(!trace)return finishBuild(result.caseError||'No simulation result');
+    const state=trace.status===0?'Accepted':'Rejected · status '+trace.status;
+    finishBuild(state+' · '+trace.local_cu+' instructions · '+result.profile.elf_bytes+' B ELF');
    }catch{unavailable()}
   };
  }catch{unavailable()}
 };
-const motion=get('motion');
-motion.hidden=false;
-motion.onclick=()=>{
- const paused=get('lake').src.endsWith('#still');
- get('lake').src=paused?'/stillwater.svg':'/stillwater.svg#still';
- motion.textContent=paused?'Pause motion':'Play motion';
-};
+function setupPipeline(){
+ const diagram=document.querySelector('.stack');
+ if(!diagram||!Element.prototype.animate)return;
+ const media=matchMedia('(prefers-reduced-motion: reduce)');
+ const toggle=get('flowToggle'),replay=get('flowReplay');
+ const steps=[...diagram.querySelectorAll('.steps a')];
+ const duration=7200,animations=[];
+ function add(node,level,frames){
+  const timing={duration,iterations:Infinity,easing:'linear'};
+  const keys=frames.map(([time,values])=>({offset:(level+time)/3,...values}));
+  const animation=node.animate([{offset:0,opacity:0},...keys,{offset:1,opacity:0}],timing);
+  animation.pause();
+  animations.push(animation);
+ }
+ steps.forEach((step,i)=>{
+  const plate=diagram.querySelector('.plate[data-level="'+i+'"]');
+  const label=diagram.querySelector('.callout[data-level="'+i+'"]');
+  add(plate.querySelector('.signal'),i,[[.01,{opacity:0,strokeDashoffset:'16px'}],[.16,{opacity:1}],[.72,{opacity:1}],[.93,{opacity:0,strokeDashoffset:'-85px'}]]);
+  add(plate.querySelector('.rim-light'),i,[[.01,{opacity:0}],[.18,{opacity:1}],[.75,{opacity:.9}],[.99,{opacity:0}]]);
+  add(label.querySelector('.pulse'),i,[[.01,{opacity:0}],[.2,{opacity:1}],[.8,{opacity:1}],[.99,{opacity:0}]]);
+  const via=plate.querySelector('.via');
+  if(via)add(via,i,[[.62,{opacity:0,strokeDashoffset:'14px'}],[.7,{opacity:1}],[1,{opacity:1}],[1.12,{opacity:0,strokeDashoffset:'-94px'}]]);
+ });
+ let playing=false,frame=0,visible=true,last=-1;
+ function tick(){
+  const stage=Math.floor(((animations[0].currentTime||0)%duration)/(duration/3));
+  if(stage!==last){
+   steps.forEach((s,i)=>s.classList.toggle('active',stage===i));
+   last=stage;
+  }
+  if(playing&&visible)frame=requestAnimationFrame(tick);
+ }
+ function sync(){
+  cancelAnimationFrame(frame);
+  for(const a of animations)playing&&visible?a.play():a.pause();
+  toggle.setAttribute('aria-label',playing?'Pause animation':'Play animation');
+  toggle.title=toggle.getAttribute('aria-label');
+  get('pauseIcon').style.display=playing?'':'none';
+  get('playIcon').style.display=playing?'none':'';
+  tick();
+ }
+ function start(){for(const a of animations)a.currentTime=0;playing=true;sync()}
+ toggle.hidden=replay.hidden=false;
+ toggle.onclick=()=>{playing=!playing;sync()};
+ replay.onclick=start;
+ media.addEventListener('change',()=>{playing=!media.matches;sync()});
+ if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(diagram);
+ playing=!media.matches;
+ sync();
+}
+setupPipeline();
 const choices=document.querySelectorAll('.switcher button');
 for (const choice of choices) choice.onclick=()=>{
  for (const item of choices){
@@ -260,20 +457,40 @@ for (const choice of choices) choice.onclick=()=>{
   get(item.getAttribute('aria-controls')).hidden=item!==choice;
  }
 };
-const amount=get('requested'), outcome=get('outcome');
-function checkFee(){
- const ok=amount.validity.valid && Number.isInteger(amount.valueAsNumber);
- outcome.textContent=ok?'✓ In range · config.fee = '+amount.valueAsNumber:'× Expected an integer from 0 to 10,000';
- outcome.classList.toggle('invalid',!ok);
- for(const btn of document.querySelectorAll('[data-fee]'))btn.setAttribute('aria-pressed',String(btn.dataset.fee===amount.value));
+for(const layer of document.querySelectorAll('[data-level]')){
+ layer.addEventListener('click',()=>{
+  const stage=choices[Number(layer.dataset.level)];
+  stage.click();
+  stage.focus({preventScroll:true});
+ });
 }
+const amount=get('requested'), outcome=get('outcome');
+function fixture(){
+ return JSON.stringify({inputs:{requested:amount.valueAsNumber},accounts:{config:{fee:0}}},null,2);
+}
+function busy(value){
+ compile.disabled=source.readOnly=get('editRoot').disabled=amount.disabled=get('handoff').disabled=value;
+ for(const b of document.querySelectorAll('[data-fee]'))b.disabled=value;
+}
+function checkFee(){
+ resetBuild();
+ outcome.textContent=amount.validity.valid?(amount.valueAsNumber/100).toFixed(2)+'% requested':'Use an integer from 0 to 1,000,000';
+ for(const b of document.querySelectorAll('[data-fee]'))b.setAttribute('aria-pressed',String(Number(b.dataset.fee)===amount.valueAsNumber));
+}
+get('handoff').onclick=()=>{
+ if(!amount.reportValidity())return;
+ try{
+  sessionStorage.setItem('rootbit.case',JSON.stringify({source:source.value,fixture:fixture()}));
+  location.assign('/playground/#from-home');
+ }catch{statusLine.textContent='Enable session storage to transfer this case.'}
+};
 amount.addEventListener('input',checkFee);
 for(const btn of document.querySelectorAll('[data-fee]'))btn.onclick=()=>{amount.value=btn.dataset.fee;checkFee()};
 checkFee();
 get('copySource').onclick=async function(){
- try{await navigator.clipboard.writeText(get('feeCode').textContent);this.textContent='Copied ✓'}
- catch{window.getSelection().selectAllChildren(get('feeCode'));this.textContent='Code selected'}
- setTimeout(()=>this.textContent='Copy code',1800);
+ try{await navigator.clipboard.writeText(source.value);this.textContent='Copied ✓'}
+ catch{if(source.hidden)window.getSelection().selectAllChildren(original);else source.select();this.textContent='Code selected'}
+ setTimeout(()=>this.textContent='Copy',1800);
 };
 </script>
 </Site>

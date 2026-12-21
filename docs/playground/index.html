@@ -32,7 +32,24 @@
 
 <style>*{box-sizing:border-box}body.playground{background:#071712;color:#e8f6ef;font:15px/1.5 system-ui;margin:0}main{max-width:1280px;margin:auto;padding:3vw}header,nav,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}header{border-bottom:1px solid #28483c;padding:12px 0 22px}a,em{color:#8af1b3;text-decoration:none;font-style:normal}h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.04em;margin-bottom:5px}p,small,label{color:#accabe}section{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}article{background:#0b211b;border:1px solid #294b40;min-width:0;border-radius:14px;overflow:hidden}nav,.tools{padding:12px}button,select{color:inherit;background:#102f25;border:1px solid #3e6555;border-radius:7px;padding:9px;font-weight:600;cursor:pointer;max-width:100%}button:disabled{opacity:.5;cursor:default}#build{background:#90f0b7;color:#052d1b;padding:10px 20px}textarea,pre{display:block;width:100%;margin:0;padding:18px;overflow:auto;white-space:pre;border:none;background:#06120f;color:#caebdb;font:14px/1.65 monospace;tab-size:2;height:390px;resize:vertical}#fixture{height:150px}summary{cursor:pointer;padding:12px}#status{overflow-wrap:anywhere;color:#99dfba}.error{color:#ffac95!important}.metrics{display:flex;gap:24px;flex-wrap:wrap;margin:20px 0}b{font-size:20px}#chart{padding:15px;max-height:390px;overflow:auto}.bar{height:7px;background:#78e6a2;border-radius:6px;margin:5px 0 13px}.legend{display:flex;justify-content:space-between;gap:6px;font:13px monospace}@media(max-width:780px){section{grid-template-columns:1fr}textarea,pre{height:300px}.metrics{gap:16px}}#debugger{padding:12px}#debugger .tools{padding:0 0 12px}#cursor{width:100%;accent-color:#78e6a2}#frame{min-height:64px;overflow-wrap:anywhere;padding:12px 0;white-space:pre-wrap;font:14px monospace}#registers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:5px}#registers div{padding:8px;border:1px solid #294b40;border-radius:6px;font:13px monospace;overflow-wrap:anywhere}#registers .changed{background:#123d34;color:#90efbf}#debugNote{font-size:13px}
 @font-face{font-family:Manrope;src:url(/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}@font-face{font-family:Plex;src:url(/ibm-plex-sans.woff2) format("woff2");font-weight:100 700;font-display:swap}:root{--ink:#092f27;--paper:#f6f8f1;--mint:#8fffc0;--accent:#006748;--muted:#475f56;--night:#061614;--line:#cbd7ce;--mono:ui-monospace,Consolas,monospace}*{box-sizing:border-box}body,body.playground,body.settlement{margin:0;font:16px/1.55 Plex,sans-serif;font-variant-numeric:tabular-nums}body:is(.index,.guide,.benchmarks,.verification){background:var(--paper);color:var(--ink)}button,input,select{font:inherit}button,summary,select{cursor:pointer}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{text-decoration:underline}button:hover{filter:brightness(1.12)}:focus-visible{outline:3px solid #1ab782;outline-offset:4px}[hidden]{display:none!important}.shell,.wrap{width:min(1240px,90%);margin-inline:auto}h1,h2,.brandlink,.rail strong,.numbers strong{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.055em;line-height:1.07;margin:0}h1{font-size:clamp(40px,5.2vw,74px)}h2{font-size:clamp(30px,3.4vw,48px)}.eyebrow{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}.skip{position:fixed;left:12px;top:-90px;background:var(--mint);padding:10px;z-index:20}.skip:focus{top:8px}.top,.bottom{background:var(--night);color:#fff}.top{position:relative;z-index:5;border-bottom:1px solid #ffffff23}.top .shell,.bottom .shell,.brandlink,.top nav,#searchOpen,.actions,.actions a,.rail a,.release{display:flex;align-items:center}.top .shell,.bottom .shell{gap:30px;min-height:76px}.brandlink{font-size:26px;gap:11px;letter-spacing:-.065em}.top a,.bottom a,.actions a,.rail a,.release{text-decoration:none}.top a,.bottom a{color:#effcf6}.top nav{gap:32px;margin-right:auto;margin-left:20px;font-weight:500;font-size:15px}.top a:hover,.bottom a:hover,.top [aria-current]{color:var(--mint)}.top button,dialog button{border:1px solid #375048;color:#ddede6;border-radius:8px;background:#122b24;padding:7px 12px;font-size:14px}#searchOpen{gap:10px}kbd{font:12px var(--mono);opacity:.8}#toggle{display:none}.git{font-size:15px;font-weight:600}.bottom .shell{padding:36px 0;font-size:14px;flex-wrap:wrap}.bottom span{color:#b4cec4;margin-right:auto}dialog{padding:0;width:min(94%,550px);border:1px solid #45645c;border-radius:16px;background:#091f1b;color:#fff}dialog::backdrop{background:#00150fd6}dialog form{display:flex;gap:8px;padding:18px;border-bottom:1px solid #345249}dialog input{background:none;color:#fff;border:none;flex:1;min-width:0}#resultsList{padding:12px;max-height:55vh;overflow:auto}#resultsList a{display:block;color:#e8fff4;padding:9px;border-radius:6px;text-decoration:none}#resultsList a:hover,#resultsList a:focus{background:#184335}.lead{display:grid;grid-template-columns:48% 52%;align-items:center;padding-block:clamp(44px,5vw,84px)}.index{background-image:radial-gradient(ellipse 50% 480px at 80% 350px,#dbf9e6,transparent)!important}.release{width:fit-content;color:var(--ink);gap:10px;font:13px var(--mono)}.release b{height:8px;width:8px;background:#008353;border-radius:50%;box-shadow:0 0 0 4px #bff4d7}.release span{border-left:1px solid #aabdb2;padding-left:12px;color:var(--accent)}.lead h1{font-size:clamp(53px,6.1vw,86px);line-height:1.01;letter-spacing:-.073em;margin:26px 0 20px}.lead em{color:#00734d;font:italic 1.08em/.95 Georgia,serif;letter-spacing:-.065em}.lead p{max-width:45ch;font-size:clamp(17px,1.38vw,20px);line-height:1.55;color:var(--muted)}.art img{display:block;width:100%;height:auto}.art{transition:transform .35s ease}.art:hover{transform:translateY(-5px)}.actions{gap:12px;flex-wrap:wrap;margin-top:32px}.actions a,.manual button{justify-content:space-between;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:13px 20px;border-radius:8px;gap:22px;font-weight:600}.actions a+a{background:transparent;color:var(--ink);border-color:#92ac9d}.actions a:hover,.manual button:hover{background:var(--mint);color:var(--ink)}.rail{background:#0a3027}.rail .shell{display:grid;grid-template-columns:repeat(3,1fr)}.rail a{gap:20px;color:#fff;padding:32px 8%;border-right:1px solid #30564b}.rail a:first-child{padding-left:0}.rail a:last-child{border:none;padding-right:0}.rail span,.rail b{color:var(--mint);font:14px var(--mono)}.rail strong{font-size:21px;letter-spacing:-.035em}.rail small{display:block;color:#bdd4ca;font-size:15px}.rail b{margin-left:auto;font-size:22px}.rail a:hover strong{color:var(--mint)}.index .sample{background:#08261f;color:#fff;min-width:0}.index .sample img{filter:none}.index .sample button{color:#dffff0}.index .diagram{background:#092d24;border-radius:16px;padding:4%}.index .join a{color:#fff;text-decoration:none}.index .join p{color:#c1dcd1}.manual{display:grid;grid-template-columns:220px minmax(0,780px);gap:8%;padding-block:70px}.manual aside{align-self:start;position:sticky;top:36px}.manual aside a{display:block;text-decoration:none;border-left:2px solid var(--line);padding:8px 14px}.manual aside a:hover{border-color:#00734d;background:#daffea}.manual nav{margin-top:18px}.manual article{min-width:0;font-size:18px}.manual h1{margin-top:20px}.manual h2{font-size:clamp(26px,3vw,38px);padding-top:36px;border-top:1px solid var(--line);margin-top:54px;scroll-margin-top:22px}.manual pre{overflow:auto;background:#08261f;color:#b6ffd4;border-radius:12px;padding:22px;font:15px/1.8 var(--mono)}.manual p code{font-size:.88em;color:#00573f}.manual button{font-size:15px}body.playground,body.settlement{background:#071b17;color:#f1fff7}.playground #content,.settlement #content{width:auto;max-width:none;padding:0}.playground .studio,.settlement #content{width:min(1320px,92%);margin:auto;padding-block:42px 64px}.playground .eyebrow{color:var(--mint);margin-bottom:15px}.playground h1,.settlement h1{font-size:clamp(40px,4.4vw,60px)}.playground .studio article{border-radius:14px;overflow:hidden}.playground .studio nav{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:16px}.playground textarea,.playground pre{font:14px/1.75 var(--mono)}.studio select,.studio button{max-width:100%}.studio .metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 0;border-block:1px solid #32564a}.studio .metrics b{font:600 25px Manrope,sans-serif;color:var(--mint)}.benchmarks .run{background:#092e26;padding:54px 0}.benchmarks .sectionhead,.benchmarks .filters,.benchmarks .charthead,.benchmarks footer{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.benchmarks .filters label{min-width:160px}.benchmarks .filters select{max-width:100%}.benchmarks footer{padding:28px 0 56px;border-top:1px solid var(--line)}.benchmarks .row{font-variant-numeric:tabular-nums}@media(max-width:960px){.top .shell,.top nav,.bottom .shell{gap:18px}.top nav{margin-left:0}#searchOpen span,.git{display:none}.actions a{padding:12px;gap:10px;font-size:15px}.rail a{padding-inline:6%;gap:10px}.rail strong{font-size:18px}.rail small{font-size:13px}.manual{grid-template-columns:166px minmax(0,1fr);gap:5%}}@media(max-width:760px){.top .shell{min-height:64px;gap:10px}.brandlink{margin-right:auto;font-size:23px}.top #navigation{display:none;position:absolute;top:100%;left:0;right:0;padding:18px 5%;background:var(--night);flex-wrap:wrap}.top:has(#toggle[aria-expanded=true]) #navigation{display:flex}#toggle{display:block}#searchOpen kbd{display:none}.bottom .shell{gap:16px}.bottom span{width:100%}.lead,.rail .shell,.manual{grid-template-columns:100%}.lead{padding-block:36px 24px}.lead h1{font-size:clamp(44px,10vw,70px);margin:20px 0}.lead p{font-size:17px}.actions{gap:8px;margin-top:22px}.art{width:min(96%,440px);margin:22px auto 0}.rail a{border:none;border-bottom:1px solid #386055;padding:18px 0;gap:18px}.manual{gap:36px;padding-block:32px}.manual aside{position:static}.manual aside nav{display:flex;flex-wrap:wrap}.manual aside a{padding:5px 8px;font-size:14px}.manual article{font-size:16px}.studio .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.benchmarks .summary,.benchmarks .numbers{display:block}.benchmarks .numbers div{margin-top:16px}.benchmarks .row{grid-template-columns:24px 1fr 82px;gap:5px}.benchmarks .row .track{display:none}.benchmarks .filters label{flex-basis:100%}}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}.benchmarks .stats div{min-width:0;overflow-wrap:anywhere}.benchmarks .tabs button{font-size:15px}@media(max-width:760px){.benchmarks .stats{grid-template-columns:1fr;gap:0}.benchmarks .stats div{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}.benchmarks .stats b{margin-left:auto;font-size:20px}.benchmarks .filters select{width:100%;min-width:0}.benchmarks .filters label{min-width:0}.benchmarks .charthead{gap:4px}.benchmarks .row{font-size:14px}.index .tryline{flex-wrap:wrap}.index .tryline input{flex-basis:100%}.index .tryline button{flex:1}}@media(min-width:761px)and (max-width:1100px){.top .shell,.top nav{gap:14px}.top nav{margin-left:0;font-size:14px}.git,#searchOpen span,#searchOpen kbd{display:none}}.art a,.art svg{display:block;width:100%}.art svg{max-height:420px}.pipeline{display:grid;grid-template-columns:repeat(3,1fr);max-width:420px;margin:auto;padding:0;border:none;min-width:0;text-align:center}.pipeline label{position:relative;padding:12px 0;font:600 15px monospace;border-bottom:2px solid #b9ccc0;cursor:pointer}.pipeline input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.pipeline label:focus-within{outline:2px solid #167451}.pipeline label:has(:checked){background:#c3fadb;border-color:#096448;color:#093c2f;border-radius:8px 8px 0 0}.index .pipeline p{display:none;grid-column:1/-1;font-size:15px;line-height:1.45;margin:12px auto 0;min-height:3em;color:#295448}.pipeline:has([value="0"]:checked) #step0,.pipeline:has([value="1"]:checked) #step1,.pipeline:has([value="2"]:checked) #step2{display:block}.art:has([value="0"]:checked) svg>g[transform]:not([transform="translate(0 42)"]),.art:has([value="1"]:checked) svg>g[transform]:not([transform="translate(0 120)"]),.art:has([value="2"]:checked) svg>g[transform]:not([transform="translate(0 190)"]){opacity:.42}.art:hover{transform:none}@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}.art svg>g,.pipeline label{transition:opacity .28s ease,background-color .28s ease}}
-</style></head>
+</style><style>
+body:is(.index,.guide,.verification,.benchmarks,.playground){--paper:#fcf8ef;--ink:#003c2c;--line:#d4dbce;background-color:var(--paper);color:var(--ink)}
+body .top,body .top #navigation{background:var(--paper);border-color:var(--line);color:var(--ink)}
+body .top .shell{max-width:1240px}
+body .top .shell a,body .top button,body .top #searchOpen kbd{color:var(--ink)}
+body .top button,body .top #searchOpen kbd{background:transparent;border-color:#afbeb2}
+body .top .brandlink img{filter:brightness(0) saturate(100%) invert(18%) sepia(28%) saturate(1327%) hue-rotate(111deg)}
+body .top #navigation a{padding:7px 0;border-bottom:2px solid transparent;font-weight:600}
+body .top #navigation a:is([aria-current],:hover){border-color:#009665;color:#006748}
+body .top button:hover,body .top #toggle[aria-expanded=true]{background:#dff7e9}
+body .top :focus-visible{outline:3px solid #00754f;outline-offset:3px}
+.guide article>.eyebrow:before,.proof-guide>.eyebrow:before,.run .eyebrow:before{content:"";display:inline-block;width:13px;height:13px;transform:scaleY(.52) rotate(45deg);background:#8fffc0;border:1px solid #006748;box-shadow:3px 3px 0 #fcf8ef,6px 6px 0 #006748;margin-right:13px;vertical-align:-1px}
+body.guide .manual article h1,body.verification .proof-guide h1:first-of-type,body.benchmarks .run .studytitle,body.playground .studio h1{font-size:clamp(36px,4.5vw,64px);line-height:1.06;letter-spacing:-.055em}
+@media(max-width:760px){body .top:has(#toggle[aria-expanded=true]) #navigation{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;padding:12px 5% 18px;box-shadow:0 14px 22px #00291b14;border-bottom:1px solid var(--line)}body .top #navigation a{padding:11px 0}}
+@media(prefers-reduced-motion:no-preference){.top a,.top button,main button,main select{transition:color .16s,background-color .16s,border-color .16s}#bars .bar{transition:width .22s ease-out}}
+@media(prefers-reduced-motion:reduce){.top *,main *{animation:none!important;transition:none!important}}
+</style>
+</head>
 <body class="playground">
 <a href="#content" class="skip">Skip to content</a>
 <div class="top"><div class="shell">
@@ -49,28 +66,93 @@
 <p hidden>No matches. Try “fees” or “test”.</p></div>
 </dialog>
 <main id="content">
-<div class="shell studio"><style>.cabin-view{width:min(36%,350px);height:auto;float:right;margin:0 0 16px 24pxborder-radius:12px}.studio .metrics{clear:both}@media(max-width:920px){.cabin-view{float:none;display:block;width:156px;margin:0 0 16px}}</style><img src="/playground.svg" alt="" width="400" height="180" class="cabin-view"><div class="eyebrow">Browser workspace / v3.4</div><h1>Solana playground</h1>
-<p>Compile in your browser. Edit the program or try a test case to see which instructions cost the most. No wallet required.</p>
-<div class="metrics"><div><small>LiteSVM CU</small><br><b id="measured">—</b></div><div><small>Local instructions</small><br><b id="cu">—</b></div><div><small>ELF bytes</small><br><b id="bytes">—</b></div><div><small>Stack bytes</small><br><b id="stack">—</b></div></div>
-<div id="status" role="status">Loading Python and Rootbit…</div>
-<small id="vmstatus" role="status"></small>
-<section><article><nav><select aria-label="Example" id="example"><option>Quote</option><option>Wide finance</option><option>Checked portfolio</option><option>Fee limits</option><option>Order book</option><option>Receipt Claim</option><option>Quote records</option></select>
-<label><input type="checkbox" id="compact" checked> Compact errors</label><label title="Inline success exits in eligible wide arithmetic programs. May increase ELF size."><input type="checkbox" id="fast" checked> Fast returns</label><label title="Requires compact errors and fast returns"><input type="checkbox" id="live"> Live allocation</label><label title="Includes live allocation"><input type="checkbox" id="paired"> Fused mode</label><button id="build" disabled>Compile ↗</button></nav>
-<textarea id="src" aria-label="Source" spellcheck="false">program quote
+<div class="shell studio">
+<style>body.playground{--paper:#fcf8ef;--ink:#003c2c;color:var(--ink);background:var(--paper)}
+.playground .top,.playground #navigation{background:var(--paper);border-color:#d8dbce}
+.playground .top a,.playground .top button,.playground #searchOpen kbd{color:var(--ink)}
+.playground .top button,.playground #searchOpen kbd{background:transparent;border-color:#bac8bb}
+.playground .top .brandlink img{filter:brightness(0) saturate(100%) invert(18%) sepia(28%) saturate(1327%) hue-rotate(111deg)}
+.playground #navigation a[aria-current]{color:#006845;text-decoration:underline;text-underline-offset:7px}
+.playground .studio{padding:30px 0 54px}
+.studio p,.studio>small,.studio label,.studio small{color:#49685c}
+.studio .desk{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 24px}
+.studio h1{font-size:clamp(36px,4vw,58px);margin:0}
+.studio .commands,.studio .prefs,.studio .source-tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.studio select,.studio button{font:600 14px Plex,sans-serif}
+.commands select,.commands #build{min-height:44px;padding:10px 18px}
+.commands select{background:#fffdf8;color:var(--ink);border:1px solid #b2c5b7}
+.commands #build{background:var(--ink);color:#a6ffd1;border:1px solid var(--ink)}
+.commands #build:disabled{opacity:.72}
+.studio .prefs{font-size:14px;padding:12px 0;border-block:1px solid #cdd8ca;gap:10px 24px;margin-bottom:18px}
+.prefs label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.prefs input{accent-color:var(--ink);margin:0;width:15px;height:15px}
+.prefs small{margin-left:auto}
+.studio #desk{grid-template-columns:minmax(0,var(--split,54%)) 16px minmax(0,1fr);gap:0;margin:0}
+.playground .studio article{border-radius:10px;background:#08221c;color:#e1f8ed}
+.playground .studio article nav,.studio .source-tools{min-height:55px;background:#10362c;justify-content:space-between;padding:8px 14px;gap:8px;border-bottom:1px solid #335648}
+.studio article button,.studio article select{background:#10362c;color:#e9fff4;border-color:#426658;padding:7px 10px}
+.studio article button:hover{background:#1e4a3d}
+.studio article small,.studio article p,.studio article label{color:#abcbbb}
+#cursorInfo{font:12px var(--mono);margin-left:auto;color:#acccbf}
+#filename{font:14px var(--mono);color:#8fffc0}
+.source-pane{display:grid;grid-template-columns:46px minmax(0,1fr);background:#061614}
+#lineNumbers{overflow:hidden;text-align:right;height:0;min-height:100%;color:#82a899;border-right:1px solid #203c34}
+#lineNumbers div{padding:20px 10px;white-space:pre}
+.code-space{position:relative;min-width:0}
+#src,#colors,#lineNumbers{font:15px/26px var(--mono);font-variant-ligatures:none;tab-size:2;letter-spacing:0}
+#src,#colors{display:block;white-space:pre;border:0;padding:20px 14px;margin:0;width:100%;height:clamp(290px,39vh,510px);overflow:auto;background:none;resize:none;color:#e0f7ed}
+#colors{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:#e6f6ef}
+#src{position:relative;caret-color:#a1ffd2}
+#src.painted{color:transparent}
+#src::selection{background:#44896e85;color:white}
+#src:focus-visible{outline:1px solid var(--mint);outline-offset:-2px}
+#colors .kw{color:#86ffc1}#colors .type{color:#b6defd}#colors .num{color:#ffcf92}#colors .comment{color:#93aa9b}#colors .op{color:#86dcd0}
+#colors .badline{background:#e6703d36;text-decoration:underline wavy #ffad8a}
+#diagnostic{padding:12px 16px;background:#3c251f;color:#ffdad0;overflow-wrap:anywhere;font:14px/1.5 var(--mono)}
+#diagnostic button{margin-right:10px}
+#split{background:transparent;cursor:col-resize;display:flex;align-items:center;justify-content:center;touch-action:none}
+#split:before{content:"";height:46px;width:4px;border-inline:1px solid #729486}
+#split:hover:before,#split:focus:before{background:#00744c}
+.studio summary{color:#ccf7df;border-top:1px solid #244d41;font-size:14px;padding:12px 16px}
+.studio .metrics{border-color:#ced9ce;gap:12px;margin:18px 0;padding:14px 0}
+.studio .metrics b{color:var(--ink);font:700 24px Manrope,sans-serif}
+.studio #status,.studio #vmstatus{color:#315c4b;overflow-wrap:anywhere;font:14px/1.6 var(--mono)}
+.studio #status.error{color:#923e24!important}
+#consoleBar{margin:14px 0}
+#chart,#output{height:auto;max-height:460px;resize:none}
+#inspectCase{padding:18px 20px}
+#inspectCase h2{font:600 12px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#8fffc0;margin:10px 0}
+#inspectCase dl{margin:0 0 24px}
+#inspectCase dl div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #23433a;font:14px var(--mono);overflow-wrap:anywhere}
+#inspectCase dd{color:#ffcf92;margin:0}
+.studio>p a{color:#006748;text-decoration:underline}
+@media(forced-colors:active){#colors{display:none}#src.painted{color:CanvasText}}
+@media(max-width:900px){.studio #desk{grid-template-columns:100%;gap:14px}#split,.prefs small{display:none}.studio .prefs{display:grid;grid-template-columns:1fr 1fr;font-size:13px;gap:12px}.studio .commands{gap:8px;width:100%}.commands select{flex:1;min-width:0}.commands #build,.commands select{padding:8px 12px}.studio .desk{margin-bottom:16px}.studio .metrics{grid-template-columns:1fr 1fr}.studio .source-tools{padding:8px 10px}#src,#colors,#lineNumbers{font-size:13px;line-height:23px}.source-pane{grid-template-columns:32px minmax(0,1fr)}#src,#colors{padding-inline:8px}#cursorInfo{display:none}.studio article button,.studio article select{font-size:13px;padding:7px}.studio article nav{padding:8px!important}}
+</style>
+<div class="desk"><h1>Playground</h1><div class="commands"><select aria-label="Example" id="example"><option>Quote</option><option>Wide finance</option><option>Checked portfolio</option><option>Fee limits</option><option>Order book</option><option>Receipt Claim</option><option>Quote records</option></select><button id="build" disabled>▶ Compile</button></div></div>
+<div class="prefs"><label><input type="checkbox" id="compact" checked> Compact errors</label><label title="Inline success exits in eligible wide arithmetic programs. May increase ELF size."><input type="checkbox" id="fast" checked> Fast returns</label><label title="Requires compact errors and fast returns"><input type="checkbox" id="live"> Live allocation</label><label title="Includes live allocation"><input type="checkbox" id="paired"> Fused mode</label><small>Ctrl / ⌘ + Enter to compile</small></div>
+<section id="desk"><article id="sourcePanel">
+<div class="source-tools"><span id="filename">main.root</span><span id="cursorInfo">Ln 1 · Col 1</span><button id="copyProgram">Copy source</button></div>
+<div class="source-pane"><div id="lineNumbers" aria-hidden="true"><div></div></div>
+<div class="code-space"><pre id="colors" aria-hidden="true"></pre><textarea wrap="off" id="src" aria-label="Source" spellcheck="false">program quote
 input amount:u64
 account state mut owned value:u64
 require amount > 0
 state.value = muldiv(amount,997,1000)
-accept</textarea>
+accept</textarea></div></div>
+<div id="diagnostic" role="alert" hidden></div>
 <details><summary>Test case · JSON</summary>
 <textarea id="fixture" aria-label="Test case" spellcheck="false">&#123;"inputs":&#123;"amount":1000&#125;,
  "accounts":&#123;"state":&#123;"value":0&#125;&#125;,
  "status":0&#125;</textarea></details></article>
-<article><nav><select id="tab" aria-label="Output"><option value="trace">Compute profile</option><option value="debug">Step debugger</option><option value="assembly">Assembly</option><option value="idl">IDL</option><option value="typescript">TypeScript</option><option value="profile">Static bounds</option></select>
-<button id="save" disabled>Download ELF ↓</button></nav><div id="debugger" hidden><div class="tools"><button id="prev">← Back</button> <button id="next">Step →</button> <button id="resetStep">Reset</button> <small id="position"></small></div><input type="range" min="0" value="0" id="cursor" aria-label="Execution step"><div id="frame"></div><div id="registers"></div><p id="debugNote"></p></div><div id="chart"></div><pre id="output" hidden></pre></article></section>
+<div id="split" role="separator" aria-label="Source panel width" aria-orientation="vertical" aria-controls="sourcePanel" tabindex="0" aria-valuemin="32" aria-valuemax="68" aria-valuenow="54"></div>
+<article><nav><select id="tab" aria-label="Output"><option value="case">Test inspector</option><option value="trace">Compute profile</option><option value="debug">Step debugger</option><option value="assembly">Assembly</option><option value="idl">IDL</option><option value="typescript">TypeScript</option><option value="profile">Static bounds</option></select>
+<button id="save" disabled>Download ELF ↓</button></nav><div id="inspectCase"></div><div id="debugger" hidden><div class="tools"><button id="prev">← Back</button> <button id="next">Step →</button> <button id="resetStep">Reset</button> <small id="position"></small></div><input type="range" min="0" value="0" id="cursor" aria-label="Execution step"><div id="frame"></div><div id="registers"></div><p id="debugNote"></p></div><div id="chart"></div><pre id="output" hidden></pre></article></section>
+<div id="consoleBar"><div id="status" role="status">Loading Python and Rootbit…</div><small id="vmstatus" role="status"></small></div>
+<div class="metrics"><div><small>LiteSVM CU</small><br><b id="measured">—</b></div><div><small>Local instructions</small><br><b id="cu">—</b></div><div><small>ELF bytes</small><br><b id="bytes">—</b></div><div><small>Stack bytes</small><br><b id="stack">—</b></div></div>
 <p>LiteSVM runs an unsigned simulation in a separate browser worker. The chart counts local instructions by section. For benchmark distributions use the <a href="/benchmarks/">dashboard</a>. Clear the test case to compile only. The browser fixture supports fixed accounts without PDAs or CPIs.</p>
 <small>Python runs in a Web Worker via Pyodide from jsDelivr. The editor keeps your source in memory. Ctrl / ⌘ + Enter compiles.</small></div>
-<script src="/playground.js?v=35"></script>
+<script src="/playground.js?v=37"></script>
 </main>
 <div class="bottom"><div class="shell">
 <a class="brandlink" href="/"><img src="/mark.svg" alt="" width="28" height="24">Rootbit</a>
@@ -82,12 +164,16 @@ accept</textarea>
  const $=id=>document.getElementById(id)
  const modal=$('finder'), input=modal.querySelector('input'), menu=$('toggle')
  const results=[...modal.querySelectorAll('a')]
- function open(){modal.showModal();input.select()}
+ function closeMenu(){menu.setAttribute('aria-expanded','false')}
+ function open(){closeMenu();modal.showModal();input.select()}
+ document.addEventListener('click',e=>{if(!menu.contains(e.target))closeMenu()})
+ document.addEventListener('focusin',e=>{if(!e.target.closest('.top'))closeMenu()})
+ matchMedia('(max-width:760px)').addEventListener('change',closeMenu)
  $('searchOpen').onclick=open
  if(!/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelector('#searchOpen kbd').textContent='Ctrl K'
  document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}
-  if(e.key==='Escape')menu.setAttribute('aria-expanded','false')
+  if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus()}
  })
  menu.onclick=()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true'))
  modal.onclick=e=>{if(e.target===modal||e.target.closest('a'))modal.close()}
