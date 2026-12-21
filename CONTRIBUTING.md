@@ -1,5 +1,9 @@
 # Contributing
 
+For supply-chain security, only maintainer-authored changes are eligible for merge. We thank external authors and close all external pull requests without merging. Please share expected behavior, minimal examples, specifications and independent benchmark observations through issues. Maintainers reproduce reports in isolation and implement changes independently, crediting the original reporters. Follow [SECURITY.md](SECURITY.md) for sensitive reports.
+
+## Maintainer workflow
+
 Use a clean checkout with Git, Python 3.12 and Node 22 to reproduce the pull request checks. In a virtual environment run
 
 ~~~sh
@@ -29,7 +33,7 @@ Include one positive and one rejecting fixture for new syntax. For optimizer cha
 
 ## Pull requests targeting main
 
-These rules apply to everyone, including maintainers. Open your PR early if you need feedback. Before merging, check the following.
+Open internal PRs early for feedback. Before merging, check the following.
 
 1. **Sign every incoming commit.** [Set up commit signing](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits), use `git commit -S` and check that GitHub marks each commit **Verified**. A sign-off with `-s` alone is insufficient. To sign your latest unpublished change, use `git commit --amend --no-edit -S`. Coordinate before rewriting any shared branch.
 2. **Run the regression suite and resolve conflicts.** Address maintainer feedback and keep CI green. A passing automated check does not replace technical review.

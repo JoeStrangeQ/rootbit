@@ -1,0 +1,56 @@
+name: Release provenance
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+          test -z "$(git status --porcelain)"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ matrix.python }}
+      - run: bash tools/security/reproduce.sh dist
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: build-${{ matrix.python }}
+          path: dist/
+          if-no-files-found: error
+  attest:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: build-*
+          path: copies
+      - run: |
+          for file in compiler.zip full.so SHA256SUMS; do
+            test -s "copies/build-3.11/$file"
+            cmp "copies/build-3.11/$file" "copies/build-3.12/$file"
+          done
+          cd copies/build-3.12
+          sha256sum compiler.zip full.so | cmp - SHA256SUMS
+      - uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be
+        with:
+          subject-path: |
+            copies/build-3.12/compiler.zip
+            copies/build-3.12/full.so
+            copies/build-3.12/SHA256SUMS

@@ -5,11 +5,6 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      full:
-        description: Rebuild eleven implementations including the isolated experimental Rattle snapshot
-        type: boolean
-        default: false
 permissions:
   contents: read
 jobs:
@@ -17,16 +12,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - run: python3 -IS tools/security/check-pins.py
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: python3 -m pip install z3-solver==4.13.4.0
+      - run: python3 -m pip install --no-deps --only-binary=':all:' --require-hashes -r tools/security/z3.lock
       - name: Build local fixtures and run all regression tests
         run: bash tools/regressions.sh
       - name: Check the playground bundle and repository manifest
@@ -37,16 +33,16 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: pip install z3-solver==4.13.4.0
+      - run: python3 -m pip install --no-deps --only-binary=':all:' --require-hashes -r tools/security/z3.lock
       - run: |
           sha256sum --quiet -c SHA256SUMS
           python3 compare/report.py
@@ -73,31 +69,16 @@ jobs:
           python3 compare/community/prove.py | cmp - compare/community/fast-proof.json
           bash compare/prove_finance.sh /tmp/full.so | cmp - compare/finance-proof.json
       - run: |
-          git clone https://github.com/Lean-Client/lean-rattle.git /tmp/reference
-          git -C /tmp/reference checkout d9db05979dbe443e50ad96aaa45c0f5a1b36365a
+          curl -fsSL https://codeload.github.com/Lean-Client/lean-rattle/tar.gz/d9db05979dbe443e50ad96aaa45c0f5a1b36365a -o /tmp/reference.tar.gz
+          echo "7ee702c6f654a5cb31f3e989c19c5c939a3e41da4247f338621a5d4e8205d643  /tmp/reference.tar.gz" | sha256sum -c -
+          mkdir /tmp/reference
+          tar -xzf /tmp/reference.tar.gz --strip-components=1 -C /tmp/reference
           python3 compare/full.py /tmp/reference > /tmp/full.csv
           grep ' full.csv$' compare/inputs.sha256 | sed 's|full.csv|/tmp/full.csv|' | sha256sum -c -
-          npx --yes --package typescript@5.8.3 tsc --strict --target ES2020 --module commonjs --outDir /tmp sdk/finance.ts sdk/index.ts
+          curl -fsSL https://registry.npmjs.org/typescript/-/typescript-5.8.3.tgz -o /tmp/ts.tgz
+          test "$(openssl dgst -sha512 -binary /tmp/ts.tgz | openssl base64 -A)" = "p1diW6TqL9L07nNxvRMM7hMMw4c5XOo/1ibL4aAIGmSAt9slTE1Xgw5KWuof2uTOvCg9BY7ZRi+GaF+7sfgPeQ=="
+          mkdir /tmp/ts
+          tar -xzf /tmp/ts.tgz --strip-components=1 -C /tmp/ts
+          node /tmp/ts/bin/tsc --strict --target ES2020 --module commonjs --outDir /tmp sdk/finance.ts sdk/index.ts
           node sdk/check.cjs /tmp/finance.js /tmp/full.csv
           node sdk/integration.cjs /tmp/index.js /tmp/finance.js
-  replay:
-    if: github.event_name == 'workflow_dispatch' && inputs.full
-    runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: |
-          sudo apt-get update
-          sudo apt-get install -y elan zstd
-          pip install z3-solver==4.13.4.0
-          rustup toolchain install stable --profile minimal
-          bash compare/rebuild.sh
-          bash compare/differential.sh

@@ -1,0 +1,44 @@
+#!/bin/bash
+# Run only maintainer probes on an audited baseline. PR text is inert input.
+set -euo pipefail
+export PATH=/usr/bin:/bin
+[[ $# == 2 && $2 =~ ^[0-9a-f]{40}$ ]]
+here=$(dirname "$(realpath "$0")")
+vm=$(realpath "$1")
+room=$(mktemp -d)
+trap 'rm -rf -- "$room"' EXIT
+mkdir -p "$room/fs"/{bin,dev,proc,src,usr/lib,tmp}
+head -c 16000001 > "$room/fs/proposal"
+size=$(stat -c%s "$room/fs/proposal")
+((size>0 && size<=16000000))
+sum=$(sha256sum "$room/fs/proposal" | cut -d' ' -f1)
+[[ $2 == d401a747a9232758337240c75bffca460b549a60 ]] || exit 2
+git --no-replace-objects archive "$2" rb rootbit.py compare/full.root compare/inputs.sha256 examples sdk tools/playground.py docs/compiler.zip | tar -xC "$room/fs/src"
+cp "$here/probes.py" "$room/fs/src/"
+cd "$room/fs"
+cp /bin/busybox bin/
+cp -R /usr/lib/python3.10 usr/lib/
+find usr/lib -name '*.pyc' -delete
+cp --parents /usr/bin/python3.10 .
+for lib in $(ldd /usr/bin/python3.10 usr/lib/python3.10/lib-dynload/*.so | grep -oE '/[^ ]+\.so(\.[0-9]+)*'|sort -u);do cp -L --parents "$lib" .;done
+cat > init <<'GUEST'
+#!/bin/busybox sh
+export PATH=/bin
+/bin/busybox --install -s /bin
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+mount -t proc proc /proc || exit 1
+set -e
+test ! -e /home
+test "$(wc -l </proc/net/dev)" -le 3
+cd /src
+sha256sum /proposal
+/usr/bin/python3.10 -ESB probes.py
+echo VM_PASS
+/bin/busybox poweroff -f
+GUEST
+chmod 755 init
+find . -print0 | cpio --quiet --null -o -H newc > ../initrd
+cd ..
+env -i PATH=/usr/bin:/bin timeout 240 unshare -Urn env QEMU_MODULE_DIR="$vm/usr/lib/x86_64-linux-gnu/qemu" LD_LIBRARY_PATH="$vm/usr/lib/x86_64-linux-gnu"  "$vm/usr/bin/qemu-system-x86_64" -L "$vm/usr/share/qemu" -bios "$vm/usr/share/seabios/bios-256k.bin"  -nodefaults -no-user-config -machine pc,accel=tcg -cpu max -m 512 -nic none -display none -monitor none  -serial stdio -no-reboot -sandbox on,obsolete=deny,elevateprivileges=deny,spawn=deny,resourcecontrol=deny  -kernel "$vm"/boot/vmlinuz-* -initrd initrd -append 'console=ttyS0 quiet panic=1' </dev/null | tr -d '\r' | tee log
+grep -Fxq "$sum  /proposal" log
+grep -Fxq VM_PASS log
