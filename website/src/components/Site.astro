@@ -1,8 +1,8 @@
 ---
 import '../site.css'
 const {title, description, page} = Astro.props
-const canonical = new URL(page==='index' ? '/' : '/'+page+'.html', Astro.site)
-const links = [['guide','Docs'],['playground','Playground'],['benchmarks','Benchmarks']]
+const canonical = new URL(page==='index' ? '/' : '/'+(page==='guide'?'docs':page)+'/', Astro.site)
+const links = [['docs','Docs'],['verification','Verification'],['playground','Playground'],['benchmarks','Benchmarks']]
 const repo = 'https://github.com/SrMessiSOL/rootbit'
 ---
 <!doctype html>
@@ -39,7 +39,7 @@ const repo = 'https://github.com/SrMessiSOL/rootbit'
 <div class="top"><div class="shell">
 <a class="brandlink" href="/"><img src="/mark.svg" alt="" width="34" height="28"/>Rootbit</a>
 <nav aria-label="Main" id="navigation">{links.map(([url,label])=>
-<a href={'/'+url+'.html'} aria-current={url===page?'page':undefined}>{label}</a>)}</nav>
+<a href={'/'+url+'/'} aria-current={url===(page==='guide'?'docs':page)?'page':undefined}>{label}</a>)}</nav>
 <button id="searchOpen" aria-label="Search site" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><span>Search</span><kbd>⌘ K</kbd></button>
 <a class="git" href={repo}>GitHub ↗</a>
 <button id="toggle" aria-expanded="false" aria-controls="navigation">Menu</button>
@@ -47,7 +47,7 @@ const repo = 'https://github.com/SrMessiSOL/rootbit'
 <dialog id="finder" aria-label="Search Rootbit">
 <form method="dialog"><input aria-label="Search" type="search" placeholder="Search docs, examples and benchmarks" autofocus/><button>Esc</button></form>
 <div id="resultsList">
-{[['guide.html#install','Install the compiler'],['guide.html#types','Types and account constraints'],['guide.html#test','Test a program'],['guide.html#verify','Verification and proofs'],['playground.html','Playground and step debugger'],['playground.html#fees','Example · Fee limits'],['playground.html#orders','Example · Order book'],['benchmarks.html','Benchmarks · Compute units and ELF size'],['settlement.html','Historical settlement benchmarks'],[repo+'/blob/main/LANGUAGE.md','Language reference ↗']].map(([url,label])=><a href={url}>{label}</a>)}
+{[['/docs/#install','Install the compiler'],['/docs/#types','Types and account constraints'],['/docs/#test','Test a program'],['/verification/','Verification and proofs'],['/playground/','Playground and step debugger'],['/playground/#fees','Example · Fee limits'],['/playground/#orders','Example · Order book'],['/benchmarks/','Benchmarks · Compute units and ELF size'],['/settlement/','Historical settlement benchmarks'],[repo+'/blob/main/LANGUAGE.md','Language reference ↗']].map(([url,label])=><a href={url}>{label}</a>)}
 <p hidden>No matches. Try “fees” or “test”.</p></div>
 </dialog>
 <main id="content"><slot/></main>

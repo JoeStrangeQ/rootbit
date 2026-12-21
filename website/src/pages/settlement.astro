@@ -4,7 +4,7 @@ import Site from '../components/Site.astro'
 ---
 <Site page="settlement" title="Integrated settlement" description="Historical LiteSVM results for four settlement workloads across nine implementations.">
 <div class="intro"><span class="tag">ARCHIVE / ROOTBIT 1.5</span>
-<h1>Integrated settlement</h1><a href="benchmarks.html">← All benchmarks</a>
+<h1>Integrated settlement</h1><a href="/benchmarks/">← All benchmarks</a>
 <p>Nine implementations ran the same 4,000 cases. Compare compute units (CU) per successful settlement.</p></div>
 <section class="panel" aria-label="Compute unit comparison">
 <div class="filters"><div class="tabs" role="group" aria-label="Workload">
@@ -24,7 +24,7 @@ import Site from '../components/Site.astro'
 <p>Each input has equal weight. P95 is the nearest-rank 95th percentile across the selected inputs. The difference is handwritten sBPF minus Rootbit, with the percentage relative to handwritten sBPF. Bars start at zero and scale to the largest value in the selection.</p></details>
 <footer><a href="https://github.com/SrMessiSOL/rootbit/blob/main/integrated/README.md">Method ↗</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/integrated/random/REPORT.md">Report ↗</a><a href="https://raw.githubusercontent.com/SrMessiSOL/rootbit/main/integrated/random/results.csv">Raw measurements ↓</a><a href="https://raw.githubusercontent.com/SrMessiSOL/rootbit/main/integrated/random/cases.csv">Inputs ↓</a></footer>
 
-<script is:inline src="data.js"></script>
+<script is:inline src="/data.js"></script>
 <script is:inline>
 const names={rootbit:'Rootbit 1.5',assembly:'Handwritten sBPF',c:'Optimized C',rust:'Optimized Rust',pinocchio:'Pinocchio',quasar:'Quasar',anchor:'Anchor',typesol:'TypeSOL',lean:'Lean-SVM'};
 const byId=id=>document.getElementById(id);

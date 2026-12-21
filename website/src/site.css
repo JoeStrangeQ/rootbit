@@ -3,7 +3,7 @@
 :root{--ink:#092f27;--paper:#f6f8f1;--mint:#8fffc0;--accent:#006748;--muted:#475f56;--night:#061614;--line:#cbd7ce;--mono:ui-monospace,Consolas,monospace}
 *{box-sizing:border-box}
 body,body.playground,body.settlement{margin:0;font:16px/1.55 Plex,sans-serif;font-variant-numeric:tabular-nums}
-body:is(.index,.guide,.benchmarks){background:var(--paper);color:var(--ink)}
+body:is(.index,.guide,.benchmarks,.verification){background:var(--paper);color:var(--ink)}
 button,input,select{font:inherit}button,summary,select{cursor:pointer}
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
 a:hover{text-decoration:underline}button:hover{filter:brightness(1.12)}
@@ -133,3 +133,5 @@ body.playground,body.settlement{background:#071b17;color:#f1fff7}
  .index .tryline input{flex-basis:100%}
  .index .tryline button{flex:1}
 }
+
+@media(min-width:761px) and (max-width:1100px){.top .shell,.top nav{gap:14px}.top nav{margin-left:0;font-size:14px}.git,#searchOpen span,#searchOpen kbd{display:none}}

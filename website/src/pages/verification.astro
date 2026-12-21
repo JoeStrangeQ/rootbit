@@ -1,0 +1,28 @@
+---
+import Site from '../components/Site.astro'
+---
+<Site page="verification" title="Verification" description="Follow an exit code through the Rootbit verification model.">
+<div class="proof-guide wrap">
+<div class="eyebrow">Verification / v3.5 preview</div>
+<h1>What does a <em>proof</em> cover?</h1>
+<p>Follow one withdrawal through Vault Coverage. The program checks each debit before subtracting it. Under a valid account layout, we can ask whether every possible balance and debit produces the expected exit code.</p>
+<aside>Balance 100 · Debits 60 + 25 + 15<br><span>100 → 40 → 15 → 0</span> &nbsp; Accept<br><br>Balance 100 · Debits 60 + 25 + 16<br><span>100 → 40 → 15</span> &nbsp; Reject · Custom(1)</aside>
+<article><h2>Seven exits</h2><div><p>Two balances, each with three possible failed debits, plus one successful exit. The checker tests whether any input could reach the wrong status or escape all seven paths.</p><a href="/docs/#verify">Run the verifier →</a></div></article>
+<article><h2>14 operations</h2><div><p>The checker compares successful execution and all six output fields between the intermediate representation and the compiled financial program. The four latest proofs cover both swap variants, Pump Purchase and Fee Schedule.</p>
+<a href="/evidence/range35-proof.json">Read the proof report ↓</a></div></article>
+<article><h2>How it works</h2><p>One instruction sequence can implement several source paths. We group paths by the values they write, then ask Z3 whether either side can reach that output when the other cannot. A timeout or an unresolved difference fails the check.</p></article>
+<article><h2>Execution data</h2><div><p>LiteSVM ran 10,000 accepted inputs per operation for each of 12 implementations. A separate run checked 140,000 rejected inputs on two Rootbit builds. The benchmark uses the same financial ELF as the proofs.</p>
+<a href="/evidence/range35.json">Benchmark data ↓</a> · <a href="/evidence/holdout35.json">Second seed ↓</a> · <a href="/evidence/status35.json">Exit code examples ↓</a></div></article>
+<article><h2>Where it stops</h2><div><p>These checks assume a valid single owned account, the fixed instruction layout, local call semantics and the arithmetic helper lemmas. Acceptance equivalence alone does not verify the precise error code on every rejected input. They do not establish safety for arbitrary programs, malformed layouts or calls into other programs. LiteSVM measures execution separately.</p><a href="/benchmarks/">Explore published benchmarks →</a></div></article>
+</div>
+</Site>
+<style>
+.proof-guide{max-width:980px;padding:64px 0}
+h1{font-size:clamp(48px,7vw,86px);max-width:15ch}
+p{max-width:62ch;color:var(--muted);margin:16px 0}
+article{border-top:1px solid var(--line);padding:30px 0;display:grid;grid-template-columns:1fr 2fr;gap:24px}
+h2{font-size:30px}article p{margin:0 0 12px}
+aside{margin:36px 0;background:var(--ink);color:var(--mint);padding:24px;border-radius:16px;font:16px/1.7 var(--mono)}
+aside span{color:white}
+@media(max-width:680px){article{grid-template-columns:1fr;gap:12px}.proof-guide{padding:36px 0}}
+</style>

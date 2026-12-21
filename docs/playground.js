@@ -24,13 +24,13 @@ el('cursor').oninput=()=>stepTo(+el('cursor').value);
 el('prev').onclick=()=>stepTo(+el('cursor').value-1);
 el('next').onclick=()=>stepTo(+el('cursor').value+1);
 el('resetStep').onclick=()=>stepTo(0);
-const worker=new Worker('compiler.js?v=34');
+const worker=new Worker('/compiler.js?v=34');
 const examples=[{source:el('src').value,fixture:el('fixture').value}];
 let result,version=0,ready=false,vm,timer;
 function measure(){
   if(!result.wire)return;
   if(!vm){
-    vm=new Worker('measure.js');
+    vm=new Worker('/measure.js');
     vm.onmessage=({data})=>{
       if(data.id!==version)return;
       clearTimeout(timer);

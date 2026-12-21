@@ -22,7 +22,7 @@ accept</textarea>
  "status":0&#125;</textarea></details></article>
 <article><nav><select id="tab" aria-label="Output"><option value="trace">Compute profile</option><option value="debug">Step debugger</option><option value="assembly">Assembly</option><option value="idl">IDL</option><option value="typescript">TypeScript</option><option value="profile">Static bounds</option></select>
 <button id="save" disabled>Download ELF ↓</button></nav><div id="debugger" hidden><div class="tools"><button id="prev">← Back</button> <button id="next">Step →</button> <button id="resetStep">Reset</button> <small id="position"></small></div><input type="range" min="0" value="0" id="cursor" aria-label="Execution step"><div id="frame"></div><div id="registers"></div><p id="debugNote"></p></div><div id="chart"></div><pre id="output" hidden></pre></article></section>
-<p>LiteSVM runs an unsigned simulation in a separate browser worker. The chart counts local instructions by section. For benchmark distributions use the <a href="benchmarks.html">dashboard</a>. Clear the test case to compile only. The browser fixture supports fixed accounts without PDAs or CPIs.</p>
+<p>LiteSVM runs an unsigned simulation in a separate browser worker. The chart counts local instructions by section. For benchmark distributions use the <a href="/benchmarks/">dashboard</a>. Clear the test case to compile only. The browser fixture supports fixed accounts without PDAs or CPIs.</p>
 <small>Python runs in a Web Worker via Pyodide from jsDelivr. The editor keeps your source in memory. Ctrl / ⌘ + Enter compiles.</small></div>
-<script is:inline src="playground.js?v=34"></script>
+<script is:inline src="/playground.js?v=35"></script>
 </Site>

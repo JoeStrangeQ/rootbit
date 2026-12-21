@@ -6,7 +6,7 @@ import Site from '../components/Site.astro'
 <script is:inline>
 // Preserve published links into the original dashboard.
 function legacyStudy(){
- if(['full', 'shared', 'stress', 'community', 'micro', 'detailed', 'signed', 'decisions', 'claim', 'crust'].includes(location.hash.slice(1)))location.replace('benchmarks.html'+location.search+location.hash);
+ if(['full', 'shared', 'stress', 'community', 'micro', 'detailed', 'signed', 'decisions', 'claim', 'crust'].includes(location.hash.slice(1)))location.replace('/benchmarks/'+location.search+location.hash);
 }
 legacyStudy();
 window.addEventListener('hashchange',legacyStudy);
@@ -16,14 +16,14 @@ window.addEventListener('hashchange',legacyStudy);
 <a class="release" href="https://github.com/SrMessiSOL/rootbit/blob/main/CHANGELOG.md"><b></b> Rootbit v3.4 <span>Release notes ↗</span></a>
 <h1>Write Solana<br/>programs<br/><em>in Rootbit.</em></h1>
 <p>An open-source language that compiles directly to sBPF. Check account constraints, prove arithmetic properties and trace the cost of each instruction.</p>
-<div class="actions"><a href="guide.html">Get started <span>→</span></a><a href="playground.html">Open playground <span>↗</span></a></div>
+<div class="actions"><a href="/docs/">Get started <span>→</span></a><a href="/playground/">Open playground <span>↗</span></a></div>
 </div>
 <a class="art" href="#compiler" aria-label="Explore the compiler">
 <img src="/layers.svg" width="600" height="460" alt="Rootbit source, IR and sBPF on three circuit layers"/>
 </a>
 </div>
 <div class="rail"><div class="shell">
-{[['01','Language guide','Types and accounts','guide.html#types'],['02','Verification','Explore the proof model','guide.html#verify'],['03','Benchmarks','Compare 12 implementations','benchmarks.html']].map(([number,label,detail,href])=>
+{[['01','Language guide','Types and accounts','/docs/#types'],['02','Verification','Explore the proof model','/verification/'],['03','Benchmarks','Compare 12 implementations','/benchmarks/']].map(([number,label,detail,href])=>
 <a href={href}><span>{number}</span><div><strong>{label}</strong><small>{detail}</small></div><b>↗</b></a>)}
 </div></div>
 <Example/>
@@ -32,8 +32,8 @@ window.addEventListener('hashchange',legacyStudy);
 <h2>Build with Rootbit.</h2>
 <p>Try a typed order book, reproduce the benchmarks or help improve the compiler.</p></div>
 <div class="paths">
-<a href="playground.html#orders">Run the order book example <span>→</span></a>
-<a href="benchmarks.html">Explore benchmark results <span>→</span></a>
+<a href="/playground/#orders">Run the order book example <span>→</span></a>
+<a href="/benchmarks/">Explore benchmark results <span>→</span></a>
 <a href="https://github.com/SrMessiSOL/rootbit/blob/main/CONTRIBUTING.md">Contribute on GitHub <span>↗</span></a>
 </div>
 </div></section><script is:inline>

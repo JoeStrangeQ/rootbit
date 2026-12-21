@@ -1,0 +1,34 @@
+[
+  {
+    "expression": "x / y + valid(x)",
+    "compact": false,
+    "status": "proved",
+    "exits": 12,
+    "elf_sha256": "b9c6864373aa3533cf7469a8391e5cf39952d426146defb4701abfa45681230b",
+    "scope": "All scalar inputs on a valid fixed one-account ABI, exact exit code only"
+  },
+  {
+    "expression": "x / y + valid(x)",
+    "compact": true,
+    "status": "proved",
+    "exits": 12,
+    "elf_sha256": "fc68b11513fdebdcbab359c40273fed934296bfa68f810c343583d2c4d0a3842",
+    "scope": "All scalar inputs on a valid fixed one-account ABI, exact exit code only"
+  },
+  {
+    "expression": "valid(x) + x / y",
+    "compact": false,
+    "status": "proved",
+    "exits": 12,
+    "elf_sha256": "1a97e5db25fad4a3b8236cac53be16d382ec5e13d29da96ff019d14c14ba22f3",
+    "scope": "All scalar inputs on a valid fixed one-account ABI, exact exit code only"
+  },
+  {
+    "expression": "valid(x) + x / y",
+    "compact": true,
+    "status": "proved",
+    "exits": 12,
+    "elf_sha256": "39f75fedb82110eb3812c0c895f92a9128a2680149396e48bcaf51a78c382b3e",
+    "scope": "All scalar inputs on a valid fixed one-account ABI, exact exit code only"
+  }
+]
