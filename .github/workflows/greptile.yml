@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   evaluate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       # Read GitHub metadata only. Never check out or run PR code.
