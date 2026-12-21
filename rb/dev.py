@@ -29,14 +29,16 @@ def simulate(c,binary,case,step=False,trace_limit=100000):
     buf=bytearray(len(p.accounts).to_bytes(8,'little'))
     positions={}
     for i,(k,a) in enumerate(p.accounts.items()):
-        check(a.size is not None and a.flags<={'mut','owned','signer'},'expected fixed data accounts')
+        check(a.flags<={'mut','owned','signer'} and (a.size is not None or not a.fields),'expected fixed data accounts')
+        size=a.size or 0
         pos=len(buf)
         positions[k]=pos
-        buf.extend(bytes(10336+8*((a.size+7)//8)))
+        buf.extend(bytes(10336+8*((size+7)//8)))
         buf[pos:pos+3]=bytes([255,int('signer' in a.flags and k not in case.get('unsigned',[])),int('mut' in a.flags)])
         buf[pos+8:pos+40]=(i+1).to_bytes(32,'little')
-        buf[pos+80:pos+88]=a.size.to_bytes(8,'little')
-        fields(buf,pos,a.fields,case['accounts'][k])
+        buf[pos+80:pos+88]=size.to_bytes(8,'little')
+        if a.fields:
+            fields(buf,pos,a.fields,case['accounts'][k])
     buf.extend(p.input_size.to_bytes(8,'little'))
     pos=len(buf)
     buf.extend(bytes(p.input_size+32))
@@ -85,7 +87,9 @@ def simulate(c,binary,case,step=False,trace_limit=100000):
             if BRANCH[kind](r[d],rhs):pc+=off
         else:raise ValueError('unsupported opcode '+hex(op))
     else:raise ValueError('step limit')
-    check(r[0]==case['status'],f"expected {case['status']}, got {r[0]}")
+    expected=case.get('status',0)
+    check(type(expected)==int,'status must be an integer')
+    check(r[0]==expected,f"expected {expected}, got {r[0]}")
     actual={}
     for k,a in p.accounts.items():
         for field,(off,typ) in a.fields.items():
