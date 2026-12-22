@@ -1,13 +1,26 @@
 # Contributing
 
-For supply-chain security, only maintainer-authored changes are eligible for merge. We thank external authors and close all external pull requests without merging. Please share expected behavior, minimal examples, specifications and independent benchmark observations through issues. Maintainers reproduce reports in isolation and implement changes independently, crediting the original reporters. Follow [SECURITY.md](SECURITY.md) for sensitive reports.
+We welcome community pull requests. Start with the behavior you expect, a small example and the limits of your testing. Sign every commit and keep unrelated changes separate. Please use [security guidance](SECURITY.md) for sensitive reports.
 
-## Maintainer workflow
+Maintainers inspect the full commit history, generated files, dependency changes and workflows as data. We reproduce reports independently in disposable environments without credentials, inherited build caches or networking. We do not run submitted code or installation steps on maintainer computers. If isolation is unavailable, the review pauses. New commits require another review.
 
-Use a clean checkout with Git, Python 3.12 and Node 22 to reproduce the pull request checks. In a virtual environment run
+A contribution can be accepted after independent validation, verified signatures, required checks and an explicit owner decision. Feedback and revision are the default when a change needs more work. No automatic approval or merge.
+
+## Independent review
+
+Prepare a trusted disposable image in advance with Python 3.12, z3-solver 4.13.4.0, Git and Node 22. Verify the toolchain separately. Start each review offline with a fresh instance, an export of the pinned trusted baseline and independently written cases. Confirm the dependency is available before testing.
 
 ~~~sh
-python3 -m pip install z3-solver==4.13.4.0
+python3 -I -c "from importlib.metadata import version; import sys; sys.exit(version('z3-solver') != '4.13.4.0')"
+~~~
+
+If a dependency is missing or the version differs, stop and rebuild the trusted image separately. Keep incoming objects and review notes outside the reproduction environment. Transfer only approved behavior requirements to a separate environment for independent implementation.
+
+## Development on trusted sources
+
+The following commands are for trusted development checkouts only. Never run them on a submission during independent review. Use the prepared toolchain in a fresh disposable environment.
+
+~~~sh
 bash tools/regressions.sh
 ~~~
 
@@ -31,9 +44,9 @@ bash defi/features.sh
 
 Include one positive and one rejecting fixture for new syntax. For optimizer changes supply an unoptimized comparison, invalid inputs, CU measurements and ELF sizes. If executable hashes change, regenerate affected measurements before updating the report. Avoid changes that remove safety checks to improve CU scores. See [security guidance](SECURITY.md) before reporting vulnerabilities. Contributions to the original Rootbit code use the repository MIT license.
 
-## Pull requests targeting main
+## Pull request review
 
-Open internal PRs early for feedback. Before merging, check the following.
+Open draft PRs early for feedback. Before merging, check the following.
 
 1. **Sign every incoming commit.** [Set up commit signing](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits), use `git commit -S` and check that GitHub marks each commit **Verified**. A sign-off with `-s` alone is insufficient. To sign your latest unpublished change, use `git commit --amend --no-edit -S`. Coordinate before rewriting any shared branch.
 2. **Run the regression suite and resolve conflicts.** Address maintainer feedback and keep CI green. A passing automated check does not replace technical review.
