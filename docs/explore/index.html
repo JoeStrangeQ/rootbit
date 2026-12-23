@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observatory · Rootbit</title><link rel="canonical" href="https://rootbit.org/explore/">
+<meta name="description" content="Inspect public Solana deployments matching the Rootbit ELF format on Mainnet and Devnet.">
+<meta property="og:image" content="https://rootbit.org/cards/docs-v1.png"><link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/learn/site.css">
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
+.stats section{padding:18px}strong{display:block;color:#8cfac6;font-size:38px}
+input{width:min(100%,480px)}select{background:#102f28;color:white;padding:12px;border-radius:8px;font:inherit}
+article{border-top:1px solid #32544b;padding:20px 0;overflow-wrap:anywhere}
+article p{margin:4px 0;font-size:16px}article a{font:16px monospace}summary{cursor:pointer;color:#99eecf}
+</style>
+<nav><a href="/">◈ Rootbit</a><a href="/builders/">Built with Rootbit</a><a href="/learn/">Learn</a><a href="/docs/">Docs</a></nav>
+<main><small>Solana / public snapshot · v1.0</small><h1>Observatory</h1>
+<p>Explore programs whose executable layout matches Rootbit. Other compilers can produce the same layout. A match alone cannot identify the source language.</p>
+<div class="stats" id="stats"></div>
+<details><summary>Coverage and verification</summary>
+<p>We filter finalized upgradeable loader accounts by the ELF header, resolve the program pointer, validate the full header and hash the executable without trailing allocation padding. Slots vary across requests. Closed programs, past versions and other loaders are outside this snapshot.</p>
+<p>One program address may appear on two networks. A matching hash identifies the same bytes. Source verification requires rebuilding a pinned revision and comparing it to the deployed executable. No project receives that label from this filter.</p>
+<p id="coverage"></p></details>
+<h2>Compatible deployments</h2>
+<select id="network" aria-label="Network"><option value="">Both networks</option><option value="mainnet-beta">Mainnet</option><option value="devnet">Devnet</option></select>
+<input id="search" aria-label="Find program or hash" placeholder="Program ID or SHA-256">
+<output id="count">Loading snapshot…</output><div id="results"></div>
+<p>Download the raw snapshot for <a href="mainnet-beta.json">Mainnet</a> or <a href="devnet.json">Devnet</a>.</p></main>
+<script src="gallery.js"></script></html>
