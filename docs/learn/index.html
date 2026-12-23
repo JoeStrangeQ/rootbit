@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn Rootbit in 15 minutes · Rootbit</title><link rel="canonical" href="https://rootbit.org/learn/">
+<meta property="og:title" content="Learn Rootbit in 15 minutes"><meta property="og:image" content="https://rootbit.org/cards/docs-v1.png">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/learn/site.css">
+<nav><a href="/">◈ Rootbit</a><a href="/learn/">Learn</a><a href="/packages/">Packages</a><a href="/builders/">Builders</a><a href="/docs/">Docs</a></nav>
+<main><small>Rootbit / learn</small><h1>Learn Rootbit in 15 minutes</h1>
+<p>Build a Solana program that doubles an amount and writes it to an account. You can run this lesson without a wallet.</p>
+<section><h2>01 · Read the constraints · 4 min</h2>
+<p>The account must sign, allow writes and belong to the program. The guard caps the input. The proof states the resulting upper bound.</p>
+<pre id="source">program bounded
+input amount:u64
+account state signer mut owned value:u64
+require amount &lt;= 1000000
+prove amount * 2 &lt;= 2000000
+state.value = amount * 2
+accept
+</pre></section>
+<section><h2>02 · Find the boundary · 6 min</h2>
+<p>Start with 41 in the account. Predict which input leaves it unchanged, then compare the instant arithmetic preview with the compiler simulator.</p>
+<label>Amount <input id="amount" inputmode="numeric" maxlength="9" value="21"></label>
+<button data-value="21">21</button> <button data-value="1000000">1,000,000</button> <button data-value="1000001">1,000,001</button>
+<output id="preview"></output><button id="run">Compile and simulate</button>
+<output id="result"></output><p>The compiler loads Pyodide from jsDelivr. Execution stays in your browser. No transactions are sent.</p></section>
+<section><h2>03 · Change the invariant · 5 min</h2><p>Copy the example into the <a href="/playground/">playground</a>. Triple the input instead. What else must change?</p>
+<details><summary>Check your answer</summary><pre>prove amount * 3 &lt;= 3000000
+state.value = amount * 3</pre>With the same guard, the largest valid result is now 3,000,000. Try 21 and check for 63.</details></section>
+<p>Next, explore <a href="/packages/">packages</a> or <a href="/builders/">share a project</a>.</p>
+<script src="/learn/lesson.js"></script></main></html>
