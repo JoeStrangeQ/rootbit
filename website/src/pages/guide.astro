@@ -40,8 +40,8 @@ import Site from '../components/Site.astro'
 
 <p>Run <code>rootbit --version</code> to check the installed version.</p>
 <h3 id="vscode">Install Rootbit Language in VS Code</h3>
-<p>Install the CLI first for completion and diagnostics. In a terminal with an active Python 3.10+ virtual environment, run the commands below. If you already installed the CLI above, just check the version.</p>
-<div class="bar"><span>Language server</span><button type="button" aria-label="Copy language server setup">Copy</button></div><pre><code>python -m pip install --upgrade rootbit-solana
+<p>Install the CLI with Z3 for completion and contract diagnostics. In a terminal with an active Python 3.10+ virtual environment, run the commands below. If you already installed the verification extra above, just check the version.</p>
+<div class="bar"><span>Language server</span><button type="button" aria-label="Copy language server setup">Copy</button></div><pre><code>python -m pip install --upgrade "rootbit-solana[verify]"
 rootbit --version</code></pre>
 <p>Set <code>rootbit.compiler</code> to the absolute path of the installed executable in VS Code User Settings if the editor does not inherit the virtual environment. See the lookup commands below.</p>
 <p><a href="https://github.com/SrMessiSOL/rootbit-tools/releases/download/vscode-v3.7.2/rootbit-language-3.7.2.vsix">Download the VSIX (3.7.2)</a> · <a href="https://github.com/SrMessiSOL/rootbit-tools/releases/tag/vscode-v3.7.2">Release notes and checksums</a></p>
