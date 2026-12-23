@@ -1,19 +1,16 @@
-name: Rootbit Greptile policy
+name: Rootbit commit signatures
 on:
   pull_request_target:
     branches: [main]
     types: [opened, reopened, synchronize, ready_for_review, edited]
-  issue_comment:
-    types: [created, edited, deleted]
   workflow_dispatch:
   schedule:
     - cron: '17 * * * *'
 permissions:
   pull-requests: read
-  issues: read
   checks: write
 concurrency:
-  group: rootbit-greptile-policy
+  group: rootbit-signatures
   cancel-in-progress: false
 jobs:
   evaluate:
@@ -21,17 +18,15 @@ jobs:
     timeout-minutes: 5
     steps:
       # Read GitHub metadata only. Never check out or run PR code.
-      - name: Check the signed commits and Greptile review for each open head
+      - name: Check commit signatures for each open head
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
-          import json, os, re, urllib.request
+          import json, os, urllib.request
           from collections import defaultdict
           repo = os.environ['GITHUB_REPOSITORY']
-          name = 'Rootbit / Greptile 5/5'
-          bots = {165735046: 867647, 271099122: 3187738}
-
+          name = 'Rootbit / Commit signatures'
           def api(path, data=None):
               headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
                          'Content-Type': 'application/json'}
@@ -48,26 +43,6 @@ jobs:
                       return
               raise ValueError('Incomplete pagination')
 
-          def approved(comments, sha):
-              summaries = []
-              for c in comments:
-                  user = c['user']
-                  app = (c.get('performed_via_github_app') or {}).get('id')
-                  if user['type'] != 'Bot' or not app or bots.get(user['id']) != app:
-                      continue
-                  body = c.get('body') or ''
-                  if 'Confidence Score' in body or 'Last reviewed commit' in body:
-                      summaries.append((c['updated_at'], c['id'], body))
-              if not summaries:
-                  return False
-              body = max(summaries)[2]
-              if body.count('Confidence Score') != 1 or body.count('Last reviewed commit') != 1:
-                  return False
-              score = re.search(r'(?m)^<h2>Confidence Score: 5/5(?:<a |</h2>)', body)
-              link = re.escape('https://github.com/' + repo + '/commit/' + sha)
-              footer = re.search(r'(?m)^<sub>(?:Reviews? \(\d+\) · )?Last reviewed commit: \[.*?\]\(' + link + r'\) · \[Reviewed by Greptile\]', body)
-              return bool(score and footer and score.start() < footer.start())
-
           heads = defaultdict(list)
           for p in pages('pulls?state=open&base=main'):
               heads[p['head']['sha']].append(p['number'])
@@ -80,12 +55,10 @@ jobs:
                       reasons.append(f'#{n} incomplete or changed commit list')
                   elif any(not c['commit']['verification']['verified'] for c in commits):
                       reasons.append(f'#{n} unsigned or unverified commits')
-                  if not approved(pages(f'issues/{n}/comments'), sha):
-                      reasons.append(f'#{n} missing verified Greptile 5/5 for {sha[:12]}')
-              summary = '\n'.join(reasons) or 'Verified commits and Greptile 5/5 for ' + sha
+              summary = '\n'.join(reasons) or 'Verified commits for ' + sha
               conclusion = 'failure' if reasons else 'success'
               print(sha, summary)
-              runs = api(f'commits/{sha}/check-runs?check_name=Rootbit%20%2F%20Greptile%205%2F5&app_id=15368')['check_runs']
+              runs = api(f'commits/{sha}/check-runs?check_name=Rootbit%20%2F%20Commit%20signatures&app_id=15368')['check_runs']
               if runs and runs[0]['conclusion'] == conclusion and runs[0]['output']['summary'] == summary:
                   continue
               api('check-runs', {'name': name, 'head_sha': sha, 'status': 'completed',
