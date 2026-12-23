@@ -95,13 +95,24 @@ body.guide .manual article h1,body.verification .proof-guide h1:first-of-type,bo
 </style>
 <progress id="progress" aria-label="Reading progress" max="100" value="0"></progress><nav aria-label="Guide sections"><a href="#install">Install</a><a href="#types">Types</a><a href="#test">Test</a><a href="#examples">Examples</a><a href="#verify">Verify</a><a href="#results">Results</a></nav>
 <a href="https://github.com/SrMessiSOL/rootbit/blob/main/LANGUAGE.md">Language reference ↗</a></aside>
-<article><div class="eyebrow">Getting started / v3.4</div>
+<article><div class="eyebrow">Getting started / CLI</div>
 <h1>Build your first<br>Solana program.</h1>
 <p>Write a fee limit, test an invalid request and inspect the compiled program. No wallet required.</p><div class="quick"><a href="/playground/#fees">Open fees.root in Playground ↗</a><a href="#install">Set up locally ↓</a></div><h2 id="install">01 · Install the compiler</h2>
-<p>Use Python 3.10 or later in a virtual environment with Git installed. The verification extra includes Z3.</p>
-<div class="bar"><span>Install</span><button type="button" aria-label="Copy Install">Copy</button></div><pre><code id="cmd">python3 -m pip install 'rootbit-solana[verify] @ git+https://github.com/SrMessiSOL/rootbit.git@v3.4.0'</code></pre>
+<p>Use Python 3.10 or later in an active virtual environment. Install the CLI from <a href="https://pypi.org/project/rootbit-solana/">PyPI</a>. The verification extra includes Z3.</p>
+<div class="bar"><span>Install</span><button type="button" aria-label="Copy Install">Copy</button></div><pre><code id="cmd">python -m pip install --upgrade "rootbit-solana[verify]"</code></pre>
 
 <p>Run <code>rootbit --version</code> to check the installed version.</p>
+<h3 id="vscode">Install Rootbit Language in VS Code</h3>
+<p>Install the CLI with Z3 for completion and contract diagnostics. In a terminal with an active Python 3.10+ virtual environment, run the commands below. If you already installed the verification extra above, just check the version.</p>
+<div class="bar"><span>Language server</span><button type="button" aria-label="Copy language server setup">Copy</button></div><pre><code>python -m pip install --upgrade "rootbit-solana[verify]"
+rootbit --version</code></pre>
+<p>Set <code>rootbit.compiler</code> to the absolute path of the installed executable in VS Code User Settings if the editor does not inherit the virtual environment. See the lookup commands below.</p>
+<p><a href="https://github.com/SrMessiSOL/rootbit-tools/releases/download/vscode-v3.7.2/rootbit-language-3.7.2.vsix">Download the VSIX (3.7.2)</a> · <a href="https://github.com/SrMessiSOL/rootbit-tools/releases/tag/vscode-v3.7.2">Release notes and checksums</a></p>
+<p>The extension and CLI are versioned separately. This extension is distributed directly by Rootbit on GitHub. Check the downloaded file against the release SHA-256 before installing.</p>
+<ol><li>Open the Command Palette with <strong>Ctrl+Shift+P</strong> on Windows or Linux, or <strong>Cmd+Shift+P</strong> on macOS.</li><li>Run <strong>Extensions: Install from VSIX...</strong> and select <code>rootbit-language-3.7.2.vsix</code>. Reload if prompted.</li><li>Open a trusted folder and a <code>.root</code> file. Confirm the language mode is Rootbit and try the <code>rbcounter</code> snippet.</li></ol>
+<p>Alternatively, run this in the download folder if the VS Code CLI is on your PATH.</p>
+<div class="bar"><span>VS Code</span><button type="button" aria-label="Copy VSIX command">Copy</button></div><pre><code>code --install-extension rootbit-language-3.7.2.vsix</code></pre>
+<p>For completion and diagnostics, the extension starts <code>rootbit lsp</code> locally. If VS Code cannot find the CLI, run <code>Get-Command rootbit</code> in PowerShell or <code>command -v rootbit</code> in your shell. Set <code>rootbit.compiler</code> in User Settings to the full executable path and reload the window. Install future VSIX releases manually.</p>
 <h2 id="types">02 · Define a rate in basis points</h2>
 <p>Choose <strong>Fee limits</strong> in the <a href="/playground/#fees">playground</a>. A rate of 25 means 0.25%. The named type accepts whole numbers from 0 through 10,000 inclusive.</p>
 <div class="bar"><span>fees.root</span><button type="button" aria-label="Copy fees.root">Copy</button></div><pre><code><b>program</b> fees
