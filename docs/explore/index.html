@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Observatory · Rootbit</title><link rel="canonical" href="https://rootbit.org/explore/">
-<meta name="description" content="Inspect public Solana deployments matching the Rootbit ELF format on Mainnet and Devnet.">
+<meta name="description" content="Explore public .root files, repository activity and compatible Solana deployments on Mainnet and Devnet.">
 <meta property="og:image" content="https://rootbit.org/cards/docs-v1.png"><link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/learn/site.css">
 <style>
@@ -10,9 +10,23 @@
 input{width:min(100%,480px)}select{background:#102f28;color:white;padding:12px;border-radius:8px;font:inherit}
 article{border-top:1px solid #32544b;padding:20px 0;overflow-wrap:anywhere}
 article p{margin:4px 0;font-size:16px}article a{font:16px monospace}summary{cursor:pointer;color:#99eecf}
+.ecosystem{margin-block:36px;background:linear-gradient(145deg,#10382e,#091f1a)}
+.ecosystem small{margin:0 0 12px;letter-spacing:.06em}
+.ecosystem h2{font-size:clamp(26px,4vw,42px);line-height:1.15;letter-spacing:-.04em}
+.ecosystem .stats{margin-bottom:26px;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr))}
+.ecosystem .stats section{margin:0;background:#071d19;font-size:15px}
+.ecosystem input{accent-color:#86f6c5}
+#repo-list{padding:0;font-size:15px}
+#repo-list li{display:grid;grid-template-columns: minmax(0,1.6fr) 1fr 3ch;gap:14px;align-items:center;border-top:1px solid #32544b;padding:12px 0}
+#repo-list a{overflow-wrap:anywhere}
+#repo-list meter{width:100%;min-width:0}
+#repo-list span{text-align:right;font-variant-numeric:tabular-nums}
+#history-note{font-size:14px;overflow-wrap:anywhere}.threshold{border-top:1px solid #32544b;margin-top:24px}
+.threshold p{margin-bottom:0}
+@media(max-width:540px){#repo-list li{grid-template-columns:1fr 3ch;gap:4px}#repo-list meter{grid-row:2;grid-column:1/-1}.ecosystem .stats{grid-template-columns:1fr 1fr}.ecosystem .stats section{padding:10px;overflow-wrap:anywhere}}
 </style>
 <nav><a href="/">◈ Rootbit</a><a href="/builders/">Built with Rootbit</a><a href="/learn/">Learn</a><a href="/docs/">Docs</a></nav>
-<main><small>Solana / public snapshot · v1.1</small><h1>Observatory</h1>
+<main><small>Solana / public snapshot · v2.0</small><h1>Observatory</h1><a href="#ecosystem">GitHub &amp; PyPI ↓</a> · <a href="#deployments">Deployment explorer ↓</a>
 <p>Explore programs whose executable layout matches Rootbit. Other compilers can produce the same layout. A match alone cannot identify the source language.</p>
 <div class="stats" id="stats"></div>
 <details><summary>Coverage and verification</summary>
@@ -24,9 +38,25 @@ article p{margin:4px 0;font-size:16px}article a{font:16px monospace}summary{curs
 <p>We count transactions with an invocation log, including failures. Missing logs may hide calls. Fee payers can represent multiple users. CU includes the entire transaction. These are samples, not daily totals.</p>
 <p>Upgrade authorities control upgrades at the displayed slot. They may be multisigs or service addresses. A signed declaration binds a revision to that authority. Source attribution requires a separate reproducible build.</p>
 <a href="https://github.com/SrMessiSOL/rootbit-tools">Declaration and rebuild instructions ↗</a> · <a href="activity.json">Activity snapshot</a></details>
-<h2>Compatible deployments</h2>
+<section class="ecosystem" id="ecosystem">
+<small id="sample-date" role="status">Loading GitHub sample…</small>
+<h2>Rootbit in public repositories</h2>
+<p id="file-count"></p>
+<div class="stats" id="ecosystem-stats"></div>
+<label><input type="checkbox" id="external" checked> Outside SrMessiSOL only</label>
+<ol id="repo-list"></ol>
+<p id="history-note"></p>
+<details><summary>What these numbers measure</summary>
+<p>The sample covers public, non-fork repositories mentioning Rootbit and Solana in their README. The JSON includes zero-file matches. The cards and list only include repositories with at least one .root file. We count regular .root files on default branches. Copies, mirrors, unrelated files and benchmarks may be included. External-only files exclude identical content found in SrMessiSOL repositories.</p>
+<p>Authors are distinct GitHub user accounts associated with up to 100 recent commits per matching repository over 30 days, across all file types. This sample includes maintainers and may miss unlinked authors. It cannot establish how many developers write Rootbit.</p>
+<p>PyPI downloads come from <a href="https://pypistats.org/packages/rootbit-solana">PyPI Stats</a>. N/A means the source returned no usable measurement.</p>
+<a href="ecosystem.json">Download the sample ↓</a></details>
+<div class="threshold"><h3>GitHub Linguist eligibility · Unverified</h3>
+<p><a href="https://github.com/github-linguist/linguist/blob/main/CONTRIBUTING.md#language-extension-and-filename-usage-requirements">Linguist requires 2,000 indexed files</a> over the past year and broad distribution across owners. Repository paths alone cannot establish eligibility.</p></div>
+</section>
+<h2 id="deployments">Compatible deployments</h2>
 <select id="network" aria-label="Network"><option value="">Both networks</option><option value="mainnet-beta">Mainnet</option><option value="devnet">Devnet</option></select>
 <input id="search" aria-label="Find program or hash" placeholder="Program ID or SHA-256">
 <output id="count">Loading snapshot…</output><div id="results"></div>
 <p>Download the raw snapshot for <a href="mainnet-beta.json">Mainnet</a> or <a href="devnet.json">Devnet</a>.</p></main>
-<script src="activity.js"></script><script src="gallery.js"></script></html>
+<script src="ecosystem.js"></script><script src="activity.js"></script><script src="gallery.js"></script></html>

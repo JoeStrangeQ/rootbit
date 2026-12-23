@@ -1,0 +1,33 @@
+{
+  "active_authors": 10,
+  "capped": [
+    "Solizardking/Crust",
+    "actions-marketplace-validations/Solizardking_Crust"
+  ],
+  "date": "2026-12-23",
+  "distinct_blobs": 142,
+  "external_only_blobs": 75,
+  "paths": 250,
+  "pypi_last_month": null,
+  "query": "rootbit solana in:readme is:public fork:false",
+  "repositories": {
+    "0sumTX/rootbit-crust-amm-replay": 1,
+    "JoeStrangeQ/ratum-verify": 0,
+    "Solizardking/Crust": 10,
+    "SrMessiSOL/rootbit": 75,
+    "SrMessiSOL/rootbit-bench": 0,
+    "SrMessiSOL/rootbit-cu-inspector": 0,
+    "SrMessiSOL/rootbit-dev": 73,
+    "SrMessiSOL/rootbit-tools": 17,
+    "TheTradoor/Sated": 0,
+    "actions-marketplace-validations/Solizardking_Crust": 10,
+    "fwmu/rat-sdk": 2,
+    "gloamlabs/raspel": 0,
+    "glowiedev/RootScript": 2,
+    "glowiedev/RootScript-Hello-World": 0,
+    "hadesloc/sbf-prove": 0,
+    "leancatharness/leancat": 12,
+    "useMycelium/mycelium-benchmarks": 48
+  },
+  "since": "2026-11-23T02:26:17Z"
+}
