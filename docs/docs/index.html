@@ -103,6 +103,10 @@ body.guide .manual article h1,body.verification .proof-guide h1:first-of-type,bo
 
 <p>Run <code>rootbit --version</code> to check the installed version.</p>
 <h3 id="vscode">Install Rootbit Language in VS Code</h3>
+<p>Install the CLI first for completion and diagnostics. In a terminal with an active Python 3.10+ virtual environment, run the commands below. If you already installed the CLI above, just check the version.</p>
+<div class="bar"><span>Language server</span><button type="button" aria-label="Copy language server setup">Copy</button></div><pre><code>python -m pip install --upgrade rootbit-solana
+rootbit --version</code></pre>
+<p>Set <code>rootbit.compiler</code> to the absolute path of the installed executable in VS Code User Settings if the editor does not inherit the virtual environment. See the lookup commands below.</p>
 <p><a href="https://github.com/SrMessiSOL/rootbit-tools/releases/download/vscode-v3.7.2/rootbit-language-3.7.2.vsix">Download the VSIX (3.7.2)</a> · <a href="https://github.com/SrMessiSOL/rootbit-tools/releases/tag/vscode-v3.7.2">Release notes and checksums</a></p>
 <p>The extension and CLI are versioned separately. This extension is distributed directly by Rootbit on GitHub. Check the downloaded file against the release SHA-256 before installing.</p>
 <ol><li>Open the Command Palette with <strong>Ctrl+Shift+P</strong> on Windows or Linux, or <strong>Cmd+Shift+P</strong> on macOS.</li><li>Run <strong>Extensions: Install from VSIX...</strong> and select <code>rootbit-language-3.7.2.vsix</code>. Reload if prompted.</li><li>Open a trusted folder and a <code>.root</code> file. Confirm the language mode is Rootbit and try the <code>rbcounter</code> snippet.</li></ol>
