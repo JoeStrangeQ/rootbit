@@ -1,10 +1,25 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Build with Rootbit · Rootbit</title><link rel="canonical" href="https://rootbit.org/builders/">
-<meta property="og:title" content="Build with Rootbit"><meta property="og:image" content="https://rootbit.org/cards/docs-v1.png">
-<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/learn/site.css">
+<title>Built with Rootbit · Rootbit</title><link rel="canonical" href="https://rootbit.org/builders/">
+<meta property="og:title" content="Built with Rootbit"><meta property="og:image" content="https://rootbit.org/cards/docs-v1.png">
+<meta name="description" content="Explore community languages, Solana examples and independent benchmark replays built with Rootbit."><link rel="stylesheet" href="/builders/gallery.css"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/learn/site.css">
 <nav><a href="/">◈ Rootbit</a><a href="/learn/">Learn</a><a href="/packages/">Packages</a><a href="/builders/">Builders</a><a href="/docs/">Docs</a></nav>
-<main><small>Rootbit / builders</small><h1>Build with Rootbit</h1><p>We’re inviting 20 independent Solana developers to try Rootbit. Start with the <a href="/learn/">15-minute lesson</a>, then build a small program of your own.</p>
+<main><small>Rootbit / builders</small><h1>Built with Rootbit</h1>
+<p>Follow the source from a higher-level language to a Solana program, or inspect how two compilers handle the same swaps.</p>
+<div class="gallery">
+<section><header>01 / Language</header><h2>RootScript</h2>
+<p>RootScript checks program calls against Solana interface definitions and emits readable Rootbit source.</p>
+<pre>RootScript → .root → sBPF</pre>
+<a href="https://github.com/glowiedev/RootScript/tree/9382af790561475514d5990e9f9c47eecccf2fb0">glowiedev · Source ↗</a></section>
+<section><header>02 / Example</header><h2>Hello World</h2>
+<p>A small RootScript program calls Solana’s Memo program to log a greeting. Trace the call from an import to an instruction.</p>
+<pre>hello → Memo → log</pre>
+<a href="https://github.com/glowiedev/RootScript-Hello-World/tree/ef2e5a19b60be5b35510b11f68454f87790a67c0">glowiedev · Example ↗</a></section>
+<section><header>03 / Independent replay</header><h2>AMM swaps</h2>
+<p>0sumTX reports matching pool state for 802 swaps on Rootbit 3.5 and Crust. Crust used fewer CU on 773 swaps and tied on 29. Rootbit produced the smaller binary.</p>
+<a href="https://github.com/0sumTX/rootbit-crust-amm-replay/tree/e3e333bce30a9893166911a1567d507a36581549">0sumTX · Results ↗</a></section></div>
+<details><summary>How we check projects</summary><p>Each link points to a specific revision. These are community reports. We reviewed the documentation and did not run external code. No mainnet deployment is verified here. For a deployment we need a reproducible binary matching the on-chain program. For a bonding claim we also check the mint, curve completion and migration transaction where applicable.</p></details>
+<p>We’re inviting 20 independent Solana developers to build a small program. Start with the <a href="/learn/">15-minute lesson</a>.</p>
 <section><h2>Share a reproducible example</h2><p>Include a public repository and commit, compiler version, expected output and a test case. For deployments, include the cluster, program ID and a public transaction. Keep credentials private. Participation is voluntary and public.</p>
 <a href="https://github.com/SrMessiSOL/rootbit/issues/new?title=Builder%20example&amp;body=Project%20and%20commit%3A%0ACompiler%3A%0AReproduction%3A%0AExpected%20output%3A%0AFeedback%3A">Submit a builder report on GitHub ↗</a></section>
-<section><h2>Community projects</h2><p><a href="https://github.com/glowiedev/RootScript">RootScript</a> explores an alternative syntax. <a href="https://github.com/0sumTX/rootbit-crust-amm-replay">AMM replay</a> independently compares implementations. These are external projects. Review their source before use.</p></section></main></html>
+</main></html>

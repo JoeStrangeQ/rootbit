@@ -1,0 +1,9 @@
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:16px}
+.gallery section{display:flex;flex-direction:column;padding:24px;overflow-wrap:anywhere}
+.gallery header{font:14px monospace;color:#85fac7;margin-bottom:32px}
+.gallery h2{font-size:30px;letter-spacing:-.04em}
+.gallery p{font-size:16px;margin-top:0}
+.gallery a{margin-top:auto}
+.gallery pre{font-size:14px;padding:12px}
+details{margin:32px 0;border-block:1px solid #32544b;padding:18px 0}
+summary{cursor:pointer}
