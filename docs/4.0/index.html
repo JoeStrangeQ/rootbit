@@ -1,15 +1,16 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rootbit 4.0 candidate · Guide and benchmarks</title>
-<meta name="description" content="Review the Rootbit 4.0 compiler candidate, ABI 1.0, and two reproducible Solana benchmark studies.">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rootbit 4.0.0 · Guide and benchmarks</title>
+<meta name="description" content="Install the Rootbit 4.0.0 compiler, ABI 1.0, and two reproducible Solana benchmark studies.">
 <link rel="icon" href="/favicon.svg"><link rel="canonical" href="https://rootbit.org/4.0/">
-<meta property="og:title" content="Rootbit 4.0 candidate"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://rootbit.org/cards/benchmarks-v1.png">
+<meta property="og:title" content="Rootbit 4.0.0"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://rootbit.org/cards/benchmarks-v1.png">
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#f7f8f2;color:#0c3027;font:17px/1.55 system-ui;padding:0 5vw 5rem;max-width:1240px}nav,section{border-top:1px solid #bed2c7;padding:2rem 0}nav{display:flex;gap:1.2rem;flex-wrap:wrap}nav strong{margin-right:auto}a{color:#00624c;text-underline-offset:4px}h1,h2{letter-spacing:-.05em;line-height:1.06;margin:1rem 0}h1{font-size:clamp(3rem,8vw,7rem)}h2{font-size:clamp(2rem,4vw,3.4rem)}p{max-width:72ch}small,caption{font:600 14px monospace;letter-spacing:.06em;text-transform:uppercase}header,pre{background:#092d25;color:#a0ffd3;padding:clamp(1rem,4vw,3rem);border-radius:18px;margin-bottom:2rem}header p{color:#fff}div,pre{overflow:auto}table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap;text-align:right;font:15px monospace}th,td{padding:.85rem;border-bottom:1px solid #cfdfd7}th:first-child{position:sticky;left:0;white-space:normal;max-width:42vw;text-align:left;background:#f7f8f2}thead th{background:#def8e9}caption{text-align:left;padding:1rem 0}a:focus-visible,div:focus-visible{outline:3px solid #107a63}
 </style>
 <nav><strong><a href="/">Rootbit</a> / 4.0</strong><a href="#guide">Guide</a><a href="#compute">Compute</a><a href="#tokens">Token CPI</a></nav>
-<header><small>Solana · Release candidate</small><h1>Rootbit 4.0</h1><p>Review the compiler, inspect the binary interface and compare compute costs. The stable release is pending review.</p></header>
+<header><small>Solana · Stable compiler</small><h1>Rootbit 4.0.0</h1><p>Build your first Solana program, inspect the binary interface and compare compute costs.</p></header>
 <section id="guide"><small>01 / Developer guide</small><h2>Build a local program</h2>
-<p>Use Python 3.10 or newer. With the reviewed portable CLI in your current directory, run these commands in a POSIX shell. No wallet or network connection is required.</p>
-<pre>export PATH="$PWD:$PATH"
+<p>Use Python 3.10 or newer. Install the CLI in a fresh Python virtual environment. After installation you can build and test offline without a wallet.</p>
+<pre>python -m pip install rootbit-solana==4.0.0
+rootbit --version
 rootbit new my-vault
 cd my-vault
 rootbit doctor
@@ -17,7 +18,7 @@ rootbit check
 rootbit build
 rootbit test</pre>
 <p>The compiler targets rootbit-abi-1 version 1.0. DX 1.3 remains a preview. Formal checks require z3-solver 4.13.4.0. Keep a copy of your source and lockfiles before testing an upgrade.</p>
-<p><a href="https://github.com/SrMessiSOL/rootbit-tools/pull/6">Review the compiler proposal ↗</a></p></section>
+<p><a href="https://github.com/SrMessiSOL/rootbit-tools/releases/tag/v4.0.0">GitHub release and checksums ↗</a> · <a href="https://pypi.org/project/rootbit-solana/4.0.0/">PyPI package ↗</a></p></section>
 <section id="compute"><small>02 / Financial kernels</small><h2>106.72 CU on average</h2>
 <p>One 5,984-byte Rootbit ELF across 14 operations. Each of 12 implementations ran 100,000 accepted simulations per operation. Rootbit recorded 13 strictly lower operation means and one tie. Individual inputs can differ.</p>
 <p>This archived run uses the earlier Crust build. The newer 9,952-byte artifact remains unverified. Scroll horizontally to compare all implementations.</p>
