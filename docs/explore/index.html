@@ -12,13 +12,18 @@ article{border-top:1px solid #32544b;padding:20px 0;overflow-wrap:anywhere}
 article p{margin:4px 0;font-size:16px}article a{font:16px monospace}summary{cursor:pointer;color:#99eecf}
 </style>
 <nav><a href="/">◈ Rootbit</a><a href="/builders/">Built with Rootbit</a><a href="/learn/">Learn</a><a href="/docs/">Docs</a></nav>
-<main><small>Solana / public snapshot · v1.0</small><h1>Observatory</h1>
+<main><small>Solana / public snapshot · v1.1</small><h1>Observatory</h1>
 <p>Explore programs whose executable layout matches Rootbit. Other compilers can produce the same layout. A match alone cannot identify the source language.</p>
 <div class="stats" id="stats"></div>
 <details><summary>Coverage and verification</summary>
 <p>We filter finalized upgradeable loader accounts by the ELF header, resolve the program pointer, validate the full header and hash the executable without trailing allocation padding. Slots vary across requests. Closed programs, past versions and other loaders are outside this snapshot.</p>
 <p>One program address may appear on two networks. A matching hash identifies the same bytes. Source verification requires rebuilding a pinned revision and comparing it to the deployed executable. No project receives that label from this filter.</p>
 <p id="coverage"></p></details>
+<details><summary>Activity, authority and source evidence</summary>
+<p>Samples cover up to ten recent finalized signatures per Mainnet program and two on Devnet. Live refresh checks five every five minutes while the selected program stays open and visible. It contacts the public Solana RPC directly. The inventory and authority snapshot stay fixed.</p>
+<p>We count transactions with an invocation log, including failures. Missing logs may hide calls. Fee payers can represent multiple users. CU includes the entire transaction. These are samples, not daily totals.</p>
+<p>Upgrade authorities control upgrades at the displayed slot. They may be multisigs or service addresses. A signed declaration binds a revision to that authority. Source attribution requires a separate reproducible build.</p>
+<a href="https://github.com/SrMessiSOL/rootbit-tools">Declaration and rebuild instructions ↗</a> · <a href="activity.json">Activity snapshot</a></details>
 <h2>Compatible deployments</h2>
 <select id="network" aria-label="Network"><option value="">Both networks</option><option value="mainnet-beta">Mainnet</option><option value="devnet">Devnet</option></select>
 <input id="search" aria-label="Find program or hash" placeholder="Program ID or SHA-256">

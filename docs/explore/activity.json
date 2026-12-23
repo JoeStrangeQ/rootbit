@@ -1,0 +1,370 @@
+[
+  {
+    "authority": "BwN9CVUyyQoxtHzm21bzjLxJHzLTpmebbRiLRCD26Rgm",
+    "authoritySlot": 536048279,
+    "invokingTransactions": 0,
+    "failed": 0,
+    "distinctFeePayers": 0,
+    "metered": 0,
+    "totalTransactionCU": 0,
+    "meanTransactionCU": null,
+    "program": "2EDtggUDXy8pHtzHwv6pSG6AhPRUBgNpC4StcTMR44zS",
+    "network": "devnet",
+    "sha256": "b8466b49e00c3faa0a3c99b667842047336cd77f78b9ed961a1ccf507080454b",
+    "sampledAt": "2026-12-23T00:45:20.535026+00:00",
+    "signatures": [
+      "pujJAj3ZarzPhdJW9KSQ8MtLP5UT97qXKgNw8A84ry4usvGXxTHNattfgA8NQFTm9ysC1U4ksPQdBuV5ieKmztP"
+    ],
+    "available": 1
+  },
+  {
+    "authority": "5Ce3MsyPVTbQciCpbx4J4tCKhhNJfBrAxvzjpJeGmJPv",
+    "authoritySlot": 536048296,
+    "invokingTransactions": 0,
+    "failed": 0,
+    "distinctFeePayers": 0,
+    "metered": 0,
+    "totalTransactionCU": 0,
+    "meanTransactionCU": null,
+    "program": "2Ye5p7m95p7D5HHAjLVvbbsApvEHCnz9tKyhxR696PGH",
+    "network": "devnet",
+    "sha256": "584fc5e5b9f58f9c58af1e13a44e0c3601194346b172a7ac8377ceb351fcd147",
+    "sampledAt": "2026-12-23T00:45:25.016945+00:00",
+    "signatures": [
+      "58481MaBRkx4VTpiso4PgVzK24vpK5v66EzKPS9zKVSFBQ4K1CDQoidwux8XPbMib5vKDhRDefa9KRHMQD2M8qNJ"
+    ],
+    "available": 1
+  },
+  {
+    "authority": "5jxWssebv7XB4YJhGZLz4R9f4z826Y6R1qDprP2BjPsR",
+    "authoritySlot": 536048485,
+    "invokingTransactions": 0,
+    "failed": 0,
+    "distinctFeePayers": 0,
+    "metered": 0,
+    "totalTransactionCU": 0,
+    "meanTransactionCU": null,
+    "program": "Bvff3sufqGM5Nhvt3dYdxvsLj3LKbdEygKsL4NiMTgXc",
+    "network": "devnet",
+    "sha256": "959e16ff326b1839d9f472c0848b04f34a4b0fc4d88ba6a03fd5f5bc1d38678a",
+    "sampledAt": "2026-12-23T00:46:08.978050+00:00",
+    "signatures": [
+      "59ptgKLdYC9nEFVTrAFYkmCH6oSuuxCkn4ZYcsJtK8r3oy2F4AZHxKkWhEAG1Efbhh684TVzchGJ7uZGhJ2dLpwN"
+    ],
+    "available": 1
+  },
+  {
+    "authority": "CbNuzY28nDxSX9t29bJWidZeFfzLduZ4rwSmoMh54rkR",
+    "authoritySlot": 536048503,
+    "invokingTransactions": 2,
+    "failed": 0,
+    "distinctFeePayers": 1,
+    "metered": 2,
+    "totalTransactionCU": 34934,
+    "meanTransactionCU": 17467.0,
+    "program": "CE8SU2uM2iEbckVXTEftSosCpHukEzjHBgZfuvyJ7qTT",
+    "network": "devnet",
+    "sha256": "7fc532cfed5caec6258339b43efde4aca7f09aef575d9935851aacac0208b512",
+    "sampledAt": "2026-12-23T00:46:15.091244+00:00",
+    "signatures": [
+      "2ZGhYz8QBvMrLn8RAT4YC1f1XwhiD1CjDDyLo2unR4SKN6DvF8u4J6NNexdYEABRDQn6QnypZusB26z7LEohQEon",
+      "5RK1VUrs6qk1rs6TuRiA3VXQAi7R2Xjaiafxdp5fFe95gjiYwaFQuusFXweV73cfRFpnEEWsTYj8NqPzAw3ZR5im"
+    ],
+    "available": 2
+  },
+  {
+    "authority": "5jxWssebv7XB4YJhGZLz4R9f4z826Y6R1qDprP2BjPsR",
+    "authoritySlot": 536048527,
+    "invokingTransactions": 0,
+    "failed": 0,
+    "distinctFeePayers": 0,
+    "metered": 0,
+    "totalTransactionCU": 0,
+    "meanTransactionCU": null,
+    "program": "FrL1k9hsaEc87tzEN6n381mthJtC8p6FCXyH2X1qb6NU",
+    "network": "devnet",
+    "sha256": "c30498e7d726846a1e931466e968a7621089cec0ffe44e4b5df8890a5612f56c",
+    "sampledAt": "2026-12-23T00:46:19.446159+00:00",
+    "signatures": [
+      "2CYHJEyCuSATpXDyV7w55ww1dAHboJkGuNhAzdtVk2LwQKssme3F8NkNHtgw2u6mxFT5xud4mGCj17j6BSy5khvn"
+    ],
+    "available": 1
+  },
+  {
+    "authority": "64WoVFdzbgnVKMthxjjgTDK5DWmNspj47ee6vQQQLYGz",
+    "authoritySlot": 536048547,
+    "invokingTransactions": 1,
+    "failed": 0,
+    "distinctFeePayers": 1,
+    "metered": 1,
+    "totalTransactionCU": 12,
+    "meanTransactionCU": 12.0,
+    "program": "H9jsaRuFxhKdViyUC38dWLyizzqQ4RzC87BHi46U1xma",
+    "network": "devnet",
+    "sha256": "584fc5e5b9f58f9c58af1e13a44e0c3601194346b172a7ac8377ceb351fcd147",
+    "sampledAt": "2026-12-23T00:46:25.994118+00:00",
+    "signatures": [
+      "84urUQJvo7n3GESckg5bWRDzqsCw9ki8JM7TdUdK215N1qd5wkmNebT5azHaJrSJsMRhnX19waKfNCmuByAM8Dj",
+      "38DBZf8VmMKwFkUboT4z91fJpKwjjr31N4XbHc6t8p9rRg2x3PGJiM118NSFR8qv6aaUwzzBVbuVo1KEDitrYWzA"
+    ],
+    "available": 2
+  },
+  {
+    "authority": "142XEiN6rjNw3kjTjAGDBUswrvquvrULomaDHYqZPBdt",
+    "authoritySlot": 536048573,
+    "invokingTransactions": 2,
+    "failed": 0,
+    "distinctFeePayers": 1,
+    "metered": 2,
+    "totalTransactionCU": 59184,
+    "meanTransactionCU": 29592.0,
+    "program": "HbwDSHL6XZDRDr7oT5fK2V9Z6MN59eQPivRdkVjrjATY",
+    "network": "devnet",
+    "sha256": "30460abda7724e5f2393a7949186372319c7573cd40921e96c109a904171789d",
+    "sampledAt": "2026-12-23T00:46:32.559971+00:00",
+    "signatures": [
+      "4VkeQfspNFhNBsK9NuiWv6HUvsJuQyTGBNC8UHm8SK8ei7ETM7tcz8v11G9EorAcSyTqqMc2ULEJ58fpYzbXzrBJ",
+      "3aHHUTHCNvNunbT4odMEWgKig6T3LFMe4YtC6L83CjCERxnuJr2i6wcs3LY1srno4urvZhH1EZUbGFuUfkfkoT5T"
+    ],
+    "available": 2
+  },
+  {
+    "authority": "5jxWssebv7XB4YJhGZLz4R9f4z826Y6R1qDprP2BjPsR",
+    "authoritySlot": 536048313,
+    "invokingTransactions": 0,
+    "failed": 0,
+    "distinctFeePayers": 0,
+    "metered": 0,
+    "totalTransactionCU": 0,
+    "meanTransactionCU": null,
+    "program": "3UkzYWS3v5dRGHDwUb4pugiJPt5usQG5DuNYCjb6k1Bb",
+    "network": "devnet",
+    "sha256": "584fc5e5b9f58f9c58af1e13a44e0c3601194346b172a7ac8377ceb351fcd147",
+    "sampledAt": "2026-12-23T00:45:29.403674+00:00",
+    "signatures": [
+      "23NLy5guWJkFrhXDK9xJDZ5dCwbFuVkHzYNct6F7V928x9anUVoUwMGfbW4TEAtwrk7QGztjJpQn35JNtdGDKX2f"
+    ],
+    "available": 1
+  },
+  {
+    "authority": "5SG1h1xf2FBLcYqvGzpNYMi2v4rDsnzAoC7HeyprkEMm",
+    "authoritySlot": 536048331,
+    "invokingTransactions": 2,
+    "failed": 0,
+    "distinctFeePayers": 1,
+    "metered": 2,
+    "totalTransactionCU": 56533,
+    "meanTransactionCU": 28266.5,
+    "program": "5KDXNMP6DS94KmkaA593kfHJkEQbt3kcSMpUw11RomZ9",
+    "network": "devnet",
+    "sha256": "d7e66e40b2b824fa9b34a9c3cc89e2fbe3279478e2fa436bf25435843a33ef6a",
+    "sampledAt": "2026-12-23T00:45:36.049450+00:00",
+    "signatures": [
+      "3CEVE8vyPntG9oYUpvq9nBSTHr5gHe5qCydngmmKqRJ6W4stWngn2ct4E2edSLez6BhWAPtoeDWjfZUkun1JbV7U",
+      "5da1ZmecU51RHt82FgRh8KsPazi98t729wQ9PxgppeXU4uAMWAaNVejtavpJdwiGaML39mjAHceJYE3SBgQJ8Dv9"
+    ],
+    "available": 2
+  },
+  {
+    "authority": "5SG1h1xf2FBLcYqvGzpNYMi2v4rDsnzAoC7HeyprkEMm",
+    "authoritySlot": 536048357,
+    "invokingTransactions": 2,
+    "failed": 0,
+    "distinctFeePayers": 2,
+    "metered": 2,
+    "totalTransactionCU": 8716,
+    "meanTransactionCU": 4358.0,
+    "program": "7REJKB6C1nFNghHEzMJNAaQ15bWHjke4YKzT3mmZS4Pz",
+    "network": "devnet",
+    "sha256": "2116e1158667dfceccb3a9a0640de41e4063bc5e6cab58fdabafcbf85cc0c837",
+    "sampledAt": "2026-12-23T00:45:41.041298+00:00",
+    "signatures": [
+      "Q2TUhWHk6F6VQpFL7Q3tbXZgnE1MAnKv13vmCyB5xkyBTB6vye9TJK9KtPYvRjBBZ7xexTDEC81SmiJyWGjTcSW",
+      "2EgdTyMWHF5Qpks3dBmz7rk3HnKJU8a3DhZSrdaoefkEeojpkipAEXk1HRVmJJYeBCkrjmzX7ozo3qbfyVKvU7VJ"
+    ],
+    "available": 2
+  },
+  {
+    "authority": "EJXjqJ51JCncsNN5mM8DXjw34d85fm5zgSwoQckghhq5",
+    "authoritySlot": 536048388,
+    "invokingTransactions": 0,
+    "failed": 0,
+    "distinctFeePayers": 0,
+    "metered": 0,
+    "totalTransactionCU": 0,
+    "meanTransactionCU": null,
+    "program": "8Y25fLsSPLVf5jMAGnEZkpE6xdeLQT15CWLtDA78T21Q",
+    "network": "devnet",
+    "sha256": "584fc5e5b9f58f9c58af1e13a44e0c3601194346b172a7ac8377ceb351fcd147",
+    "sampledAt": "2026-12-23T00:45:46.470519+00:00",
+    "signatures": [
+      "2sNPgcHsQhWg9bqaGbcqi3NPAS82qCnBBML8cbuQNYRkJcCoTHpVmFyE1xgob2U9ZBWdea7zysLotXQ6bB9Ruxmo"
+    ],
+    "available": 1
+  },
+  {
+    "authority": "5jxWssebv7XB4YJhGZLz4R9f4z826Y6R1qDprP2BjPsR",
+    "authoritySlot": 536048405,
+    "invokingTransactions": 0,
+    "failed": 0,
+    "distinctFeePayers": 0,
+    "metered": 0,
+    "totalTransactionCU": 0,
+    "meanTransactionCU": null,
+    "program": "A98RnqUSqN4hXSqMMjHiBwyXgHDiHxFsv2MAAoVb9yNT",
+    "network": "devnet",
+    "sha256": "3dcd429c04de41885be6747ee3b79aa0c55a5a2dd14e0aae2d3753dea1f20793",
+    "sampledAt": "2026-12-23T00:45:50.878132+00:00",
+    "signatures": [
+      "LpAB8juN194cFjYi2aEVQYD3Z5bvtUthxokG8rKLkB1FdN5PKGV1bGZU3XzC3YiewQoEVbJ8g9Ym83TjSFJ6vSP"
+    ],
+    "available": 1
+  },
+  {
+    "authority": "5jxWssebv7XB4YJhGZLz4R9f4z826Y6R1qDprP2BjPsR",
+    "authoritySlot": 536048421,
+    "invokingTransactions": 0,
+    "failed": 0,
+    "distinctFeePayers": 0,
+    "metered": 0,
+    "totalTransactionCU": 0,
+    "meanTransactionCU": null,
+    "program": "ANsmo1hf24Gd9KQgPqeX8GjbNGLN6kEfG5oMMo5oSGKv",
+    "network": "devnet",
+    "sha256": "40322492baf5255a1369d0dcacf28712d15bd525c0a336f1494921412cabed34",
+    "sampledAt": "2026-12-23T00:45:55.259905+00:00",
+    "signatures": [
+      "2YnqzxQbHTLuBBmckhWgkdxX7wd4pzU6TKu72d5ogHnm2wz9K3yVYaXWieKUbP6Lg11GiXTPDcYiPiD3vCbDRoMC"
+    ],
+    "available": 1
+  },
+  {
+    "authority": "5SG1h1xf2FBLcYqvGzpNYMi2v4rDsnzAoC7HeyprkEMm",
+    "authoritySlot": 536048441,
+    "invokingTransactions": 1,
+    "failed": 0,
+    "distinctFeePayers": 1,
+    "metered": 1,
+    "totalTransactionCU": 6446,
+    "meanTransactionCU": 6446.0,
+    "program": "APyh2MZoNCsUAQANUDU6uAVsUQ7MYMpgLCBwWXuojzUo",
+    "network": "devnet",
+    "sha256": "71f072a56dea59ed517f4909344182f6a90b592ba8b1812ac146a2c47a7f8c80",
+    "sampledAt": "2026-12-23T00:46:01.802930+00:00",
+    "signatures": [
+      "63yxCKDrv7DwDVVvZcHzGWkkV74MzgBuE5i8e7p7CEPKoKxRAWRCWq7DDFUtCYuukBcXjLMSPAjSiEueNzB5Zg2B",
+      "4yV3bXHzs7CExosjfq2XEyBgmcdEz5ao6K5J7cyRXA3wHnNZD9v4PhrwK8tc8o9saemH5kT4JwNpkwAvvWLtA9Mn"
+    ],
+    "available": 2
+  },
+  {
+    "authority": "BwN9CVUyyQoxtHzm21bzjLxJHzLTpmebbRiLRCD26Rgm",
+    "authoritySlot": 536048467,
+    "invokingTransactions": 0,
+    "failed": 0,
+    "distinctFeePayers": 0,
+    "metered": 0,
+    "totalTransactionCU": 0,
+    "meanTransactionCU": null,
+    "program": "AyoVvRdWhEx8PJckteaEo9XxhxvHhku4S54negi3AuDx",
+    "network": "devnet",
+    "sha256": "d031f1c1a87e5b41a365336b13504605223bce8bf974c7f686e95996278da88c",
+    "sampledAt": "2026-12-23T00:46:06.231734+00:00",
+    "signatures": [
+      "2ktNkhTaz9563zLNNNH654i7vt9VQ9ayg6syM5YPj1guquNk6rDDX5TM4mbfHTviEt2dUxL6dWzkU3Zd8rfbcyTf"
+    ],
+    "available": 1
+  },
+  {
+    "authority": "4KTgzimcBESMaR8zapcnqcgPDX3kn9Yse2V3Zvdnithg",
+    "authoritySlot": 484803492,
+    "invokingTransactions": 0,
+    "failed": 0,
+    "distinctFeePayers": 0,
+    "metered": 0,
+    "totalTransactionCU": 0,
+    "meanTransactionCU": null,
+    "program": "2oqvqNk2x2QiqTTwYMZNJHHVNWy2mVfpsUQ7EWq7Gr4w",
+    "network": "mainnet-beta",
+    "sha256": "00e3ffdd1341f326ebc283f07d7ea6a9329462a5eff3c606ce8064698a94055e",
+    "sampledAt": "2026-12-23T00:44:27.096071+00:00",
+    "signatures": [
+      "38Kk7NWw6m1WzvZkKi4qms9o3DBXc3cukMGA6nkDHEvfFmK3vXkM3FNe1AyajaaaoQZuHs8WF6DijTzjwyqSkEDo",
+      "3VQAFViRmnas8vZy56caj4bjjmgCwosRCTWQDnwzXS9Bo5S1MHRzEQQBfTRuneW8SQTETAcWuvuewJkNR8xvwEBA"
+    ],
+    "available": 2
+  },
+  {
+    "authority": "8VYRE5Rq5PmErgVtu8QPNmovADJchCv6pRrYnK9BQ1Yx",
+    "authoritySlot": 484803522,
+    "invokingTransactions": 10,
+    "failed": 0,
+    "distinctFeePayers": 1,
+    "metered": 10,
+    "totalTransactionCU": 570,
+    "meanTransactionCU": 57.0,
+    "program": "9mRPdm6uWL3tMBDtu8fewKmSM74jYRywRSdvPgq32Uza",
+    "network": "mainnet-beta",
+    "sha256": "30460abda7724e5f2393a7949186372319c7573cd40921e96c109a904171789d",
+    "sampledAt": "2026-12-23T00:44:48.441398+00:00",
+    "signatures": [
+      "3tvKGXhMvmCG5dH2BShDSp3aLSYy3HjUgJbgEJzbnCKN4wFizmAE1hDgfTN1WNMwQajQue7edthCHUjNWGVWxqAQ",
+      "4aF28A48mReRmBf4wqcfr3cf9KZpttcDvB4ujWCLiMVAn2MB1AoTysBbizLvAiV2puTkHY3vQP24vsEAnNJsULHC",
+      "2NiLq6XGRtHDkRTE6JCGaeYEtJuMZonh1ipoCv5hR85dbTQptFG3JXtRLpes7t3G4jm2y26hiqEJEZ6opMmC7Ski",
+      "DBv6mYDx2rKUQCGuZYzViDukXQd4ADahHjEPvZwUsanKbZpoDo6LitY1b3MePbFBVacur11oUWkak7dYPv3CU28",
+      "2FPq5sZMacJpTMmvJfnfMvwsnsLBtxwmwjBzJe7wYa3e7vgtU1cGuHTTXr78C3QNxPJ3iqFYjTKAbtAihLb7PiZw",
+      "4R3ymC5nnM84YEebuduqSteN5nqE1f8WrTeJfkFBrLJT3vLXammHvL2RSwuon6q24WShoDnzPE1RTwKYhwLRB7b6",
+      "43U9TE1W5NAX8LjnhkV9VYSYTCpcDrK4zRSjCrQZKU2QirhZXHDU4TQDR5Jnvv3CkQngBaeyTMF6DQLBNe6wajSC",
+      "29eGhbjSfoVMfPaqDuzgkQgc3kVby5TrAnAj2JaqFjWtapc3UQZbKxV7AtAPsbgHHvZ3vBJWpL1TZ5Q8pSbxJ624",
+      "nTKEsZtb13qYgJpj9xBiUoZDcpTbvi1CQp7VoS99ZH3Ukto4bQ4AgrEUxoJKTvLNAoKhgUdLjDMKuaRhddQxwyr",
+      "22iYhMYxu5W22rbAcmv9DRTDqevWokxYgEpp7s3gbyMyTUpBJc8NtuGkzzPnn3jUn4MSSG44RvtKvbasF67REvmU"
+    ],
+    "available": 10
+  },
+  {
+    "authority": "CbNuzY28nDxSX9t29bJWidZeFfzLduZ4rwSmoMh54rkR",
+    "authoritySlot": 484803624,
+    "invokingTransactions": 10,
+    "failed": 0,
+    "distinctFeePayers": 5,
+    "metered": 10,
+    "totalTransactionCU": 134185,
+    "meanTransactionCU": 13418.5,
+    "program": "CE8SU2uM2iEbckVXTEftSosCpHukEzjHBgZfuvyJ7qTT",
+    "network": "mainnet-beta",
+    "sha256": "7fc532cfed5caec6258339b43efde4aca7f09aef575d9935851aacac0208b512",
+    "sampledAt": "2026-12-23T00:45:09.642705+00:00",
+    "signatures": [
+      "5uXwPcKsmrvYy8aXHhga55joxUWBCdfQRtJnSjhaa2cgb4H8CdkzPPSDqCtDP4djMPeqpD1RdJmpugtYYHJ23UWc",
+      "2BG5swN2NDvoQVyYU1hYsubQPAWr8jk69fvJUJ732SqZQLpZ3ZRvnytybpBj21Tyw4ndCL6Y9mtT4JVvt6XhgRj9",
+      "38qkT5Qmcjfw65TeSCsVp9ce43XYjaSqGQ3kjpWZvff5bkVA5RvQCnjr2mwC6UwKaZdywrsg54YqcZsFpNSiWCqk",
+      "jTUWs4F54UpKMd5hnui8DauxQoYmLVNnT7BNdWNxZJ3A2oj4DCrSQTU73Snww2Mgy1uN9TdX8py8aMv4asQhZfu",
+      "3SCozkkVTkBUpMnd579HSBBWQ9Lh5dR3wpw5NH8zGLxvSDxbs17X2ZPVifpsyLLoMjHZNJuzfA2Py3dTMeyNbsvU",
+      "gCg8UuQcNohAMNdEgD6GjxqJqbVwGBtXh81aBbsq6nczvNquxEEWGQNBXH8LQCjXHt5GADKKfemMEXXYyYSBHWw",
+      "2PhF6EuxuPU8GRuB7ZSizUTWKEPF4tE6oDGEaYA3vNhpr4avYoSNdYScgcfXB2cAmPXRGdAd4Di4ExugazBKd63W",
+      "3caqLxND2j6bhUjamoceJ5oCtf18khc7uLUi88TK9Pp92ynRAgSLhxhxENMsDyZHELHSYo6Ur7nsDRxBGohJVg1M",
+      "2sWnuxAm4XjigThHmTCms11xhJHyY3XiZnuJUvprJDn8v7FDVprkSoHU6YC91yC2wdsVZyNUm7KkFgUUrF342HrW",
+      "WWfg3mdirLNaybhe5K6iBMxVurUCmGfx15kWonFoFsXGH6hiBXxS1Va7cF8eMaYa6nSXjQBuhJLzYCR4eNztRdP"
+    ],
+    "available": 10
+  },
+  {
+    "authority": "5Sv8kWzZyTjgCdXs7x8FyFVtLb64c8Zryexqs7taCq9B",
+    "authoritySlot": 484803726,
+    "invokingTransactions": 1,
+    "failed": 0,
+    "distinctFeePayers": 1,
+    "metered": 1,
+    "totalTransactionCU": 12,
+    "meanTransactionCU": 12.0,
+    "program": "GW2sSonjg4TFhjGMtLBe3atT5pm6gaFchuWnqVqmi6iz",
+    "network": "mainnet-beta",
+    "sha256": "584fc5e5b9f58f9c58af1e13a44e0c3601194346b172a7ac8377ceb351fcd147",
+    "sampledAt": "2026-12-23T00:45:16.096031+00:00",
+    "signatures": [
+      "3Ape9v4izxZDseatwe6kEyuK6bECYH47Jf3ou8ftRdprY9baisJNXxBXY6XnDLUQ8MacpEBaQJXdoghPBQUwgsT6",
+      "BZmv89qamTUkYqE9mivyJfEXcxC6zkupoPZvwti8hHM1AHsEL4hMu2Aamm3qdfi723tmFAecE7Dz32ecKgmvfQQ"
+    ],
+    "available": 2
+  }
+]

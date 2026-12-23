@@ -27,7 +27,14 @@
   }
   el('coverage').textContent = reports.map(s => s.network+' · header query slot '+s.slot+
     ' · '+s.headers+' matching headers · '+(s.programs===null?'targeted pointer lookups':s.programs+' program accounts')).join(' / ');
+  let samples = [];
+  try{
+    const activity = await fetch('/explore/activity.json');
+    if(activity.ok) samples = await activity.json();
+    if(!Array.isArray(samples)) samples=[];
+  }catch{ /* Preserve inventory when activity is unavailable. */ }
   function draw(){
+    if(typeof activeRefresh==='function') activeRefresh();
     const query = el('search').value.trim();
     const hits = rows.filter(r => (!el('network').value || el('network').value===r.network) &&
       (r.program.includes(query) || r.sha256.includes(query.toLowerCase())));
@@ -39,6 +46,8 @@
       const link = add(article,'a',row.program);
       link.href = 'https://explorer.solana.com/address/'+encodeURIComponent(row.program)+'?cluster='+encodeURIComponent(row.network);
       add(article,'p','Last deploy slot '+row.deploySlot+' · observed at '+row.observedSlot);
+      if(typeof renderActivity==='function') renderActivity(article,row,
+        samples.find(s=>s.network===row.network && s.program===row.program && s.sha256===row.sha256),add);
       const info = add(article,'details','');
       add(info,'summary','SHA-256 and ProgramData');
       add(info,'code',row.sha256+'\n'+row.programData);
