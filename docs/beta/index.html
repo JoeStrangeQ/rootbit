@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First project study · Rootbit 4.1 beta</title>
+<meta name="description" content="Never used Rootbit? Help test a first Solana build in under five minutes. Download the offline kit, share an optional result and explore reviewed measurements.">
+<link rel="canonical" href="https://rootbit.org/beta/"><link rel="icon" href="/favicon.svg">
+<meta property="og:title" content="Your first Rootbit program in five minutes?"><meta property="og:image" content="https://rootbit.org/cards/index-v1.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="study.css"><script type="module" src="study.mjs"></script>
+</head><body>
+<nav><a class="logo" href="/"><img src="/favicon.svg" width="32" height="32" alt="">Rootbit</a><a href="#submit">Submit</a><a href="#results">Results</a><a href="/docs/">Docs ↗</a></nav>
+<main>
+<header>
+<div><small>Developer study &nbsp; / &nbsp; 4.1.0.dev2</small>
+<h1>Your first<br>Rootbit build.</h1>
+<p>Can you get a Solana program running locally in under five minutes? We're looking for 5–10 developers who have never used Rootbit.</p>
+<a class="btn" id="kit" href="https://github.com/SrMessiSOL/rootbit-tools/releases/download/v4.1.0-dev.2/Rootbit-D01-4.1.0.dev2.zip">Download offline kit ↓</a>
+<a class="secondary" href="#verify">Verify download</a></div>
+<aside aria-label="Study target, five minutes">
+<svg viewBox="0 0 280 280" aria-hidden="true"><circle cx="140" cy="140" r="125" stroke="#588578" stroke-dasharray="1.5 5.045"/><circle cx="140" cy="140" r="117" stroke="#94f6c5" stroke-width="12" stroke-dasharray="2.5 35.23" transform="rotate(-90 140 140)"/><path d="M140 7v21" stroke="#f8da91" stroke-width="4"/></svg>
+<strong>05:00</strong><small>Target time</small></aside>
+</header>
+<div class="strip">Python 3.10+ with venv and pip · No wallet or SOL needed · <a href="/4.0/">Use stable 4.0.0 instead</a></div>
+<section id="verify"><small>01 / Before you start</small><h2>One fresh attempt</h2>
+<ol><li><b>Verify the ZIP</b> before extracting. Compare its SHA-256 with the <a href="https://github.com/SrMessiSOL/rootbit-tools/blob/67c074a2a42489f152fdfe9db311b72c1f8c97c0/reports/d01/beta.sha256">signed source manifest</a> or check the file locally below.</li>
+<li><b>Extract into an empty folder.</b> Open <code>start.html</code> in English or <code>inicio.html</code> in Spanish. The timer starts inside the kit, before installation.</li>
+<li><b>Save the CSV</b> after the local test, even if you get stuck. Keep retries on the same clock. Your program stays on your computer.</li></ol>
+<details><summary>Check your ZIP on this device</summary>
+<code class="hash" id="digest">36bafab6f65cdc67c41c9ea7adf68a0b235451f492266e65db70f2759a30d0b5</code>
+<label>Downloaded ZIP <input type="file" id="archive" accept=".zip"></label><output id="match"></output></details>
+</section>
+<section id="submit"><small>02 / Optional feedback</small><h2>How did it go?</h2>
+<p>Import one result from the kit. The file is read locally. GitHub will show you a draft before you decide whether to post.</p>
+<form id="study">
+<label>Result CSV<input id="csv" type="file" accept=".csv" required></label>
+<output id="review" aria-live="polite"></output>
+<div class="pair">
+<label>Ease of use<select id="rating" required><option value="">Choose 1 (hard) – 10 (easy)</option></select></label>
+<label>Solana experience<select id="experience" required><option value="">Choose one</option><option value="new">New to Solana</option><option value="some">Some projects</option><option value="regular">Regular developer</option></select></label>
+</div>
+<label>What could we improve?<select id="feedback"><option value="none">No preference</option><option value="install">Installation</option><option value="guide">Instructions</option><option value="cli">CLI messages</option><option value="test">Testing</option><option value="verification">File verification</option></select></label>
+<label class="tick"><input type="checkbox" id="first" required>I had never used Rootbit before this attempt. This is my first result.</label>
+<label class="tick"><input type="checkbox" id="consent" required>I agree to send the fields shown here to GitHub in a URL and, if I submit the issue, publish them under my GitHub username. The URL may remain in browser history.</label>
+<button class="btn" type="submit" disabled>Review on GitHub ↗</button>
+<p class="note">A GitHub account is required to post. Never include code, wallet details, personal information or terminal logs. Only reviewed attempts count.</p>
+</form></section>
+<section id="results"><small>03 / Reviewed results</small><h2>First attempts</h2>
+<p id="status" role="status">Loading reviewed responses from GitHub…</p>
+<div id="metrics"></div>
+<p class="note">Targets apply to the first 5–10 reviewed participants. Completion, speed and unassisted success use all attempts, including incomplete ones. Ease is the mean of all ratings. Passing targets still requires human review.</p>
+<a href="https://github.com/SrMessiSOL/rootbit/issues?q=label%3Ad01-reviewed">View reviewed issues ↗</a>
+</section>
+<noscript>Enable JavaScript for file checks, the optional form and the dashboard. You can still download the offline kit.</noscript>
+</main><footer>Rootbit · Developer experience / D01</footer></body></html>

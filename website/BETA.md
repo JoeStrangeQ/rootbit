@@ -1,0 +1,13 @@
+# First-project study operations
+
+The static route lives in docs/beta. The Astro publisher preserves standalone routes. Run `node tools/beta-check.mjs` for local fixtures. The page imports the CSV in memory and opens a GitHub issue draft after explicit consent. Only the participant decides whether to submit. All submitted fields and the GitHub username will be public.
+
+## Review one attempt
+
+1. Confirm the participant is new, ran the dev2 kit and has not participated under another account. Confirm the elapsed time includes retries, record help honestly and include genuine failures. Reject synthetic data and duplicate attempts. Never execute uploaded material or ask for personal data.
+2. Confirm the issue has the original form structure. From the owner account, copy the single line beginning with `D01 approved` including the entire digest from the rendered issue into its own comment, without formatting. Do this only after verifying the response. Apply the **d01-reviewed** label. Remove the label to withdraw an approval.
+3. Check https://rootbit.org/beta/#results after GitHub refreshes. An edited response needs a matching approval. If a participant amends data, review again. Prior approval only covers exactly the prior answers. Count the earliest eligible issue per GitHub account. Reviewers are responsible for confirming one human per attempt.
+
+Only approved responses are aggregated. The dashboard reads issues in creation order and stops after ten eligible accounts. It ignores PRs, bots, incomplete forms, unlabelled issues and non-owner comments. The SHA-256 identifies a specific set of answers. It cannot prove the participant ran the test. If GitHub is unavailable or a result page is truncated, the dashboard shows an unavailable state. Public GitHub API limits apply.
+
+The study needs 5–10 new developers. Check completion ≥90%, successful attempts below 300 seconds ≥80%, unaided successes ≥80%, and mean ease ≥8/10. Use all reviewed first attempts as the denominator. A time of 300 seconds misses the speed target. Do not close D01 automatically.
