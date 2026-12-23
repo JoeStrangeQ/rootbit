@@ -17,6 +17,8 @@ async function test(){
   assert(rows().length>0);
   assert(rows().every(row=>!/^srmessisol\//i.test(row.children[0].textContent)));
   const external=rows().length;
+  assert.equal(external,Object.entries(data.repositories).filter(([k,v])=>!/^srmessisol\//i.test(k)&&v>0).length);
+  for(const repo of data.capped) assert(el('history-note').textContent.includes(repo));
   el('external').checked=false;
   el('external').onchange();
   assert(rows().length>external);

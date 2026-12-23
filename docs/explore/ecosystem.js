@@ -18,7 +18,7 @@
     if (total !== data.paths || !repos.length) throw Error('Incomplete sample');
     el('sample-date').textContent = 'GitHub sample · '+data.date+' UTC';
     for (const [value, label] of [
-      [external.length, 'External repositories'],
+      [external.length, 'External repos with .root files'],
       [data.external_only_blobs, 'External-only files by content'],
       [data.active_authors, 'Commit authors · 30 days'],
       [data.pypi_last_month ?? 'N/A', 'PyPI downloads · last month']
@@ -28,6 +28,10 @@
       add(card,'span',label);
     }
     el('file-count').textContent = total+' paths · '+data.distinct_blobs+' unique files by content';
+    const limited = data.capped || [];
+    el('history-note').textContent = limited.length
+      ? 'Commit history reached the 100-commit limit for '+limited.join(' and ')+'. Only the author sample uses this limit. File counts use complete default-branch trees.'
+      : 'No commit history reached the sample limit.';
     function render() {
       const list = el('repo-list');
       list.replaceChildren();
