@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>First project study · Rootbit 4.1 beta</title>
-<meta name="description" content="Never used Rootbit? Help test a first Solana build in under five minutes. Download the offline kit, share an optional result and explore reviewed measurements.">
+<title>Browser Challenge · Rootbit</title>
+<meta name="description" content="Edit a Solana counter in your browser and pass six automated tests. No install, wallet or SOL required.">
 <link rel="canonical" href="https://rootbit.org/beta/"><link rel="icon" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rootbit.org/beta/">
@@ -11,8 +11,8 @@
 <meta name="twitter:site" content="@rootbitlang">
 <meta property="og:title" content="Your first Solana program in five minutes?">
 <meta name="twitter:title" content="Your first Solana program in five minutes?">
-<meta property="og:description" content="Try the Rootbit 4.1 beta. Build locally and tell us where you got stuck. No wallet or SOL needed.">
-<meta name="twitter:description" content="Try the Rootbit 4.1 beta. Build locally and tell us where you got stuck. No wallet or SOL needed.">
+<meta property="og:description" content="Edit a real Rootbit program and pass six checks in your browser. No install or wallet needed.">
+<meta name="twitter:description" content="Edit a real Rootbit program and pass six checks in your browser. No install or wallet needed.">
 <meta property="og:image" content="https://rootbit.org/cards/beta-v6.png">
 <meta name="twitter:image" content="https://rootbit.org/cards/beta-v6.png">
 <meta property="og:image:alt" content="Rootbit 4.1 beta. A five-minute challenge to build your first Solana program.">
@@ -21,49 +21,67 @@
 <meta property="og:image:height" content="600">
 <meta property="og:image:type" content="image/png">
 <meta name="referrer" content="no-referrer">
-<link rel="stylesheet" href="study.css"><script type="module" src="study.mjs?v=6"></script>
+<link rel="stylesheet" href="challenge.css"><script type="module" src="challenge.js"></script>
 </head><body>
-<nav><a class="logo" href="/"><img src="/favicon.svg" width="32" height="32" alt="">Rootbit</a><a href="#submit">Submit</a><a href="#results">Results</a><a href="/docs/">Docs ↗</a></nav>
+<nav><a class="brand" href="/"><img src="/favicon.svg" width="38" height="38" alt="">Rootbit</a>
+<a href="/playground/wasm/">Playground</a><a href="/beta/cli/">CLI study ↗</a></nav>
 <main>
-<header>
-<div><small>Developer study &nbsp; / &nbsp; 4.1.0.dev6</small>
-<h1>Your first<br>Rootbit build.</h1>
-<p>Can you get a Solana program running locally in under five minutes? We're looking for 5–10 developers who have never used Rootbit.</p>
-<a class="btn" id="kit" href="https://github.com/SrMessiSOL/rootbit-tools/releases/download/v4.1.0-dev.6/Rootbit-D01-4.1.0.dev6.zip">Download offline kit ↓</a>
-<a class="secondary" href="#verify">Verify download</a></div>
-<aside aria-label="Study target, five minutes">
-<svg viewBox="0 0 280 280" aria-hidden="true"><circle cx="140" cy="140" r="125" stroke="#588578" stroke-dasharray="1.5 5.045"/><circle cx="140" cy="140" r="117" stroke="#94f6c5" stroke-width="12" stroke-dasharray="2.5 35.23" transform="rotate(-90 140 140)"/><path d="M140 7v21" stroke="#f8da91" stroke-width="4"/></svg>
-<strong>05:00</strong><small>Target time</small></aside>
+<header id="intro">
+<div><div class="tag">Browser challenge &nbsp; / &nbsp; 01</div>
+<h1>One counter.<br>Five minutes.</h1>
+<p>Can you make a Solana counter reject large increments? Edit a real Rootbit program and pass six checks in your browser.</p>
+<button id="start">Start challenge →</button>
+<p class="note" id="loading" role="status">No install, wallet or SOL. The clock starts after the compiler loads.</p></div>
+<aside aria-hidden="true"><div><small>TIME TARGET</small>05:00<small>MIN &nbsp; / &nbsp; SEC</small></div></aside>
 </header>
-<div class="strip">Python 3.10+ with venv and pip · No wallet or SOL needed · <a href="/4.0/">Use stable 4.0.0 instead</a></div>
-<section id="verify"><small>01 / Before you start</small><h2>One fresh attempt</h2>
-<ol><li><b>Verify the ZIP</b> before extracting. Compare its SHA-256 with the <a href="https://github.com/SrMessiSOL/rootbit-tools/blob/100ce473bcb8bcca121e45982282655bedc3f58a/reports/d01/dev6/beta.sha256">signed source manifest</a> or check the file locally below.</li>
-<li><b>Extract into an empty folder.</b> Open <code>start.html</code> in English or <code>inicio.html</code> in Spanish. The timer starts inside the kit, before installation.</li>
-<li><b>Save the CSV</b> after the local test, even if you get stuck. Keep retries on the same clock. Your program stays on your computer.</li></ol>
-<details><summary>Check your ZIP on this device</summary>
-<code class="hash" id="digest">e1629b5ed9ea71af15714a7d6f27ab408638b939a15914d39116f90336a6843e</code>
-<label>Downloaded ZIP <input type="file" id="archive" accept=".zip"></label><output id="match"></output></details>
+<section id="exercise" hidden>
+<div class="row"><div class="tag">01 &nbsp; / &nbsp; Counter</div><span id="clock">00:00</span></div>
+<h2 id="task" tabindex="-1">Set the limit.</h2>
+<p>Accept increments from <b>1 to 100</b> inclusive. Reject zero and anything larger than 100 using <code>require</code>. Add valid amounts to the existing value. Keep the input and account declarations.</p>
+<div class="grid">
+<article class="editor">
+<div class="row"><label for="src">counter.root</label><button id="reset" class="quiet">Reset code</button></div>
+<textarea id="src" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="4096">program counter
+input amount:u64
+account state signer mut owned value:u64
+
+require amount > 0
+# Add your upper limit here
+
+state.value = state.value + amount
+accept</textarea>
+<div class="row"><button id="run">Compile &amp; test ▶</button><small>Ctrl / ⌘ + Enter</small></div>
+</article>
+<article class="checks"><div class="row"><strong>Test cases</strong><b id="score">— / 6</b></div>
+<ol id="checks"></ol><div id="status" role="status">Run the starter to see which checks fail.</div>
+<details id="hint"><summary>Show a hint</summary><p>Each <code>require</code> must be true. Use <code>&lt;=</code> for an inclusive upper bound. Put the check before the write.</p></details>
+</article></div>
+<button id="stop" class="link">I'm stuck · Finish challenge</button>
 </section>
-<section id="submit"><small>02 / Optional feedback</small><h2>How did it go?</h2>
-<p>Import one result from the kit. The file is read locally. GitHub will show you a draft before you decide whether to post.</p>
-<form id="study">
-<label>Result CSV<input id="csv" type="file" accept=".csv" required></label>
-<output id="review" aria-live="polite"></output>
-<div class="pair">
-<label>Ease of use<select id="rating" required><option value="">Choose 1 (hard) – 10 (easy)</option></select></label>
-<label>Solana experience<select id="experience" required><option value="">Choose one</option><option value="new">New to Solana</option><option value="some">Some projects</option><option value="regular">Regular developer</option></select></label>
+<section id="result" hidden>
+<div class="tag">Challenge result</div>
+<h2 tabindex="-1" id="headline"></h2><p id="recap"></p>
+<div class="grid"><article>
+<canvas id="card" width="1200" height="600" role="img" aria-label="Rootbit challenge result"></canvas>
+<div class="actions"><button id="copy">Copy card</button><button id="native">Share image</button><a id="tweet" target="_blank" rel="noopener noreferrer">Post on X ↗</a></div>
+<p class="note" id="sharing" role="status">Copy the card, then paste it into the X composer. Only the result text and link are prefilled.</p>
+<a id="more" href="/playground/wasm/">Keep building in the playground →</a>
+</article>
+<article><h3>How did it go?</h3>
+<form id="feedback" autocomplete="off">
+<label>Ease of use · 1 difficult, 10 easy<select id="rating" required><option value="">Choose a score</option></select></label>
+<label>What would you change? <small>Optional</small><textarea id="comment" rows="3" maxlength="350" placeholder="No secrets or private code"></textarea></label>
+<label class="choice"><input type="checkbox" id="contact"> Rootbit may contact me about this attempt.</label>
+<div id="identity" hidden>
+<label>Preferred username<input id="username" maxlength="50" autocomplete="off"></label>
+<label>Contact via<select id="channel"><option>X</option><option>Email</option></select></label>
+<label id="addressLabel">X handle<input id="address" maxlength="150" autocomplete="off"></label>
 </div>
-<label>What could we improve?<select id="feedback"><option value="none">No preference</option><option value="install">Installation</option><option value="guide">Instructions</option><option value="cli">CLI messages</option><option value="test">Testing</option><option value="verification">File verification</option></select></label>
-<label class="tick"><input type="checkbox" id="first" required>I had never used Rootbit before this attempt. This is my first result.</label>
-<label class="tick"><input type="checkbox" id="consent" required>I agree to send the fields shown here to GitHub in a URL and, if I submit the issue, publish them under my GitHub username. The URL may remain in browser history.</label>
-<button class="btn" type="submit" disabled>Review on GitHub ↗</button>
-<p class="note">A GitHub account is required to post. Never include code, wallet details, personal information or terminal logs. Only reviewed attempts count.</p>
-</form></section>
-<section id="results"><small>03 / Reviewed results</small><h2>First attempts</h2>
-<p id="status" role="status">Loading reviewed responses from GitHub…</p>
-<div id="metrics"></div>
-<p class="note">Targets apply to the first 5–10 reviewed participants. Completion, speed and unassisted success use all attempts, including incomplete ones. Ease is the mean of all ratings. Passing targets still requires human review.</p>
-<a href="https://github.com/SrMessiSOL/rootbit/issues?q=label%3Ad01-reviewed">View reviewed issues ↗</a>
+<p class="note" id="privacy">Optional. Only Rootbit receives the details you confirm. Stored for up to 90 days on Supabase. Contact details stay off your public card. Your program is never included.</p>
+<button>Review feedback →</button>
+</form>
+<div id="review" hidden><pre id="summary"></pre><button class="link" id="edit">Edit</button><button id="send">Send privately</button><p class="note" id="delivery"></p></div>
+</article></div>
 </section>
-<noscript>Enable JavaScript for file checks, the optional form and the dashboard. You can still download the offline kit.</noscript>
-</main><footer>Rootbit · Developer experience / D01</footer></body></html>
+<footer><span>Rootbit 4.1 · Browser challenge</span><a href="/beta/cli/">Testing the local CLI? Go to the installation study →</a></footer>
+</main></body></html>

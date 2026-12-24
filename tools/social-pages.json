@@ -7,5 +7,6 @@
  "cloud":["Rootbit Cloud Pro","Preview","Compare Solana builds and explore the Cloud Pro preview.","CU"],
  "releases":["Release notes","Changelog","Follow compiler releases and developer tooling updates.","v.+"],
  "community-token":["Community token","Community","Read the community discussion about $ROOTBIT and proposed uses of fees.","$R"],
- "playground/wasm":["Solana playground","WebAssembly","Compile Rootbit in your browser, step through sBPF instructions and share a runnable example.","▶"]
+ "playground/wasm":["Solana playground","WebAssembly","Compile Rootbit in your browser, step through sBPF instructions and share a runnable example.","▶"],
+ "beta/cli":["CLI study","First project","Test the offline CLI installer and share your first local build experience.",">_"]
 }
