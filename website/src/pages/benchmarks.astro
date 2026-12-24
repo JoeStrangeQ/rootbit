@@ -42,6 +42,11 @@ import Site from '../components/Site.astro'
 <label id="baselineLabel">Compare with <select id="baseline"><option value="assembly">sBPF assembly</option><option value="rattle">Rattle</option></select></label>
 <label>Metric <select id="metric"><option value="mean">Mean CU</option><option value="median">Median CU</option><option value="p95">P95 CU</option><option value="maximum">Max CU</option><option value="bytes">ELF bytes</option></select></label>
 </div>
+<div id="opMap" hidden>
+<div class="op-heading"><strong>By operation</strong><span class="op-key"><span id="opRoot"></span><span id="opPeer"></span></span><span id="opScale"></span></div>
+<div id="opColumns" role="group" aria-label="Select an operation"></div>
+<div class="op-footer"><span id="opDetail"></span><button id="opAll" type="button">All operations</button></div>
+</div>
 <div class="stats" aria-live="polite"><div><span>Rootbit</span><b id="rb"></b><small></small></div><div><span id="peer">Rattle</span><b id="rt"></b><small></small></div><div><span id="difference">Reduction</span><b id="delta"></b><small id="versus">vs. Rattle</small></div></div>
 <div class="compare-head"><div class="caption" id="caption"></div><button id="pair" type="button" aria-controls="bars" aria-pressed="false">Compare selected pair</button></div>
 <div id="bars"></div>
@@ -75,11 +80,65 @@ const notes={
  decisions:'Bounded inputs, identical 80-byte instructions and 48-byte results. This Rootbit benchmark retains checked u64 arithmetic and supports a narrower domain. Rattle includes wider arithmetic, exponential schedules and four additional operations in its ELF. No transfers or CPIs.'
 };
 let active;
+function drawOperations(metric,peer,fmt){
+ const chart=get('opMap'), strip=get('opColumns');
+ const points=Object.entries(study[active]).filter(([name])=>name!==get('operation').options[0].value).map(([name,row])=>({
+   name,values:[(row.rootbit||row.matched)?.[metric],row[peer]?.[metric]]
+ }));
+ chart.hidden=metric==='bytes'||points.length<2;
+ if(chart.hidden)return;
+ const peak=Math.max(0,...points.flatMap(p=>p.values).filter(Number.isFinite));
+ const selected=get('operation').value;
+ get("opRoot").textContent=study.names.rootbit;get("opPeer").textContent=study.names[peer];
+ const unit=get('metric').selectedOptions[0].textContent;
+ get('opScale').textContent=unit+' · 0 – '+fmt(peak);
+ const label=(point)=>point.name+' · '+point.values.map((v,k)=>(k?study.names[peer]:study.names.rootbit)+' '+(Number.isFinite(v)?fmt(v):'N/A')).join(' · ');
+ function describe(point){
+   get('opDetail').textContent=point?label(point):'Select a column to inspect an operation.';
+ }
+ const current=points.find(p=>p.name===selected);
+ describe(current);
+ const restore=strip.contains(document.activeElement);
+ const offset=strip.scrollLeft;
+ strip.replaceChildren();
+ points.forEach((point,i)=>{
+   const button=document.createElement('button');
+   button.type='button';
+   button.setAttribute('aria-label',label(point));
+   button.setAttribute('aria-pressed',String(current===point));
+   for(const v of point.values){
+     const bar=document.createElement('i');
+     if(Number.isFinite(v))bar.style.height=(peak?100*v/peak:0)+'%';
+     else bar.className='missing';
+     button.append(bar);
+   }
+   const index=document.createElement('span');
+   index.textContent=String(i+1).padStart(2,'0');
+   button.append(index);
+   button.onfocus=button.onmouseenter=()=>describe(point);
+   button.onblur=button.onmouseleave=()=>describe(current);
+   button.onclick=()=>{get('operation').value=point.name;render()};
+   strip.append(button);
+ });
+ strip.scrollLeft=offset;
+ const chosen=strip.querySelector('[aria-pressed=true]');
+ if(chosen){
+   if(restore)chosen.focus({preventScroll:true});
+   const box=chosen.getBoundingClientRect(),view=strip.getBoundingClientRect();
+   if(box.left<view.left||box.right>view.right)strip.scrollLeft+=box.left-view.left-(view.width-box.width)/2;
+ }
+ get('opAll').disabled=!current;
+ get('opAll').textContent=get('operation').options[0].value;
+}
+get('opAll').onclick=()=>{get('operation').selectedIndex=0;render();get('operation').focus({preventScroll:true})};
 function render(){
- const m=get('metric').value, data=study[active][get('operation').value];
+ const metricSelect=get('metric');
+ if(metricSelect.selectedOptions[0]?.disabled)metricSelect.value='mean';
+ const m=metricSelect.value, data=study[active][get('operation').value];
  const rows=Object.entries(data).sort((a,b)=>a[1][m]-b[1][m]);
- const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+ const fmt=n=>Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:2}):'N/A';
  const peer=active==='stress'?'assembly':['micro','detailed','full','shared','community'].includes(active)?get('baseline').value:'rattle';
+ drawOperations(m,peer,fmt);
  get('baselineLabel').hidden=!['micro','detailed','full','shared','community'].includes(active);
  get('peer').textContent=study.names[peer];
  get('versus').textContent='vs. '+study.names[peer];

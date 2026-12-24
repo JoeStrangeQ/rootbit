@@ -117,12 +117,34 @@ if(location.hash==='#from-home'){
   }
  }catch{}
 }
+// A strip of section runs shares the slider's instruction scale.
+function drawSteps(){
+  const steps=result?.trace?.steps||[];
+  const map=el('stepMap');
+  map.replaceChildren();
+  map.hidden=!steps.length;
+  const groups=[];
+  for(const step of steps){
+    const group=groups.at(-1);
+    if(group && group.name===step.section)group.size++;
+    else groups.push({name:step.section,size:1});
+  }
+  for(const group of groups){
+    const segment=document.createElement('i');
+    segment.style.flexGrow=group.size;
+    map.append(segment);
+  }
+}
 function stepTo(index){
   const steps=result?.trace?.steps||[];
   const i=Math.max(0,Math.min(index,steps.length-1));
   const frame=steps[i];
+  lastStep=i;
   el('cursor').max=Math.max(0,steps.length-1);
   el('cursor').value=i;
+  el('cursor').disabled=!frame;
+  el('stepMap').style.setProperty('--position',100*i/Math.max(1,steps.length-1)+'%');
+  el('cursor').setAttribute('aria-valuetext',frame?'Step '+(i+1)+' of '+steps.length+', '+frame.section:'No trace');
   el('prev').disabled=i===0;
   el('next').disabled=i>=steps.length-1;
   el('position').textContent=frame?(i+1)+' / '+steps.length:'';
@@ -144,6 +166,7 @@ el('next').onclick=()=>stepTo(+el('cursor').value+1);
 el('resetStep').onclick=()=>stepTo(0);
 const worker=new Worker('/compiler.js?v=34');
 const examples=[{source:el('src').value,fixture:el('fixture').value}];
+let lastStep=0;
 let result,version=0,ready=false,vm,timer;
 function measure(){
   if(!result.wire)return;
@@ -176,12 +199,19 @@ function clear(){
   el('output').textContent='';el('chart').replaceChildren();
   status(ready?'Edited · compile to refresh':'Loading Python and Rootbit…');
 }
+const quickViews=document.querySelectorAll('.output-rail button');
+for(const button of quickViews)button.onclick=()=>{
+  el('tab').value=button.dataset.view;
+  show();
+  if(matchMedia('(max-width:900px)').matches)el('tab').closest('article').scrollIntoView({block:'start'});
+};
 function show(){
   const key=el('tab').value,chart=el('chart'),out=el('output');
+  for(const button of quickViews)button.setAttribute('aria-pressed',String(button.dataset.view===key));
   el('inspectCase').hidden=key!=='case';
   el('debugger').hidden=key!=='debug';
   if(key==='case'){chart.hidden=true;out.style.display='none';inspect();return}
-  if(key==='debug'){chart.hidden=true;out.style.display='none';stepTo(0);return;}
+  if(key==='debug'){chart.hidden=true;out.style.display='none';drawSteps();stepTo(lastStep);return;}
   chart.hidden=key!=='trace';out.style.display=chart.hidden?'block':'none';
   if(!result)return;
   if(chart.hidden){
@@ -230,6 +260,7 @@ worker.onmessage=({data})=>{
   }
   if(data.id!==undefined&&data.id!==version)return;
   if(data.error){if(data.id===manualVersion)action("compile_error");if(ready)diagnose(data.error,true);status(ready?data.error:'Compiler unavailable. Copy your work before reloading.',true);return}
+  lastStep=0;
   result=JSON.parse(data.result);
   if(data.id===manualVersion)action('compile_ok');
   if(result.caseError)diagnose(result.caseError);
@@ -251,6 +282,7 @@ el('example').onchange=()=>{
   const item=examples[el('example').selectedIndex];el('src').value=item.source;el('fixture').value=item.fixture;redraw();build();
 };
 el('src').oninput=el('fixture').oninput=el('compact').onchange=el('fast').onchange=el('live').onchange=el('paired').onchange=e=>{if(e.target===el('paired')&&e.target.checked)el('live').checked=true;el('live').disabled=!el('compact').checked||!el('fast').checked;el('paired').disabled=el('live').disabled;if(el('live').disabled)el('live').checked=false;if(!el('live').checked)el('paired').checked=false;clear()};
+show();
 el('build').onclick=()=>build(true);el('tab').onchange=show;
 el('save').onclick=()=>{
   if(!result)return;
