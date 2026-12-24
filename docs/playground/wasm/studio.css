@@ -16,3 +16,22 @@ dialog::backdrop{background:#0009}
 #debug summary{padding-left:0}
 #debug details{margin-top:18px}
 button:focus-visible,input:focus-visible{outline:3px solid #86c9ff;outline-offset:2px}
+
+/* Report actual worker states without inventing a completion percentage. */
+#boot{display:flex;gap:18px;align-items:center;padding:16px 20px;margin:14px 0 22px;border:1px solid #2f5946;border-radius:8px;background:linear-gradient(110deg,#102f24,#081a14);color:#96ffca}
+#boot strong{display:block;font:600 16px/1.4 var(--reading,sans-serif)}
+#boot small{display:block;color:#bed3c9;font:14px/1.45 var(--reading,sans-serif);margin-top:2px}
+#boot[data-phase=failed]{color:#ffd19b;background:#2b1d13;border-color:#885730}
+#boot #retryBoot{margin-left:auto;background:#ffd19b;color:#23150a;min-height:44px}
+#retryBoot[hidden]{display:none}
+.pulse-lines{display:flex;align-items:center;gap:4px;height:36px;flex:none}
+.pulse-lines i{height:38%;width:3px;background:currentColor;border-radius:3px}
+.pulse-lines i:nth-child(2n){height:68%;animation-delay:-.3s}
+.pulse-lines i:nth-child(3n){height:52%;animation-delay:-.6s}
+.pulse-lines i:nth-child(4){height:100%;animation-delay:-.9s}
+#boot[data-phase=failed] i{height:4px}
+@media(prefers-reduced-motion:no-preference){
+ #boot:not([data-phase=ready],[data-phase=failed]) i{animation-name:signalLevel;animation-duration:1.15s;animation-iteration-count:infinite;animation-direction:alternate}
+ @keyframes signalLevel{from{transform:scaleY(.32);opacity:.45}to{transform:scaleY(1)}}
+}
+@media(max-width:520px){#boot{gap:12px;padding:12px;flex-wrap:wrap}#boot>div:nth-child(2){flex:1 0 155px}#boot #retryBoot{width:100%}.pulse-lines{gap:3px}}

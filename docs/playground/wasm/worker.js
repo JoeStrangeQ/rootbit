@@ -1,9 +1,16 @@
 async function start() {
+  self.postMessage({phase:'runtime'});
   importScripts('pyodide.js');
-  const py = await loadPyodide({indexURL:new URL('./',self.location.href).href});
-  const response = await fetch('compiler.zip');
-  if (!response.ok) throw Error('Missing compiler archive');
-  py.unpackArchive(await response.arrayBuffer(),'zip');
+  // Fetch the archive while Pyodide loads its WASM and standard library.
+  const [py, archive] = await Promise.all([
+    loadPyodide({indexURL:new URL('./',self.location.href).href}),
+    fetch('compiler.zip').then(response => {
+      if (!response.ok) throw Error('Missing compiler archive');
+      return response.arrayBuffer();
+    })
+  ]);
+  self.postMessage({phase:'compiler'});
+  py.unpackArchive(archive,'zip');
   py.runPython(`
 import json
 from rb.play import compile_text

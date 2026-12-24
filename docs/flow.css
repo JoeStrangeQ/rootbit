@@ -394,3 +394,37 @@ body .manual .lesson-steps button[aria-pressed=true]{color:#051610;background:va
 body .studio #consoleBar #status:not(.error){color:#d1e6dd}
 body .studio .prefs{border-color:var(--keyline)}
 body .studio #frame{background:#0e2b21;border-left:2px solid var(--key);padding:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Illustrated site search */
+html body #finder{width:min(94vw,656px);max-height:90dvh}
+#finder .rb-facets{display:flex;gap:5px;padding:10px 14px;background:#071510;border-bottom:1px solid var(--keyline);overflow:auto;scrollbar-width:thin}
+#finder .rb-facets button{flex:1;background:transparent;color:var(--soft);font:500 14px var(--reading);border:1px solid transparent;padding:6px 10px;min-width:max-content}
+#finder .rb-facets button:hover{border-color:#426e5c}
+#finder .rb-facets button[aria-pressed=true]{background:#163c2c;border-color:#38694e;color:var(--key)}
+#finder #resultsList{max-height:min(50dvh,470px)}
+#finder #resultsList a{min-height:58px;gap:16px}
+#finder #resultsList strong{font:500 16px/1.3 var(--reading);text-align:left;flex:1}
+#finder #resultsList svg{width:54px;height:34px;flex:none;color:var(--key);opacity:.8}
+#finder #resultsList a:is(:hover,:focus-visible) svg{opacity:1;filter:drop-shadow(0 0 5px #6effb261)}
+@media(prefers-reduced-motion:no-preference){
+ #finder[open]{animation:rbArrive .18s ease-out}
+ #finder #resultsList svg{transition:transform .2s,opacity .2s}
+ #finder #resultsList a:is(:hover,:focus-visible) svg{transform:scale(1.09)}
+ .rb-directory a:not([aria-current]){transition:color .2s,transform .2s}
+ .rb-directory a:not([aria-current]):is(:hover,:focus-visible){transform:translateX(4px)}
+ .flow-band:before{animation:rbSignals .85s ease-out}
+ @keyframes rbSignals{from{background-position:calc(50% - 26px) 50%;opacity:.1}}
+}
+@media(max-width:550px){
+ #finder .rb-facets{gap:0;padding:5px}
+ #finder .rb-facets button{min-height:44px;padding:5px;font-size:13px}
+ #finder #resultsList{padding:6px}
+ #finder #resultsList a{gap:10px}
+ #finder #resultsList strong{font-size:15px}
+ #finder #resultsList svg{width:38px}
+}
+@media(max-width:370px){
+ #finder .rb-facets button{font-size:12px;padding-inline:3px}
+ #finder #resultsList span{display:none}
+}
+@media(max-height:480px){#finder .rb-hint{display:none}#finder #resultsList{max-height:calc(90dvh - 150px)}}
