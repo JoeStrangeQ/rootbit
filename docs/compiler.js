@@ -1,4 +1,4 @@
-const base='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+const base=new URL('./playground/wasm/',self.location.href).href;
 async function boot(){
   importScripts(base+'pyodide.js');
   const py=await loadPyodide({indexURL:base});

@@ -25,7 +25,9 @@
 details{border-top:1px solid #33464e}summary{padding:12px 18px;cursor:pointer}
 #run{margin:0 18px 16px}#out{height:64vh}select{max-width:100%}
 </style><link rel="stylesheet" href="studio.css">
-<main><header><a href="/playground/" style="color:#b6fa82">← LiteSVM</a><b><em>◈</em> rootbit <small> / 4.1 preview</small></b><small>WEBASSEMBLY &nbsp; · &nbsp; sBPFv3</small></header>
+<link href="/flow.css" rel="stylesheet">
+<script defer src="/flow.js"></script>
+<body class="wasm"><main><header><a href="/playground/" style="color:#b6fa82">← LiteSVM</a><b><em>◈</em> rootbit <small> / 4.1 preview</small></b><small>WEBASSEMBLY &nbsp; · &nbsp; sBPFv3</small></header><div class="flow-band engraved"><div><b>02 / PLAYGROUND</b><span>Interactive compiler</span></div><svg aria-hidden="true" viewBox="0 0 300 112" preserveAspectRatio="none"><use href="/flow.svg#trace"></use></svg><a href="/" aria-label="Rootbit home">ROOTBIT ↗</a></div>
 <h1>From source to Solana bytecode</h1>
 <div class="tools"><label><input type="checkbox" id="autosave"> Save edits on this device</label>
 <button id="restore" disabled>Restore draft</button><button id="forget">Clear draft</button>
@@ -53,7 +55,7 @@ accept</textarea><details open><summary>Simulation · JSON test case</summary>
 <div id="line"></div><code id="insn"></code><p id="section"></p>
 <div id="regs"></div><small>Registers before this instruction. Highlighted values changed since the previous step.</small>
 <details><summary>Final account fields</summary><code id="state"></code></details></div></article>
-<footer><span id="status" role="status"></span><small>Browser compiler · No wallet or network deployment · Ctrl/⌘ + Enter</small><a style="color:#aac0ca" href="NOTICE.txt">Licenses</a></footer></main>
+<footer><span id="status" role="status"></span><small>Browser compiler · No wallet or network deployment · Ctrl/⌘ + Enter</small><a style="color:#aac0ca" href="NOTICE.txt">Licenses</a></footer><div class="flow-end"><span>UP NEXT / 03</span><a href="/benchmarks/">Benchmarks →</a></div></main>
 <script src="runtime.js"></script>
 <script>
 const $=id=>document.getElementById(id);

@@ -1,0 +1,108 @@
+@font-face{font-family:Flow;src:url(/manrope.woff2);font-weight:200 800;font-display:swap}
+:root{color-scheme:dark;--flow:#8fffc0;--grid:#273a31;--type:ui-monospace,Consolas,monospace}
+html body[class],html body{--paper:#070c0a;--night:#070c0a;--ink:#edf9f1;--muted:#b0c4ba;--line:#2a4037;--mint:var(--flow);--accent:var(--flow);background:#070c0a;color:#e8f4ee}
+body:not(.start){background-image:linear-gradient(90deg,#94ffd006 1px,transparent 1px);background-size:8.3333vw 100%}
+body .top,body .bottom,body .run,body.playground .top,body.playground #navigation{background:#070c0a;border-color:var(--grid)}
+body .top nav,body .top .git,body .bottom{font:14px var(--type)}
+body .top button,body .top #searchOpen,body .top kbd{border-radius:2px}
+body.playground .top .brandlink img{filter:none}
+body:not(.start) :is(h1,h2,.brandlink){font-family:Flow,sans-serif;letter-spacing:-.058em}
+body:not(.start) :is(h1,h2){color:#effff5}
+body:not(.start) h1 em{font-style:normal;color:var(--flow)}
+body:not(.start) :is(button,input,select,textarea,pre,article,details,table,.claim,.panel,.trace){border-radius:3px}
+body:not(.start) :is(a,button,select):focus-visible{outline-offset:3px;outline:2px solid var(--flow)}
+.flow-track{position:fixed;top:0;left:0;right:0;height:2px;background:var(--flow);transform-origin:left;transform:scaleX(0);z-index:999;pointer-events:none}
+.flow-band,.flow-end{position:relative;display:flex;align-items:center;justify-content:space-between;margin:auto;width:min(90%,1240px);font:12px var(--type);letter-spacing:.08em;border-bottom:1px solid var(--grid);color:#a2bbae}
+.flow-band{min-height:94px;overflow:hidden}
+.flow-band b,.flow-end a{color:var(--flow);text-decoration:none}
+.flow-band b{white-space:nowrap}
+.flow-band svg{width:50%;height:88px;mask-image:linear-gradient(90deg,transparent,#000 18% 82%,transparent)}
+.flow-band a{color:inherit;font:inherit;text-decoration:none}
+.flow-band a:hover,.flow-end a:hover{color:white}
+.flow-end{padding:32px 0;gap:20px;flex-wrap:wrap;border-top:1px solid var(--grid)}
+.flow-end a{font-size:16px;letter-spacing:0}
+.flow-band path,.atlas path{vector-effect:non-scaling-stroke}
+.flow-band .signal,.atlas .signal{stroke-dasharray:12 160;stroke:#acffcf;animation:traceFlow 6s linear infinite}
+@keyframes traceFlow{to{stroke-dashoffset:-344}}
+@media(prefers-reduced-motion:reduce){.flow-band .signal,.atlas .signal{animation:none}}
+@media(max-width:720px){.flow-band{min-height:66px;font-size:10px}.flow-band svg{height:64px;width:36%}.flow-end{font-size:10px;padding:22px 0}.flow-end a{font-size:14px}body .top nav{font-size:13px}}
+html body .top nav a[aria-current],.manual aside a[aria-current],.manual aside a:hover{color:#9bffca!important;border-color:#8fffc0!important}
+.manual aside a[aria-current],.manual aside a:hover{background:#153d30!important}
+.manual :is(p,li) code,.manual aside a:before,body.playground .prefs,body.playground .studio small,body.playground .prefs label{color:#a4e7c3!important}
+html body .top .brandlink img{filter:brightness(0) saturate(100%) invert(96%) sepia(8%) saturate(2163%) hue-rotate(75deg)}
+body .run,body #vault,body .claim,body #explorer .stats{background:#0c211a!important;border:1px solid #294839;border-radius:2px!important}
+body .run{border-inline:0!important;background:radial-gradient(ellipse at 80% 12%,#103326,transparent 65%),#08110e!important}
+body #explorer select,body .commands select,body.wasm select{background:#10251e!important;color:#d8ffed!important;border:1px solid #3b5b4b!important}
+body #explorer .track{background:#1f3029}
+body #explorer .rootbit .bar{background:#76f5af}
+body.playground #build,body.wasm #build,body.wasm #save{background:var(--flow)!important;color:#052819!important}
+body.playground #build:disabled,body.wasm #save:disabled{opacity:.6}
+body.wasm :is(article,textarea,pre){background:#091611;color:#e1fcee}
+body.wasm article nav{background:#123227}
+body.wasm h1{font-weight:800;letter-spacing:-.055em}
+body.playground .studio,body.wasm main{max-width:1240px;margin-inline:auto}
+@media(max-width:650px){.flow-band svg{width:29%}.flow-band{letter-spacing:0}.flow-end{gap:10px}}
+body a.skip{color:#061614}
+body .studio>p,body.study .note,body.study footer{color:#b7cfc2}
+body .studio>p a,body[data-view="4.0"] a,body[data-view="community-token"] a{color:#8fffc0}
+body .studio .error{color:#ffb68a}
+body[data-view="4.0"] th,body[data-view="community-token"] li,body.study :is(form,details,.hash,fieldset){background:#10251e;color:#e7fff2}
+body.study input:not([type=checkbox]),body.study textarea,body.study select{background:#0a1811;color:#e7fff2}
+body #explorer #pair{color:#91ffc3}
+body #explorer #pair[aria-pressed=true]{background:#254d3c}
+body.study article,body.study output:not(:empty){color:#ddfaed;background:#0e281f}
+body:not(.start) .flow-band .signal{animation-iteration-count:1;animation-duration:4s}
+/* Section illustrations share the linework of the compiler tour. */
+.flow-band{background:radial-gradient(ellipse at 50% 110%,#10362788,transparent 65%);isolation:isolate}
+.flow-band:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(#a5ffd529 1px,transparent 1px) center/13px 13px;mask-image:linear-gradient(90deg,transparent 12%,black,transparent 88%)}
+.flow-band svg,.atlas svg{color:var(--flow)}
+.flow-band svg{mask-image:none;position:absolute;left:50%;transform:translateX(-50%);width:36%;pointer-events:none}
+.flow-band.engraved{min-height:132px}
+.engraved svg{height:118px}
+.engraved span{display:block;margin-top:10px;font:600 clamp(16px,1.65vw,25px)/1.2 Flow,sans-serif;letter-spacing:-.04em;color:#ecfff5}
+.flow-band .pulse,.atlas .pulse{stroke-dasharray:27 170;stroke:#edfff6;stroke-width:1.5}
+@media(prefers-reduced-motion:no-preference){
+.flow-band .pulse,.atlas a:is(:hover,:focus-visible) .pulse{animation:etch 3.8s ease-out 1}
+.flow-band svg{animation:print-in .8s ease-out}
+@keyframes etch{from{stroke-dashoffset:394}to{stroke-dashoffset:0}}
+@keyframes print-in{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0)}}
+}
+body .flow-end{margin-top:30px;padding:40px 0;background:repeating-linear-gradient(115deg,transparent 0 5px,#94ffcb24 5px 6px) center/25% 12px no-repeat}
+.flow-end a{font:700 clamp(21px,2vw,32px) Flow,sans-serif;letter-spacing:-.04em}
+body .manual aside nav a{transition:background .18s,border-color .18s}
+body .manual .bar,body .studio .source-tools,body.wasm article nav{background:linear-gradient(100deg,#153c2d,#0b1d17);border-bottom:1px solid #325343}
+body .manual h2{padding-top:18px}
+body .manual pre{border-left:2px solid #88f7b9}
+body .run .numbers strong{font-family:Flow,sans-serif;letter-spacing:-.055em}
+body #vault,body .claim{background:radial-gradient(ellipse at 100% 0,#184635,transparent 66%),#0a1c16!important}
+body .studio #desk article,body.wasm article{border:1px solid #2b4c3e}
+@media(max-width:830px){
+.flow-band.engraved{min-height:94px}
+.engraved svg{height:84px;width:30%;left:62%}
+.engraved span{font-size:15px}
+.flow-band.engraved a{font-size:10px}
+body .flow-end{background:none;padding:24px 0}
+}
+@media(max-width:550px){
+.flow-band.engraved{min-height:94px}
+.flow-band.engraved svg{left:auto;right:0;transform:none;width:40%;height:78px}
+.flow-band.engraved a{display:none}
+body.wasm .flow-band.engraved a{display:inline-block;position:absolute;bottom:6px;left:0}
+body.wasm .flow-band.engraved div{padding-bottom:18px}
+.engraved span{font-size:clamp(13px,3.75vw,18px)}
+.flow-band:not(.engraved) svg{width:26%;left:59%}
+body .manual aside a,body .manual button,body .studio button,body.wasm button,body.wasm select,body #explorer button,body #vault button{min-height:44px}
+body .flow-end{letter-spacing:0}
+.flow-end a{font-size:18px}
+}
+body .top :is(#searchOpen,#toggle):is(:hover,:focus-visible,[aria-expanded=true]),
+body .top #searchOpen:is(:hover,:focus-visible) kbd{background:#164031;color:#dcffea;border-color:#88efb6}
+body .manual button:hover{color:#08261f}
+body .flow-band.engraved b{font:600 12px var(--type);letter-spacing:.07em}
+body.wasm header a{color:var(--flow)!important}
+
+body .top .shell #motion{height:38px;width:38px;padding:0;min-width:38px;border-radius:50%}
+body .flow-band svg{animation:print-in .8s ease-out}
+body .flow-band svg use{transform-origin:center}
+@media(prefers-reduced-motion:reduce){body .flow-band svg{animation:none}}
+@media(max-width:500px){body .top .shell{gap:7px}body.start .top #navigation{top:100%}body.start .brandlink{font-size:20px;gap:5px}}

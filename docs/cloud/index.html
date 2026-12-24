@@ -19,7 +19,9 @@
 
 <style>
 *{box-sizing:border-box}body{background:#0e1419;color:#eef4f7;margin:auto;max-width:1000px;padding:32px 5%;font:16px/1.5 system-ui}header,.actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid #36414b;padding-bottom:20px;font:bold 16px monospace}a,b,small{color:#7cecc4}h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.05em;margin:30px 0 0}p,details{color:#b3c2cd}section{background:#182129;border:1px solid #34404a;padding:22px;border-radius:16px;margin:20px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:14px}label{display:block;border:1px dashed #556978;padding:18px;border-radius:10px;background:#111920;min-width:0}input{display:block;width:100%;margin-top:14px;color:#b3c2cd}button,input::file-selector-button{background:#2b3b47;color:white;border:0;border-radius:7px;font-weight:600;padding:10px;cursor:pointer}button{font-size:15px;padding:12px 18px}button:hover{filter:brightness(1.2)}#run{background:#7cecc4;color:#102422}button:disabled{opacity:.5}summary{cursor:pointer}code,pre{overflow-wrap:anywhere;white-space:pre-wrap;color:#cde1ec;font-size:13px}table{border-collapse:collapse;width:100%;text-align:right}th,td{padding:10px 4px;border-bottom:1px solid #35424a}th:first-child,td:first-child{text-align:left}#msg{color:#ffd292}#out{overflow-wrap:anywhere}h2{margin:0 0 10px}.scroll{overflow:auto}small{font:bold 12px monospace;letter-spacing:.06em}a{font-size:14px}button:focus-visible{outline:2px solid orange}body{background:#101915;color:#f5efd9}section{background:#18231f;border-color:#37493e}label{background:#101915}h1{line-height:1.1}h2{font-size:21px}a,b,small{color:#94efc4}#history{padding-left:0}li{list-style:none;margin:12px 0;border-bottom:1px solid #37493e;padding-bottom:10px}button,input::file-selector-button{background:#304139}#demo{background:#a2f6c7;color:#132e20}#run{background:#f8eecd;color:#101915}#msg{min-height:24px}#cancel{background:#713d36}</style>
-<header><span><b>◆</b> ROOTBIT / CLOUD</span><a href="https://srmessisol.github.io/rootbit-bench/">Benchmark explorer ↗</a></header>
+<link href="/flow.css" rel="stylesheet">
+<script defer src="/flow.js"></script>
+<header><span><b>◆</b> ROOTBIT / CLOUD</span><a href="https://srmessisol.github.io/rootbit-bench/">Benchmark explorer ↗</a></header><div class="flow-band"><b>CLOUD</b><svg aria-hidden="true" viewBox="0 0 300 112" preserveAspectRatio="none"><use href="/flow.svg#trace"></use></svg><a href="/">ROOTBIT ↗</a></div>
 <h1>Compare Solana builds</h1><p><small>CLOUD PRO / FREE PREVIEW</small> · LiteSVM 0.18.1</p><p>Run two binaries against the same inputs. Simulation stays in this browser. No account or installation required.</p>
 <section><div class="grid"><label>01 · Baseline<input type=file id=a accept=".so"></label><label>02 · Candidate<input type=file id=b accept=".so"></label><label>03 · Fixtures<input type=file id=c accept=".json"></label></div>
 <p id=msg role=status>Choose three files or try the bundled Rootbit quote benchmark.</p>
@@ -114,6 +116,6 @@ async function run(sample){
 $('demo').onclick=()=>run(true);$('run').onclick=()=>run(false)
 for(const id of ["a","b","c"])$(id).onchange=()=>{$('out').hidden=true;$('msg').textContent=''}
 $('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(output,null,2)],{type:'application/json'}));a.download='rootbit-comparison.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"252aeb724ba44f41b9ad7d3565e893b8"}'></script>
-<script defer src="/activity.js"></script>
-</html>
+</script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"252aeb724ba44f41b9ad7d3565e893b8"}'></script><script defer src="/activity.js"></script></html>
