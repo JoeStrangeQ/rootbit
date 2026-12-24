@@ -1,8 +1,10 @@
 name: Rootbit commit signatures
 on:
-  pull_request_target:
-    branches: [main]
-    types: [opened, reopened, synchronize, ready_for_review, edited]
+  # Follow the all-PR workflow on the default branch, including failed runs.
+  # Do not consume triggering code, artifacts, caches or PR-supplied inputs.
+  workflow_run:
+    workflows: ["Rootbit benchmarks"]
+    types: [completed]
   workflow_dispatch:
   schedule:
     - cron: '17 * * * *'
@@ -14,6 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   evaluate:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
