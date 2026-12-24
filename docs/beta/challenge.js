@@ -1,14 +1,14 @@
 if (["#results", "#submit"].includes(location.hash)) location.replace("/beta/cli/" + location.hash);
-import {feedback} from './feedback.js?v=2';
+import {feedback} from './feedback.js?v=3';
 const $=id=>document.getElementById(id);
-const cases=['Reject zero','Accept small increments','Allow exactly 100','Reject 101 and above','Handle large u64 inputs','Preserve the previous balance'];
+const cases=['Compile my-vault','Run the local test · 21 → 42','Verify 456 bytes and SHA-256'];
 const initial=$('src').value;
 let worker,timeout,interval,start,tries=0,hint=false,passed=null,finished=false,card;
 const elapsed=()=>Math.floor((performance.now()-start)/1000);
 const time=n=>[Math.floor(n/60),n%60].map(x=>String(x).padStart(2,'0')).join(':');
 function checks(results){
   passed=results?results.filter(x=>x===null).length:null;
-  $('score').textContent=(passed??'—')+' / 6';
+  $('score').textContent=(passed??'—')+' / 3';
   $('checks').replaceChildren(...cases.map((name,i)=>{
     const el=document.createElement('li');
     el.textContent=name;
@@ -24,7 +24,7 @@ function unavailable(){
   clearTimeout(timeout);
   worker?.terminate();
   worker=null;
-  if(start!==undefined){
+  if(!$('exercise').hidden){
     lock(false);
     $('status').textContent='Compiler stopped. Try again or finish with feedback.';
   }else{
@@ -34,7 +34,7 @@ function unavailable(){
 }
 function boot(retry=false){
   try{
-    worker=new Worker('runner.js');
+    worker=new Worker('runner.js?v=3');
     timeout=setTimeout(unavailable,60000);
     worker.onerror=unavailable;
     worker.onmessage=({data})=>{
@@ -46,7 +46,7 @@ function boot(retry=false){
         $('exercise').hidden=false;
         $('task').focus();
         checks();
-        start=performance.now();
+        $('clock').textContent=time(elapsed());
         interval=setInterval(()=>$('clock').textContent=time(elapsed()),250);
         return;
       }
@@ -57,14 +57,15 @@ function boot(retry=false){
         return;
       }
       checks(data.results);
-      if(passed===6)return finish(true);
-      $('status').textContent=data.results.find(Boolean)+' Edit the code and run again.';
+      if(passed===cases.length)return finish(true);
+      $('status').textContent=data.results.find(Boolean)+' Reset the code and try again.';
     };
   }catch{unavailable();}
 }
 $('start').onclick=()=>{
   $('start').disabled=true;
-  $('loading').textContent='Loading the browser compiler (14 MB). Your timer has not started.';
+  $('loading').textContent='Loading the browser compiler (14 MB). Your timer is running.';
+  start??=performance.now();
   boot();
 };
 function execute(){
@@ -75,7 +76,7 @@ function execute(){
 $('run').onclick=()=>{
   if(finished||$('run').disabled)return;
   lock(true);
-  $('status').textContent='Compiling and running six checks…';
+  $('status').textContent='Compiling and running the original test…';
   if(worker)execute();else boot(true);
 };
 $('hint').ontoggle=()=>{if($('hint').open)hint=true;};
@@ -92,17 +93,17 @@ function finish(success){
   worker?.terminate();
   $('exercise').hidden=true;
   $('result').hidden=false;
-  $('headline').textContent=success?(seconds<300?'Under five minutes!':'All six checks passed.'):'Thanks for trying.';
+  $('headline').textContent=success?(seconds<300?'Under five minutes!':'Build verified.'):'Thanks for trying.';
   $('headline').focus();
-  const score=passed===null?'No current score':passed+'/6 checks';
-  $('recap').textContent=[score,time(seconds),tries+' run'+(tries===1?'':'s'),hint?'Hint used':'No hint'].join(' · ');
+  const score=passed===null?'No current score':passed+'/3 checks';
+  $('recap').textContent=[success?'Local tests passed: 1 · 21 → 42 · 456 bytes verified':score,time(seconds),tries+' run'+(tries===1?'':'s'),hint?'Hint used':'No hint'].join(' · ');
   const more=new URL('/playground/wasm/',location.origin);
   const project=encodeURIComponent(JSON.stringify({v:1,source:$('src').value,fixture:JSON.stringify({
-    inputs:{amount:5},accounts:{state:{value:2}},expect:{'state.value':7}})}));
+    inputs:{amount:21},accounts:{state:{value:41}},expect:{'state.value':42}})}));
   if(project.length<16000)more.hash='project='+project;
   $('more').href=more.href;
-  const text=success?'I passed all 6 checks in the @rootbitlang Solana counter challenge in '+time(seconds)+'. Can you beat my time?':
-    'I tried the @rootbitlang Solana counter challenge. Can you pass all six checks?';
+  const text=success?'I passed the @rootbitlang my-vault build challenge in '+time(seconds)+'. Can you beat my time?':
+    'I tried the @rootbitlang Solana my-vault challenge. Can you pass the original test?';
   $('tweet').href='https://twitter.com/intent/tweet?'+new URLSearchParams({text,url:'https://rootbit.org/beta/'});
   draw(success,seconds,score);
   feedback({seconds,tries,hint,passed,success});
@@ -115,7 +116,7 @@ async function draw(success,seconds,score){
   ctx.fillStyle='#062e26';ctx.fillRect(0,0,1200,600);
   ctx.drawImage(document.querySelector('.brand img'),65,55,80,80);
   ctx.fillStyle='#fff9ec';ctx.font='800 43px Manrope';ctx.fillText('Rootbit',162,111);
-  ctx.font='26px monospace';ctx.fillStyle='#abddc2';ctx.fillText('SOLANA  /  COUNTER 01',72,235);
+  ctx.font='26px monospace';ctx.fillStyle='#abddc2';ctx.fillText('SOLANA  /  MY-VAULT',72,235);
   ctx.font='800 78px Manrope';ctx.fillStyle='#a0ffcb';ctx.fillText('Challenge',70,332);
   ctx.fillText(success?'complete.':'attempted.',70,418);
   ctx.font='30px monospace';ctx.fillText('rootbit.org/beta/',72,530);
@@ -128,7 +129,7 @@ async function draw(success,seconds,score){
   canvas.setAttribute('aria-label',score+' in '+time(seconds));
   canvas.toBlob(blob=>{
     if(!blob)return;
-    card=new File([blob],'rootbit-counter.png',{type:'image/png'});
+    card=new File([blob],'rootbit-my-vault.png',{type:'image/png'});
     $('copy').disabled=false;
     $('native').hidden=!navigator.canShare?.({files:[card]});
   });
@@ -144,6 +145,6 @@ $('copy').onclick=async()=>{
   }
 };
 $('native').onclick=async()=>{
-  try{await navigator.share({files:[card],text:'Try the Solana counter challenge at https://rootbit.org/beta/'});}
+  try{await navigator.share({files:[card],text:'Try the Solana my-vault challenge at https://rootbit.org/beta/'});}
   catch(e){if(e.name!=='AbortError')$('sharing').textContent='Use Copy card instead.';}
 };

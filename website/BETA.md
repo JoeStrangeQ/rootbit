@@ -1,6 +1,6 @@
 # Browser Challenge
 
-The counter at /beta/ runs in a worker. Six groups of checks run locally. The public card excludes source and feedback. Browser scores are self-reported and never count toward the D01 CLI study.
+The original dev6 my-vault starter at /beta/ runs in a worker. The timer starts on Start. The browser builds, simulates 21 → 42 and verifies the 456-byte ELF digest from the kit. Apply vault.sql after feedback.sql. An optional X handle or email goes in address only with explicit consent. The public card excludes source and feedback. Browser scores are self-reported and never count toward the D01 CLI study.
 
 # First-project study operations
 

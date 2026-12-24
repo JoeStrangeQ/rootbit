@@ -12,7 +12,7 @@ export function feedback({seconds,tries,hint,passed}){
   function identity(){
     const consent=$('contact').checked;
     $('identity').hidden=!consent;
-    for(const key of ['username','address']){
+    for(const key of ['address']){
       $(key).required=consent;
       $(key).disabled=!consent;
       if(!consent)$(key).value='';
@@ -26,21 +26,20 @@ export function feedback({seconds,tries,hint,passed}){
   $('contact').onchange=identity;
   $('channel').onchange=()=>{$('address').value='';identity();};
   identity();
-  $('username').pattern='.*\\S.*';
   let payload;
   $('feedback').onsubmit=e=>{
     e.preventDefault();
     if(!$('feedback').reportValidity())return;
     const consent=$('contact').checked;
-    payload={id,challenge:'counter-v1',seconds,tries,hint,passed,rating:Number($('rating').value),
-      comment:$('comment').value.trim(),consent,username:consent?$('username').value.trim():null,
+    payload={id,challenge:'vault-v1',seconds,tries,hint,passed,rating:Number($('rating').value),
+      comment:$('comment').value.trim(),consent,username:null,
       channel:consent?$('channel').value:null,address:consent?$('address').value.trim():null};
     $('summary').textContent=[
       'Counter 01 · '+seconds+'s · '+tries+' runs',
-      (passed===null?'Not scored':passed+'/6 checks')+' · Hint '+(hint?'used':'not used'),
+      (passed===null?'Not scored':passed+'/3 checks')+' · Hint '+(hint?'used':'not used'),
       'Ease: '+payload.rating+'/10',
       payload.comment,
-      consent?'Contact allowed: '+payload.username+' via '+payload.channel+' · '+payload.address:'No follow-up contact'
+      consent?'Contact allowed: '+payload.channel+' · '+payload.address:'No follow-up contact'
     ].filter(Boolean).join('\n');
     $('send').textContent='Send privately';
     $('feedback').hidden=true;
