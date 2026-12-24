@@ -1,0 +1,18 @@
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.tools button,#cancel,#debug button{background:#284139;color:#ceffe5}
+#share,#debug #next{background:#adffba;color:#0d2316}
+#notice{flex:1 0 210px;overflow-wrap:anywhere}
+dialog{max-width:min(90vw,470px);background:#142229;color:#ecf1e9;border:1px solid #43836c;border-radius:14px;padding:24px}
+dialog::backdrop{background:#0009}
+#link{width:100%;padding:10px}
+#debug{margin-top:20px}
+.trace{padding:18px}
+#seek{width:100%;accent-color:#adffba;margin-bottom:20px}
+#regs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:8px;margin:14px 0}
+#regs code,#line,#state{display:block;padding:12px;background:#091b20;border-radius:6px;overflow-wrap:anywhere;white-space:pre-wrap}
+#regs .changed{color:#9cf9b5;box-shadow:inset 3px 0 #78eba1}
+#line{color:#aaffc2;margin-bottom:14px}
+#insn,#section,#position{overflow-wrap:anywhere}
+#debug summary{padding-left:0}
+#debug details{margin-top:18px}
+button:focus-visible,input:focus-visible{outline:3px solid #86c9ff;outline-offset:2px}

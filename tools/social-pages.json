@@ -1,0 +1,11 @@
+{
+ "4.0":["Rootbit 4.0.0","Stable release","Install the compiler, explore ABI 1.0 and replay Solana benchmarks.","4.0"],
+ "builders":["Built with Rootbit","Community","Explore projects and programs built with Rootbit on Solana.","{ }"],
+ "learn":["Learn Rootbit","Guided tutorial","Build your first Solana program with a guided 15-minute tutorial.","15m"],
+ "packages":["Rootbit packages","Libraries","Browse reusable packages and learn how pinned dependencies work.","pkg"],
+ "explore":["Rootbit Observatory","On-chain data","Explore deployment evidence and how Rootbit programs are identified.","◎"],
+ "cloud":["Rootbit Cloud Pro","Preview","Compare Solana builds and explore the Cloud Pro preview.","CU"],
+ "releases":["Release notes","Changelog","Follow compiler releases and developer tooling updates.","v.+"],
+ "community-token":["Community token","Community","Read the community discussion about $ROOTBIT and proposed uses of fees.","$R"],
+ "playground/wasm":["Solana playground","WebAssembly","Compile Rootbit in your browser, step through sBPF instructions and share a runnable example.","▶"]
+}
