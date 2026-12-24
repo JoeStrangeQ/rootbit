@@ -3,7 +3,7 @@
 Astro renders the six pages. Edit `src/pages`, the shared layout in
 `src/components/Site.astro` and the styles in `src`. The canonical routes use directory indexes. The old HTML pages redirect with the query string and fragment intact.
 
-From this folder, use Node 22.19 or later in the Node 22 series and Python 3.
+Use Python 3 and Node 22.23.2. From this folder, run `nvm use` to select the pinned Node version.
 
 ```sh
 npm ci
