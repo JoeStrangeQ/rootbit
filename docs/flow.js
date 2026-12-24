@@ -30,6 +30,12 @@
    ['Inspect', [['/verification/','Verification'],['/benchmarks/','Benchmarks'],['/settlement/','Settlement replays'],['/cloud/','Compare builds'],['/explore/','Observatory']]],
    ['Project', [['/4.0/','Version 4.0'],['/releases/','Release notes'],['/builders/','Built with Rootbit'],['/community-token/','Community token'],['/beta/cli/','CLI study']]]
  ];
+ const searchLabels = {
+   '/verification/':'Verification and proofs',
+   '/playground/':'LiteSVM playground and step debugger',
+   '/benchmarks/':'Benchmarks · Compute units and ELF size',
+   '/settlement/':'Historical settlement benchmarks and replays'
+ };
  const more = [
    ['/','Rootbit home'],['/beta/','Browser challenge · Paused'],['/docs/#install','Install the compiler'],
    ['/docs/#types','Types and account constraints'],['/docs/#test','Test a program'],
@@ -83,7 +89,7 @@
  const entries=[];
  for(const [title,items] of [...sections,['Shortcuts',more]]){
    for(const item of items){
-     const a=link(results,item);
+     const a=link(results,[item[0],searchLabels[item[0]] || item[1]]);
      element('span',title,a);
      entries.push(a);
    }
