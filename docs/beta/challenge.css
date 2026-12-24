@@ -1,0 +1,56 @@
+@font-face{font-family:Manrope;src:url(/manrope.woff2);font-display:swap}
+*{box-sizing:border-box}
+:root{--bg:#f6f7ef;--ink:#073b32;--green:#06795b;--lime:#a3ffcb;--rule:#c6d9cf;--code:#092e29}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Manrope,system-ui,sans-serif}
+main,nav{margin:auto;width:min(1140px,92%)}
+a{color:inherit;text-underline-offset:4px}
+nav,.row,.actions,footer,.brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--rule);padding:22px 0;gap:28px}
+nav a{text-decoration:none;font-weight:700;font-size:15px}
+.brand{font-size:25px;letter-spacing:-1px;gap:10px;margin-right:auto}
+header,.grid{display:grid;gap:32px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+header{align-items:center;padding:clamp(55px,8vw,120px) 0}
+header p{max-width:530px;font-size:clamp(18px,1.6vw,22px)}
+h1,h2,h3{line-height:1.04;letter-spacing:-.055em;margin:20px 0;font-weight:800}
+h1{font-size:clamp(46px,7.4vw,96px)}
+h2{font-size:clamp(35px,5vw,60px)}
+h3{font-size:29px;margin-top:0}
+.tag,#clock{font:700 14px monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--green)}
+#clock{font-size:22px;font-variant-numeric:tabular-nums}
+aside{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:repeating-conic-gradient(var(--green) 0deg 1deg,transparent 1deg 6deg);padding:5%;width:95%;justify-self:center}
+aside div{width:100%;height:100%;border-radius:50%;background:var(--code);color:var(--lime);display:grid;align-content:center;justify-items:center;font:700 clamp(48px,7vw,100px)/1.5 monospace;letter-spacing:-.08em}
+aside small{letter-spacing:.18em;color:#d3f0db;font:500 14px monospace}
+button,.actions a{cursor:pointer;background:var(--ink);color:white;font:700 16px Manrope,system-ui;padding:14px 20px;border:0;border-radius:10px;text-decoration:none}
+#start{font-size:19px;margin-top:10px;padding:18px 30px}
+button:hover,.actions a:hover{filter:brightness(1.2)}
+button:disabled{opacity:.58;cursor:wait}
+.note,footer,small{font-size:14px;color:#40655b}
+footer,.row{justify-content:space-between}
+footer{padding:26px 0;border-top:1px solid var(--rule)}
+section{padding:40px 0}
+section>p{max-width:800px}
+.grid{gap:20px;align-items:start;margin:30px 0 15px}
+article{background:white;border:1px solid var(--rule);border-radius:18px;padding:24px;min-width:0}
+.editor{background:var(--code);color:white}
+.editor button{background:var(--lime);color:var(--ink)}
+.editor .quiet{padding:6px 12px;background:#164c42;color:white;font-size:14px}
+.editor small{color:#b0dbc5}
+#src{display:block;width:100%;resize:vertical;min-height:285px;padding:20px 0;background:transparent;color:var(--lime);font:15px/1.8 monospace;border:0;border-block:1px solid #315850;margin:18px 0}
+ol{padding:0;list-style:none}
+li{display:flex;align-items:center;gap:12px;border-bottom:1px solid #e1ebe4;padding:10px 0;font-size:15px}
+li:before{content:'○';color:#72918a;font-size:19px}
+li.ok:before{content:'✓';color:var(--green)}
+li.fail:before{content:'×';color:#b23e1f}
+#status,details{font-size:15px;overflow-wrap:anywhere;margin-top:15px}
+summary,.link{cursor:pointer;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+.link{background:none;color:inherit;padding:12px 0;margin-right:12px}
+canvas{width:100%;height:auto;display:block;border-radius:12px}
+.actions{margin:18px 0;gap:10px}
+.actions>*{font-size:14px!important;padding:11px 14px!important}
+form label{display:block;margin:14px 0;font-weight:700;font-size:15px}
+select,input:not([type=checkbox]),form textarea{display:block;background:#f6f9f6;width:100%;border:1px solid #adc7b9;padding:12px;border-radius:8px;font:16px system-ui;color:inherit;margin-top:5px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--green);vertical-align:middle}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 monospace}
+:focus-visible{outline:3px solid #2a9ed8;outline-offset:3px}
+[hidden]{display:none!important}
+@media(max-width:790px){header,.grid{grid-template-columns:1fr}aside{display:none}nav{gap:13px}nav a{font-size:13px}.brand{font-size:19px}.brand img{width:30px;height:30px}header{padding:60px 0}article{padding:16px}#src{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}section{padding:26px 0}.row{gap:10px}footer{gap:8px}#run{font-size:15px}}

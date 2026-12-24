@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {csv,header,metrics,reviewed,report,title} from '../docs/beta/results.mjs'
+import {csv,header,metrics,reviewed,report,title} from '../docs/beta/cli/results.mjs'
 const row='Linux,3.10,4.1.0.dev2,wheel,299.999,1,0,0,'
 const failure='Windows,3.13,4.1.0.dev2,wheel,70,0,1,1,install'
 assert.equal(csv(header+'\r\n'+row+'\r\n'),row)
