@@ -40,3 +40,8 @@ when updating Pyodide. The build runs `check-flow.mjs` to catch missing
 illustrations, scripts, styles and runtime files. Test both editors with
 external requests blocked, then check mobile menus, reduced motion, and the
 three stages of the fee tour in both scrolling directions.
+
+For browser regression tests, pass a fresh Playwright page and the local
+origin (without a trailing slash) to the function exported by
+`check-interactions.cjs`. It checks keyboard access on all six Astro routes,
+desktop navigation after resizing, the fee input branch and the rejected case.

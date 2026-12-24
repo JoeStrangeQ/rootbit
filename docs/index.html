@@ -92,7 +92,7 @@ window.addEventListener('hashchange',legacyStudy);
 <div class="bar"><b>01 / Follow the limit</b><span>fees.root · v4.0.0</span></div>
 <article><small>01 / SOURCE</small><h2>Set the limit.</h2><p>One line defines the range of a fee in basis points. Follow <mark>10000</mark> from the type declaration to the instruction that enforces it.</p></article>
 <article><small>02 / BINARY IR</small><h2>Read the bytes.</h2><p>The compiler encodes the program in an intermediate representation. Look for <mark>10 27</mark>. Read the low byte first and you get 0x2710, or 10,000.</p></article>
-<article><small>03 / SOLANA sBPF</small><h2>Take the branch.</h2><p>Instruction 23 checks the upper bound. If the requested fee exceeds <mark>10000</mark>, execution jumps to error 13. Exactly 10,000 passes this check.</p></article>
+<article><small>03 / SOLANA sBPF</small><h2>Take the branch.</h2><p>Instruction 24 loads the requested fee. Instruction 27 branches to error 13 if it exceeds <mark>10000</mark>. Exactly 10,000 passes this check.</p></article>
 <div class="depth" aria-hidden="true"><div class="sheet"></div><div class="sheet"></div><div class="sheet"></div></div>
 <div class="tour-skip"><span>01 / 03</span><i></i><a href="#explore">Jump to tests ↓</a></div>
 </div></section>
@@ -129,7 +129,16 @@ window.addEventListener('hashchange',legacyStudy);
  function open(){closeMenu();modal.showModal();input.select()}
  document.addEventListener('click',e=>{if(!menu.contains(e.target))closeMenu()})
  document.addEventListener('focusin',e=>{if(!e.target.closest('.top'))closeMenu()})
- matchMedia('(max-width:760px)').addEventListener('change',closeMenu)
+ // Keep native Tab order aligned with the navigation's position on each layout.
+ const mobile=matchMedia('(max-width:760px)')
+ const navigation=$('navigation')
+ function arrangeNavigation(){
+  closeMenu()
+  if(mobile.matches)menu.after(navigation)
+  else $('searchOpen').before(navigation)
+ }
+ mobile.addEventListener('change',arrangeNavigation)
+ arrangeNavigation()
  $('searchOpen').onclick=open
  if(!/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelector('#searchOpen kbd').textContent='Ctrl K'
  document.addEventListener('keydown',e=>{

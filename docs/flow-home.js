@@ -6,6 +6,8 @@ const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll
 const pre=$('.lab pre'),motion=$('#motion'),surface=$('.art canvas'),ctx=surface.getContext('2d');
 let stage=0,blend=[1,0,0],paused=false,time=0,frame=0,px=0,py=0,rx=0,ry=0,visible=true;
 function select(s,i){all(s).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))}
+const assembly=files[2].split('\n');
+const requestStart=assembly.findIndex(line=>line.startsWith('00024 '));
 function code(i){
 example=i;select('.choose button:not(#copy)',i);
 pre.replaceChildren();files[i].split('\n').forEach((line,j)=>{
@@ -13,7 +15,8 @@ const number=document.createElement('span');number.textContent=String(j+1).padSt
 for(const word of line.split(/(\b(?:account|type|let|input|program|accept|mut|owned|goto|if|exit|\d+)\b)/)){
 const t=document.createElement(/^\d+$/.test(word)?'em':/^(account|type|let|input|program|accept|mut|owned|goto|if|exit)$/.test(word)?'b':'code');t.textContent=word;pre.append(t)
 }pre.append('\n')});
-pre.scrollTop=i===2?pre.scrollHeight*20/47:0;pre.classList.remove('show');void pre.offsetWidth;pre.classList.add('show');
+pre.scrollTop=i===2?requestStart*parseFloat(getComputedStyle(pre).lineHeight):0;
+pre.classList.remove('show');void pre.offsetWidth;pre.classList.add('show');
 $('#summary').textContent=['7 lines · Rootbit','340 bytes · RB 6.1','496 bytes · ELF'][i];
 
 }
@@ -126,7 +129,7 @@ surface.onpointerleave=()=>px=py=0;
 document.addEventListener('visibilitychange',sync);new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(surface);
 window.addEventListener('resize',size);advance(0);size();code(0);sync();
 const journey=$('#journey'),flight=$('.flight'),sheets=all('.sheet'),chapters=all('.flight article');
-const fragments=[files[0],files[1].split('\n').slice(11,18).join('\n'),files[2].split('\n').slice(20,27).map(l=>l.slice(2,5)+'  '+l.slice(33).trim()).join('\n')];
+const fragments=[files[0],files[1].split('\n').slice(11,18).join('\n'),assembly.slice(requestStart,requestStart+7).map(l=>l.slice(2,5)+'  '+l.slice(33).trim()).join('\n')];
 sheets.forEach((sheet,i)=>{
  const heading=document.createElement('strong');
  heading.textContent=['fees.root   /   7 lines','fees.rbb   /   340 B','fees.so   /   496 B'][i];

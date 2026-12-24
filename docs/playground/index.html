@@ -177,7 +177,16 @@ accept</textarea></div></div>
  function open(){closeMenu();modal.showModal();input.select()}
  document.addEventListener('click',e=>{if(!menu.contains(e.target))closeMenu()})
  document.addEventListener('focusin',e=>{if(!e.target.closest('.top'))closeMenu()})
- matchMedia('(max-width:760px)').addEventListener('change',closeMenu)
+ // Keep native Tab order aligned with the navigation's position on each layout.
+ const mobile=matchMedia('(max-width:760px)')
+ const navigation=$('navigation')
+ function arrangeNavigation(){
+  closeMenu()
+  if(mobile.matches)menu.after(navigation)
+  else $('searchOpen').before(navigation)
+ }
+ mobile.addEventListener('change',arrangeNavigation)
+ arrangeNavigation()
  $('searchOpen').onclick=open
  if(!/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelector('#searchOpen kbd').textContent='Ctrl K'
  document.addEventListener('keydown',e=>{

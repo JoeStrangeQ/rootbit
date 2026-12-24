@@ -1,0 +1,31 @@
+// Run from a local Playwright environment against the generated site.
+const assert = require('node:assert/strict')
+module.exports = async function checkInteractions(page, origin) {
+  for (const route of ['', 'docs/', 'playground/', 'verification/', 'benchmarks/', 'settlement/']) {
+    await page.setViewportSize({width:390, height:844})
+    await page.goto(origin + '/' + route)
+    const menu = page.locator('#toggle')
+    await menu.focus()
+    await page.keyboard.press('Enter')
+    await page.keyboard.press('Tab')
+    assert(await page.locator('#navigation a').first().evaluate(a => a === document.activeElement),route)
+    await page.keyboard.press('Shift+Tab')
+    assert(await menu.evaluate(b => b === document.activeElement),route)
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Escape')
+    assert.equal(await menu.getAttribute('aria-expanded'),'false')
+    assert(await menu.evaluate(b => b === document.activeElement),route)
+    await page.setViewportSize({width:1440,height:900})
+    await page.waitForFunction(()=>document.querySelector('#navigation').nextElementSibling?.id==='searchOpen')
+    if (!route) {
+      const sheet = await page.locator('.sheet').last().textContent()
+      assert.match(sheet,/024\s+ld64 r2, \[r1\+10360\]/)
+      assert.match(sheet,/025\s+mov r0, r2/)
+      assert.match(sheet,/027\s+if r0 > 10000 goto error_13/)
+      assert(!sheet.includes('023 '))
+      assert.match(await page.locator('.flight article').last().textContent(), /Instruction 27/)
+      await page.locator('.examples button').last().click()
+      assert.match(await page.locator('output').innerText(), /error 13.*config.fee = 25/)
+    }
+  }
+}
