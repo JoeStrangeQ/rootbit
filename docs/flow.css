@@ -238,3 +238,12 @@ html:has(#finder[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){html body *,html body *::before,html body *::after{transition:none!important;animation:none!important}}
 html body .top .git{white-space:nowrap}
 @media(max-width:500px),(min-width:761px) and (max-width:930px){html body .top .shell .git{display:none}}
+
+/* Directory and search share the same current-page marker. */
+#finder .rb-count{font:12px var(--type);color:var(--soft);flex:none;font-variant-numeric:tabular-nums}
+#finder #resultsList a{border-left:2px solid transparent}
+#finder #resultsList a:is(:hover,:focus){border-left-color:var(--key)}
+#finder #resultsList a[aria-current=page] span,.rb-directory a[aria-current=page]{color:var(--key)}
+#finder #resultsList a[aria-current=page] span:before,.rb-directory a[aria-current=page]:before{content:'';display:inline-block;width:6px;height:6px;background:currentColor;margin-right:7px;vertical-align:middle}
+#finder #resultsList{scrollbar-color:#40725d #061410;scrollbar-width:thin}
+@media(max-width:520px){#finder .rb-count{position:absolute;clip-path:inset(50%)}}

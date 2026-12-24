@@ -81,6 +81,9 @@
  input.type='search';
  input.placeholder='Search pages and examples';
  input.setAttribute('aria-label','Search pages and examples');
+ const countLabel=element('span','',head);
+ countLabel.className='rb-count';
+ countLabel.setAttribute('role','status');
  const close=element('button','Esc',head);
  close.setAttribute('aria-label','Close search');
  close.onclick=()=>search.close();
@@ -106,6 +109,7 @@
      a.hidden=!terms.every(term=>label.includes(term));
      if(!a.hidden)count++;
    }
+   countLabel.textContent=count===1?'1 result':count+' results';
    message.textContent=count?'':'No matches. Try “fees”, “docs” or “playground”.';
    message.hidden=Boolean(count);
    results.scrollTop=0;

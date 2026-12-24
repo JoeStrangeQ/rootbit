@@ -167,3 +167,30 @@ body.start #content{font-family:M,Arial,sans-serif}
 .start .flow-actions{flex-wrap:wrap}
 .start .lab button{min-height:44px}
 @media(max-width:480px){.start .intro{font-size:18px}.start .flow-actions{gap:6px 14px}.start .panel .line{font-size:11px}.start .lab .choose{gap:10px}}
+
+/* Inspect a recorded request alongside the relevant constraint. */
+.start .lab .examples{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.start .examples button{font-variant-numeric:tabular-nums;border-radius:5px;color:#c5d9cd;background:#0b1813}
+.start .examples button:hover{border-color:#76ba97}
+.start .examples [aria-pressed=true]{background:var(--mint);color:#071b12;border-color:var(--mint);font-weight:700}
+.start .examples button:last-child[aria-pressed=true]{background:#ffca83;border-color:#ffca83}
+.trace{--signal:var(--mint);margin-top:22px}
+.trace.rejected{--signal:#ffca83}
+.trace-path,.lens{font:12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#afc6ba}
+.trace-path{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:5%;font-variant-numeric:tabular-nums}
+.trace-path div:last-child{text-align:right}
+.trace-path strong{display:block;color:#ecfff5;font:600 clamp(26px,2.6vw,40px)/1.3 M,sans-serif;letter-spacing:-.04em}
+.trace-path svg{width:100%;height:clamp(30px,3vw,45px);stroke:var(--signal);stroke-width:.85;fill:none;opacity:.85}
+.trace.rejected svg{stroke-dasharray:4 4}
+.trace .meter{height:16px}
+.trace output{color:var(--signal)}
+.start .lab .panel{padding-bottom:0;border-radius:8px}
+.lens{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:6px}
+.lens strong{color:var(--mint);letter-spacing:0}
+.start .lab pre{margin:0 0 12px;background:#040e0a;padding:14px 0;border:1px solid #20392e;border-radius:5px;scrollbar-color:#40725d #061410}
+.start .lab .listing{display:inline-block;width:max-content;min-width:100%;padding:0 12px;box-sizing:border-box;color:#d6ebe0;user-select:text}
+.start .lab .focus-line{background:#133b2b;box-shadow:inset 2px 0 var(--mint)}
+.start .lab .focus-line span{color:#a0dfbf}
+.start .lab .line{padding:6px 0 10px}
+@media(max-width:480px){.trace-path,.lens{font-size:11px}.start .lab .listing{padding:0 7px}.start .lab pre{font-size:12px;height:190px}.start .panel .line{letter-spacing:0}.start .lab output{font-size:12px}}
+.start .lab pre{position:relative}
