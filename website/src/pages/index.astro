@@ -10,35 +10,39 @@ function legacyStudy(){
 legacyStudy();
 window.addEventListener('hashchange',legacyStudy);
 </script>
-<style is:inline>
-.index #content{width:min(1160px,90%);margin:auto;padding:clamp(44px,8vw,110px) 0 56px}
-.intro{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3%}
-.intro h1{font:800 clamp(42px,5.5vw,78px)/1.03 Manrope,sans-serif;letter-spacing:-.057em;color:#003c2c;margin:0;text-wrap:balance}
-.intro h1 em{color:#087454;font-style:normal}
-.intro p,.review-note p{color:#395a4e;font:400 clamp(17px,1.4vw,20px)/1.55 Plex,sans-serif;margin:22px 0 30px;max-width:44ch}
-.index .stack{margin:0;min-width:0}
-.index .stack svg{display:block;width:100%;height:auto}
-.start-links{display:flex;flex-wrap:wrap;gap:12px}
-.start-links a{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border:1px solid #92aa99;border-radius:8px;color:#003c2c;text-decoration:none;font-weight:600}
-.start-links a:first-child{background:#003c2c;color:white;border-color:#003c2c}
-.start-links a:hover{box-shadow:0 0 0 2px #58c291}
-.review-note{border-top:1px solid #cbd6c9;margin-top:clamp(36px,7vw,96px);padding-top:28px;display:flex;gap:18px;align-items:baseline}
-.review-note h2{margin:0;font:700 19px/1.3 Manrope,sans-serif;letter-spacing:-.02em;white-space:nowrap}
-.review-note p{font-size:17px;margin:0;max-width:70ch}
-.review-note a{color:#006748;text-underline-offset:3px}
-@media(max-width:800px){.intro{grid-template-columns:1fr;gap:22px}.index .stack{width:min(100%,420px);margin:auto}.review-note{display:block;margin-top:28px}.review-note h2{margin-bottom:8px}.intro h1{max-width:14ch}.intro p{margin:18px 0 22px}}
-@media(max-width:420px){.start-links a{padding:12px;font-size:15px;flex:auto}.start-links{gap:8px}}
-</style>
-<section class="intro">
-<div>
-<h1>A programming language for <em>Solana.</em></h1>
-<p>Write Solana programs in Rootbit, compile them to sBPF and inspect how they run in your browser.</p>
-<div class="start-links"><a href="/docs/">Read the docs</a><a href="/playground/wasm/">Open playground</a></div>
+<link rel="stylesheet" slot="head" href="/flow-home.css"/>
+
+<section class="hero"><canvas id="fibers" aria-hidden="true"></canvas>
+<div class="copy show"><div class="tag">Open source / Solana</div><h1>Rootbit</h1>
+<p class="intro">A programming language for <a href="/docs/">Solana programs</a>. Write the rules, check how they behave and inspect the <a href="#explore" id="asm">sBPF</a> they produce.</p>
+<div class="flow-actions"><a class="primary" href="/playground/wasm/">Open playground <span>→</span></a><a href="#journey">Trace a fee ↓</a><noscript><a href="/docs/">Read the guide</a></noscript></div>
 </div>
-<figure class="stack"><svg viewBox="0 0 600 460" width="600" height="460" role="img" aria-label="Rootbit source becomes intermediate representation and then sBPF"><image href="/layers.svg" width="600" height="460"/></svg></figure>
+<div class="art"><canvas aria-label="The Rootbit symbol separates into three compiler layers and resolves into an instruction grid" role="img"></canvas>
+<div class="readout" aria-hidden="true"><b>01 / SOURCE</b><span>FEES.ROOT</span></div><div class="controls" role="group" aria-label="Compilation stage"><span>.root</span><i></i><span>IR</span><i></i><span>sBPF</span></div></div>
 </section>
-<section class="review-note">
-<h2>Project update</h2>
-<p>We’re reviewing the language and compiler from the ground up. The <a href="/beta/">browser challenge is paused</a> while we check correctness and reproducibility.</p>
-</section>
+<section id="journey" aria-label="Compilation walkthrough">
+<div class="flight">
+<div class="bar"><b>01 / Follow the limit</b><span>fees.root · v4.0.0</span></div>
+<article><small>01 / SOURCE</small><h2>Set the limit.</h2><p>One line defines the range of a fee in basis points. Follow <mark>10000</mark> from the type declaration to the instruction that enforces it.</p></article>
+<article><small>02 / BINARY IR</small><h2>Read the bytes.</h2><p>The compiler encodes the program in an intermediate representation. Look for <mark>10 27</mark>. Read the low byte first and you get 0x2710, or 10,000.</p></article>
+<article><small>03 / SOLANA sBPF</small><h2>Take the branch.</h2><p>Instruction 24 loads the requested fee. Instruction 27 branches to error 13 if it exceeds <mark>10000</mark>. Exactly 10,000 passes this check.</p></article>
+<div class="depth" aria-hidden="true"><div class="sheet"></div><div class="sheet"></div><div class="sheet"></div></div>
+<div class="tour-skip"><span>01 / 03</span><i></i><a href="#explore">Jump to tests ↓</a></div>
+</div></section>
+
+<div class="bar" id="explore"><b>02 / Test the limit</b><span>fees.root &nbsp; · &nbsp; v4.0.0</span></div>
+<section class="lab"><div><h2>Find the<br>boundary.</h2><p>Choose a saved test in basis points. Watch what happens to the account when the fee crosses 10,000.</p>
+<div class="examples"><button>25</button><button>10,000</button><button>10,001</button></div>
+<div class="meter" aria-hidden="true"><i></i></div><output aria-live="polite"></output></div>
+<div class="panel"><div class="choose"><button>Source</button><button>Binary IR</button><button>sBPF</button><button id="copy">Copy</button></div>
+<pre tabindex="0"></pre>
+<div class="line"><span id="summary"></span><span>Compiled example</span></div></div></section>
+<div class="bar"><b>03 / Explore Rootbit</b><span>Index · 04</span></div><div class="atlas stack">
+<a href="/docs/"><div><strong>Documentation</strong><small>Learn the syntax</small></div><svg aria-hidden="true" viewBox="0 0 300 112" preserveAspectRatio="none"><use href="/flow.svg#book"></use></svg><i>↗</i></a>
+<a href="/playground/"><div><strong>Playground</strong><small>Run a program</small></div><svg aria-hidden="true" viewBox="0 0 300 112" preserveAspectRatio="none"><use href="/flow.svg#trace"></use></svg><i>↗</i></a>
+<a href="/benchmarks/"><div><strong>Benchmarks</strong><small>Explore recorded runs</small></div><svg aria-hidden="true" viewBox="0 0 300 112" preserveAspectRatio="none"><use href="/flow.svg#bars"></use></svg><i>↗</i></a>
+<a href="/verification/"><div><strong>Verification</strong><small>Inspect proof assumptions</small></div><svg aria-hidden="true" viewBox="0 0 300 112" preserveAspectRatio="none"><use href="/flow.svg#loop"></use></svg><i>↗</i></a>
+</div>
+<div class="endmark" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 300 112" preserveAspectRatio="none"><use href="/flow.svg#waves"></use></svg><strong>Rootbit.</strong></div>
+<script is:inline src="/flow-home.js"></script>
 </Site>
