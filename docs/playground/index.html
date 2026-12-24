@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/manrope.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-<meta name="theme-color" content="#061614">
+<meta name="theme-color" content="#061310">
 <meta name="description" content="Edit and run a Rootbit program in LiteSVM. See compute costs and step through sBPF.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rootbit">
@@ -56,22 +56,16 @@ body.guide .manual article h1,body.verification .proof-guide h1:first-of-type,bo
 <div class="top"><div class="shell">
 <a class="brandlink" href="/"><img src="/mark.svg" alt="" width="34" height="28">Rootbit</a>
 <nav aria-label="Main" id="navigation"><a href="/docs/">Docs</a><a href="/verification/">Verification</a><a href="/playground/" aria-current="page">Playground</a><a href="/benchmarks/">Benchmarks</a></nav>
-<button id="searchOpen" aria-label="Search site" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"></circle><path d="m13 13 5 5"></path></svg><span>Search</span><kbd>⌘ K</kbd></button>
+<button id="searchOpen" aria-label="Search site" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"></circle><path d="m13 13 5 5"></path></svg><span>Find anything</span><kbd>⌘ K</kbd></button>
 <a class="git" href="https://github.com/SrMessiSOL/rootbit">GitHub ↗</a>
 
 <button id="toggle" aria-expanded="false" aria-controls="navigation">Menu</button>
 </div></div>
-<dialog id="finder" aria-label="Search Rootbit">
-<form method="dialog"><input aria-label="Search" type="search" placeholder="Search docs, examples and benchmarks" autofocus><button>Esc</button></form>
-<div id="resultsList">
-<a href="/docs/#install">Install the compiler</a><a href="/docs/#types">Types and account constraints</a><a href="/docs/#test">Test a program</a><a href="/verification/">Verification and proofs</a><a href="/playground/">Playground and step debugger</a><a href="/playground/#fees">Example · Fee limits</a><a href="/playground/#orders">Example · Order book</a><a href="/benchmarks/">Benchmarks · Compute units and ELF size</a><a href="/settlement/">Historical settlement benchmarks</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/LANGUAGE.md">Language reference ↗</a>
-<p hidden>No matches. Try “fees” or “test”.</p></div>
-</dialog>
 <main id="content">
 <div class="flow-band engraved">
 <div><b>02 / PLAYGROUND</b><span>Interactive compiler</span></div>
 <svg aria-hidden="true" viewBox="0 0 300 112"><use href="/flow.svg#trace"></use></svg>
-<a href="/">ROOTBIT ↗</a></div>
+<a href="/learn/">Start learning ↗</a></div>
 
 <div class="shell studio">
 <style>body.playground{--paper:#fcf8ef;--ink:#003c2c;color:var(--ink);background:var(--paper)}
@@ -161,6 +155,7 @@ accept</textarea></div></div>
 <small>Python runs in a Web Worker via Pyodide from jsDelivr. The editor keeps your source in memory. Ctrl / ⌘ + Enter compiles.</small></div>
 <script src="/playground.js?v=38"></script>
 
+<dialog id="finder"></dialog>
 <div class="flow-end"><span>UP NEXT / 03</span><a href="/benchmarks/">Benchmarks →</a></div>
 </main>
 <div class="bottom"><div class="shell">
@@ -171,10 +166,9 @@ accept</textarea></div></div>
 <script>
 (()=>{
  const $=id=>document.getElementById(id)
- const modal=$('finder'), input=modal.querySelector('input'), menu=$('toggle')
- const results=[...modal.querySelectorAll('a')]
+ const menu=$('toggle')
  function closeMenu(){menu.setAttribute('aria-expanded','false')}
- function open(){closeMenu();modal.showModal();input.select()}
+ document.addEventListener("rootbit:search",closeMenu)
  document.addEventListener('click',e=>{if(!menu.contains(e.target))closeMenu()})
  document.addEventListener('focusin',e=>{if(!e.target.closest('.top'))closeMenu()})
  // Keep native Tab order aligned with the navigation's position on each layout.
@@ -187,20 +181,10 @@ accept</textarea></div></div>
  }
  mobile.addEventListener('change',arrangeNavigation)
  arrangeNavigation()
- $('searchOpen').onclick=open
- if(!/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelector('#searchOpen kbd').textContent='Ctrl K'
  document.addEventListener('keydown',e=>{
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}
   if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus()}
  })
  menu.onclick=()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true'))
- modal.onclick=e=>{if(e.target===modal||e.target.closest('a'))modal.close()}
- input.oninput=()=>{
-  const query=input.value.toLowerCase().trim().split(/\s+/)
-  for(const a of results)a.hidden=!query.every(s=>a.textContent.toLowerCase().includes(s))
-  modal.querySelector('p').hidden=results.some(a=>!a.hidden)
- }
- input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();results.find(a=>!a.hidden)?.click()}}
 })()
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;252aeb724ba44f41b9ad7d3565e893b8&quot;}"></script>
