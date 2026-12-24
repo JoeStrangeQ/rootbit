@@ -1,14 +1,18 @@
-import {readFile} from 'node:fs/promises'
+import {readFile, readdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
 const images = new Set()
-for (const page of ['index','docs','playground','verification','benchmarks','settlement','beta']) {
+const routes = (await readdir('../docs',{recursive:true})).filter(path=>path==='index.html'||path.endsWith('/index.html'))
+const pages = routes.map(route=>route==='index.html'?'index':route.slice(0,-11))
+let count=0
+for (const page of pages) {
   const dir = page === 'index' ? '' : page+'/'
   const url = 'https://rootbit.org/'+dir
   const files = [dir+'index.html']
-  if (dir && page!=='beta') files.push((page === 'docs' ? 'guide' : page)+'.html')
+  if (['docs','benchmarks','playground','verification','settlement'].includes(page)) files.push((page === 'docs' ? 'guide' : page)+'.html')
   let expected
   for (const file of files) {
+    count++
     const head = (await readFile('../docs/'+file,'utf8')).split('</head>')[0]
     const tags = new Map()
     for (const [,key,value] of head.matchAll(/<meta (?:property|name)="((?:og|twitter):[^"]+)" content="([^"]*)"/g)) {
@@ -27,7 +31,7 @@ for (const page of ['index','docs','playground','verification','benchmarks','set
   }
   const image = new URL(expected.get('og:image'))
   assert.equal(image.origin,'https://rootbit.org')
-  assert(image.pathname.startsWith('/cards/'+page+'-'))
+  assert(image.pathname.startsWith('/cards/'+page.replace('/','-')+'-'))
   const data = await readFile('../docs'+image.pathname)
   assert(data.length < 5000000 && data.toString('ascii',1,4)==='PNG')
   assert.equal(expected.get('og:image:type'),'image/png')
@@ -37,5 +41,5 @@ for (const page of ['index','docs','playground','verification','benchmarks','set
   }
   images.add(image.href)
 }
-assert.equal(images.size,7)
-console.log('Verified seven social cards across twelve URLs.')
+assert.equal(images.size,pages.length)
+console.log('Verified',images.size,'cards across',count,'URLs.')
