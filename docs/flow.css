@@ -247,3 +247,59 @@ html body .top .git{white-space:nowrap}
 #finder #resultsList a[aria-current=page] span:before,.rb-directory a[aria-current=page]:before{content:'';display:inline-block;width:6px;height:6px;background:currentColor;margin-right:7px;vertical-align:middle}
 #finder #resultsList{scrollbar-color:#40725d #061410;scrollbar-width:thin}
 @media(max-width:520px){#finder .rb-count{position:absolute;clip-path:inset(50%)}}
+
+/* Keep labels, section artwork and actions in independent tracks. */
+html body .flow-band:has(.rb-find){
+ display:grid;grid-template-columns:minmax(min-content,1fr) minmax(0,1.2fr) minmax(max-content,1fr);
+ gap:12px;min-height:108px;align-items:center
+}
+html body .flow-band:has(.rb-find) svg{position:static;transform:none;width:100%;height:88px}
+html body .flow-band .rb-find{justify-self:end;min-height:42px;display:inline-flex;align-items:center;gap:10px;border-radius:6px}
+.rb-find:before{content:'';width:16px;height:16px;background:radial-gradient(circle at 40% 40%,transparent 4px,currentColor 4.5px 5.5px,transparent 6px),linear-gradient(45deg,transparent 40%,currentColor 42% 58%,transparent 60%) bottom right/6px 6px no-repeat}
+html body.wasm .flow-band:has(.rb-find)>a{display:none}
+html body.wasm .flow-band:has(.rb-find)>div{padding:0}
+html body.wasm header b a{display:inline-flex;align-items:center;gap:6px;color:var(--copy)!important;text-decoration:none;font:750 21px var(--display);letter-spacing:-.04em}
+html body.wasm header b a:hover{color:var(--key)!important}
+body>nav:has(>a:nth-child(6)){display:flex;gap:clamp(12px,2vw,32px);align-items:center}
+body>nav:has(>a:nth-child(6)) a:first-child{margin-right:auto}
+body>nav:has(>a:nth-child(6)) a:not(:first-child){color:var(--soft);text-decoration:none;border-bottom:2px solid transparent}
+body>nav:has(>a:nth-child(6)) a:is([aria-current],:hover){color:var(--key);border-color:var(--key)}
+body .flow-end.rb-next{display:block;max-width:100%;padding:0;background:none;margin:clamp(48px,7vw,100px) auto 0;border-block:1px solid #315244}
+body .rb-next>a{
+ position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 33% auto;align-items:center;
+ gap:4%;padding:clamp(24px,4vw,56px) clamp(18px,4vw,60px);text-decoration:none;
+ background:radial-gradient(ellipse 45% 150% at 73% 92%,#12463388,transparent),linear-gradient(115deg,#0c201a,#07110e);
+ color:#ecfff6;overflow:hidden;text-align:left
+}
+.rb-next>a:before{content:'';inset:0;position:absolute;z-index:-1;background:radial-gradient(#90ffc839 .9px,transparent 1px) 50% 50%/13px 13px;mask-image:linear-gradient(90deg,transparent 28%,black 78%,transparent)}
+.rb-next small{display:block;font:500 12px/1.4 var(--type);letter-spacing:.12em;color:var(--key);text-transform:uppercase}
+.rb-next strong{display:block;margin:14px 0 10px;font:700 clamp(27px,3.3vw,52px)/1.1 var(--display);letter-spacing:-.052em;text-wrap:balance}
+.rb-next span span{display:block;color:#b6cfc4;font:400 clamp(16px,1.3vw,19px)/1.45 var(--reading);letter-spacing:0;text-wrap:pretty}
+.rb-next svg{width:100%;color:var(--key);filter:drop-shadow(0 8px 14px #46ffa638)}
+.rb-next i{font:400 29px/1 var(--reading);border:1px solid #528e72;border-radius:50%;width:54px;aspect-ratio:1;display:grid;place-items:center;color:var(--key)}
+.rb-next>a:is(:hover,:focus-visible) i{background:var(--key);color:#061610}
+.rb-next>a:is(:hover,:focus-visible) strong{color:var(--key)}
+.rb-next+.rb-directory{margin-top:0;border-top:0}
+@media(prefers-reduced-motion:no-preference){
+ .rb-next :is(i,strong,svg){transition:transform .45s cubic-bezier(.2,.7,.2,1),color .2s,background-color .2s}
+ .rb-next>a:is(:hover,:focus-visible) svg{transform:scale(1.09) translateX(3%)}
+ .rb-next>a:is(:hover,:focus-visible) i{transform:translateX(4px)}
+}
+@media(max-width:700px){
+ html body .flow-band:has(.rb-find){grid-template-columns:auto minmax(0,1fr) auto;min-height:88px;gap:10px}
+ html body .flow-band:has(.rb-find) svg{height:66px}
+ html body .flow-band .rb-find{padding:10px;gap:6px}
+ body>nav:has(>a:nth-child(6)){display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:4px;padding-block:10px}
+ body>nav:has(>a:nth-child(6)) a:first-child{grid-column:1/-1}
+ body>nav:has(>a:nth-child(6)) a:not(:first-child){font-size:clamp(12px,3.45vw,15px);min-height:44px}
+ body .rb-next>a{grid-template-columns:minmax(0,1fr) auto;gap:18px;padding:22px}
+ .rb-next svg{grid-row:1;grid-column:1;width:min(74%,220px)}
+ .rb-next i{grid-row:1;grid-column:2;width:42px;font-size:24px}
+ .rb-next>a>span{grid-row:2;grid-column:1/-1}
+ .rb-next>a:before{mask-image:linear-gradient(black,transparent 70%)}
+ .rb-next strong{margin:9px 0}
+}
+@media(max-width:420px){
+ html body .flow-band .rb-find{font-size:0;gap:0;width:42px;justify-content:center}
+ html body .flow-band.engraved span{font-size:16px}
+}
