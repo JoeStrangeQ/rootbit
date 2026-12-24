@@ -34,12 +34,14 @@ module.exports = async function checkInteractions(page, origin) {
     await page.locator('#finder').waitFor({state:'hidden'})
     if (!route) {
       const sheet = await page.locator('.sheet').last().textContent()
+      const rateBound = '01 1b 03 08 00 01 10 27'
+      assert((await page.locator('.sheet').nth(1).textContent()).includes(rateBound))
       assert.match(sheet,/024\s+ld64 r2, \[r1\+10360\]/)
       assert.match(sheet,/025\s+mov r0, r2/)
       assert.match(sheet,/027\s+if r0 > 10000 goto error_13/)
       assert(!sheet.includes('023 '))
       assert.match(await page.locator('.flight article').last().textContent(), /Instruction 27/)
-      for (const [index, literal] of ['10000', '10 27', 'if r0 > 10000 goto error_13'].entries()) {
+      for (const [index, literal] of ['10000', rateBound, 'if r0 > 10000 goto error_13'].entries()) {
         await page.locator('.choose button').nth(index).click()
         assert((await page.locator('.focus-line').textContent()).includes(literal))
         if (index === 2) {

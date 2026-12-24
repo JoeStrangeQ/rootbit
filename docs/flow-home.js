@@ -8,10 +8,14 @@ let stage=0,blend=[1,0,0],paused=false,time=0,frame=0,px=0,py=0,rx=0,ry=0,visibl
 function select(s,i){all(s).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)))}
 const assembly=files[2].split('\n');
 const requestStart=assembly.findIndex(line=>line.startsWith('00024 '));
+// The recorded IR checks config.fee, the requested rate and the stored result.
+// Match the rate operand, since all three bounds encode the same literal.
+const irLines=files[1].split('\n');
+const rateCheck=irLines.findIndex(line=>line.endsWith('01 1b 03 08 00 01 10 27'));
 function code(i){
 example=i;select('.choose button:not(#copy)',i);
 const lines=files[i].split('\n');
-const target=i===2?requestStart+3:lines.findIndex(line=>line.includes(i===1?'10 27':'10000'));
+const target=i===2?requestStart+3:i===1?rateCheck:lines.findIndex(line=>line.includes('10000'));
 $('#location').textContent=['Type constraint','Little-endian bytes','Branch instruction'][i];
 $('#literal').textContent=i===1?'10 27':'10,000';
 pre.replaceChildren();lines.forEach((line,j)=>{
@@ -24,8 +28,8 @@ const t=document.createElement(/^\d+$/.test(word)?'em':/^(account|type|let|input
 }pre.append('\n')});
 const focus=pre.querySelector('.focus-line');
 pre.scrollTop=focus ? focus.offsetTop-2*parseFloat(getComputedStyle(pre).lineHeight) : 0;
-// Keep the branch expression visible even when the encoded bytes need horizontal scrolling.
-pre.scrollLeft=i===2 && focus ? Math.max(0,focus.offsetWidth-pre.clientWidth) : 0;
+// Keep the IR literal and branch expression visible even when the encoded bytes need horizontal scrolling.
+pre.scrollLeft=i!==0 && focus ? Math.max(0,focus.offsetWidth-pre.clientWidth) : 0;
 pre.classList.remove('show');void pre.offsetWidth;pre.classList.add('show');
 $('#summary').textContent=['7 lines · Rootbit','340 bytes · RB 6.1','496 bytes · ELF'][i];
 
@@ -153,7 +157,7 @@ surface.onpointerleave=()=>px=py=0;
 document.addEventListener('visibilitychange',sync);new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(surface);
 window.addEventListener('resize',size);advance(0);size();code(0);sync();
 const journey=$('#journey'),flight=$('.flight'),sheets=all('.sheet'),chapters=all('.flight article');
-const fragments=[files[0],files[1].split('\n').slice(11,18).join('\n'),assembly.slice(requestStart,requestStart+7).map(l=>l.slice(2,5)+'  '+l.slice(33).trim()).join('\n')];
+const fragments=[files[0],irLines.slice(rateCheck-3,rateCheck+4).join('\n'),assembly.slice(requestStart,requestStart+7).map(l=>l.slice(2,5)+'  '+l.slice(33).trim()).join('\n')];
 sheets.forEach((sheet,i)=>{
  const heading=document.createElement('strong');
  heading.textContent=['fees.root   /   7 lines','fees.rbb   /   340 B','fees.so   /   496 B'][i];
