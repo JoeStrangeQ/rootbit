@@ -52,13 +52,16 @@ rootbit --version</code></pre>
 <p>For completion and diagnostics, the extension starts <code>rootbit lsp</code> locally. If VS Code cannot find the CLI, run <code>Get-Command rootbit</code> in PowerShell or <code>command -v rootbit</code> in your shell. Set <code>rootbit.compiler</code> in User Settings to the full executable path and reload the window. Install future VSIX releases manually.</p>
 <h2 id="types">02 · Define a rate in basis points</h2>
 <p>Choose <strong>Fee limits</strong> in the <a href="/playground/#fees">playground</a>. A rate of 25 means 0.25%. The named type accepts whole numbers from 0 through 10,000 inclusive.</p>
-<div class="bar"><span>fees.root</span><button type="button" aria-label="Copy fees.root">Copy</button></div><pre><code><b>program</b> fees
-<b>type</b> Bps = <em>u64</em> <em>0</em>..<em>10000</em>
-<b>input</b> requested:<em>u64</em>
-<b>account</b> config <b>mut</b> <b>owned</b> fee:Bps
-<b>let</b> rate:Bps = Bps(requested)
-config.fee = rate
-<b>accept</b></code></pre><div class="chapter"><a href="/playground/#fees">Try this example ↗</a></div>
+<div class="bar"><span>fees.root</span><button type="button" aria-label="Copy fees.root">Copy</button></div><pre class="lesson-code"><code><span class="lesson-line"><b>program</b> fees</span>
+<span class="lesson-line"><b>type</b> Bps = <em>u64</em> <em>0</em>..<em>10000</em></span>
+<span class="lesson-line"><b>input</b> requested:<em>u64</em></span>
+<span class="lesson-line"><b>account</b> config <b>mut</b> <b>owned</b> fee:Bps</span>
+<span class="lesson-line"><b>let</b> rate:Bps = Bps(requested)</span>
+<span class="lesson-line">config.fee = rate</span>
+<span class="lesson-line"><b>accept</b></span></code></pre>
+<div class="lesson" aria-label="Walk through fees.root" role="group">
+<div class="lesson-steps"></div><div class="lesson-detail" aria-live="polite"><strong></strong><p></p></div>
+</div><div class="chapter"><a href="/playground/#fees">Try this example ↗</a></div>
 <p>The program checks the existing fee, converts the request and writes the result. Change <code>requested</code> to 10001. The transaction should fail with status 13 and leave the stored fee unchanged.</p>
 <h2 id="test">03 · Test the program</h2>
 <p>Download <a href="/fees.root">fees.root</a> and <a href="/fees.json">fees.json</a> into the same folder. Run three cases and inspect the assembly.</p>
@@ -86,6 +89,32 @@ rootbit build -o vault.so</code></pre>
 <h2 id="results">06 · Reproduce the measurements</h2>
 <p>Open the <a href="/benchmarks/">benchmark dashboard</a> to compare mean, P95, maximum CU and ELF bytes. The <a href="https://github.com/SrMessiSOL/rootbit/blob/main/compare/README.md">replay guide</a> covers the pinned inputs and toolchains.</p></article></div>
 <script is:inline>
+const lessons=[
+ ['Name the program','The program name is fees. The file uses the .root extension.'],
+ ['Set the bounds','Bps accepts whole numbers from 0 to 10,000. One basis point is 0.01%.'],
+ ['Read the request','The caller supplies an unsigned 64-bit value. It has not yet been checked against the fee limit.'],
+ ['Check the account','The program must own config and be allowed to write it. Its existing fee must already fit Bps.'],
+ ['Validate the rate','Converting requested to Bps checks both bounds. A request of 10,001 stops here with error 13.'],
+ ['Write the fee','Only a valid rate reaches this assignment. If the request was 25, the stored fee becomes 0.25%.'],
+ ['Finish successfully','The program returns success after the write. Run the three cases below to check the boundary.']
+];
+const steps=document.querySelector('.lesson-steps');
+const codeLines=document.querySelectorAll('.lesson-line');
+function explain(i){
+ codeLines.forEach((line,k)=>line.classList.toggle('is-current',i===k));
+ Array.from(steps.children).forEach((button,k)=>button.setAttribute('aria-pressed',String(i===k)));
+ document.querySelector('.lesson-detail strong').textContent=lessons[i][0];
+ document.querySelector('.lesson-detail p').textContent=lessons[i][1];
+}
+lessons.forEach(([title],i)=>{
+ const button=document.createElement('button');
+ button.textContent=String(i+1).padStart(2,'0');
+ button.setAttribute('aria-label','Line '+(i+1)+' · '+title);
+ button.onclick=()=>explain(i);
+ steps.append(button);
+ codeLines[i].onclick=()=>explain(i);
+});
+explain(1);
 const chapters=[...document.querySelectorAll('.manual aside nav a')];
 const headings=chapters.map(link=>document.querySelector(link.hash));
 headings.slice(1).forEach((heading,i)=>{
@@ -96,8 +125,8 @@ headings.slice(1).forEach((heading,i)=>{
  heading.before(row);
 });
 function reading(){
- const end=Math.max(1,document.documentElement.scrollHeight-innerHeight);
- document.getElementById('progress').value=100*scrollY/end;
+ const end=Math.max(1,document.querySelector(".manual article").getBoundingClientRect().bottom+scrollY-innerHeight);
+ document.getElementById('progress').value=Math.min(100,100*scrollY/end);
  let active=0;
  headings.forEach((heading,i)=>{if(heading.getBoundingClientRect().top<innerHeight*.35)active=i});
  if(scrollY>=end-1)active=headings.length-1;
