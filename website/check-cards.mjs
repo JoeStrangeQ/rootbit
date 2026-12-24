@@ -2,11 +2,11 @@ import {readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
 const images = new Set()
-for (const page of ['index','docs','playground','verification','benchmarks','settlement']) {
+for (const page of ['index','docs','playground','verification','benchmarks','settlement','beta']) {
   const dir = page === 'index' ? '' : page+'/'
   const url = 'https://rootbit.org/'+dir
   const files = [dir+'index.html']
-  if (dir) files.push((page === 'docs' ? 'guide' : page)+'.html')
+  if (dir && page!=='beta') files.push((page === 'docs' ? 'guide' : page)+'.html')
   let expected
   for (const file of files) {
     const head = (await readFile('../docs/'+file,'utf8')).split('</head>')[0]
@@ -37,5 +37,5 @@ for (const page of ['index','docs','playground','verification','benchmarks','set
   }
   images.add(image.href)
 }
-assert.equal(images.size,6)
-console.log('Verified six social cards across eleven URLs.')
+assert.equal(images.size,7)
+console.log('Verified seven social cards across twelve URLs.')

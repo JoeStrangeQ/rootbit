@@ -1,4 +1,4 @@
-import {csv,digest,parse,report,title,metrics,reviewed} from './results.mjs'
+import {csv,digest,parse,report,title,metrics,reviewed} from './results.mjs?v=6'
 const el=id=>document.getElementById(id)
 const button=el('study').querySelector('button')
 const expected=el('digest').textContent
@@ -25,7 +25,7 @@ el('csv').onchange=async event=>{
     const result=csv(await file.text())
     if(event.target.files[0]!==file)return
     const r=parse(result)
-    el('review').textContent=[r.platform,'Python '+r.python,'4.1.0.dev2 wheel',r.seconds+' seconds',
+    el('review').textContent=[r.platform,'Python '+r.python,r.version+' wheel',r.seconds+' seconds',
       r.success?'Completed':'Incomplete at '+r.stage,r.retries+' retries',r.help?'Assisted':'No help'].join(' · ')
     row=result
     button.disabled=false
@@ -49,9 +49,11 @@ async function read(path){
 }
 async function dashboard(){
   const issues=await read('?state=all&labels=d01-reviewed&sort=created&direction=asc&per_page=100')
-  const rows=await reviewed(issues,n=>read('/'+n+'/comments?per_page=100'))
+  const all=await reviewed(issues,n=>read('/'+n+'/comments?per_page=100'))
+  const rows=all.filter(r=>r.version==='4.1.0.dev6')
   const n=rows.length
   el('status').textContent=n?n+' reviewed · '+(n<5?'Waiting for at least five first-time users.':'Awaiting a human decision on D01.'):'0 reviewed · Waiting for the first verified attempt.'
+  el('status').textContent+=' · dev6 cohort · '+(all.length-n)+' earlier results excluded.'
   for(const metric of metrics(rows)){
     const card=document.createElement('article')
     const value=document.createElement('strong')

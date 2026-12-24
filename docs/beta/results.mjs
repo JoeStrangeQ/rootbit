@@ -1,10 +1,10 @@
 export const header='platform,python_version,compiler_version,install_method,elapsed_seconds,success,retries,assisted,failure_stage'
 export const title='[D01] First Rootbit attempt'
-const pattern=/^(Windows|Linux|macOS),(3\.1[0-4]|Other|Otro),4\.1\.0\.dev2,wheel,(\d{1,9}(?:\.\d{1,3})?),([01]),(\d{1,3}),([01]),(environment|install|quickstart|verify|other)?$/
+const pattern=/^(Windows|Linux|macOS),(3\.1[0-4]|Other|Otro),4\.1\.0\.dev[26],wheel,(\d{1,9}(?:\.\d{1,3})?),([01]),(\d{1,3}),([01]),(environment|install|quickstart|verify|other)?$/
 export function parse(row) {
   const m=pattern.exec(row)
   if(!m || !Number(m[3]) || (m[4]==='1')===Boolean(m[7])) throw Error('Invalid kit result')
-  return {platform:m[1],python:m[2],seconds:Number(m[3]),success:Number(m[4]),retries:Number(m[5]),help:Number(m[6]),stage:m[7]||''}
+  return {version:row.split(',')[2],platform:m[1],python:m[2],seconds:Number(m[3]),success:Number(m[4]),retries:Number(m[5]),help:Number(m[6]),stage:m[7]||''}
 }
 export function csv(text) {
   const lines=text.trim().split(/\r?\n/)

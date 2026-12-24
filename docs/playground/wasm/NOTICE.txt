@@ -1,0 +1,7 @@
+Rootbit 4.1.0.dev6. Source and license
+https://github.com/SrMessiSOL/rootbit-tools/tree/v4.1.0-dev.6
+
+Pyodide 0.27.7 unmodified runtime files from the npm package, MPL 2.0.
+https://github.com/pyodide/pyodide/tree/0.27.7
+See PYODIDE.txt. CPython 3.12.7 license in CPYTHON.txt.
+https://github.com/python/cpython/tree/v3.12.7
