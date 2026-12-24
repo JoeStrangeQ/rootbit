@@ -113,7 +113,7 @@ for(const x of [56,584])for(const y of [59,489]){ctx.beginPath();ctx.moveTo(x-5,
 }
 function size(){field.width=field.clientWidth;field.height=field.clientHeight;surface.width=Math.min(1600,Math.round(surface.clientWidth*devicePixelRatio));surface.height=Math.round(surface.width*558/640);draw()}
 let example=0,last=null,elapsed=0;
-const labels=all('.controls span'),timeline=$('.controls'),durations=[3.4,3.2,3.2];
+const labels=all('.controls span'),timeline=$('.controls'),dial=$('.orbit'),durations=[3.4,3.2,3.2];
 function advance(dt){
  elapsed+=dt;
  while(elapsed>=durations[stage]){
@@ -126,7 +126,9 @@ function advance(dt){
   $('.readout b').textContent=['01 / SOURCE','02 / INTERMEDIATE','03 / INSTRUCTIONS'][stage];
   $('.readout span').textContent=['FEES.ROOT','340 B · IR','496 B · ELF'][stage];
  }
- timeline.style.setProperty('--elapsed',reduce.matches?1:elapsed/durations[stage]);
+ const progress=reduce.matches?1:elapsed/durations[stage];
+ timeline.style.setProperty('--elapsed',progress);
+ if(!reduce.matches)dial.style.setProperty('--angle',((stage+progress)*120)+'deg');
  const t=Math.min(1,elapsed/.88),mix=t*t*t*(10+t*(6*t-15));
  blend=blend.map((_,i)=>i===stage?mix:i===(stage+2)%3?1-mix:0);
  if(time<1||reduce.matches)blend=blend.map((_,i)=>+(i===stage));

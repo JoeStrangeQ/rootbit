@@ -194,3 +194,18 @@ body.start #content{font-family:M,Arial,sans-serif}
 .start .lab .line{padding:6px 0 10px}
 @media(max-width:480px){.trace-path,.lens{font-size:11px}.start .lab .listing{padding:0 7px}.start .lab pre{font-size:12px;height:190px}.start .panel .line{letter-spacing:0}.start .lab output{font-size:12px}}
 .start .lab pre{position:relative}
+
+/* Each third of the dial follows one phase of the particle sequence. */
+@media(prefers-reduced-motion:no-preference){
+ .start .orbit:after{
+  background:conic-gradient(from 0deg,#8fffc000 max(0deg,calc(var(--angle,0deg) - 45deg)),#99ffd5 var(--angle,0deg),transparent var(--angle,0deg)),
+    repeating-conic-gradient(#8fffc0a3 0 .5deg,transparent .5deg 120deg),
+    repeating-conic-gradient(#9bffd453 0 .16deg,transparent .16deg 3deg)
+ }
+}
+.start .controls span{padding:8px 10px;font-variant-numeric:tabular-nums}
+.start .controls span[aria-current=step]{background:linear-gradient(0deg,#6bffc018,transparent);color:#a5ffd3}
+.start .controls i{position:relative}
+.start .controls i:after{content:'';width:5px;height:5px;border:solid #65977e;border-width:1px 1px 0 0;position:absolute;right:1px;top:50%;transform:translateY(-50%) rotate(45deg)}
+.start .controls span[aria-current]+i:after{border-color:#adffd0}
+@media(max-width:380px){.start .controls{gap:6px}.start .controls span{padding-inline:6px}}

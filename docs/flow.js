@@ -60,6 +60,50 @@
  directory.setAttribute('aria-label','Site directory');
  const bottom=document.querySelector('body > .bottom');
  document.body.insertBefore(directory,bottom);
+ // A single, descriptive next step for each section. Keep existing links usable without JS.
+ const next = {
+   '/docs/':['/playground/','Run a program','Try a fee limit and inspect the account state.','trace'],
+   '/playground/':['/benchmarks/','Compare recorded runs','Explore compute units and program sizes.','bars'],
+   '/benchmarks/':['/verification/','Explore verification','See which properties the proofs cover.','loop'],
+   '/verification/':['/docs/','Read the language guide','Follow a constraint from source to execution.','book'],
+   '/settlement/':['/playground/','Open the playground','Inspect a program one instruction at a time.','trace'],
+   '/playground/wasm/':['/playground/','Try LiteSVM','Step through a program and inspect its state.','trace'],
+   '/learn/':['/playground/wasm/','Compile in your browser','Build a program and download its ELF.','trace'],
+   '/packages/':['/docs/','Read the language guide','Install the compiler and test a program.','book'],
+   '/builders/':['/explore/','Visit the Observatory','Inspect the evidence behind deployment records.','bars'],
+   '/explore/':['/builders/','Built with Rootbit','Explore projects from the community.','loop'],
+   '/releases/':['/4.0/','Explore version 4.0','Read the guide and inspect recorded measurements.','book'],
+   '/4.0/':['/verification/','Explore verification','Inspect the assumptions behind each proof.','loop'],
+   '/cloud/':['/docs/','Build locally','Follow the compiler installation guide.','book'],
+   '/beta/':['/learn/','Learn Rootbit','Walk through a program without a wallet.','book'],
+   '/beta/cli/':['/docs/','Read the language guide','Explore the compiler and test commands.','book'],
+   '/community-token/':['/builders/','Meet the builders','Discover projects built with Rootbit.','loop']
+ };
+ const step=next[location.pathname];
+ if(step){
+   const [url,label,detail,symbol]=step;
+   const strip=document.querySelector('.flow-end')||document.createElement('div');
+   if(!strip.isConnected)directory.before(strip);
+   strip.className='flow-end rb-next';
+   const action=link(strip,[url,'']);
+   strip.replaceChildren(action);
+   const caption=element('span','',action);
+   element('small','Continue exploring',caption);
+   element('strong',label,caption);
+   element('span',detail,caption);
+   const ns='http://www.w3.org/2000/svg';
+   const figure=document.createElementNS(ns,'svg');
+   const use=document.createElementNS(ns,'use');
+   use.setAttribute('href','/flow.svg#'+symbol);
+   figure.setAttribute('viewBox','0 0 300 112');
+   figure.setAttribute('aria-hidden','true');
+   figure.append(use);
+   action.append(figure);
+   element('i','→',action).setAttribute('aria-hidden','true');
+ }
+ for(const anchor of document.querySelectorAll('body>nav a')){
+   if(anchor.getAttribute('href')===location.pathname)anchor.setAttribute('aria-current','page');
+ }
  const intro=element('div','',directory);
  const home=link(intro,more[0]);
  home.textContent='Rootbit';
@@ -125,6 +169,7 @@
    if(band){
      const button=element('button','Search',band);
      button.className='rb-find';
+     button.setAttribute('aria-label','Search site');
      buttons.push(button);
    }
  }

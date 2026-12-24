@@ -4,6 +4,11 @@ module.exports = async function checkInteractions(page, origin) {
   for (const route of ['', 'docs/', 'playground/', 'verification/', 'benchmarks/', 'settlement/']) {
     await page.setViewportSize({width:390, height:844})
     await page.goto(origin + '/' + route)
+    if (route) {
+      const next = page.locator('.rb-next > a')
+      assert(await next.isVisible(), route)
+      assert.notEqual(await next.getAttribute('href'), '/' + route)
+    }
     const menu = page.locator('#toggle')
     await menu.focus()
     await page.keyboard.press('Enter')
