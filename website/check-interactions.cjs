@@ -17,6 +17,21 @@ module.exports = async function checkInteractions(page, origin) {
     assert(await menu.evaluate(b => b === document.activeElement),route)
     await page.setViewportSize({width:1440,height:900})
     await page.waitForFunction(()=>document.querySelector('#navigation').nextElementSibling?.id==='searchOpen')
+    await page.keyboard.press('Control+k')
+    const input = page.locator('#finder input')
+    for (const [query, target] of [
+      ['compute units', '/benchmarks/'], ['ELF size', '/benchmarks/'],
+      ['step debugger', '/playground/'], ['proofs', '/verification/'],
+      ['historical settlement benchmarks', '/settlement/']
+    ]) {
+      await input.fill(query)
+      assert.equal(await page.locator('#finder a:visible').first().getAttribute('href'), target)
+    }
+    await input.fill('observatory')
+    await page.keyboard.press('ArrowDown')
+    assert.equal(await page.locator('#finder a:focus').getAttribute('href'), '/explore/')
+    await page.keyboard.press('Escape')
+    await page.locator('#finder').waitFor({state:'hidden'})
     if (!route) {
       const sheet = await page.locator('.sheet').last().textContent()
       assert.match(sheet,/024\s+ld64 r2, \[r1\+10360\]/)

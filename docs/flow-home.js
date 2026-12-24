@@ -41,9 +41,9 @@ const field=$('#fibers'),ink=field.getContext('2d'),reduce=matchMedia('(prefers-
 function fibers(t){
  const w=field.width,h=field.height;
  ink.clearRect(0,0,w,h);
- const mobile=w<850;
+ const mobile=w<=850;
  const wash=ink.createLinearGradient(0,0,w,0);
- wash.addColorStop(0,'#51ffa464');wash.addColorStop(.28,'#51ffa40c');wash.addColorStop(.72,'#61fdb65c');wash.addColorStop(1,'#41dca87a');
+ wash.addColorStop(0,'#51ffa40e');wash.addColorStop(.3,'#51ffa405');wash.addColorStop(.72,'#61fdb65c');wash.addColorStop(1,'#41dca87a');
  ink.strokeStyle=wash;
  for(let i=0;i<54;i++){
    const q=i/54;
@@ -61,13 +61,23 @@ fibers(reduce.matches?0:time);
 
 const scale=surface.width/640;ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,640,558);
 const t=reduce.matches?2:time,spin=Math.sin(t*.72)*.065+rx*.15,tilt=.93+ry*.12,dx=320+rx*16,dy=272+Math.sin(t*1.4)*6+ry*10;
-ctx.fillStyle='#446d59';for(let y=38;y<540;y+=22)for(let x=12;x<640;x+=22){ctx.globalAlpha=.34*Math.max(0,1-Math.hypot(x-320,y-280)/360);ctx.fillRect(x,y,1.8,1.8)}
+ctx.fillStyle='#54826a';for(let y=38;y<540;y+=22)for(let x=12;x<640;x+=22){ctx.globalAlpha=.34*Math.max(0,1-Math.hypot(x-320,y-280)/360);ctx.fillRect(x,y,1.8,1.8)}
 ctx.globalAlpha=1;
 for(let i=0;i<30;i++){
 const y=76+i*13.5,x=30+((i*71+t*36)%548);
 ctx.fillStyle='#83edb5';ctx.globalAlpha=.04+.09*Math.sin(i*1.4+t)**2;ctx.fillRect(x,y,7+i%6*4,1)}
 const [a,b,c]=blend;
 ctx.font="9px monospace";
+ctx.save();
+ctx.translate(dx,dy);
+ctx.rotate(t*.045);
+for(let i=0;i<96;i++){
+ const major=i%12===0;
+ ctx.rotate(Math.PI/48);
+ ctx.fillStyle=major?'#a1ffcfaa':'#88feba42';
+ ctx.fillRect(-.65,222,1.3,major?9:3);
+}
+ctx.restore();
 for(const p of points){
 let {x,y,z,k,u,j}=p,v=p.v+10-grid/2;
 let reveal=paused?1:Math.min(1,Math.max(0,(t-j*.43)/.84));reveal=1-(1-reveal)**3;

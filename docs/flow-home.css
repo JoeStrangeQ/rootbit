@@ -150,3 +150,20 @@ body.start #content{font-family:M,Arial,sans-serif}
 .community p{font-size:16px}
 .community .flow-actions{gap:20px}
 }
+
+/* Compiler instrument */
+.start .intro{font:450 clamp(18px,1.65vw,25px)/1.52 M,sans-serif;letter-spacing:-.025em;max-width:35ch;text-wrap:pretty}
+.start .intro a{color:var(--mint);background:none;padding:0;border-bottom:1px solid #54876c}
+.start .intro a:hover{border-color:currentColor}
+.start .art{background:radial-gradient(ellipse at 50% 47%,#174a353d,transparent 70%)}
+.orbit,.orbit:before,.orbit:after{position:absolute;border-radius:50%;pointer-events:none}
+.orbit{width:81%;aspect-ratio:1;top:48%;left:50%;transform:translate(-50%,-50%);border:1px solid #89ffc82b;z-index:-1}
+.orbit:before,.orbit:after{content:'';inset:12%;border:1px dashed #91ffcb30}
+.orbit:after{inset:-3%;background:repeating-conic-gradient(#9bffd44d 0 .16deg,transparent .16deg 3deg);mask:radial-gradient(closest-side,transparent 98%,black 98%)}
+.lab .scale{display:flex;justify-content:space-between;font:12px/2 var(--mono);color:#acbfb5;margin-top:5px}
+.start #content .panel .line a{color:var(--mint);padding-block:10px}
+.panel .line{flex-wrap:wrap;gap:5px}
+.start .flow-actions a{min-height:44px;display:inline-flex;align-items:center}
+.start .flow-actions{flex-wrap:wrap}
+.start .lab button{min-height:44px}
+@media(max-width:480px){.start .intro{font-size:18px}.start .flow-actions{gap:6px 14px}.start .panel .line{font-size:11px}.start .lab .choose{gap:10px}}

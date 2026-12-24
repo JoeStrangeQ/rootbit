@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/manrope.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-<meta name="theme-color" content="#061614">
+<meta name="theme-color" content="#061310">
 <meta name="description" content="Compile Rootbit to sBPF, verify arithmetic and inspect compute costs in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rootbit">
@@ -55,17 +55,11 @@ body.guide .manual article h1,body.verification .proof-guide h1:first-of-type,bo
 <div class="top"><div class="shell">
 <a class="brandlink" href="/"><img src="/mark.svg" alt="" width="34" height="28">Rootbit</a>
 <nav aria-label="Main" id="navigation"><a href="/docs/">Docs</a><a href="/verification/">Verification</a><a href="/playground/">Playground</a><a href="/benchmarks/">Benchmarks</a></nav>
-<button id="searchOpen" aria-label="Search site" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"></circle><path d="m13 13 5 5"></path></svg><span>Search</span><kbd>⌘ K</kbd></button>
+<button id="searchOpen" aria-label="Search site" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"></circle><path d="m13 13 5 5"></path></svg><span>Find anything</span><kbd>⌘ K</kbd></button>
 <a class="git" href="https://github.com/SrMessiSOL/rootbit">GitHub ↗</a>
 <button id="motion" aria-label="Pause animation">Ⅱ</button>
 <button id="toggle" aria-expanded="false" aria-controls="navigation">Menu</button>
 </div></div>
-<dialog id="finder" aria-label="Search Rootbit">
-<form method="dialog"><input aria-label="Search" type="search" placeholder="Search docs, examples and benchmarks" autofocus><button>Esc</button></form>
-<div id="resultsList">
-<a href="/docs/#install">Install the compiler</a><a href="/docs/#types">Types and account constraints</a><a href="/docs/#test">Test a program</a><a href="/verification/">Verification and proofs</a><a href="/playground/">Playground and step debugger</a><a href="/playground/#fees">Example · Fee limits</a><a href="/playground/#orders">Example · Order book</a><a href="/benchmarks/">Benchmarks · Compute units and ELF size</a><a href="/settlement/">Historical settlement benchmarks</a><a href="https://github.com/SrMessiSOL/rootbit/blob/main/LANGUAGE.md">Language reference ↗</a>
-<p hidden>No matches. Try “fees” or “test”.</p></div>
-</dialog>
 <main id="content">
 
 
@@ -80,11 +74,11 @@ window.addEventListener('hashchange',legacyStudy);
 
 
 <section class="hero"><canvas id="fibers" aria-hidden="true"></canvas>
-<div class="copy show"><div class="tag">Open source / Solana</div><h1>Rootbit</h1>
-<p class="intro">A programming language for <a href="/docs/">Solana programs</a>. Write the rules, check how they behave and inspect the <a href="#explore" id="asm">sBPF</a> they produce.</p>
-<div class="flow-actions"><a class="primary" href="/playground/wasm/">Open playground <span>→</span></a><a href="#journey">Trace a fee ↓</a><noscript><a href="/docs/">Read the guide</a></noscript></div>
+<div class="copy show"><div class="tag">Open source · Solana</div><h1>Rootbit</h1>
+<p class="intro">A language for <a href="/docs/">Solana programs</a>. Write a rule, test its limits and inspect the <a href="#explore" id="asm">sBPF</a> it compiles to.</p>
+<div class="flow-actions"><a class="primary" href="/playground/wasm/">Open playground <span>→</span></a><a href="#journey">See how it works ↓</a><noscript><a href="/docs/">Read the guide</a></noscript></div>
 </div>
-<div class="art"><canvas aria-label="The Rootbit symbol separates into three compiler layers and resolves into an instruction grid" role="img"></canvas>
+<div class="art"><div class="orbit" aria-hidden="true"></div><canvas aria-label="The Rootbit symbol separates into three compiler layers and resolves into an instruction grid" role="img"></canvas>
 <div class="readout" aria-hidden="true"><b>01 / SOURCE</b><span>FEES.ROOT</span></div><div class="controls" role="group" aria-label="Compilation stage"><span>.root</span><i></i><span>IR</span><i></i><span>sBPF</span></div></div>
 </section>
 <section id="journey" aria-label="Compilation walkthrough">
@@ -98,12 +92,12 @@ window.addEventListener('hashchange',legacyStudy);
 </div></section>
 
 <div class="bar" id="explore"><b>02 / Test the limit</b><span>fees.root &nbsp; · &nbsp; v4.0.0</span></div>
-<section class="lab"><div><h2>Find the<br>boundary.</h2><p>Choose a saved test in basis points. Watch what happens to the account when the fee crosses 10,000.</p>
-<div class="examples"><button>25</button><button>10,000</button><button>10,001</button></div>
-<div class="meter" aria-hidden="true"><i></i></div><output aria-live="polite"></output></div>
-<div class="panel"><div class="choose"><button>Source</button><button>Binary IR</button><button>sBPF</button><button id="copy">Copy</button></div>
+<section class="lab"><div><h2>Find the<br>boundary.</h2><p>The account starts at 25 basis points. Pick a saved test to see which requests change the fee.</p>
+<div class="examples" role="group" aria-label="Requested fee in basis points"><button>25</button><button>10,000</button><button>10,001</button></div>
+<div class="meter" aria-hidden="true"><i></i></div><div class="scale" aria-hidden="true"><span>0 bps</span><span>Limit · 10,000</span></div><output aria-live="polite"></output></div>
+<div class="panel"><div class="choose" role="group" aria-label="Program representation"><button>Source</button><button>Binary IR</button><button>sBPF</button><button id="copy">Copy</button></div>
 <pre tabindex="0"></pre>
-<div class="line"><span id="summary"></span><span>Compiled example</span></div></div></section>
+<div class="line"><span id="summary"></span><a href="/playground/#fees">Edit in playground ↗</a></div></div></section>
 <div class="bar"><b>03 / Community token</b><span>Solana</span></div>
 <section id="community-token" class="community stack" aria-labelledby="community-title">
   <div>
@@ -137,6 +131,7 @@ window.addEventListener('hashchange',legacyStudy);
 <div class="endmark" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 300 112" preserveAspectRatio="none"><use href="/flow.svg#waves"></use></svg><strong>Rootbit.</strong></div>
 <script src="/flow-home.js"></script>
 
+<dialog id="finder"></dialog>
 
 </main>
 <div class="bottom"><div class="shell">
@@ -147,10 +142,9 @@ window.addEventListener('hashchange',legacyStudy);
 <script>
 (()=>{
  const $=id=>document.getElementById(id)
- const modal=$('finder'), input=modal.querySelector('input'), menu=$('toggle')
- const results=[...modal.querySelectorAll('a')]
+ const menu=$('toggle')
  function closeMenu(){menu.setAttribute('aria-expanded','false')}
- function open(){closeMenu();modal.showModal();input.select()}
+ document.addEventListener("rootbit:search",closeMenu)
  document.addEventListener('click',e=>{if(!menu.contains(e.target))closeMenu()})
  document.addEventListener('focusin',e=>{if(!e.target.closest('.top'))closeMenu()})
  // Keep native Tab order aligned with the navigation's position on each layout.
@@ -163,20 +157,10 @@ window.addEventListener('hashchange',legacyStudy);
  }
  mobile.addEventListener('change',arrangeNavigation)
  arrangeNavigation()
- $('searchOpen').onclick=open
- if(!/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelector('#searchOpen kbd').textContent='Ctrl K'
  document.addEventListener('keydown',e=>{
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}
   if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus()}
  })
  menu.onclick=()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true'))
- modal.onclick=e=>{if(e.target===modal||e.target.closest('a'))modal.close()}
- input.oninput=()=>{
-  const query=input.value.toLowerCase().trim().split(/\s+/)
-  for(const a of results)a.hidden=!query.every(s=>a.textContent.toLowerCase().includes(s))
-  modal.querySelector('p').hidden=results.some(a=>!a.hidden)
- }
- input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();results.find(a=>!a.hidden)?.click()}}
 })()
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;:&quot;252aeb724ba44f41b9ad7d3565e893b8&quot;}"></script>

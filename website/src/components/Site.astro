@@ -36,7 +36,7 @@ const repo = 'https://github.com/SrMessiSOL/rootbit'
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <link rel="preload" href="/manrope.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
-<meta name="theme-color" content="#061614"/>
+<meta name="theme-color" content="#061310"/>
 <meta name="description" content={description}/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Rootbit"/>
@@ -80,23 +80,18 @@ body.guide .manual article h1,body.verification .proof-guide h1:first-of-type,bo
 <a class="brandlink" href="/"><img src="/mark.svg" alt="" width="34" height="28"/>Rootbit</a>
 <nav aria-label="Main" id="navigation">{links.map(([url,label])=>
 <a href={'/'+url+'/'} aria-current={url===(page==='guide'?'docs':page)?'page':undefined}>{label}</a>)}</nav>
-<button id="searchOpen" aria-label="Search site" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><span>Search</span><kbd>⌘ K</kbd></button>
+<button id="searchOpen" aria-label="Search site" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><span>Find anything</span><kbd>⌘ K</kbd></button>
 <a class="git" href={repo}>GitHub ↗</a>
 {page==='index' && <button id="motion" aria-label="Pause animation">Ⅱ</button>}
 <button id="toggle" aria-expanded="false" aria-controls="navigation">Menu</button>
 </div></div>
-<dialog id="finder" aria-label="Search Rootbit">
-<form method="dialog"><input aria-label="Search" type="search" placeholder="Search docs, examples and benchmarks" autofocus/><button>Esc</button></form>
-<div id="resultsList">
-{[['/docs/#install','Install the compiler'],['/docs/#types','Types and account constraints'],['/docs/#test','Test a program'],['/verification/','Verification and proofs'],['/playground/','Playground and step debugger'],['/playground/#fees','Example · Fee limits'],['/playground/#orders','Example · Order book'],['/benchmarks/','Benchmarks · Compute units and ELF size'],['/settlement/','Historical settlement benchmarks'],[repo+'/blob/main/LANGUAGE.md','Language reference ↗']].map(([url,label])=><a href={url}>{label}</a>)}
-<p hidden>No matches. Try “fees” or “test”.</p></div>
-</dialog>
 <main id="content">
 {section>=0 && <div class="flow-band engraved">
 <div><b>0{section+1} / {sections[section][2].toUpperCase()}</b><span>{sections[section][3]}</span></div>
 <svg aria-hidden="true" viewBox="0 0 300 112"><use href={'/flow.svg#'+sections[section][4]}/></svg>
-<a href="/">ROOTBIT ↗</a></div>}
+<a href="/learn/">Start learning ↗</a></div>}
 <slot/>
+<dialog id="finder"></dialog>
 {section>=0 && <div class="flow-end"><span>UP NEXT / 0{sections.indexOf(next)+1}</span><a href={'/'+next[1]+'/'}>{next[2]} →</a></div>}
 </main>
 <div class="bottom"><div class="shell">
@@ -107,10 +102,9 @@ body.guide .manual article h1,body.verification .proof-guide h1:first-of-type,bo
 <script is:inline>
 (()=>{
  const $=id=>document.getElementById(id)
- const modal=$('finder'), input=modal.querySelector('input'), menu=$('toggle')
- const results=[...modal.querySelectorAll('a')]
+ const menu=$('toggle')
  function closeMenu(){menu.setAttribute('aria-expanded','false')}
- function open(){closeMenu();modal.showModal();input.select()}
+ document.addEventListener("rootbit:search",closeMenu)
  document.addEventListener('click',e=>{if(!menu.contains(e.target))closeMenu()})
  document.addEventListener('focusin',e=>{if(!e.target.closest('.top'))closeMenu()})
  // Keep native Tab order aligned with the navigation's position on each layout.
@@ -123,20 +117,10 @@ body.guide .manual article h1,body.verification .proof-guide h1:first-of-type,bo
  }
  mobile.addEventListener('change',arrangeNavigation)
  arrangeNavigation()
- $('searchOpen').onclick=open
- if(!/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelector('#searchOpen kbd').textContent='Ctrl K'
  document.addEventListener('keydown',e=>{
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}
   if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus()}
  })
  menu.onclick=()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true'))
- modal.onclick=e=>{if(e.target===modal||e.target.closest('a'))modal.close()}
- input.oninput=()=>{
-  const query=input.value.toLowerCase().trim().split(/\s+/)
-  for(const a of results)a.hidden=!query.every(s=>a.textContent.toLowerCase().includes(s))
-  modal.querySelector('p').hidden=results.some(a=>!a.hidden)
- }
- input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();results.find(a=>!a.hidden)?.click()}}
 })()
 </script>
 <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"252aeb724ba44f41b9ad7d3565e893b8"}'></script>

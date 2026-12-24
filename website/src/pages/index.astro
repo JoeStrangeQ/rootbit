@@ -13,11 +13,11 @@ window.addEventListener('hashchange',legacyStudy);
 <link rel="stylesheet" slot="head" href="/flow-home.css"/>
 
 <section class="hero"><canvas id="fibers" aria-hidden="true"></canvas>
-<div class="copy show"><div class="tag">Open source / Solana</div><h1>Rootbit</h1>
-<p class="intro">A programming language for <a href="/docs/">Solana programs</a>. Write the rules, check how they behave and inspect the <a href="#explore" id="asm">sBPF</a> they produce.</p>
-<div class="flow-actions"><a class="primary" href="/playground/wasm/">Open playground <span>→</span></a><a href="#journey">Trace a fee ↓</a><noscript><a href="/docs/">Read the guide</a></noscript></div>
+<div class="copy show"><div class="tag">Open source · Solana</div><h1>Rootbit</h1>
+<p class="intro">A language for <a href="/docs/">Solana programs</a>. Write a rule, test its limits and inspect the <a href="#explore" id="asm">sBPF</a> it compiles to.</p>
+<div class="flow-actions"><a class="primary" href="/playground/wasm/">Open playground <span>→</span></a><a href="#journey">See how it works ↓</a><noscript><a href="/docs/">Read the guide</a></noscript></div>
 </div>
-<div class="art"><canvas aria-label="The Rootbit symbol separates into three compiler layers and resolves into an instruction grid" role="img"></canvas>
+<div class="art"><div class="orbit" aria-hidden="true"></div><canvas aria-label="The Rootbit symbol separates into three compiler layers and resolves into an instruction grid" role="img"></canvas>
 <div class="readout" aria-hidden="true"><b>01 / SOURCE</b><span>FEES.ROOT</span></div><div class="controls" role="group" aria-label="Compilation stage"><span>.root</span><i></i><span>IR</span><i></i><span>sBPF</span></div></div>
 </section>
 <section id="journey" aria-label="Compilation walkthrough">
@@ -31,12 +31,12 @@ window.addEventListener('hashchange',legacyStudy);
 </div></section>
 
 <div class="bar" id="explore"><b>02 / Test the limit</b><span>fees.root &nbsp; · &nbsp; v4.0.0</span></div>
-<section class="lab"><div><h2>Find the<br>boundary.</h2><p>Choose a saved test in basis points. Watch what happens to the account when the fee crosses 10,000.</p>
-<div class="examples"><button>25</button><button>10,000</button><button>10,001</button></div>
-<div class="meter" aria-hidden="true"><i></i></div><output aria-live="polite"></output></div>
-<div class="panel"><div class="choose"><button>Source</button><button>Binary IR</button><button>sBPF</button><button id="copy">Copy</button></div>
+<section class="lab"><div><h2>Find the<br>boundary.</h2><p>The account starts at 25 basis points. Pick a saved test to see which requests change the fee.</p>
+<div class="examples" role="group" aria-label="Requested fee in basis points"><button>25</button><button>10,000</button><button>10,001</button></div>
+<div class="meter" aria-hidden="true"><i></i></div><div class="scale" aria-hidden="true"><span>0 bps</span><span>Limit · 10,000</span></div><output aria-live="polite"></output></div>
+<div class="panel"><div class="choose" role="group" aria-label="Program representation"><button>Source</button><button>Binary IR</button><button>sBPF</button><button id="copy">Copy</button></div>
 <pre tabindex="0"></pre>
-<div class="line"><span id="summary"></span><span>Compiled example</span></div></div></section>
+<div class="line"><span id="summary"></span><a href="/playground/#fees">Edit in playground ↗</a></div></div></section>
 <div class="bar"><b>03 / Community token</b><span>Solana</span></div>
 <section id="community-token" class="community stack" aria-labelledby="community-title">
   <div>

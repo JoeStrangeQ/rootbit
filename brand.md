@@ -4,7 +4,7 @@ Rootbit is an open-source programming language for Solana. Use the original mint
 
 ## Color and type
 
-Use dark evergreen #061614 for the canvas, #0C211C for surfaces, #8FFFC0 for Rootbit and primary actions, #EDF9F2 for text, #AAC5BC for supporting text and #FFCA83 for the comparison target. Use labels alongside color. Set headlines in a bold system sans with tight spacing. Reserve monospace for code, measurements and short labels. Show units and use tabular figures for comparisons.
+Use dark evergreen #061614 for the canvas, #0C211C for surfaces, #8FFFC0 for Rootbit and primary actions, #EDF9F2 for text, #AAC5BC for supporting text and #FFCA83 for the comparison target. Use labels alongside color. Set headlines in Manrope with tight spacing and longer reading text in IBM Plex Sans. Use the locally served font files. Reserve monospace for code, measurements and short labels. Show units and use tabular figures for comparisons.
 
 ## Editorial
 
