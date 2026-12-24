@@ -1,4 +1,4 @@
-import {submit,available} from './submit.js';
+import {submit,available} from './submit.js?v=2';
 const $=id=>document.getElementById(id);
 export function feedback({seconds,tries,hint,passed}){
   if(!available){

@@ -1,5 +1,5 @@
-const endpoint='';
-const key='';
+const endpoint='https://wzdphapdcgokumyhogxu.supabase.co/rest/v1/rpc/submit_rootbit_attempt';
+const key='sb_publishable_sICYF2169UNhssrH2tLsXQ_n1cC-qRE';
 export const available=Boolean(endpoint&&key);
 export async function submit(payload){
   if(!available)throw Error('Unavailable');

@@ -1,5 +1,5 @@
 if (["#results", "#submit"].includes(location.hash)) location.replace("/beta/cli/" + location.hash);
-import {feedback} from './feedback.js';
+import {feedback} from './feedback.js?v=2';
 const $=id=>document.getElementById(id);
 const cases=['Reject zero','Accept small increments','Allow exactly 100','Reject 101 and above','Handle large u64 inputs','Preserve the previous balance'];
 const initial=$('src').value;
