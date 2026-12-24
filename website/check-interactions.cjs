@@ -32,6 +32,10 @@ module.exports = async function checkInteractions(page, origin) {
       await input.fill(query)
       assert.equal(await page.locator('#finder a:visible').first().getAttribute('href'), target)
     }
+    await page.locator('.rb-facets').getByText('Shortcuts',{exact:true}).click()
+    await input.fill('receipt claim')
+    assert.equal(await page.locator('#finder a:visible').first().getAttribute('href'), '/benchmarks/#claim')
+    await page.locator('.rb-facets').getByText('All',{exact:true}).click()
     await input.fill('observatory')
     await page.keyboard.press('ArrowDown')
     assert.equal(await page.locator('#finder a:focus').getAttribute('href'), '/explore/')

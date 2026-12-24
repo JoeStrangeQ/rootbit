@@ -40,6 +40,9 @@
    ['/','Rootbit home'],['/beta/','Browser challenge · Paused'],['/docs/#install','Install the compiler'],
    ['/docs/#types','Types and account constraints'],['/docs/#test','Test a program'],
    ['/playground/#fees','Example · Fee limits'],['/playground/#orders','Example · Order book'],
+   ['/docs/#examples','TypeScript client examples'],['/docs/#verify','Proof assumptions'],
+   ['/verification/#vault','Interactive vault check'],['/benchmarks/#claim','Receipt claim comparison'],
+   ['/benchmarks/#stress','Signed DeFi operations'],['/playground/#portfolio','Example · Checked portfolio'],
    ['https://github.com/SrMessiSOL/rootbit/blob/main/LANGUAGE.md','Language reference ↗']
  ];
  function element(tag, label, parent) {
@@ -131,12 +134,35 @@
  const close=element('button','Esc',head);
  close.setAttribute('aria-label','Close search');
  close.onclick=()=>search.close();
+ const facets=element('div','',search);
+ facets.className='rb-facets';
+ facets.setAttribute('role','group');
+ facets.setAttribute('aria-label','Filter search results');
+ let category='All';
+ for(const title of ['All',...sections.map(([title])=>title),'Shortcuts']){
+   const button=element('button',title,facets);
+   button.type='button';
+   button.onclick=()=>{category=title;filter()};
+ }
  const results=element('div','',search);
  results.id='resultsList';
  const entries=[];
  for(const [title,items] of [...sections,['Shortcuts',more]]){
    for(const item of items){
      const a=link(results,[item[0],searchLabels[item[0]] || item[1]]);
+     a.dataset.category=title;
+     const name=element('strong','',a);
+     name.append(a.firstChild);
+     const ns='http://www.w3.org/2000/svg';
+     const icon=document.createElementNS(ns,'svg');
+     icon.setAttribute('viewBox','0 0 300 112');
+     icon.setAttribute('aria-hidden','true');
+     const shape=document.createElementNS(ns,'use');
+     const section=item[0].split('/')[1];
+     const symbol=({docs:'book',learn:'book',benchmarks:'bars',explore:'bars',playground:'trace',verification:'loop'})[section]||({Build:'trace',Inspect:'bars',Project:'loop',Shortcuts:'book'})[title];
+     shape.setAttribute('href','/flow.svg#'+symbol);
+     icon.append(shape);
+     a.prepend(icon);
      element('span',title,a);
      entries.push(a);
    }
@@ -147,21 +173,22 @@
  hint.className='rb-hint';
  function filter(){
    const terms=input.value.toLowerCase().trim().split(/\s+/);
+   for(const button of facets.children)button.setAttribute('aria-pressed',String(category===button.textContent));
    let count=0;
    for(const a of entries){
-     const label=(a.firstChild.textContent+' '+a.lastChild.textContent+' '+a.pathname).toLowerCase();
-     a.hidden=!terms.every(term=>label.includes(term));
+     const label=(a.textContent+' '+a.dataset.category+' '+a.pathname+' '+a.hash).toLowerCase();
+     a.hidden=(category!=='All'&&a.dataset.category!==category)||!terms.every(term=>label.includes(term));
      if(!a.hidden)count++;
    }
    countLabel.textContent=count===1?'1 result':count+' results';
-   message.textContent=count?'':'No matches. Try “fees”, “docs” or “playground”.';
+   message.textContent=count?'':category==='All'?'No matches. Try “fees”, “docs” or “playground”.':'No matches in '+category+'. Select All to search the entire site.';
    message.hidden=Boolean(count);
    results.scrollTop=0;
  }
  function open(){
    if(document.querySelector('dialog[open]'))return;
    document.dispatchEvent(new Event('rootbit:search'));
-   input.value='';filter();search.showModal();input.focus();
+   category='All';input.value='';filter();search.showModal();input.focus();
  }
  const buttons=[launch,document.querySelector('#searchOpen')];
  if(!buttons[1]){
@@ -188,7 +215,7 @@
  search.onkeydown=e=>{
    const shown=entries.filter(a=>!a.hidden);
    if(e.target===input&&e.key==='Enter'){e.preventDefault();shown[0]?.click();return}
-   if(!shown.length||!['ArrowUp','ArrowDown'].includes(e.key))return;
+   if(e.target.closest('.rb-facets')||!shown.length||!['ArrowUp','ArrowDown'].includes(e.key))return;
    e.preventDefault();
    const index=shown.indexOf(e.target);
    if(e.key==='ArrowDown')shown[(index+1)%shown.length].focus();
