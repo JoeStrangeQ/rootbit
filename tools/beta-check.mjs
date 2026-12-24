@@ -23,3 +23,4 @@ const rows=[...Array(7).fill(success),{...success,seconds:300},{...success,help:
 assert.deepEqual(metrics(rows).map(m=>m.value),[90,80,80,8.6])
 assert(metrics([]).every(m=>m.value===null))
 console.log('D01 sample fixtures passed. No responses written.')
+assert.equal(csv(header+'\n'+row.replace('dev2','dev6')),row.replace('dev2','dev6'))
