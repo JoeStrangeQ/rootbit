@@ -56,7 +56,7 @@ accept</textarea><details open><summary>Simulation · JSON test case</summary>
 <div id="regs"></div><small>Registers before this instruction. Highlighted values changed since the previous step.</small>
 <details><summary>Final account fields</summary><code id="state"></code></details></div></article>
 <footer><span id="status" role="status"></span><small>Browser compiler · No wallet or network deployment · Ctrl/⌘ + Enter</small><a style="color:#aac0ca" href="NOTICE.txt">Licenses</a></footer><div class="flow-end"><span>UP NEXT / 03</span><a href="/benchmarks/">Benchmarks →</a></div></main>
-<script src="runtime.js"></script>
+<script src="runtime.js?v=2"></script>
 <script>
 const $=id=>document.getElementById(id);
 let compiled,version=0;
@@ -75,14 +75,8 @@ function reset(){$('debug').hidden=true;version++;compiled=null;$('save').disabl
 async function build(run=false){
  reset();const n=version;$('status').textContent='Compiling…';
  try{
- let v;
- if(window.browserCompile){
-   v=await window.browserCompile($('src').value,run?$('fixture').value:null);
- }else{
- const body=run?JSON.stringify({source:$('src').value,fixture:$('fixture').value}):$('src').value;
- const r=await fetch(run?'/simulate':'/compile',{method:'POST',headers:{'Content-Type':'text/plain'},body});
- v=await r.json();if(!r.ok)throw Error(v.error||'Compilation failed');
- }
+ if(!window.browserCompile) throw Error('Browser runtime unavailable. Reload the page to retry.');
+ const v=await window.browserCompile($('src').value,run?$('fixture').value:null);
  if(n!==version)return;
  compiled=v;if(run)trace(v.simulation);if(run)$('tab').value='simulation';show();$('save').disabled=false;$('status').textContent=atob(v.elf).length+' bytes · '+v.profile.stack_bytes+' stack bytes · ≤ '+v.profile.max_instructions+' local instructions';
  }catch(e){if(n!==version)return;$('status').className='bad';$('status').textContent=run?'Simulation error':'Compile error';$('out').textContent=e.message}

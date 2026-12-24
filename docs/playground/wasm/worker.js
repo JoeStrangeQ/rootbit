@@ -1,5 +1,5 @@
-importScripts('pyodide.js');
 async function start() {
+  importScripts('pyodide.js');
   const py = await loadPyodide({indexURL:new URL('./',self.location.href).href});
   const response = await fetch('compiler.zip');
   if (!response.ok) throw Error('Missing compiler archive');
@@ -16,10 +16,11 @@ def build_case(source, fixture):
 `);
   return py.globals.get('build_case');
 }
-const ready = start();
-self.onmessage = async ({data:{id,source,fixture}}) => {
-  try {
-    const compile = await ready;
-    self.postMessage({id,result:JSON.parse(compile(source,fixture))});
-  } catch (err) { self.postMessage({id,error:String(err)}); }
-};
+start().then(compile => {
+  self.onmessage = ({data:{id,source,fixture}}) => {
+    try {
+      self.postMessage({id,result:JSON.parse(compile(source,fixture))});
+    } catch (err) { self.postMessage({id,error:String(err)}); }
+  };
+  self.postMessage({ready:true});
+}).catch(err => self.postMessage({startupError:String(err)}));
