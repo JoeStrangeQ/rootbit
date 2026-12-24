@@ -109,21 +109,11 @@ h1::after{content:'';display:inline-block;width:.105em;height:.105em;background:
 .meter{height:34px;margin-top:16px;position:relative;background:repeating-linear-gradient(90deg,#234035 0 2px,transparent 2px 7px)}
 .meter i{display:block;width:var(--fill,1%);height:100%;background:repeating-linear-gradient(90deg,var(--tone,#8fffc0) 0 2px,transparent 2px 7px);transition:width .42s ease}
 .meter:after{content:'';position:absolute;inset:-4px 2% -4px auto;border-right:1px solid #e7fff2}
-.atlas{display:grid;grid-template-columns:1fr 1fr;gap:0 5%;padding:24px 0 84px}
-.atlas a{display:grid;grid-template-columns:1fr 31% auto;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:32px 0;position:relative}
-.atlas strong{font:700 clamp(26px,2.55vw,42px) M;letter-spacing:-.05em}
-.atlas small{display:block;color:var(--muted);font:13px/1.5 var(--mono);margin-top:8px}
-.atlas svg{width:100%;height:100px;transition:transform .5s}
-.atlas a:hover svg{transform:scale(1.15)}
-.atlas a:hover{color:var(--mint);border-color:var(--mint)}
-.atlas .signal{animation-play-state:paused}
-.atlas a:is(:hover,:focus-visible) .signal{animation-play-state:running}
-.atlas i{font:22px var(--mono);color:var(--mint)}
 .endmark{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at bottom,#144e36,transparent 68%);height:clamp(180px,27vw,410px)}
 .endmark strong{font:800 clamp(84px,19vw,270px)/1 M;color:#bcffcf;letter-spacing:-.085em;padding-right:.08em;background:linear-gradient(#ddffe9 20%,#83ffc1 50%,#136946 94%);background-clip:text;color:transparent;mask-image:repeating-linear-gradient(black 0 3px,#0006 3px 4px)}
 .endmark svg{position:absolute;width:105%;height:100%;inset:0;z-index:-1;transform:translateY(var(--shift,0px))}
 footer a:last-child{margin-left:auto}
-@media(max-width:850px){.lab,.atlas{grid-template-columns:minmax(0,1fr)}.lab{gap:26px;padding:45px 0 68px}.lab .panel{margin-right:10px;box-shadow:5px 5px #09100e,6px 6px #355345}.atlas{padding:0 0 42px}.atlas a{padding:22px 0;gap:6px}.atlas svg{height:78px}.atlas small{font-size:11px}.atlas strong{font-size:clamp(21px,6.5vw,30px)}footer{gap:16px}footer span{width:100%}.lab output{font-size:12px}.lab .choose{gap:9px}.lab pre{font-size:12px}}
+@media(max-width:850px){.lab{grid-template-columns:minmax(0,1fr)}.lab{gap:26px;padding:45px 0 68px}.lab .panel{margin-right:10px;box-shadow:5px 5px #09100e,6px 6px #355345}.atlas{padding:0 0 42px}footer{gap:16px}footer span{width:100%}.lab output{font-size:12px}.lab .choose{gap:9px}.lab pre{font-size:12px}}
 @media(max-width:480px){header nav a:nth-child(3){display:none}header nav{gap:11px;font-size:12px}.lab .line{font-size:9px}.endmark{height:140px}}
 .endmark svg{opacity:.31;mask-image:linear-gradient(90deg,#000,transparent 48%,#000)}
 .endmark strong{background-image:linear-gradient(#e3fff0 18%,#86ffc4 52%,#318860 91%)}
@@ -136,15 +126,27 @@ body.start #content{font-family:M,Arial,sans-serif}
 .start .lab .panel{min-width:0}
 .start .art:hover{transform:none}
 .start .flight article[hidden]{display:none}
-.start .atlas a:hover strong{color:var(--mint)}
+
 @media(max-width:850px){.start .hero h1{font-size:clamp(70px,20vw,105px)}}
 @media(max-width:650px){.lab .choose button{min-height:44px;padding:6px 0}}
 .flight mark{white-space:nowrap}
-.start .atlas a:hover{text-decoration:none}
+
 .start .hero h1{margin:19px 0 28px -.055em}
 .start .lab h2,.start .flight h2{margin-bottom:24px}
 @media(max-width:850px){.start .flight h2{margin-bottom:12px}}
 @media(scripting:none){
  .start #journey,.start #motion,.start .lab,.start #explore,.start .art{display:none}
  .start .hero{grid-template-columns:1fr}
+}
+
+.community{display:grid;grid-template-columns:55% 45%;align-items:center;padding:clamp(44px,6vw,96px) 0;background:radial-gradient(ellipse at 75% 45%,#10483066,transparent 53%)}
+.community h2{font:800 clamp(44px,6vw,94px)/1 M;letter-spacing:-.066em;color:var(--mint)}
+.community p{max-width:50ch;line-height:1.6}
+.community svg{width:100%;display:block}
+.community .flow-actions{align-items:center;flex-wrap:wrap}
+@media(max-width:850px){
+.community{grid-template-columns:1fr;background:radial-gradient(ellipse at 50% 20%,#10483080,transparent 50%)}
+.community svg{grid-row:1;width:min(90%,340px);margin:0 auto 24px}
+.community p{font-size:16px}
+.community .flow-actions{gap:20px}
 }
