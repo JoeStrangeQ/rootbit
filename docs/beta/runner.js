@@ -3,7 +3,7 @@ const base='/playground/wasm/';
 async function load(){
   importScripts(base+'pyodide.js');
   const py=await loadPyodide({indexURL:new URL(base,location.href).href});
-  const [bundle,tests]=await Promise.all([fetch(base+'compiler.zip'),fetch('counter.py')]);
+  const [bundle,tests]=await Promise.all([fetch(base+'compiler.zip'),fetch('vault.py')]);
   if(!bundle.ok||!tests.ok)throw Error('Missing compiler or challenge');
   py.unpackArchive(await bundle.arrayBuffer(),'zip');
   py.runPython(await tests.text());

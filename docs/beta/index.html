@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Browser Challenge · Rootbit</title>
-<meta name="description" content="Edit a Solana counter in your browser and pass six automated tests. No install, wallet or SOL required.">
+<meta name="description" content="Build and test your first Solana program in five minutes, entirely in your browser. No install, wallet or SOL required.">
 <link rel="canonical" href="https://rootbit.org/beta/"><link rel="icon" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rootbit.org/beta/">
@@ -11,8 +11,8 @@
 <meta name="twitter:site" content="@rootbitlang">
 <meta property="og:title" content="Your first Solana program in five minutes?">
 <meta name="twitter:title" content="Your first Solana program in five minutes?">
-<meta property="og:description" content="Edit a real Rootbit program and pass six checks in your browser. No install or wallet needed.">
-<meta name="twitter:description" content="Edit a real Rootbit program and pass six checks in your browser. No install or wallet needed.">
+<meta property="og:description" content="Compile my-vault, run the original test and verify the build in your browser. No install or wallet needed.">
+<meta name="twitter:description" content="Compile my-vault, run the original test and verify the build in your browser. No install or wallet needed.">
 <meta property="og:image" content="https://rootbit.org/cards/beta-v6.png">
 <meta name="twitter:image" content="https://rootbit.org/cards/beta-v6.png">
 <meta property="og:image:alt" content="Rootbit 4.1 beta. A five-minute challenge to build your first Solana program.">
@@ -21,40 +21,39 @@
 <meta property="og:image:height" content="600">
 <meta property="og:image:type" content="image/png">
 <meta name="referrer" content="no-referrer">
-<link rel="stylesheet" href="challenge.css"><script type="module" src="challenge.js?v=2"></script>
+<link rel="stylesheet" href="challenge.css"><script type="module" src="challenge.js?v=3"></script>
 </head><body>
 <nav><a class="brand" href="/"><img src="/favicon.svg" width="38" height="38" alt="">Rootbit</a>
 <a href="/playground/wasm/">Playground</a><a href="/beta/cli/">CLI study ↗</a></nav>
 <main>
 <header id="intro">
 <div><div class="tag">Browser challenge &nbsp; / &nbsp; 01</div>
-<h1>One counter.<br>Five minutes.</h1>
-<p>Can you make a Solana counter reject large increments? Edit a real Rootbit program and pass six checks in your browser.</p>
+<h1>Your first<br>Rootbit build.</h1>
+<p>Can you build your first Solana program in under five minutes? Compile my-vault, run the original test and verify the build in your browser.</p>
 <button id="start">Start challenge →</button>
-<p class="note" id="loading" role="status">No install, wallet or SOL. The clock starts after the compiler loads.</p></div>
+<p class="note" id="loading" role="status">No install, wallet or SOL. The clock starts when you press Start.</p></div>
 <aside aria-hidden="true"><div><small>TIME TARGET</small>05:00<small>MIN &nbsp; / &nbsp; SEC</small></div></aside>
 </header>
 <section id="exercise" hidden>
-<div class="row"><div class="tag">01 &nbsp; / &nbsp; Counter</div><span id="clock">00:00</span></div>
-<h2 id="task" tabindex="-1">Set the limit.</h2>
-<p>Accept increments from <b>1 to 100</b> inclusive. Reject zero and anything larger than 100 using <code>require</code>. Add valid amounts to the existing value. Keep the input and account declarations.</p>
+<div class="row"><div class="tag">01 &nbsp; / &nbsp; my-vault</div><span id="clock">00:00</span></div>
+<h2 id="task" tabindex="-1">Build my-vault.</h2>
+<p>Run <b>Compile &amp; test</b> on the starter below. The program doubles the input. With <code>amount = 21</code>, it should replace the stored value of 41 with 42. Your browser will verify the build automatically.</p>
 <div class="grid">
 <article class="editor">
-<div class="row"><label for="src">counter.root</label><button id="reset" class="quiet">Reset code</button></div>
-<textarea id="src" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="4096">program counter
+<div class="row"><label for="src">my-vault/src/main.root</label><button id="reset" class="quiet">Reset code</button></div>
+<textarea id="src" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" wrap="off" maxlength="4096">program my_vault
 input amount:u64
 account state signer mut owned value:u64
-
-require amount > 0
-# Add your upper limit here
-
-state.value = state.value + amount
-accept</textarea>
+require amount &lt;= 1000000
+prove amount * 2 &lt;= 2000000
+state.value = amount * 2
+accept
+</textarea>
 <div class="row"><button id="run">Compile &amp; test ▶</button><small>Ctrl / ⌘ + Enter</small></div>
 </article>
-<article class="checks"><div class="row"><strong>Test cases</strong><b id="score">— / 6</b></div>
-<ol id="checks"></ol><div id="status" role="status">Run the starter to see which checks fail.</div>
-<details id="hint"><summary>Show a hint</summary><p>Each <code>require</code> must be true. Use <code>&lt;=</code> for an inclusive upper bound. Put the check before the write.</p></details>
+<article class="checks"><div class="row"><strong>Build checks</strong><b id="score">— / 3</b></div>
+<ol id="checks"></ol><div id="status" role="status">Ready to build. No edits required.</div>
+<details id="hint"><summary>Show a hint</summary><p>Use Reset code to restore the original program and run it again. The timer keeps running.</p></details>
 </article></div>
 <button id="stop" class="link">I'm stuck · Finish challenge</button>
 </section>
@@ -62,7 +61,7 @@ accept</textarea>
 <div class="tag">Challenge result</div>
 <h2 tabindex="-1" id="headline"></h2><p id="recap"></p>
 <div class="grid"><article>
-<canvas id="card" width="1200" height="600" role="img" aria-label="Rootbit challenge result"></canvas>
+<canvas id="card" width="1200" height="600" role="img" aria-label="Rootbit my-vault result"></canvas>
 <div class="actions"><button id="copy">Copy card</button><button id="native">Share image</button><a id="tweet" target="_blank" rel="noopener noreferrer">Post on X ↗</a></div>
 <p class="note" id="sharing" role="status">Copy the card, then paste it into the X composer. Only the result text and link are prefilled.</p>
 <a id="more" href="/playground/wasm/">Keep building in the playground →</a>
@@ -73,7 +72,7 @@ accept</textarea>
 <label>What would you change? <small>Optional</small><textarea id="comment" rows="3" maxlength="350" placeholder="No secrets or private code"></textarea></label>
 <label class="choice"><input type="checkbox" id="contact"> Rootbit may contact me about this attempt.</label>
 <div id="identity" hidden>
-<label>Preferred username<input id="username" maxlength="50" autocomplete="off"></label>
+
 <label>Contact via<select id="channel"><option>X</option><option>Email</option></select></label>
 <label id="addressLabel">X handle<input id="address" maxlength="150" autocomplete="off"></label>
 </div>
