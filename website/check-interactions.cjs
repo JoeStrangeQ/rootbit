@@ -96,4 +96,12 @@ module.exports = async function checkInteractions(page, origin) {
   await quick.locator('[data-view="debug"]').click()
   assert.equal(await page.inputValue('#cursor'),'1')
   assert(await page.locator('#stepMap i').count()>0)
+  const previous=await page.inputValue('#src')
+  await page.keyboard.press('Control+k')
+  await page.locator('#finder input').fill('checked portfolio')
+  await page.locator('#finder input').press('Enter')
+  await page.waitForURL(origin + '/playground/#portfolio')
+  assert.equal(await page.locator('#filename').textContent(),'portfolio.root')
+  assert.notEqual(await page.inputValue('#src'),previous)
+  await page.waitForFunction(()=>!document.querySelector('#save').disabled,null,{timeout:60000})
 }

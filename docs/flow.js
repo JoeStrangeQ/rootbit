@@ -211,7 +211,20 @@
    }
  });
  input.oninput=filter;
- search.onclick=e=>{if(e.target===search||e.target.closest('a'))search.close()};
+ search.onclick=e=>{
+   const target=e.target.closest('a');
+   if(e.target===search||target)search.close();
+   if(!target||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+   if(location.pathname!=='/playground/'||target.pathname!==location.pathname)return;
+   const example=document.getElementById('example');
+   const index={'#fees':3,'#orders':4,'#portfolio':2}[target.hash];
+   // Before startup the playground reads the fragment when it becomes ready.
+   if(index===undefined||!example||example.disabled)return;
+   if(example.selectedIndex!==index){
+     example.selectedIndex=index;
+     example.dispatchEvent(new Event('change',{bubbles:true}));
+   }
+ };
  search.onkeydown=e=>{
    const shown=entries.filter(a=>!a.hidden);
    if(e.target===input&&e.key==='Enter'){e.preventDefault();shown[0]?.click();return}
