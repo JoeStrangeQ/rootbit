@@ -92,11 +92,18 @@ window.addEventListener('hashchange',legacyStudy);
 </div></section>
 
 <div class="bar" id="explore"><b>02 / Test the limit</b><span>fees.root &nbsp; · &nbsp; v4.0.0</span></div>
-<section class="lab"><div><h2>Find the<br>boundary.</h2><p>The account starts at 25 basis points. Pick a saved test to see which requests change the fee.</p>
+<section class="lab"><div><h2>Find the<br>boundary.</h2><p>Choose a recorded run. Each starts with a fee of 25 basis points.</p>
 <div class="examples" role="group" aria-label="Requested fee in basis points"><button>25</button><button>10,000</button><button>10,001</button></div>
-<div class="meter" aria-hidden="true"><i></i></div><div class="scale" aria-hidden="true"><span>0 bps</span><span>Limit · 10,000</span></div><output aria-live="polite"></output></div>
+<div class="trace">
+<div class="trace-path"><div>Request<strong id="request"></strong></div>
+<svg viewBox="0 0 160 54" aria-hidden="true" preserveAspectRatio="none">
+<path d="M0 3 C60 3 48 27 80 27 S120 51 160 51"></path><path d="M0 7 C60 7 48 27 80 27 S120 47 160 47"></path><path d="M0 11 C60 11 48 27 80 27 S120 43 160 43"></path><path d="M0 15 C60 15 48 27 80 27 S120 39 160 39"></path><path d="M0 19 C60 19 48 27 80 27 S120 35 160 35"></path><path d="M0 23 C60 23 48 27 80 27 S120 31 160 31"></path><path d="M0 27 C60 27 48 27 80 27 S120 27 160 27"></path><path d="M0 31 C60 31 48 27 80 27 S120 23 160 23"></path><path d="M0 35 C60 35 48 27 80 27 S120 19 160 19"></path><path d="M0 39 C60 39 48 27 80 27 S120 15 160 15"></path><path d="M0 43 C60 43 48 27 80 27 S120 11 160 11"></path><path d="M0 47 C60 47 48 27 80 27 S120 7 160 7"></path><path d="M0 51 C60 51 48 27 80 27 S120 3 160 3"></path>
+</svg>
+<div>Stored fee<strong id="stored"></strong></div></div>
+<div class="meter" aria-hidden="true"><i></i></div><div class="scale" aria-hidden="true"><span>0 bps</span><span>Limit · 10,000</span></div><output aria-live="polite"></output></div></div>
 <div class="panel"><div class="choose" role="group" aria-label="Program representation"><button>Source</button><button>Binary IR</button><button>sBPF</button><button id="copy">Copy</button></div>
-<pre tabindex="0"></pre>
+<div class="lens"><span id="location"></span><strong id="literal"></strong></div>
+<pre tabindex="0" aria-label="Recorded compiler output"></pre>
 <div class="line"><span id="summary"></span><a href="/playground/#fees">Edit in playground ↗</a></div></div></section>
 <div class="bar"><b>03 / Community token</b><span>Solana</span></div>
 <section id="community-token" class="community stack" aria-labelledby="community-title">

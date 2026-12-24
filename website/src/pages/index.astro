@@ -31,11 +31,18 @@ window.addEventListener('hashchange',legacyStudy);
 </div></section>
 
 <div class="bar" id="explore"><b>02 / Test the limit</b><span>fees.root &nbsp; · &nbsp; v4.0.0</span></div>
-<section class="lab"><div><h2>Find the<br>boundary.</h2><p>The account starts at 25 basis points. Pick a saved test to see which requests change the fee.</p>
+<section class="lab"><div><h2>Find the<br>boundary.</h2><p>Choose a recorded run. Each starts with a fee of 25 basis points.</p>
 <div class="examples" role="group" aria-label="Requested fee in basis points"><button>25</button><button>10,000</button><button>10,001</button></div>
-<div class="meter" aria-hidden="true"><i></i></div><div class="scale" aria-hidden="true"><span>0 bps</span><span>Limit · 10,000</span></div><output aria-live="polite"></output></div>
+<div class="trace">
+<div class="trace-path"><div>Request<strong id="request"></strong></div>
+<svg viewBox="0 0 160 54" aria-hidden="true" preserveAspectRatio="none">
+{Array.from({length:13},(_,i)=><path d={`M0 ${3+i*4} C60 ${3+i*4} 48 27 80 27 S120 ${51-i*4} 160 ${51-i*4}`} />)}
+</svg>
+<div>Stored fee<strong id="stored"></strong></div></div>
+<div class="meter" aria-hidden="true"><i></i></div><div class="scale" aria-hidden="true"><span>0 bps</span><span>Limit · 10,000</span></div><output aria-live="polite"></output></div></div>
 <div class="panel"><div class="choose" role="group" aria-label="Program representation"><button>Source</button><button>Binary IR</button><button>sBPF</button><button id="copy">Copy</button></div>
-<pre tabindex="0"></pre>
+<div class="lens"><span id="location"></span><strong id="literal"></strong></div>
+<pre tabindex="0" aria-label="Recorded compiler output"></pre>
 <div class="line"><span id="summary"></span><a href="/playground/#fees">Edit in playground ↗</a></div></div></section>
 <div class="bar"><b>03 / Community token</b><span>Solana</span></div>
 <section id="community-token" class="community stack" aria-labelledby="community-title">

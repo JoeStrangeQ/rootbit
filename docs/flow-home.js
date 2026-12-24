@@ -10,12 +10,22 @@ const assembly=files[2].split('\n');
 const requestStart=assembly.findIndex(line=>line.startsWith('00024 '));
 function code(i){
 example=i;select('.choose button:not(#copy)',i);
-pre.replaceChildren();files[i].split('\n').forEach((line,j)=>{
-const number=document.createElement('span');number.textContent=String(j+1).padStart(2,'0')+'   ';pre.append(number);
+const lines=files[i].split('\n');
+const target=i===2?requestStart+3:lines.findIndex(line=>line.includes(i===1?'10 27':'10000'));
+$('#location').textContent=['Type constraint','Little-endian bytes','Branch instruction'][i];
+$('#literal').textContent=i===1?'10 27':'10,000';
+pre.replaceChildren();lines.forEach((line,j)=>{
+const row=document.createElement('span');
+row.className=j===target?'listing focus-line':'listing';
+pre.append(row);
+const number=document.createElement('span');number.textContent=String(j+1).padStart(2,'0')+'   ';row.append(number);
 for(const word of line.split(/(\b(?:account|type|let|input|program|accept|mut|owned|goto|if|exit|\d+)\b)/)){
-const t=document.createElement(/^\d+$/.test(word)?'em':/^(account|type|let|input|program|accept|mut|owned|goto|if|exit)$/.test(word)?'b':'code');t.textContent=word;pre.append(t)
+const t=document.createElement(/^\d+$/.test(word)?'em':/^(account|type|let|input|program|accept|mut|owned|goto|if|exit)$/.test(word)?'b':'code');t.textContent=word;row.append(t)
 }pre.append('\n')});
-pre.scrollTop=i===2?requestStart*parseFloat(getComputedStyle(pre).lineHeight):0;
+const focus=pre.querySelector('.focus-line');
+pre.scrollTop=focus ? focus.offsetTop-2*parseFloat(getComputedStyle(pre).lineHeight) : 0;
+// Keep the branch expression visible even when the encoded bytes need horizontal scrolling.
+pre.scrollLeft=i===2 && focus ? Math.max(0,focus.offsetWidth-pre.clientWidth) : 0;
 pre.classList.remove('show');void pre.offsetWidth;pre.classList.add('show');
 $('#summary').textContent=['7 lines · Rootbit','340 bytes · RB 6.1','496 bytes · ELF'][i];
 
@@ -23,7 +33,11 @@ $('#summary').textContent=['7 lines · Rootbit','340 bytes · RB 6.1','496 bytes
 all('.choose button:not(#copy)').forEach((b,i)=>b.onclick=()=>code(i));
 $('#asm').onclick=()=>code(2);
 $('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(files[example]);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(pre);window.getSelection().removeAllRanges();window.getSelection().addRange(r);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1500)};
-function test(i){select('.examples button',i);let r=runs[i],o=$('output');o.style.color=r.status?'#ffc68a':'';o.textContent=(r.status?'Rejected · error '+r.status+' · ':'Accepted · ')+'config.fee = '+r.state['config.fee']}
+function test(i){select('.examples button',i);let r=runs[i],o=$('output');const request=[25,10000,10001][i];
+$('#request').textContent=request.toLocaleString('en-US');
+$('#stored').textContent=r.state['config.fee'].toLocaleString('en-US');
+$('.trace').classList.toggle('rejected',Boolean(r.status));
+o.style.color=r.status?'#ffc68a':'';o.textContent=(r.status?'Rejected · error '+r.status+' · ':'Accepted · ')+'config.fee = '+r.state['config.fee']}
 all('.examples button').forEach((b,i)=>b.onclick=()=>test(i));test(0);
 
 
