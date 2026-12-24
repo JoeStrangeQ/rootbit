@@ -1,6 +1,7 @@
 if (["#results", "#submit"].includes(location.hash)) location.replace("/beta/cli/" + location.hash);
-import {feedback} from './feedback.js?v=3';
+import {feedback} from './feedback.js?v=4';
 const $=id=>document.getElementById(id);
+import {duration} from './board.js?v=4';
 const cases=['Compile my-vault','Run the local test · 21 → 42','Verify 456 bytes and SHA-256'];
 const initial=$('src').value;
 let worker,timeout,interval,start,tries=0,hint=false,passed=null,finished=false,card;
@@ -88,7 +89,8 @@ $('stop').onclick=()=>finish(false);
 function finish(success){
   if(finished)return;
   finished=true;
-  const seconds=elapsed();
+  const ms=Math.max(1,Math.floor(performance.now()-start));
+  const seconds=Math.floor(ms/1000);
   clearInterval(interval);
   worker?.terminate();
   $('exercise').hidden=true;
@@ -96,17 +98,17 @@ function finish(success){
   $('headline').textContent=success?(seconds<300?'Under five minutes!':'Build verified.'):'Thanks for trying.';
   $('headline').focus();
   const score=passed===null?'No current score':passed+'/3 checks';
-  $('recap').textContent=[success?'Local tests passed: 1 · 21 → 42 · 456 bytes verified':score,time(seconds),tries+' run'+(tries===1?'':'s'),hint?'Hint used':'No hint'].join(' · ');
+  $('recap').textContent=[success?'Local tests passed: 1 · 21 → 42 · 456 bytes verified':score,duration(ms),tries+' run'+(tries===1?'':'s'),hint?'Hint used':'No hint'].join(' · ');
   const more=new URL('/playground/wasm/',location.origin);
   const project=encodeURIComponent(JSON.stringify({v:1,source:$('src').value,fixture:JSON.stringify({
     inputs:{amount:21},accounts:{state:{value:41}},expect:{'state.value':42}})}));
   if(project.length<16000)more.hash='project='+project;
   $('more').href=more.href;
-  const text=success?'I passed the @rootbitlang my-vault build challenge in '+time(seconds)+'. Can you beat my time?':
+  const text=success?'I passed the @rootbitlang my-vault build challenge in '+duration(ms)+'. Can you beat my time?':
     'I tried the @rootbitlang Solana my-vault challenge. Can you pass the original test?';
   $('tweet').href='https://twitter.com/intent/tweet?'+new URLSearchParams({text,url:'https://rootbit.org/beta/'});
   draw(success,seconds,score);
-  feedback({seconds,tries,hint,passed,success});
+  feedback({ms,seconds,tries,hint,passed,success});
 }
 async function draw(success,seconds,score){
   $('copy').disabled=true;

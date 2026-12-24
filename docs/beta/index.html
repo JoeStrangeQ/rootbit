@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="600">
 <meta property="og:image:type" content="image/png">
 <meta name="referrer" content="no-referrer">
-<link rel="stylesheet" href="challenge.css"><script type="module" src="challenge.js?v=3"></script>
+<link rel="stylesheet" href="challenge.css?v=4"><script type="module" src="challenge.js?v=4"></script>
 </head><body>
 <nav><a class="brand" href="/"><img src="/favicon.svg" width="38" height="38" alt="">Rootbit</a>
 <a href="/playground/wasm/">Playground</a><a href="/beta/cli/">CLI study ↗</a></nav>
@@ -30,7 +30,7 @@
 <div><div class="tag">Browser challenge &nbsp; / &nbsp; 01</div>
 <h1>Your first<br>Rootbit build.</h1>
 <p>Can you build your first Solana program in under five minutes? Compile my-vault, run the original test and verify the build in your browser.</p>
-<button id="start">Start challenge →</button>
+<button id="start">Start challenge →</button> <a class="jump" href="#leaderboard">Leaderboard ↓</a>
 <p class="note" id="loading" role="status">No install, wallet or SOL. The clock starts when you press Start.</p></div>
 <aside aria-hidden="true"><div><small>TIME TARGET</small>05:00<small>MIN &nbsp; / &nbsp; SEC</small></div></aside>
 </header>
@@ -70,17 +70,31 @@ accept
 <form id="feedback" autocomplete="off">
 <label>Ease of use · 1 difficult, 10 easy<select id="rating" required><option value="">Choose a score</option></select></label>
 <label>What would you change? <small>Optional</small><textarea id="comment" rows="3" maxlength="350" placeholder="No secrets or private code"></textarea></label>
+<div id="entry" hidden>
+<label class="choice"><input type="checkbox" id="publish"> Publish my alias and time on the leaderboard</label>
+<label id="aliasField" hidden>Public alias<input id="alias" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" placeholder="e.g. MintFox" autocomplete="off">
+<small>3–20 letters, numbers or underscores. Use a nickname different from your contact.</small></label>
+</div>
 <label class="choice"><input type="checkbox" id="contact"> Rootbit may contact me about this attempt.</label>
 <div id="identity" hidden>
 
 <label>Contact via<select id="channel"><option>X</option><option>Email</option></select></label>
 <label id="addressLabel">X handle<input id="address" maxlength="150" autocomplete="off"></label>
+<label>Solana wallet <small>Optional · private</small><input id="wallet" maxlength="44" spellcheck="false" autocapitalize="none" autocomplete="off" placeholder="Public address only"></label>
+<p class="note">Only paste a public address. Never share a seed phrase or private key. No connection or signature required.</p>
 </div>
-<p class="note" id="privacy">Optional. Only send details you want to share with Rootbit and the administrators of the shared Supabase project (Raise Ready). Deletion is scheduled within 90 days. Contact details stay off your public card. Your program is never included.</p>
+<p class="note" id="privacy">Optional. Only send details you want to share with Rootbit and the administrators of the shared Supabase project (Raise Ready). Deletion is scheduled within 90 days. Your contact and wallet stay private. Only an opted-in alias and time can appear on the leaderboard. Your program is never included.</p>
 <button>Review feedback →</button>
 </form>
 <div id="review" hidden><pre id="summary"></pre><button class="link" id="edit">Edit</button><button id="send">Send privately</button><p class="note" id="delivery"></p></div>
 </article></div>
+</section>
+<section id="leaderboard" aria-labelledby="boardTitle">
+<div class="tag">my-vault &nbsp; / &nbsp; Top 50</div>
+<div class="row"><h2 id="boardTitle">Leaderboard</h2><button id="refresh" class="quiet">Refresh</button></div>
+<p class="note">Fastest time per public alias in the last 90 days. Ties share a rank. Times include compiler loading and are reported by the browser. Times and aliases are unverified.</p>
+<p id="boardStatus" role="status"></p>
+<table id="ranking" hidden><thead><tr><th>Rank</th><th>Alias</th><th>Best time</th></tr></thead><tbody id="scores"></tbody></table>
 </section>
 <footer><span>Rootbit 4.1 · Browser challenge</span><a href="/beta/cli/">Testing the local CLI? Go to the installation study →</a></footer>
 </main></body></html>
