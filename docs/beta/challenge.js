@@ -1,7 +1,9 @@
+import {clock} from './submit.js?v=5';
+let ticket=null;
 if (["#results", "#submit"].includes(location.hash)) location.replace("/beta/cli/" + location.hash);
-import {feedback} from './feedback.js?v=4';
+import {feedback} from './feedback.js?v=5';
 const $=id=>document.getElementById(id);
-import {duration} from './board.js?v=4';
+import {duration} from './board.js?v=5';
 const cases=['Compile my-vault','Run the local test · 21 → 42','Verify 456 bytes and SHA-256'];
 const initial=$('src').value;
 let worker,timeout,interval,start,tries=0,hint=false,passed=null,finished=false,card;
@@ -35,7 +37,7 @@ function unavailable(){
 }
 function boot(retry=false){
   try{
-    worker=new Worker('runner.js?v=3');
+    worker=new Worker('runner.js?v=5');
     timeout=setTimeout(unavailable,60000);
     worker.onerror=unavailable;
     worker.onmessage=({data})=>{
@@ -58,15 +60,20 @@ function boot(retry=false){
         return;
       }
       checks(data.results);
-      if(passed===cases.length)return finish(true);
+      if(passed===cases.length)return finish(true,data.elf);
       $('status').textContent=data.results.find(Boolean)+' Reset the code and try again.';
     };
   }catch{unavailable();}
 }
-$('start').onclick=()=>{
+$('start').onclick=async()=>{
   $('start').disabled=true;
   $('loading').textContent='Loading the browser compiler (14 MB). Your timer is running.';
-  start??=performance.now();
+  if(start===undefined){
+    start=performance.now();
+    ticket=await clock('start');
+    if(typeof ticket!=='string')ticket=null;
+    $('mode').textContent=ticket?'Server clock running':'Local practice · no ranking';
+  }
   boot();
 };
 function execute(){
@@ -86,19 +93,25 @@ $('src').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefa
 $('reset').onclick=()=>{$('src').value=initial;$('src').oninput();$('src').focus();};
 $('stop').onclick=()=>finish(false);
 
-function finish(success){
+async function finish(success,elf){
   if(finished)return;
   finished=true;
-  const ms=Math.max(1,Math.floor(performance.now()-start));
-  const seconds=Math.floor(ms/1000);
+  const localMs=Math.max(1,Math.floor(performance.now()-start));
+
   clearInterval(interval);
   worker?.terminate();
+  lock(true);
+  $('status').textContent='Checking the server time…';
+  const official=success && ticket && elf ? await clock('finish',{token:ticket,elf}) : null;
+  const ranked=Number.isInteger(official) && official>0;
+  const ms=ranked?official:localMs;
+  const seconds=Math.floor(ms/1000);
   $('exercise').hidden=true;
   $('result').hidden=false;
   $('headline').textContent=success?(seconds<300?'Under five minutes!':'Build verified.'):'Thanks for trying.';
   $('headline').focus();
   const score=passed===null?'No current score':passed+'/3 checks';
-  $('recap').textContent=[success?'Local tests passed: 1 · 21 → 42 · 456 bytes verified':score,duration(ms),tries+' run'+(tries===1?'':'s'),hint?'Hint used':'No hint'].join(' · ');
+  $('recap').textContent=[success?'Local tests passed: 1 · 21 → 42 · 456 bytes verified':score,ranked?'Server time':'Local time',duration(ms),tries+' run'+(tries===1?'':'s'),hint?'Hint used':'No hint'].join(' · ');
   const more=new URL('/playground/wasm/',location.origin);
   const project=encodeURIComponent(JSON.stringify({v:1,source:$('src').value,fixture:JSON.stringify({
     inputs:{amount:21},accounts:{state:{value:41}},expect:{'state.value':42}})}));
@@ -107,10 +120,12 @@ function finish(success){
   const text=success?'I passed the @rootbitlang my-vault build challenge in '+duration(ms)+'. Can you beat my time?':
     'I tried the @rootbitlang Solana my-vault challenge. Can you pass the original test?';
   $('tweet').href='https://twitter.com/intent/tweet?'+new URLSearchParams({text,url:'https://rootbit.org/beta/'});
-  draw(success,seconds,score);
-  feedback({ms,seconds,tries,hint,passed,success});
+  draw(success,ms,score,ranked);
+  $('timing').textContent=ranked?'Server time confirmed. Submit within one hour to enter the leaderboard.':
+    success?'Local result only. Server timing unavailable or expired. You can still share feedback.':'Incomplete attempts are not ranked.';
+  feedback({ms,seconds,tries,hint,passed,success:ranked,token:ranked?ticket:null});
 }
-async function draw(success,seconds,score){
+async function draw(success,ms,score,ranked){
   $('copy').disabled=true;
   $('native').hidden=true;
   await document.fonts.ready;
@@ -126,9 +141,9 @@ async function draw(success,seconds,score){
     ctx.save();ctx.translate(918,300);ctx.rotate(i*Math.PI/30);
     ctx.fillStyle=i%5?'#398975':'#b1ffcb';ctx.fillRect(-2,-217,4,i%5?12:25);ctx.restore();
   }
-  ctx.textAlign='center';ctx.font='bold 88px monospace';ctx.fillStyle='#fff9ec';ctx.fillText(time(seconds),918,315,340);
-  ctx.font='28px monospace';ctx.fillStyle='#a0ffcb';ctx.fillText(score,918,378,345);
-  canvas.setAttribute('aria-label',score+' in '+time(seconds));
+  ctx.textAlign='center';ctx.font='bold 60px monospace';ctx.fillStyle='#fff9ec';ctx.fillText(duration(ms),918,315,340);
+  ctx.font='28px monospace';ctx.fillStyle='#a0ffcb';ctx.fillText(ranked?'Server time':score,918,378,345);
+  canvas.setAttribute('aria-label',score+' in '+duration(ms));
   canvas.toBlob(blob=>{
     if(!blob)return;
     card=new File([blob],'rootbit-my-vault.png',{type:'image/png'});

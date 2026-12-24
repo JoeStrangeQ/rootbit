@@ -1,4 +1,4 @@
-import {leaders} from './submit.js?v=4';
+import {leaders} from './submit.js?v=5';
 const $=id=>document.getElementById(id);
 export function duration(ms){
   const pad=n=>String(n).padStart(2,'0');

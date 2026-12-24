@@ -1,7 +1,7 @@
-import {submit,available} from './submit.js?v=4';
-import {refresh,duration} from './board.js?v=4';
+import {submit,available} from './submit.js?v=5';
+import {refresh,duration} from './board.js?v=5';
 const $=id=>document.getElementById(id);
-export function feedback({ms,success,seconds,tries,hint,passed}){
+export function feedback({ms,token,success,seconds,tries,hint,passed}){
   if(!available){
     $('feedback').hidden=true;
     $('review').hidden=false;
@@ -54,7 +54,7 @@ export function feedback({ms,success,seconds,tries,hint,passed}){
       wallet.setCustomValidity('Enter a Solana public address or leave this blank.');
       return wallet.reportValidity();
     }
-    payload={wallet:w||null,publish,alias:publish?alias.value:null,elapsed_ms:publish?ms:null,id,challenge:'vault-v1',seconds,tries,hint,passed,rating:Number($('rating').value),
+    payload={wallet:w||null,publish,alias:publish?alias.value:null,id,challenge:'vault-v1',seconds,tries,hint,passed,rating:Number($('rating').value),
       comment:$('comment').value.trim(),consent,username:null,
       channel:consent?$('channel').value:null,address};
     $('summary').textContent=[
@@ -77,7 +77,7 @@ export function feedback({ms,success,seconds,tries,hint,passed}){
     $('send').disabled=$('edit').disabled=true;
     $('delivery').textContent='Sending…';
     try{
-      await submit(payload);
+      await submit(payload,payload.publish?token:null);
       $('feedback').reset();
       const shared=payload.publish;
       payload=null;

@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="600">
 <meta property="og:image:type" content="image/png">
 <meta name="referrer" content="no-referrer">
-<link rel="stylesheet" href="challenge.css?v=4"><script type="module" src="challenge.js?v=4"></script>
+<link rel="stylesheet" href="challenge.css?v=4"><script type="module" src="challenge.js?v=5"></script>
 </head><body>
 <nav><a class="brand" href="/"><img src="/favicon.svg" width="38" height="38" alt="">Rootbit</a>
 <a href="/playground/wasm/">Playground</a><a href="/beta/cli/">CLI study ↗</a></nav>
@@ -31,12 +31,13 @@
 <h1>Your first<br>Rootbit build.</h1>
 <p>Can you build your first Solana program in under five minutes? Compile my-vault, run the original test and verify the build in your browser.</p>
 <button id="start">Start challenge →</button> <a class="jump" href="#leaderboard">Leaderboard ↓</a>
-<p class="note" id="loading" role="status">No install, wallet or SOL. The clock starts when you press Start.</p></div>
+<p class="note" id="loading" role="status">No install, wallet or SOL. Start requests a server timer.</p>
+<p class="note">After a successful test, the browser sends only the matching 456-byte starter build and timer ID for timing. Source stays local. Publishing is optional.</p></div>
 <aside aria-hidden="true"><div><small>TIME TARGET</small>05:00<small>MIN &nbsp; / &nbsp; SEC</small></div></aside>
 </header>
 <section id="exercise" hidden>
 <div class="row"><div class="tag">01 &nbsp; / &nbsp; my-vault</div><span id="clock">00:00</span></div>
-<h2 id="task" tabindex="-1">Build my-vault.</h2>
+<small id="mode"></small><h2 id="task" tabindex="-1">Build my-vault.</h2>
 <p>Run <b>Compile &amp; test</b> on the starter below. The program doubles the input. With <code>amount = 21</code>, it should replace the stored value of 41 with 42. Your browser will verify the build automatically.</p>
 <div class="grid">
 <article class="editor">
@@ -59,7 +60,7 @@ accept
 </section>
 <section id="result" hidden>
 <div class="tag">Challenge result</div>
-<h2 tabindex="-1" id="headline"></h2><p id="recap"></p>
+<h2 tabindex="-1" id="headline"></h2><p id="recap"></p><p id="timing" class="note"></p>
 <div class="grid"><article>
 <canvas id="card" width="1200" height="600" role="img" aria-label="Rootbit my-vault result"></canvas>
 <div class="actions"><button id="copy">Copy card</button><button id="native">Share image</button><a id="tweet" target="_blank" rel="noopener noreferrer">Post on X ↗</a></div>
@@ -92,7 +93,7 @@ accept
 <section id="leaderboard" aria-labelledby="boardTitle">
 <div class="tag">my-vault &nbsp; / &nbsp; Top 50</div>
 <div class="row"><h2 id="boardTitle">Leaderboard</h2><button id="refresh" class="quiet">Refresh</button></div>
-<p class="note">Fastest time per public alias in the last 90 days. Ties share a rank. Times include compiler loading and are reported by the browser. Times and aliases are unverified.</p>
+<p class="note">Fastest time per public alias in the last 90 days. Ties share a rank. Server time includes compiler loading and network latency. Finish within one hour. The server checks the reference build. Aliases and human participation are unverified.</p>
 <p id="boardStatus" role="status"></p>
 <table id="ranking" hidden><thead><tr><th>Rank</th><th>Alias</th><th>Best time</th></tr></thead><tbody id="scores"></tbody></table>
 </section>

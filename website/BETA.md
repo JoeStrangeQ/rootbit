@@ -20,4 +20,12 @@ The study needs 5–10 new developers. Check completion ≥90%, successful attem
 
 Apply tools/challenge/leaderboard.sql after vault.sql. Run test_board.sql in a disposable empty database after test_vault.sql. The tests roll back. The original expiry job removes the new data together with its attempt.
 
-The public board shows up to 50 opted-in aliases, ranked by minimum elapsed milliseconds per case-insensitive alias. Equal times share rank. The 90-day window includes compiler loading on the participant's device. Results are self-reported, aliases are unreserved and wallet ownership is unverified. Do not use this board for payouts or D01 validation. The optional Solana public address requires contact consent. No wallet connection, signature, third-party wallet lookup or public contact listing is involved.
+The public board shows up to 50 opted-in aliases, ranked by minimum elapsed milliseconds per case-insensitive alias. Equal times share rank. The 90-day window includes compiler loading on the participant's device. Only server-timed attempts are ranked. Aliases are unreserved and wallet ownership is unverified. Do not use this board for payouts or D01 validation. The optional Solana public address requires contact consent. No wallet connection, signature, third-party wallet lookup or public contact listing is involved.
+
+## Server clock
+
+Apply clock.sql after leaderboard.sql and clock_expiry.sql with pg_cron enabled. Check test_clock.sql in an empty database with the base64 of the reference ELF substituted for __REFERENCE_ELF__. Never persist test participants.
+
+Start requests a random ticket before the compiler loads. The server measures the interval between issuing the ticket and receiving the exact public dev6 ELF within one hour. Only builds matching the public digest locally are sent. No source, contact or wallet is needed for timing. A ticket can book one result within two hours of issue. Anonymous timing rows expire on a ten-minute schedule after two hours. The separate 90-day retention applies to submitted feedback. Previous client times remain private.
+
+The browser cannot choose the ranked milliseconds. The reference ELF is public and reproducible, so this does not attest to live compilation, identity, human activity or fair network conditions. Never use these times alone for rewards. Network failure permits unranked practice.
