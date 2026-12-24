@@ -62,7 +62,7 @@
  document.body.insertBefore(directory,bottom);
  // A single, descriptive next step for each section. Keep existing links usable without JS.
  const next = {
-   '/docs/':['/playground/','Run a program','Try a fee limit and inspect the account state.','trace'],
+   '/docs/':['/playground/#fees','Run a program','Try a fee limit and inspect the account state.','trace'],
    '/playground/':['/benchmarks/','Compare recorded runs','Explore compute units and program sizes.','bars'],
    '/benchmarks/':['/verification/','Explore verification','See which properties the proofs cover.','loop'],
    '/verification/':['/docs/','Read the language guide','Follow a constraint from source to execution.','book'],

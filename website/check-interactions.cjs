@@ -64,4 +64,8 @@ module.exports = async function checkInteractions(page, origin) {
       assert.match(await page.locator('output').innerText(), /error 13.*config.fee = 25/)
     }
   }
+  await page.goto(origin + '/docs/')
+  await page.locator('.rb-next > a').click()
+  await page.waitForURL(origin + '/playground/#fees')
+  await page.waitForFunction(() => document.querySelector('#filename')?.textContent === 'fees.root', null, {timeout:60000})
 }
