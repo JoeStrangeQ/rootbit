@@ -1,4 +1,5 @@
 """Reproduce the dev6 quickstart and check its ELF in memory."""
+import base64
 import hashlib
 import json
 
@@ -19,4 +20,4 @@ def evaluate(source):
     simulate(compiler, binary, case)
     check(len(binary) == 456 and hashlib.sha256(binary).hexdigest() == REFERENCE,
           'The test passed but the build differs from my-vault. Reset the code and retry.')
-    return json.dumps(dict(results=[None, None, None], size=len(binary)))
+    return json.dumps(dict(results=[None, None, None], size=len(binary), elf=base64.b64encode(binary).decode('ascii')))
